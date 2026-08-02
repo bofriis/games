@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RETRO HUNTER — Scope & Shoot</title>
+<style>
+  :root {
+    --bg: #0b0f13;
+  }
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: #e0f2ff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans",
+                 "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    overflow: hidden;
+  }
+  /* The game render surface (we scale an internal tiny canvas up to this) */
+  #screen {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #000;
+    cursor: crosshair;
+  }
+  /* Fake CRT scanlines + subtle vignette for retro vibes */
+  .crt-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    mix-blend-mode: multiply;
+    background:
+      radial-gradient(ellipse at center, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.15) 65%, rgba(0,0,0,0.35) 100%),
+      repeating-linear-gradient(to bottom, rgba(0,0,0,0.15) 0, rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.0) 3px, rgba(0,0,0,0.0) 4px);
+  }
+  /* On-scope, hide native cursor for immersion */
+  .hide-cursor {
+    cursor: none !important;
+  }
+  /* Small corner watermark */
+  .badge {
+    position: fixed;
+    right: 10px; bottom: 10px;
+    color: #88a7c4;
+    font-size: 12px;
+    letter-spacing: .06em;
+    opacity: .8;
+    user-select: none;
+    z-index: 6;
+  }
+</style>
+</head>
+<body>
+<canvas id="screen" aria-label="Retro Hunter game canvas" tabindex="0"></canvas>
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="badge">RETRO HUNTER</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ========= High-level configuration =========
+  const BASE_W = 256;           // internal logical width (tiny for chunky pixels)
+  const BASE_H = 144;           // internal logical height
+  const SCOPE_DEFAULT_ZOOM = 2.0;
+  const ROUND_TIME = 60;        // seconds
+  const INITIAL_SPAWN_MS = 1000;
+  const MIN_SPAWN_MS = 350;
+  const TARGET_BASE_SPEED = 16; // px/sec at 1x difficulty
+  const MAX_TARGETS_ON_SCREEN = 8;
+  const LOCAL_KEY = "retro-hunter-highscore-v1";
+
+  // ========= Canvases =========
+  const screen = document.getElementById("screen");                // big, scaled canvas (to window)
+  const sctx   = screen.getContext("2d");
+
+  const world = document.createElement("canvas");                  // world is drawn here at BASE resolution
+  world.width = BASE_W; world.height = BASE_H;
+  const wctx = world.getContext("2d");
+
+  const view = document.createElement("canvas");                   // what the player actually sees at BASE resolution
+  view.width = BASE_W; view.height = BASE_H;
+  const vctx = view.getContext("2d");
+
+  // Make everything crunchy
+  sctx.imageSmoothingEnabled = false;
+  wctx.imageSmoothingEnabled = false;
+  vctx.imageSmoothingEnabled = false;
+
+  // ========= Audio (simple WebAudio beeps) =========
+  let audioCtx = null;
+  let soundOn = true;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+  }
+  function beep({freq=440, dur=0.06, type="square", vol=0.08}={}) {
+    if (!soundOn) return;
+    ensureAudio();
+    if (!audioCtx) return;
+    const t0 = audioCtx.currentTime;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(vol, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t0); o.stop(t0 + dur);
+  }
+  function chord([a,b,c], dur=0.08, base=0.07) {
+    beep({freq:a, dur, vol:base, type:"square"});
+    beep({freq:b, dur, vol:base*0.75, type:"square"});
+    beep({freq:c, dur, vol:base*0.6, type:"triangle"});
+  }
+
+  // ========= Game state =========
+  let state = "menu"; // 'menu' | 'playing' | 'paused' | 'gameover'
+  let timeLeft = ROUND_TIME;
+  let score = 0;
+  let shots = 0;
+  let hits = 0;
+  let combo = 0;
+  let high = parseInt(localStorage.getItem(LOCAL_KEY) || "0", 10);
+
+  let pointer = { x: BASE_W/2, y: BASE_H/2 };      // internal logical coords
+  let camera  = { x: BASE_W/2, y: BASE_H/2 };      // center of scope when scoped
+  let scopeOn = true;
+  let zoom = SCOPE_DEFAULT_ZOOM;
+  let lastSpawnAt = 0;
+  let spawnInterval = INITIAL_SPAWN_MS;
+  let nowMs = 0, prevMs = 0;
+
+  // ========= Entities =========
+  /** Target types: bullseye discs & duck plates (carnival-safe) */
+  const targets = [];
+  function spawnTarget() {
+    if (targets.length >= MAX_TARGETS_ON_SCREEN) return;
+    const side = Math.random() < 0.5 ? -1 : 1;
+    const size = randRange(6, 14); // radius
+    const y = randRange(28, BASE_H - 28);
+    const x = side === -1 ? -size - 10 : BASE_W + size + 10;
+    const speed = (TARGET_BASE_SPEED + Math.random()*20) * (1 + difficulty()); // px/sec
+    const vx = side === -1 ? speed : -speed;
+    const kind = Math.random() < 0.55 ? "bull" : "duck";
+    const value = kind === "bull" ? 100 : 75;
+    const wiggle = (Math.random() * 0.5 + 0.5) * (side === -1 ? 1 : -1);
+
+    targets.push({
+      kind, x, y, vx, r: size, value,
+      t: 0, alive: true, hit: false, wiggle
+    });
+  }
+  function updateTargets(dt) {
+    for (let i = targets.length - 1; i >= 0; i--) {
+      const t = targets[i];
+      if (!t.alive) { targets.splice(i,1); continue; }
+      t.t += dt;
+      // small sinusoid wobble to keep aim interesting
+      t.y += Math.sin(t.t * 2 + t.wiggle) * 6 * dt;
+      t.x += t.vx * dt;
+
+      if (t.x < -30 || t.x > BASE_W + 30) t.alive = false;
+    }
+  }
+  function drawTarget(ctx, t) {
+    ctx.save();
+    ctx.translate(t.x|0, t.y|0);
+    if (t.kind === "bull") drawBullseye(ctx, t.r, t.hit);
+    else drawDuckPlate(ctx, t.r, t.hit);
+    ctx.restore();
+  }
+
+  // ========= Input handling =========
+  screen.addEventListener("contextmenu", e => e.preventDefault());
+  screen.addEventListener("mousedown", onMouseDown);
+  screen.addEventListener("mouseup", onMouseUp);
+  screen.addEventListener("mousemove", onMouseMove, { passive: true });
+  screen.addEventListener("touchstart", onTouch, { passive: false });
+  screen.addEventListener("touchmove", onTouch, { passive: false });
+  screen.addEventListener("touchend", () => {}, { passive: true });
+  window.addEventListener("keydown", onKey);
+
+  function onMouseDown(e) {
+    ensureAudio();
+    screen.focus();
+    if (e.button === 0) {
+      // left click: fire
+      if (state === "menu") startGame();
+      else if (state === "gameover") { startGame(); return; }
+      else if (state === "playing") fire();
+    } else if (e.button === 2) {
+      // right click: scope
+      scopeOn = true;
+      document.body.classList.add("hide-cursor");
+    }
+  }
+  function onMouseUp(e) {
+    if (e.button === 2) {
+      scopeOn = false;
+      document.body.classList.remove("hide-cursor");
+    }
+  }
+  function onMouseMove(e) {
+    const rect = screen.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width * BASE_W;
+    const y = (e.clientY - rect.top)  / rect.height * BASE_H;
+    pointer.x = clamp(x, 0, BASE_W);
+    pointer.y = clamp(y, 0, BASE_H);
+  }
+  function onTouch(e) {
+    e.preventDefault();
+    ensureAudio();
+    if (e.touches && e.touches.length) {
+      const rect = screen.getBoundingClientRect();
+      const t = e.touches[0];
+      pointer.x = clamp((t.clientX - rect.left) / rect.width * BASE_W, 0, BASE_W);
+      pointer.y = clamp((t.clientY - rect.top)  / rect.height * BASE_H, 0, BASE_H);
+      // On touch: tap to fire, two-finger hold to scope
+      if (e.touches.length === 1) {
+        if (state === "menu") startGame();
+        else if (state === "playing") fire();
+      } else if (e.touches.length >= 2) {
+        scopeOn = true;
+        setTimeout(() => { scopeOn = false; }, 200); // brief zoom peek
+      }
+    }
+  }
+  function onKey(e) {
+    if (e.repeat) return;
+    if (e.key === " "){ // Space toggles scope
+      scopeOn = !scopeOn;
+      document.body.classList.toggle("hide-cursor", scopeOn);
+    } else if (e.key.toLowerCase() === "p") {
+      if (state === "playing") { state = "paused"; chord([220,330,440], .09); }
+      else if (state === "paused") { state = "playing"; chord([440,330,220], .09); }
+    } else if (e.key.toLowerCase() === "m") {
+      soundOn = !soundOn;
+      if (soundOn) chord([523,659,784], .06);
+    } else if (e.key === "Enter") {
+      if (state === "menu" || state === "gameover") startGame();
+    } else if (e.key.toLowerCase() === "h") {
+      // lightweight "help pulse"
+      helpPulse = 1.0;
+    }
+  }
+
+  // ========= Shooting logic =========
+  function getAimWorldPoint() {
+    if (!scopeOn) {
+      return { x: pointer.x, y: pointer.y };
+    }
+    // When scoped, the visible area is a zoomed crop centered on 'camera'
+    // The center of the screen (crosshair) sees the world at 'camera'
+    return { x: camera.x, y: camera.y };
+  }
+  function fire() {
+    if (state !== "playing") return;
+    shots++;
+    // hipfire spread (pixels at BASE resolution)
+    const spread = scopeOn ? 0.5 : 4.0;
+    const aim = getAimWorldPoint();
+    const jitter = () => (Math.random()*2 - 1) * spread;
+    const ax = clamp(aim.x + jitter(), 0, BASE_W);
+    const ay = clamp(aim.y + jitter(), 0, BASE_H);
+
+    // resolve hits: nearest first to bias toward tighter shots
+    let bestIdx = -1, bestD = 1e9;
+    for (let i = 0; i < targets.length; i++) {
+      const t = targets[i];
+      if (!t.alive) continue;
+      const dx = t.x - ax, dy = t.y - ay;
+      const d = Math.hypot(dx, dy);
+      if (d < t.r && d < bestD) { bestD = d; bestIdx = i; }
+    }
+
+    if (bestIdx >= 0) {
+      const t = targets[bestIdx];
+      t.alive = false; t.hit = true;
+      hits++;
+      combo++;
+      // scoring: base + bonus for precision + combo kicker
+      const precision = Math.max(0, (1 - bestD / (t.r)) );
+      const bonus = Math.round(precision * 50) + combo * 5;
+      score += t.value + bonus;
+      timeLeft = Math.min(ROUND_TIME, timeLeft + 1.2 * precision); // tiny time back for crisp shots
+      chord([660, 990, 1320], 0.055, 0.06);
+    } else {
+      combo = 0;
+      beep({freq: 180, dur: 0.08, type: "sawtooth", vol: 0.06});
+    }
+    muzzleFlashPulse = 0.15;
+  }
+
+  // ========= Difficulty pacing =========
+  function difficulty() {
+    // 0.0 .. 1.0 roughly across the round
+    return 1 - (timeLeft / ROUND_TIME) * 0.7; // starts gentle, ramps up
+  }
+
+  // ========= Visual helpers =========
+  function randRange(a,b){ return a + Math.random()*(b-a); }
+  function clamp(v,min,max){ return v<min?min:(v>max?max:v); }
+
+  // === Drawing primitives ===
+  function drawParallaxBackground(ctx, t) {
+    // big sky
+    const skyTop = "#092a47", skyBot = "#0b4f7a";
+    const grd = ctx.createLinearGradient(0,0,0,BASE_H);
+    grd.addColorStop(0, skyTop);
+    grd.addColorStop(1, skyBot);
+    ctx.fillStyle = grd;
+    ctx.fillRect(0,0,BASE_W,BASE_H);
+
+    // distant mountains
+    ctx.fillStyle = "#0a2235";
+    drawMount(ctx, 20, 110, 80, 70);
+    drawMount(ctx, 130, 115, 110, 80);
+    drawMount(ctx, 210, 120, 90, 60);
+
+    // nearer ridge
+    ctx.fillStyle = "#10324b";
+    drawMount(ctx, 0, 130, 100, 60);
+    drawMount(ctx, 90, 132, 110, 62);
+    drawMount(ctx, 190, 134, 90, 58);
+
+    // tree line (simple repeated sprites)
+    const baseY = BASE_H - 26;
+    for (let x= -20; x < BASE_W+20; x+=14) {
+      const sway = Math.sin((t*0.2 + x)*0.3) * 1.0;
+      drawTree(ctx, x, baseY + sway);
+    }
+
+    // ground
+    ctx.fillStyle = "#203f2f";
+    ctx.fillRect(0, BASE_H - 20, BASE_W, 20);
+    // subtle grass blades
+    ctx.fillStyle = "#2a5c44";
+    for (let x=0; x<BASE_W; x+=2) {
+      if ((x + (t|0)) % 7 === 0) ctx.fillRect(x, BASE_H-20 + (x%3), 1, 3);
+    }
+  }
+  function drawMount(ctx, x, y, w, h) {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + w/2, y - h);
+    ctx.lineTo(x + w, y);
+    ctx.closePath();
+    ctx.fill();
+  }
+  function drawTree(ctx, x, y) {
+    // trunk
+    ctx.fillStyle = "#3a2c24";
+    ctx.fillRect(x+5, y, 2, 6);
+    // crown
+    ctx.fillStyle = "#1c3b2f";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x+6, y-8);
+    ctx.lineTo(x+12, y);
+    ctx.closePath();
+    ctx.fill();
+  }
+  function drawBullseye(ctx, r, hit=false) {
+    // layered rings
+    const rings = ["#d82c2c", "#f8f4e0", "#d82c2c", "#f8f4e0"];
+    for (let i=rings.length-1; i>=0; i--) {
+      ctx.fillStyle = rings[i];
+      ctx.beginPath();
+      ctx.arc(0,0, r*(i+1)/rings.length, 0, Math.PI*2);
+      ctx.fill();
+    }
+    // stand
+    ctx.fillStyle = "#5a5a5a";
+    ctx.fillRect(-2, r, 4, r*0.9);
+    if (hit) {
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(0,0,r+2,0,Math.PI*2);
+      ctx.stroke();
+    }
+  }
+  function drawDuckPlate(ctx, r, hit=false) {
+    // silhouette duck plate (simple shapes)
+    ctx.fillStyle = hit ? "#ffd27a" : "#f2a93b";
+    // body
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r, r*0.7, 0, 0, Math.PI*2);
+    ctx.fill();
+    // head
+    ctx.beginPath();
+    ctx.arc(r*0.6, -r*0.7, r*0.45, 0, Math.PI*2);
+    ctx.fill();
+    // beak
+    ctx.fillStyle = "#f6e08b";
+    ctx.fillRect(r*0.95, -r*0.7 - 1, 3, 2);
+    // stand
+    ctx.fillStyle = "#5a5a5a";
+    ctx.fillRect(-2, r, 4, r*0.9);
+  }
+
+  // ========= HUD & Scope overlay =========
+  let muzzleFlashPulse = 0;
+  let helpPulse = 0;
+
+  function drawHUD(ctx) {
+    const acc = shots ? Math.round(hits / shots * 100) : 0;
+    const top = 3;
+    drawLabel(ctx, 4, top, `SCORE ${pad(score,6)}`);
+    drawLabel(ctx, 98, top, `TIME  ${pad(Math.ceil(timeLeft),2)}`);
+    drawLabel(ctx, 170, top, `ACC  ${pad(acc,3)}%`);
+    if (combo >= 2) {
+      drawLabel(ctx, 4, 15, `COMBO x${combo}`);
+    }
+    if (state === "paused") {
+      drawCenterLabel(ctx, BASE_W/2, BASE_H/2 - 2, "PAUSED");
+      drawCenterLabel(ctx, BASE_W/2, BASE_H/2 + 12, "Press P to resume");
+    }
+    if (state === "menu") {
+      drawTitle(ctx);
+    }
+    if (state === "gameover") {
+      drawCenterLabel(ctx, BASE_W/2, BASE_H/2 - 10, "ROUND OVER");
+      drawCenterLabel(ctx, BASE_W/2, BASE_H/2 + 6, `SCORE ${score}  HI ${high}`);
+      drawCenterLabel(ctx, BASE_W/2, BASE_H/2 + 22, "Enter / Click to play again");
+    }
+    if (helpPulse > 0) {
+      helpPulse = Math.max(0, helpPulse - 0.03);
+      const a = Math.min(1, helpPulse);
+      ctx.globalAlpha = a;
+      drawHelp(ctx);
+      ctx.globalAlpha = 1;
+    }
+  }
+  function drawTitle(ctx) {
+    drawCenterLabel(ctx, BASE_W/2, 46, "RETRO HUNTER");
+    drawCenterLabel(ctx, BASE_W/2, 58, "Scope & Shoot");
+    drawCenterLabel(ctx, BASE_W/2, 78, "Click to Start  —  Space: Scope  —  P: Pause");
+    drawCenterLabel(ctx, BASE_W/2, 92, "M: Mute  —  H: Help");
+    drawCenterLabel(ctx, BASE_W/2, 112, `High Score: ${high}`);
+  }
+  function drawHelp(ctx) {
+    const lines = [
+      "Controls:",
+      "Left Click — Fire",
+      "Right Click (hold) / Space — Scope",
+      "P — Pause   M — Toggle Sound   H — Help",
+      "",
+      "Tips:",
+      "Scoped shots are more accurate and can add time.",
+      "Precise hits increase combo and bonus points.",
+      "Targets wobble; watch their rhythm."
+    ];
+    const x = 10, y0 = 28;
+    lines.forEach((line, i) => drawLabel(ctx, x, y0 + i*10, line));
+  }
+  function drawLabel(ctx, x, y, text) {
+    ctx.fillStyle = "#0b0f13";
+    ctx.fillRect(x-1, y-6, text.length*6.8 + 2, 8);
+    ctx.fillStyle = "#d3f4ff";
+    ctx.font = "6px monospace";
+    ctx.textBaseline = "top";
+    ctx.fillText(text, x, y-6);
+  }
+  function drawCenterLabel(ctx, x, y, text) {
+    ctx.fillStyle = "#0b0f13";
+    const w = text.length*6.8 + 2;
+    ctx.fillRect(x - w/2, y-6, w, 8);
+    ctx.fillStyle = "#d3f4ff";
+    ctx.font = "6px monospace";
+    ctx.textBaseline = "top";
+    ctx.fillText(text, x - (text.length*6.8)/2, y-6);
+  }
+  function pad(n, len) { return String(n).padStart(len, "0"); }
+
+  function drawScopeOverlay(ctx) {
+    const cx = BASE_W/2, cy = BASE_H/2;
+    const radius = Math.min(BASE_W, BASE_H) * 0.44;
+
+    // darken outside the circular view
+    ctx.save();
+    ctx.fillStyle = "rgba(0,0,0,0.75)";
+    ctx.fillRect(0,0,BASE_W,BASE_H);
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+
+    // scope ring & ticks
+    ctx.strokeStyle = "#b3d7ff";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI*2);
+    ctx.stroke();
+
+    // crosshair
+    ctx.globalAlpha = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(cx - radius, cy); ctx.lineTo(cx + radius, cy);
+    ctx.moveTo(cx, cy - radius); ctx.lineTo(cx, cy + radius);
+    ctx.stroke();
+
+    // small ticks
+    for (let i=-4; i<=4; i++) {
+      const tx = cx + i * (radius/5);
+      const ty = cy + i * (radius/5);
+      ctx.beginPath();
+      ctx.moveTo(tx, cy - 2); ctx.lineTo(tx, cy + 2);
+      ctx.moveTo(cx - 2, ty); ctx.lineTo(cx + 2, ty);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // muzzle flash fade at center
+    if (muzzleFlashPulse > 0) {
+      const a = muzzleFlashPulse;
+      ctx.fillStyle = `rgba(255,255,210,${a*0.8})`;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 6 + 20*a, 0, Math.PI*2);
+      ctx.fill();
+      muzzleFlashPulse = Math.max(0, muzzleFlashPulse - 0.04);
+    }
+  }
+
+  // ========= Main loop =========
+  function startGame() {
+    state = "playing";
+    timeLeft = ROUND_TIME;
+    score = 0; shots = 0; hits = 0; combo = 0;
+    targets.length = 0;
+    lastSpawnAt = 0;
+    spawnInterval = INITIAL_SPAWN_MS;
+    scopeOn = true;
+    document.body.classList.add("hide-cursor");
+    chord([440, 554, 659], 0.07);
+  }
+
+  function endGame() {
+    state = "gameover";
+    high = Math.max(high, score);
+    localStorage.setItem(LOCAL_KEY, String(high));
+    chord([262, 196, 131], 0.12, 0.08);
+    document.body.classList.remove("hide-cursor");
+  }
+
+  function tick(ts) {
+    nowMs = ts || performance.now();
+    const dt = Math.min(0.05, (nowMs - prevMs)/1000 || 0);
+    prevMs = nowMs;
+
+    // Update camera to pointer while scoped (with tiny sway)
+    if (scopeOn) {
+      const sW = BASE_W / zoom, sH = BASE_H / zoom;
+      const sway = Math.sin(nowMs*0.0013)*0.8;
+      camera.x = clamp(pointer.x + sway, sW/2, BASE_W - sW/2);
+      camera.y = clamp(pointer.y - sway, sH/2, BASE_H - sH/2);
+    }
+
+    if (state === "playing") {
+      timeLeft -= dt;
+      if (timeLeft <= 0) { timeLeft = 0; endGame(); }
+      // spawn pacing
+      lastSpawnAt += dt*1000;
+      const diffFactor = difficulty();
+      const targetInterval = clamp(INITIAL_SPAWN_MS - diffFactor*500, MIN_SPAWN_MS, INITIAL_SPAWN_MS);
+      if (lastSpawnAt >= targetInterval) {
+        lastSpawnAt = 0;
+        spawnTarget();
+      }
+      updateTargets(dt);
+    }
+
+    // === RENDER PIPELINE ===
+    // 1) draw world at base resolution
+    drawWorld(wctx, nowMs*0.001);
+
+    // 2) compose view: either direct or zoomed crop
+    vctx.clearRect(0,0,BASE_W,BASE_H);
+    if (scopeOn) {
+      const sW = BASE_W / zoom, sH = BASE_H / zoom;
+      const sx = clamp(camera.x - sW/2, 0, BASE_W - sW);
+      const sy = clamp(camera.y - sH/2, 0, BASE_H - sH);
+      vctx.drawImage(world, sx, sy, sW, sH, 0, 0, BASE_W, BASE_H);
+      drawScopeOverlay(vctx);
+    } else {
+      vctx.drawImage(world, 0,0);
+      drawHipfireReticle(vctx);
+    }
+    drawHUD(vctx);
+
+    // 3) scale to screen
+    sctx.imageSmoothingEnabled = false;
+    sctx.clearRect(0,0,screen.width, screen.height);
+    sctx.drawImage(view, 0,0, screen.width, screen.height);
+
+    requestAnimationFrame(tick);
+  }
+
+  function drawWorld(ctx, t) {
+    ctx.clearRect(0,0,BASE_W,BASE_H);
+    drawParallaxBackground(ctx, t);
+
+    // moving clouds
+    ctx.fillStyle = "rgba(255,255,255,0.8)";
+    for (let i=0;i<4;i++){
+      const cx = (t*12 + i*60) % (BASE_W+40) - 20;
+      const cy = 18 + (i%2)*10;
+      drawCloud(ctx, cx, cy);
+    }
+
+    // targets
+    for (let i = 0; i < targets.length; i++) {
+      drawTarget(ctx, targets[i]);
+    }
+  }
+  function drawCloud(ctx, x, y) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, 12, 5, 0, 0, Math.PI*2);
+    ctx.ellipse(x+7, y+1, 8, 4, 0, 0, Math.PI*2);
+    ctx.ellipse(x-8, y+1, 8, 4, 0, 0, Math.PI*2);
+    ctx.fillStyle = "#cfe8ff";
+    ctx.fill();
+  }
+
+  function drawHipfireReticle(ctx) {
+    const x = pointer.x, y = pointer.y;
+    ctx.strokeStyle = "#b3d7ff";
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(x-8,y); ctx.lineTo(x-2,y);
+    ctx.moveTo(x+2,y); ctx.lineTo(x+8,y);
+    ctx.moveTo(x,y-8); ctx.lineTo(x,y-2);
+    ctx.moveTo(x,y+2); ctx.lineTo(x,y+8);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    // small muzzle flash on shot (centered at pointer when hipfiring)
+    if (muzzleFlashPulse > 0) {
+      ctx.fillStyle = `rgba(255,255,210,${muzzleFlashPulse*0.8})`;
+      ctx.beginPath();
+      ctx.arc(x, y, 3 + 10*muzzleFlashPulse, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  // ========= Resize handling =========
+  function resize() {
+    // Fill the window while keeping crisp pixels (we just scale up)
+    screen.width  = Math.floor(window.innerWidth);
+    screen.height = Math.floor(window.innerHeight);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // ========= Kick off =========
+  requestAnimationFrame(tick);
+
+  // Tiny flourish on load
+  setTimeout(() => chord([329,392,523], 0.05, 0.05), 80);
+
+})();
+</script>
+</body>
+</html>

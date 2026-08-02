@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Galaga Clone</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: black;
+        overflow: hidden;
+    }
+    canvas {
+        display: block;
+        margin: 0 auto;
+        background: black;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+    }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<script>
+(() => {
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+
+    // Logical resolution (classic vertical-ish orientation)
+    const W = 288;
+    const H = 384;
+    canvas.width = W;
+    canvas.height = H;
+
+    function resize() {
+        const scale = Math.min(window.innerWidth / W, window.innerHeight / H);
+        canvas.style.width = (W * scale) + "px";
+        canvas.style.height = (H * scale) + "px";
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // Input
+    const keys = {};
+    window.addEventListener("keydown", e => {
+        keys[e.code] = true;
+        if (["ArrowLeft","ArrowRight","Space"].includes(e.code)) e.preventDefault();
+    });
+    window.addEventListener("keyup", e => {
+        keys[e.code] = false;
+    });
+
+    // Utility
+    function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+    function randChoice(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    // Starfield background
+    const stars = [];
+    for (let i=0; i<80; i++) {
+        stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            speed: 0.2 + Math.random() * 0.5,
+            brightness: 150 + Math.random()*105
+        });
+    }
+
+    // Player
+    const player = {
+        x: W/2,
+        y: H - 30,
+        width: 16,
+        height: 16,
+        speed: 0.9,
+        lives: 3,
+        respawnTimer: 0,
+        invincibleTimer: 0,
+        canShoot: true,
+        shotCooldown: 0
+    };
+
+    // Game state
+    let bullets = [];
+    let enemyBullets = [];
+    let enemies = [];
+    let explosions = [];
+
+    let score = 0;
+    let level = 1;
+    let gameOver = false;
+    let waveEnterTimer = 0;
+
+    // Enemy formation
+    const FORMATION_COLS = 10;
+    const FORMATION_ROWS = 5;
+    const FORMATION_CELL_W = 20;
+    const FORMATION_CELL_H = 18;
+    const formation = {
+        x: 40,
+        y: 40,
+        swayPhase: 0
+    };
+
+    const ENEMY_TYPE = {
+        BEE: 0,
+        BUTTERFLY: 1,
+        BOSS: 2
+    };
+
+    function createEnemySprite(type) {
+        // Small pixel-art approximation of Galaga enemies
+        const c = document.createElement("canvas");
+        c.width = 16; c.height = 16;
+        const g = c.getContext("2d");
+        g.imageSmoothingEnabled = false;
+
+        g.clearRect(0,0,16,16);
+        function p(x,y,color) {
+            g.fillStyle = color;
+            g.fillRect(x,y,1,1);
+        }
+
+        if (type === ENEMY_TYPE.BEE) {
+            // Yellow/blue bee-like shape
+            const body = "#FFD800";
+            const wing = "#00B0FF";
+            for (let x=5; x<=10; x++) p(x,5,wing);
+            for (let x=4; x<=11; x++) p(x,6,wing);
+            for (let x=6; x<=9; x++) p(x,7,body);
+            for (let x=5; x<=10; x++) p(x,8,body);
+            for (let x=6; x<=9; x++) p(x,9,body);
+        } else if (type === ENEMY_TYPE.BUTTERFLY) {
+            // Cyan/red butterfly-like
+            const wing = "#00FFFF";
+            const body = "#FF3030";
+            for (let x=3; x<=12; x++) p(x,5,wing);
+            for (let x=2; x<=13; x++) p(x,6,wing);
+            for (let x=4; x<=11; x++) p(x,7,wing);
+            for (let x=7; x<=8; x++) p(x,7,body);
+            for (let x=6; x<=9; x++) p(x,8,body);
+            p(7,9,body); p(8,9,body);
+        } else {
+            // Boss: bigger purple/green
+            const wing = "#B000FF";
+            const body = "#00FF00";
+            for (let x=3; x<=12; x++) p(x,4,wing);
+            for (let x=2; x<=13; x++) p(x,5,wing);
+            for (let x=4; x<=11; x++) p(x,6,wing);
+            for (let x=6; x<=9; x++) p(x,7,body);
+            for (let x=6; x<=9; x++) p(x,8,body);
+            p(7,9,body); p(8,9,body);
+        }
+        return c;
+    }
+
+    const enemySprites = {
+        [ENEMY_TYPE.BEE]: createEnemySprite(ENEMY_TYPE.BEE),
+        [ENEMY_TYPE.BUTTERFLY]: createEnemySprite(ENEMY_TYPE.BUTTERFLY),
+        [ENEMY_TYPE.BOSS]: createEnemySprite(ENEMY_TYPE.BOSS)
+    };
+
+    function initWave() {
+        enemies = [];
+        const baseX = formation.x;
+        const baseY = formation.y;
+        for (let r=0; r<FORMATION_ROWS; r++) {
+            for (let c=0; c<FORMATION_COLS; c++) {
+                let type;
+                if (r === 0) type = ENEMY_TYPE.BOSS;
+                else if (r <= 2) type = ENEMY_TYPE.BUTTERFLY;
+                else type = ENEMY_TYPE.BEE;
+
+                const e = {
+                    type,
+                    formationRow: r,
+                    formationCol: c,
+                    x: baseX + c * FORMATION_CELL_W,
+                    y: baseY + r * FORMATION_CELL_H - 200, // enter from top
+                    width: 16,
+                    height: 16,
+                    state: "enter", // enter, formation, dive
+                    enterTimer: (FORMATION_ROWS - r) * 40 + c*4,
+                    diveTimer: 2000 + Math.random()*4000,
+                    angle: 0,
+                    hp: type === ENEMY_TYPE.BOSS ? 2 : 1,
+                    dead: false
+                };
+                enemies.push(e);
+            }
+        }
+        waveEnterTimer = 0;
+    }
+
+    function resetGame() {
+        score = 0;
+        level = 1;
+        player.lives = 3;
+        player.x = W/2;
+        player.y = H-30;
+        player.respawnTimer = 0;
+        player.invincibleTimer = 0;
+        bullets = [];
+        enemyBullets = [];
+        explosions = [];
+        gameOver = false;
+        initWave();
+    }
+
+    resetGame();
+
+    // Explosions
+    function spawnExplosion(x,y,color="#FFCC00") {
+        explosions.push({
+            x,y,
+            r: 2,
+            maxR: 14,
+            color,
+            life: 0,
+            maxLife: 20
+        });
+    }
+
+    // Collision
+    function rectOverlap(ax,ay,aw,ah,bx,by,bw,bh) {
+        return ax < bx + bw &&
+               ax + aw > bx &&
+               ay < by + bh &&
+               ay + ah > by;
+    }
+
+    let lastTime = performance.now();
+
+    function update(dt) {
+        if (gameOver) {
+            if (keys["Space"]) resetGame();
+            return;
+        }
+
+        // Starfield
+        for (const s of stars) {
+            s.y += s.speed * dt;
+            if (s.y > H) {
+                s.y = -2;
+                s.x = Math.random()*W;
+            }
+        }
+
+        // Player
+        if (player.respawnTimer > 0) {
+            player.respawnTimer -= dt;
+            if (player.respawnTimer <= 0) {
+                player.invincibleTimer = 2000;
+                player.x = W/2;
+                player.y = H-30;
+            }
+        } else {
+            let vx = 0;
+            if (keys["ArrowLeft"]) vx -= 1;
+            if (keys["ArrowRight"]) vx += 1;
+            player.x += vx * player.speed * dt;
+            player.x = clamp(player.x, player.width/2, W - player.width/2);
+
+            if (player.invincibleTimer > 0)
+                player.invincibleTimer -= dt;
+
+            if (player.shotCooldown > 0)
+                player.shotCooldown -= dt;
+
+            if (keys["Space"] && player.shotCooldown <= 0 && player.canShoot) {
+                bullets.push({
+                    x: player.x,
+                    y: player.y - 10,
+                    vy: -0.6,
+                    width: 2,
+                    height: 6
+                });
+                player.shotCooldown = 200; // ms
+            }
+        }
+
+        // Formation sway
+        formation.swayPhase += dt * 0.0003;
+        const swayX = Math.sin(formation.swayPhase) * 10;
+
+        // Enemies
+        let living = 0;
+        for (const e of enemies) {
+            if (e.dead) continue;
+            living++;
+
+            if (e.state === "enter") {
+                e.enterTimer -= dt;
+                if (e.enterTimer <= 0) {
+                    // Move down until formation row Y, then switch to formation
+                    const targetY = formation.y + e.formationRow*FORMATION_CELL_H;
+                    e.y += 0.18 * dt;
+                    if (e.y >= targetY) {
+                        e.state = "formation";
+                    }
+                } else {
+                    // Slide in horizontally
+                    e.y -= 0.04 * dt;
+                }
+            } else if (e.state === "formation") {
+                const targetX = formation.x + swayX + e.formationCol*FORMATION_CELL_W;
+                const targetY = formation.y + e.formationRow*FORMATION_CELL_H;
+                e.x += (targetX - e.x) * 0.05;
+                e.y += (targetY - e.y) * 0.05;
+
+                e.diveTimer -= dt;
+                if (e.diveTimer <= 0 && Math.random() < 0.002) {
+                    e.state = "dive";
+                    e.angle = Math.PI/2;
+                    e.diveTimer = 2000 + Math.random()*3000;
+                }
+            } else if (e.state === "dive") {
+                e.angle += 0.0018 * dt;
+                const speed = 0.25;
+                e.x += Math.cos(e.angle) * speed * dt;
+                e.y += Math.sin(e.angle) * speed * dt;
+
+                // Shoot occasionally
+                if (Math.random() < 0.002) {
+                    enemyBullets.push({
+                        x: e.x,
+                        y: e.y + 6,
+                        vy: 0.35,
+                        width: 2,
+                        height: 6
+                    });
+                }
+
+                // If below screen, reappear at top and return to formation
+                if (e.y > H+20) {
+                    e.x = formation.x + swayX + e.formationCol*FORMATION_CELL_W;
+                    e.y = -20;
+                    e.state = "enter";
+                    e.enterTimer = 300;
+                }
+            }
+        }
+
+        // If all enemies dead, next level
+        if (living === 0) {
+            level++;
+            formation.y = 30;
+            initWave();
+        }
+
+        // Bullets
+        for (const b of bullets) {
+            b.y += b.vy * dt;
+        }
+        bullets = bullets.filter(b => b.y + b.height > 0);
+
+        for (const b of enemyBullets) {
+            b.y += b.vy * dt;
+        }
+        enemyBullets = enemyBullets.filter(b => b.y < H+10);
+
+        // Player bullet vs enemy
+        for (const b of bullets) {
+            for (const e of enemies) {
+                if (e.dead) continue;
+                if (rectOverlap(
+                    b.x - b.width/2, b.y - b.height,
+                    b.width, b.height,
+                    e.x - e.width/2, e.y - e.height/2,
+                    e.width, e.height
+                )) {
+                    e.hp--;
+                    b.y = -9999;
+                    if (e.hp <= 0) {
+                        e.dead = true;
+                        score += (e.type === ENEMY_TYPE.BOSS ? 150 : e.type === ENEMY_TYPE.BUTTERFLY ? 80 : 50);
+                        spawnExplosion(e.x, e.y);
+                    } else {
+                        spawnExplosion(e.x, e.y, "#FF8888");
+                    }
+                    break;
+                }
+            }
+        }
+
+        // Enemy bullets vs player
+        if (player.respawnTimer <= 0) {
+            for (const b of enemyBullets) {
+                if (rectOverlap(
+                    player.x - player.width/2, player.y - player.height/2,
+                    player.width, player.height,
+                    b.x - b.width/2, b.y - b.height/2,
+                    b.width, b.height
+                )) {
+                    if (player.invincibleTimer <= 0) {
+                        player.lives--;
+                        spawnExplosion(player.x, player.y, "#FFFFFF");
+                        if (player.lives <= 0) {
+                            gameOver = true;
+                        } else {
+                            player.respawnTimer = 1500;
+                        }
+                    }
+                    b.y = H+999;
+                }
+            }
+        }
+
+        // Enemies colliding with player
+        if (player.respawnTimer <= 0) {
+            for (const e of enemies) {
+                if (e.dead) continue;
+                if (rectOverlap(
+                    player.x - player.width/2, player.y - player.height/2,
+                    player.width, player.height,
+                    e.x - e.width/2, e.y - e.height/2,
+                    e.width, e.height
+                )) {
+                    if (player.invincibleTimer <= 0) {
+                        player.lives--;
+                        spawnExplosion(player.x, player.y, "#FFFFFF");
+                        e.dead = true;
+                        spawnExplosion(e.x, e.y);
+                        if (player.lives <= 0) {
+                            gameOver = true;
+                        } else {
+                            player.respawnTimer = 1500;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Explosions
+        for (const ex of explosions) {
+            ex.life += dt * 0.06;
+            ex.r = ex.maxR * (ex.life / ex.maxLife);
+        }
+        explosions = explosions.filter(ex => ex.life < ex.maxLife);
+    }
+
+    function draw() {
+        // Clear
+        ctx.fillStyle = "black";
+        ctx.fillRect(0,0,W,H);
+
+        // Stars
+        for (const s of stars) {
+            const b = s.brightness|0;
+            ctx.fillStyle = `rgb(${b},${b},${b})`;
+            ctx.fillRect(s.x|0, s.y|0, 1, 1);
+        }
+
+        // Enemies
+        for (const e of enemies) {
+            if (e.dead) continue;
+            const sprite = enemySprites[e.type];
+            ctx.drawImage(sprite, (e.x - 8)|0, (e.y - 8)|0);
+        }
+
+        // Player
+        if (player.respawnTimer <= 0) {
+            const blink = player.invincibleTimer > 0 && Math.floor(player.invincibleTimer/100) % 2 === 0;
+            if (!blink) {
+                drawPlayer(player.x, player.y);
+            }
+        }
+
+        // Bullets
+        ctx.fillStyle = "#FFFF80";
+        for (const b of bullets) {
+            ctx.fillRect((b.x - b.width/2)|0, (b.y - b.height)|0, b.width, b.height);
+        }
+        ctx.fillStyle = "#FF4040";
+        for (const b of enemyBullets) {
+            ctx.fillRect((b.x - b.width/2)|0, (b.y - b.height/2)|0, b.width, b.height);
+        }
+
+        // Explosions
+        for (const ex of explosions) {
+            const alpha = 1 - ex.life / ex.maxLife;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = ex.color;
+            ctx.beginPath();
+            ctx.arc(ex.x, ex.y, ex.r, 0, Math.PI*2);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // HUD
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "8px monospace";
+        ctx.fillText("SCORE", 4, 10);
+        ctx.fillText(score.toString().padStart(6,"0"), 4, 20);
+        ctx.fillText("LEVEL " + level, W-70, 10);
+
+        // Lives
+        for (let i=0; i<player.lives; i++) {
+            drawPlayer(20 + i*14, H-10, true);
+        }
+
+        if (gameOver) {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "14px monospace";
+            ctx.textAlign = "center";
+            ctx.fillText("GAME OVER", W/2, H/2 - 10);
+            ctx.font = "10px monospace";
+            ctx.fillText("PRESS SPACE TO RESTART", W/2, H/2 + 10);
+            ctx.textAlign = "left";
+        }
+    }
+
+    function drawPlayer(x,y,small=false) {
+        const scale = small ? 0.6 : 1.0;
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.scale(scale, scale);
+        // simple Galaga-like fighter
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(-1,-7,2,7); // nose
+        ctx.fillRect(-4,-2,8,3);
+        ctx.fillRect(-6,1,12,3);
+        ctx.fillStyle = "#FF0000";
+        ctx.fillRect(-2,-5,4,3);
+        ctx.fillStyle = "#00B0FF";
+        ctx.fillRect(-6,4,3,2);
+        ctx.fillRect(3,4,3,2);
+        ctx.restore();
+    }
+
+    function loop(ts) {
+        const dt = ts - lastTime;
+        lastTime = ts;
+        update(dt);
+        draw();
+        requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

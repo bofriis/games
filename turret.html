@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Low Poly BMPT-72 Turret</title>
+<style>
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111512;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  #scene {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  #scene:active {
+    cursor: grabbing;
+  }
+
+  .shade {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(255, 239, 188, 0.11), transparent 34%),
+      linear-gradient(180deg, rgba(7, 10, 9, 0) 0%, rgba(7, 10, 9, 0.42) 100%);
+    mix-blend-mode: screen;
+  }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Low-poly BMPT-72 turret silhouette"></canvas>
+<div class="shade"></div>
+
+<script type="module">
+import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
+
+(() => {
+  const canvas = document.getElementById("scene");
+
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x111512);
+  scene.fog = new THREE.Fog(0x111512, 12, 28);
+
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
+  const clock = new THREE.Clock();
+  const target = new THREE.Vector3(0, 1.0, -0.35);
+
+  const controls = {
+    theta: 0.76,
+    phi: 1.0,
+    radius: 9.2,
+    dragging: false,
+    lastX: 0,
+    lastY: 0
+  };
+
+  const mat = {
+    hull: new THREE.MeshStandardMaterial({color: 0x667058, roughness: 0.82, metalness: 0.12, flatShading: true}),
+    hullDark: new THREE.MeshStandardMaterial({color: 0x3d4638, roughness: 0.88, metalness: 0.16, flatShading: true}),
+    armor: new THREE.MeshStandardMaterial({color: 0x798064, roughness: 0.8, metalness: 0.1, flatShading: true}),
+    metal: new THREE.MeshStandardMaterial({color: 0x202728, roughness: 0.58, metalness: 0.58, flatShading: true}),
+    black: new THREE.MeshStandardMaterial({color: 0x090d0e, roughness: 0.7, metalness: 0.3, flatShading: true}),
+    rubber: new THREE.MeshStandardMaterial({color: 0x171b19, roughness: 0.86, metalness: 0.08, flatShading: true}),
+    optic: new THREE.MeshStandardMaterial({
+      color: 0x071516,
+      emissive: 0x16473e,
+      emissiveIntensity: 0.42,
+      roughness: 0.22,
+      metalness: 0.18,
+      flatShading: true
+    }),
+    amber: new THREE.MeshStandardMaterial({
+      color: 0xb2843b,
+      emissive: 0x2a1605,
+      roughness: 0.55,
+      metalness: 0.12,
+      flatShading: true
+    }),
+    ground: new THREE.MeshStandardMaterial({color: 0x2d302d, roughness: 0.95, metalness: 0.02})
+  };
+
+  const edgeMat = new THREE.LineBasicMaterial({color: 0x070908, transparent: true, opacity: 0.46});
+  const highlightEdgeMat = new THREE.LineBasicMaterial({color: 0xd7d7b2, transparent: true, opacity: 0.22});
+
+  const turret = new THREE.Group();
+  turret.rotation.y = -0.08;
+  scene.add(turret);
+
+  function addEdges(mesh, material = edgeMat, threshold = 18) {
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, threshold), material);
+    edges.position.copy(mesh.position);
+    edges.rotation.copy(mesh.rotation);
+    edges.scale.copy(mesh.scale);
+    mesh.parent.add(edges);
+    return edges;
+  }
+
+  function addMesh(parent, geometry, material, position = [0, 0, 0], rotation = [0, 0, 0], withEdges = true) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(position[0], position[1], position[2]);
+    mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    if (withEdges) addEdges(mesh);
+    return mesh;
+  }
+
+  function wedgeGeometry(frontWidth, rearWidth, length, frontHeight, rearHeight) {
+    const fl = -frontWidth * 0.5;
+    const fr = frontWidth * 0.5;
+    const rl = -rearWidth * 0.5;
+    const rr = rearWidth * 0.5;
+    const frontZ = -length * 0.5;
+    const rearZ = length * 0.5;
+    const vertices = new Float32Array([
+      fl, 0, frontZ, fr, 0, frontZ, rr, 0, rearZ, rl, 0, rearZ,
+      fl, frontHeight, frontZ, fr, frontHeight, frontZ, rr, rearHeight, rearZ, rl, rearHeight, rearZ
+    ]);
+    const indices = [
+      0, 1, 2, 0, 2, 3,
+      0, 4, 5, 0, 5, 1,
+      3, 2, 6, 3, 6, 7,
+      0, 3, 7, 0, 7, 4,
+      1, 5, 6, 1, 6, 2,
+      4, 7, 6, 4, 6, 5
+    ];
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(vertices, 3));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    return geometry;
+  }
+
+  function cylinderBetween(parent, start, end, radius, material, segments = 8) {
+    const from = new THREE.Vector3(start[0], start[1], start[2]);
+    const to = new THREE.Vector3(end[0], end[1], end[2]);
+    const delta = new THREE.Vector3().subVectors(to, from);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, delta.length(), segments), material);
+    mesh.position.copy(from).addScaledVector(delta, 0.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.normalize());
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    addEdges(mesh);
+    return mesh;
+  }
+
+  function box(parent, size, position, rotation, material = mat.hull) {
+    return addMesh(parent, new THREE.BoxGeometry(size[0], size[1], size[2]), material, position, rotation);
+  }
+
+  function cyl(parent, radii, height, segments, position, rotation, material = mat.hull) {
+    return addMesh(parent, new THREE.CylinderGeometry(radii[0], radii[1], height, segments), material, position, rotation);
+  }
+
+  const base = new THREE.Group();
+  turret.add(base);
+  cyl(base, [2.78, 3.08], 0.42, 22, [0, 0.22, 0.18], [0, 0, 0], mat.hullDark);
+  cyl(base, [2.44, 2.68], 0.24, 18, [0, 0.56, 0.08], [0, 0, 0], mat.rubber);
+  box(base, [4.9, 0.18, 4.0], [0, 0.46, 0.3], [0, 0, 0], mat.hullDark);
+
+  const hull = addMesh(
+    turret,
+    wedgeGeometry(3.05, 4.85, 4.72, 0.76, 1.12),
+    mat.hull,
+    [0, 0.62, 0.08]
+  );
+  addEdges(hull, highlightEdgeMat, 11);
+
+  addMesh(
+    turret,
+    wedgeGeometry(2.34, 3.2, 2.25, 0.34, 0.62),
+    mat.armor,
+    [0, 1.42, -0.62],
+    [0.04, 0, 0]
+  );
+
+  box(turret, [3.9, 0.56, 1.28], [0, 1.11, 2.14], [0, 0, 0], mat.hullDark);
+  box(turret, [4.38, 0.18, 0.52], [0, 1.48, 2.46], [0.02, 0, 0], mat.armor);
+  box(turret, [1.12, 0.34, 0.84], [-1.1, 1.56, 1.38], [0, -0.08, 0], mat.hullDark);
+  box(turret, [1.12, 0.34, 0.84], [1.1, 1.56, 1.38], [0, 0.08, 0], mat.hullDark);
+
+  const gunGroup = new THREE.Group();
+  gunGroup.position.set(0, 0, 0);
+  turret.add(gunGroup);
+
+  box(gunGroup, [1.35, 0.52, 0.66], [0, 1.22, -2.37], [0, 0, 0], mat.metal);
+  box(gunGroup, [1.74, 0.34, 0.36], [0, 1.21, -2.82], [0, 0, 0], mat.black);
+
+  [-0.29, 0.29].forEach((x) => {
+    cyl(gunGroup, [0.105, 0.105], 5.18, 8, [x, 1.22, -5.3], [Math.PI * 0.5, 0, 0], mat.metal);
+    cyl(gunGroup, [0.155, 0.13], 0.42, 8, [x, 1.22, -7.98], [Math.PI * 0.5, 0, 0], mat.black);
+    box(gunGroup, [0.28, 0.22, 0.9], [x, 1.22, -3.28], [0, 0, 0], mat.hullDark);
+    cylinderBetween(gunGroup, [x, 1.42, -3.55], [x, 1.42, -6.2], 0.035, mat.black, 6);
+  });
+
+  box(gunGroup, [0.34, 0.3, 3.0], [0, 1.62, -4.72], [0, 0, 0], mat.hullDark);
+  box(gunGroup, [0.74, 0.22, 0.48], [0, 1.63, -3.06], [0, 0, 0], mat.armor);
+
+  [-1, 1].forEach((side) => {
+    const pod = new THREE.Group();
+    pod.position.set(side * 2.32, 1.24, -0.66);
+    pod.rotation.y = side * -0.08;
+    turret.add(pod);
+
+    box(pod, [0.78, 0.72, 2.58], [0, 0, 0], [0, 0, side * 0.04], mat.hullDark);
+    box(pod, [0.88, 0.18, 2.28], [0, 0.45, 0.02], [0, 0, 0], mat.armor);
+    box(pod, [0.1, 0.74, 2.2], [side * -0.49, 0, 0.03], [0, 0, 0], mat.armor);
+    box(pod, [0.86, 0.64, 0.1], [0, 0, -1.34], [0, 0, 0], mat.black);
+
+    [-0.17, 0.17].forEach((y) => {
+      cyl(pod, [0.16, 0.16], 0.08, 8, [0, y + 0.03, -1.42], [Math.PI * 0.5, 0, 0], mat.black);
+      cyl(pod, [0.105, 0.105], 0.09, 8, [0, y + 0.03, -1.48], [Math.PI * 0.5, 0, 0], mat.metal);
+    });
+
+    cylinderBetween(turret, [side * 1.72, 1.0, -0.24], [side * 2.05, 1.1, -1.4], 0.08, mat.hullDark, 6);
+    cylinderBetween(turret, [side * 1.76, 1.0, 0.44], [side * 2.05, 1.1, 0.86], 0.08, mat.hullDark, 6);
+  });
+
+  [-1, 1].forEach((side) => {
+    const cheekX = side * 1.42;
+    box(turret, [0.86, 0.3, 1.25], [side * 1.75, 1.0, -1.3], [0.05, side * -0.35, side * -0.05], mat.armor);
+    for (let i = 0; i < 4; i += 1) {
+      const y = 1.18 + i * 0.1;
+      const z = -1.62 + i * 0.14;
+      cylinderBetween(
+        turret,
+        [cheekX, y, z],
+        [side * 2.08, y + 0.18, z - 0.38],
+        0.065,
+        mat.black,
+        7
+      );
+    }
+  });
+
+  const sight = new THREE.Group();
+  sight.position.set(0.94, 1.82, -0.88);
+  sight.rotation.y = -0.12;
+  turret.add(sight);
+  box(sight, [0.56, 0.48, 0.54], [0, 0, 0], [0, 0, 0], mat.hullDark);
+  cyl(sight, [0.16, 0.16], 0.06, 8, [0, 0.02, -0.31], [Math.PI * 0.5, 0, 0], mat.optic);
+  box(sight, [0.42, 0.08, 0.18], [0, 0.32, -0.12], [0, 0, 0], mat.armor);
+
+  const pano = new THREE.Group();
+  pano.position.set(-0.92, 1.9, 0.14);
+  turret.add(pano);
+  cyl(pano, [0.26, 0.3], 0.34, 10, [0, 0, 0], [0, 0, 0], mat.hullDark);
+  box(pano, [0.48, 0.28, 0.38], [0, 0.28, -0.02], [0, 0.14, 0], mat.hullDark);
+  cyl(pano, [0.1, 0.1], 0.05, 8, [0.02, 0.28, -0.24], [Math.PI * 0.5, 0, 0], mat.optic);
+
+  [-0.72, 0.74].forEach((x) => {
+    cyl(turret, [0.37, 0.44], 0.09, 12, [x, 1.75, 0.85], [0, 0, 0], mat.hullDark);
+    box(turret, [0.46, 0.08, 0.12], [x, 1.83, 0.85], [0, 0, 0], mat.black);
+  });
+
+  [-1, 1].forEach((side) => {
+    cylinderBetween(turret, [side * 1.72, 1.52, 1.84], [side * 2.18, 2.78, 2.32], 0.024, mat.black, 5);
+    box(turret, [0.18, 0.5, 0.28], [side * 1.95, 1.36, 2.17], [0, side * 0.2, 0], mat.hullDark);
+  });
+
+  box(turret, [0.14, 0.18, 4.7], [-0.58, 1.49, -0.4], [0.03, 0, 0], mat.black);
+  box(turret, [0.14, 0.18, 4.7], [0.58, 1.49, -0.4], [0.03, 0, 0], mat.black);
+  box(turret, [0.1, 0.12, 1.1], [-1.9, 1.25, 1.22], [0, 0.17, 0], mat.amber);
+  box(turret, [0.1, 0.12, 1.1], [1.9, 1.25, 1.22], [0, -0.17, 0], mat.amber);
+
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(10.5, 40), mat.ground);
+  floor.rotation.x = -Math.PI * 0.5;
+  floor.position.y = -0.01;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const grid = new THREE.GridHelper(20, 20, 0x8b907d, 0x3a4038);
+  grid.position.y = 0.002;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.28;
+  scene.add(grid);
+
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(3.14, 0.025, 6, 36),
+    new THREE.MeshBasicMaterial({color: 0xd0c487, transparent: true, opacity: 0.42})
+  );
+  rim.rotation.x = Math.PI * 0.5;
+  rim.position.y = 0.47;
+  turret.add(rim);
+
+  const hemi = new THREE.HemisphereLight(0xd8f0ff, 0x273020, 1.8);
+  scene.add(hemi);
+
+  const key = new THREE.DirectionalLight(0xfff0c4, 3.1);
+  key.position.set(4, 7, 5);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.left = -8;
+  key.shadow.camera.right = 8;
+  key.shadow.camera.top = 8;
+  key.shadow.camera.bottom = -8;
+  key.shadow.camera.near = 1;
+  key.shadow.camera.far = 20;
+  scene.add(key);
+
+  const fill = new THREE.DirectionalLight(0x8fc5ff, 0.9);
+  fill.position.set(-7, 4, -4);
+  scene.add(fill);
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function updateCamera() {
+    const fitRadius = camera.aspect < 0.7
+      ? controls.radius * 1.45
+      : camera.aspect < 1
+        ? controls.radius * 1.18
+        : controls.radius;
+    const sinPhi = Math.sin(controls.phi);
+    camera.position.set(
+      target.x + Math.sin(controls.theta) * sinPhi * fitRadius,
+      target.y + Math.cos(controls.phi) * fitRadius,
+      target.z + Math.cos(controls.theta) * sinPhi * fitRadius
+    );
+    camera.lookAt(target);
+  }
+
+  function resize() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / Math.max(1, height);
+    camera.updateProjectionMatrix();
+    updateCamera();
+  }
+
+  window.addEventListener("resize", resize);
+
+  canvas.addEventListener("pointerdown", (event) => {
+    controls.dragging = true;
+    controls.lastX = event.clientX;
+    controls.lastY = event.clientY;
+    canvas.setPointerCapture(event.pointerId);
+  });
+
+  canvas.addEventListener("pointermove", (event) => {
+    if (!controls.dragging) return;
+    const dx = event.clientX - controls.lastX;
+    const dy = event.clientY - controls.lastY;
+    controls.lastX = event.clientX;
+    controls.lastY = event.clientY;
+    controls.theta -= dx * 0.006;
+    controls.phi = clamp(controls.phi + dy * 0.006, 0.32, 1.42);
+    updateCamera();
+  });
+
+  canvas.addEventListener("pointerup", (event) => {
+    controls.dragging = false;
+    canvas.releasePointerCapture(event.pointerId);
+  });
+
+  canvas.addEventListener("pointercancel", () => {
+    controls.dragging = false;
+  });
+
+  canvas.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    controls.radius = clamp(controls.radius + event.deltaY * 0.006, 5.6, 14.8);
+    updateCamera();
+  }, {passive: false});
+
+  function animate() {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!controls.dragging) {
+      controls.theta += dt * 0.14;
+      turret.rotation.y = -0.08 + Math.sin(clock.elapsedTime * 0.55) * 0.025;
+      updateCamera();
+    }
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+
+  resize();
+  animate();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Space Invaders - JavaScript</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        color: #fff;
+        font-family: monospace;
+    }
+    canvas {
+        display: block;
+        margin: 0 auto;
+        background: #000;
+        border: 2px solid #444;
+    }
+    #info {
+        text-align: center;
+        margin-top: 4px;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+<canvas id="game" width="800" height="600"></canvas>
+<div id="info">←/→ or A/D to move, SPACE to shoot</div>
+
+<script>
+(function() {
+    const canvas = document.getElementById('game');
+    /** @type {CanvasRenderingContext2D} */
+    const ctx = canvas.getContext('2d');
+
+    const WIDTH = canvas.width;
+    const HEIGHT = canvas.height;
+
+    // --- Player ---
+    let player = {
+        x: WIDTH / 2 - 20,
+        y: HEIGHT - 60,
+        w: 40,
+        h: 20,
+        speed: 260,
+        lives: 3
+    };
+
+    // --- Invaders ---
+    const INV_ROWS = 5;
+    const INV_COLS = 11;
+    const INV_W = 30;
+    const INV_H = 20;
+    const INV_X_START = 80;
+    const INV_Y_START = 60;
+    const INV_X_SPACING = 50;
+    const INV_Y_SPACING = 40;
+    let invaders = [];
+    let invaderDir = 1; // 1 = right, -1 = left
+    let invaderBaseSpeed = 20; // base speed
+    let invaderDropStep = 18;
+
+    // --- Bullets ---
+    const BULLET_W = 4;
+    const BULLET_H = 12;
+    const PLAYER_BULLET_SPEED = 360;
+    const ENEMY_BULLET_SPEED = 240;
+    let playerBullets = [];
+    let enemyBullets = [];
+
+    // --- Input ---
+    const keys = {};
+    window.addEventListener('keydown', e => { keys[e.code] = true; });
+    window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+    // --- Shooting timers ---
+    let canShoot = true;
+    let shootCooldown = 0.3; // seconds
+    let shootTimer = 0;
+
+    // --- Enemy shooting ---
+    let enemyShootTimer = 0;
+    let enemyShootInterval = 1.0; // seconds, will be jittered
+
+    // --- Game state ---
+    let running = true;
+    let win = false;
+    let score = 0;
+
+    function initInvaders() {
+        invaders = [];
+        for (let row = 0; row < INV_ROWS; row++) {
+            for (let col = 0; col < INV_COLS; col++) {
+                const x = INV_X_START + col * INV_X_SPACING;
+                const y = INV_Y_START + row * INV_Y_SPACING;
+                // Points slightly higher on top rows, like original
+                const points = (INV_ROWS - row) * 10;
+                invaders.push({
+                    x, y,
+                    w: INV_W,
+                    h: INV_H,
+                    points
+                });
+            }
+        }
+        invaderDir = 1;
+    }
+
+    function shootPlayerBullet() {
+        const bx = player.x + player.w / 2 - BULLET_W / 2;
+        const by = player.y - BULLET_H;
+        playerBullets.push({
+            x: bx,
+            y: by,
+            w: BULLET_W,
+            h: BULLET_H,
+            vy: -PLAYER_BULLET_SPEED
+        });
+    }
+
+    function spawnEnemyBullets(dt) {
+        enemyShootTimer -= dt;
+        if (enemyShootTimer > 0) return;
+
+        if (invaders.length === 0) return;
+
+        // Re-arm timer with some randomness
+        enemyShootTimer = enemyShootInterval * (0.4 + Math.random() * 0.8);
+
+        // Determine bottom-most invader per column
+        const bottomPerCol = {};
+        for (let inv of invaders) {
+            const colIdx = Math.round((inv.x - INV_X_START) / INV_X_SPACING);
+            const key = colIdx.toString();
+            if (!bottomPerCol[key] || inv.y > bottomPerCol[key].y) {
+                bottomPerCol[key] = inv;
+            }
+        }
+
+        const keysCols = Object.keys(bottomPerCol);
+        if (keysCols.length === 0) return;
+
+        // Random column among alive ones
+        const randomCol = keysCols[Math.floor(Math.random() * keysCols.length)];
+        const shooter = bottomPerCol[randomCol];
+        const bx = shooter.x + shooter.w / 2 - BULLET_W / 2;
+        const by = shooter.y + shooter.h;
+
+        enemyBullets.push({
+            x: bx,
+            y: by,
+            w: BULLET_W,
+            h: BULLET_H,
+            vy: ENEMY_BULLET_SPEED
+        });
+    }
+
+    function rectsOverlap(ax, ay, aw, ah, bx, by, bw, bh) {
+        return ax < bx + bw &&
+               ax + aw > bx &&
+               ay < by + bh &&
+               ay + ah > by;
+    }
+
+    function update(dt) {
+        if (!running) return;
+
+        // Player movement
+        if (keys['ArrowLeft'] || keys['KeyA']) {
+            player.x -= player.speed * dt;
+        }
+        if (keys['ArrowRight'] || keys['KeyD']) {
+            player.x += player.speed * dt;
+        }
+        if (player.x < 10) player.x = 10;
+        if (player.x > WIDTH - player.w - 10) player.x = WIDTH - player.w - 10;
+
+        // Shooting
+        shootTimer -= dt;
+        if (shootTimer <= 0) canShoot = true;
+        if (canShoot && (keys['Space'] || keys['ArrowUp'])) {
+            shootPlayerBullet();
+            canShoot = false;
+            shootTimer = shootCooldown;
+        }
+
+        // Invader movement: speed increases as fewer are left
+        const aliveCount = invaders.length;
+        if (aliveCount === 0) {
+            running = false;
+            win = true;
+            return;
+        }
+
+        const difficultyFactor = 1 + (INV_ROWS * INV_COLS - aliveCount) / 18;
+        const invSpeed = invaderBaseSpeed * difficultyFactor;
+
+        let hitEdge = false;
+        for (let inv of invaders) {
+            inv.x += invaderDir * invSpeed * dt;
+            if (inv.x < 20 || inv.x + inv.w > WIDTH - 20) {
+                hitEdge = true;
+            }
+        }
+        if (hitEdge) {
+            invaderDir *= -1;
+            for (let inv of invaders) {
+                inv.y += invaderDropStep;
+                if (inv.y + inv.h >= player.y - 10) {
+                    running = false;
+                    win = false;
+                }
+            }
+        }
+
+        // Enemy shooting
+        spawnEnemyBullets(dt);
+
+        // Update bullets
+        for (let b of playerBullets) {
+            b.y += b.vy * dt;
+        }
+        for (let b of enemyBullets) {
+            b.y += b.vy * dt;
+        }
+        playerBullets = playerBullets.filter(b => b.y + b.h >= 0);
+        enemyBullets = enemyBullets.filter(b => b.y <= HEIGHT + b.h);
+
+        // Collisions: player bullets vs invaders
+        for (let i = playerBullets.length - 1; i >= 0; i--) {
+            const b = playerBullets[i];
+            let hitIndex = -1;
+            for (let j = 0; j < invaders.length; j++) {
+                const inv = invaders[j];
+                if (rectsOverlap(b.x, b.y, b.w, b.h, inv.x, inv.y, inv.w, inv.h)) {
+                    hitIndex = j;
+                    score += inv.points;
+                    break;
+                }
+            }
+            if (hitIndex !== -1) {
+                invaders.splice(hitIndex, 1);
+                playerBullets.splice(i, 1);
+            }
+        }
+
+        // Enemy bullets vs player
+        for (let i = enemyBullets.length - 1; i >= 0; i--) {
+            const b = enemyBullets[i];
+            if (rectsOverlap(b.x, b.y, b.w, b.h, player.x, player.y, player.w, player.h)) {
+                enemyBullets.splice(i, 1);
+                player.lives--;
+                if (player.lives <= 0) {
+                    running = false;
+                    win = false;
+                }
+            }
+        }
+
+        // Invaders directly hitting player
+        for (let inv of invaders) {
+            if (rectsOverlap(inv.x, inv.y, inv.w, inv.h, player.x, player.y, player.w, player.h)) {
+                player.lives = 0;
+                running = false;
+                win = false;
+                break;
+            }
+        }
+    }
+
+    function drawStars() {
+        ctx.fillStyle = '#111';
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        ctx.fillStyle = '#444';
+        for (let i = 0; i < 80; i++) {
+            const x = (i * 97) % WIDTH;
+            const y = (i * 53) % HEIGHT;
+            ctx.fillRect(x, y, 2, 2);
+        }
+    }
+
+    function drawPlayer() {
+        ctx.fillStyle = '#0f0';
+        ctx.fillRect(player.x, player.y, player.w, player.h);
+        // turret
+        ctx.fillRect(player.x + player.w / 2 - 4, player.y - 8, 8, 8);
+    }
+
+    function drawInvader(inv) {
+        ctx.fillStyle = '#9f9';
+        const x = inv.x;
+        const y = inv.y;
+        const w = inv.w;
+        const h = inv.h;
+        const px = w / 8;
+        const py = h / 6;
+
+        // body
+        ctx.fillRect(x + px, y + py, w - 2 * px, h - 3 * py);
+        // feet
+        ctx.fillRect(x, y + h - py, px * 2, py);
+        ctx.fillRect(x + w - px * 2, y + h - py, px * 2, py);
+        // eyes (clear small rectangles)
+        ctx.clearRect(x + 2 * px, y + 2 * py, px, py);
+        ctx.clearRect(x + w - 3 * px, y + 2 * py, px, py);
+    }
+
+    function drawBullets() {
+        ctx.fillStyle = '#fff';
+        for (let b of playerBullets) {
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+        }
+        ctx.fillStyle = '#f60';
+        for (let b of enemyBullets) {
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+        }
+    }
+
+    function render() {
+        drawStars();
+        drawPlayer();
+
+        for (let inv of invaders) {
+            drawInvader(inv);
+        }
+
+        drawBullets();
+
+        // HUD
+        ctx.fillStyle = '#fff';
+        ctx.font = '16px monospace';
+        ctx.fillText('Score: ' + score, 20, 26);
+        ctx.fillText('Lives: ' + player.lives, WIDTH - 120, 26);
+
+        if (!running) {
+            ctx.fillStyle = '#ff0';
+            ctx.font = '40px monospace';
+            const msg = win ? 'YOU WON!' : 'GAME OVER';
+            const msgWidth = ctx.measureText(msg).width;
+            ctx.fillText(msg, WIDTH / 2 - msgWidth / 2, HEIGHT / 2);
+
+            ctx.font = '18px monospace';
+            const msg2 = 'Reload page to play again.';
+            const msg2Width = ctx.measureText(msg2).width;
+            ctx.fillText(msg2, WIDTH / 2 - msg2Width / 2, HEIGHT / 2 + 36);
+        }
+    }
+
+    // --- Main loop ---
+    let lastTime = 0;
+    function loop(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const dt = (timestamp - lastTime) / 1000;
+        lastTime = timestamp;
+
+        update(dt);
+        render();
+
+        requestAnimationFrame(loop);
+    }
+
+    // Init and start
+    initInvaders();
+    requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

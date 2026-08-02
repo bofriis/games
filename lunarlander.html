@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Retro Lunar Lander (Vector Arcade Style)</title>
+<style>
+  html, body {
+    background: #000;
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  #game {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    image-rendering: pixelated;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .help {
+    position: fixed; left: 12px; bottom: 10px; color:#d5ffdf; opacity:.88;
+    text-shadow: 0 0 6px #e8fff3;
+    font-size: 12px; letter-spacing: 0; user-select:none;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div class="help">←/→ rotate • ↑ thrust • Space abort • O orbital mode • R new mission • M sound</div>
+<script>
+(function(){
+  // -------- Config (tuned for "old arcade" feel) ----------
+  const VIRTUAL_W = 1024, VIRTUAL_H = 768; // fixed virtual resolution (scaled to device pixels)
+  const DEG = Math.PI / 180;
+  const GRAVITY = 24;                      // lunar gravity in virtual px/s^2
+  const ROT_SPEED = 1.75;                  // rad/s
+  const THRUST = 74;                       // main engine acceleration
+  const START_FUEL = 650;                  // fuel units
+  const FUEL_BURN = 22;                    // units/s while thrusting
+  const ABORT_IMPULSE = 115;               // one-shot emergency impulse
+  const ABORT_FUEL_COST = 120;
+  const ORBITAL_SURFACE_SPEED = 28;        // rotating surface speed in px/s
+  const ORBITAL_SCORE_BONUS = 1.35;
+  const ORBITAL_COPY_RANGE = [-1, 0, 1];
+  const MAX_SAFE_HSPEED = 24;              // horizontal px/s
+  const MAX_SAFE_VSPEED = 40;              // vertical px/s
+  const MAX_SAFE_ANGLE = 10 * DEG;         // radians from upright
+  const LINE_COLOR = "#e8fff3";            // Atari-style white vector phosphor
+  const HUD_COLOR = "#d5ffdf";
+  const WARNING_COLOR = "#ffdfc5";
+  const GLOW = 7;
+
+  // -------- Canvas setup with DPR scaling ----------
+  const cvs = document.getElementById("game");
+  const ctx = cvs.getContext("2d");
+  let DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    cvs.width = Math.floor(w * DPR);
+    cvs.height = Math.floor(h * DPR);
+    cvs.style.width = w + "px";
+    cvs.style.height = h + "px";
+    // fit virtual dimension with letterbox, keep aspect
+    const scaleX = (cvs.width) / VIRTUAL_W;
+    const scaleY = (cvs.height) / VIRTUAL_H;
+    screenScale = Math.min(scaleX, scaleY);
+    // center with margins
+    viewOffsetX = (cvs.width - VIRTUAL_W * screenScale) / 2;
+    viewOffsetY = (cvs.height - VIRTUAL_H * screenScale) / 2;
+  }
+  let screenScale = 1, viewOffsetX = 0, viewOffsetY = 0;
+  const camera = {x:0, y:0, zoom:1};
+  const orbitParam = new URLSearchParams(window.location.search).get("orbit");
+  const initialOrbit = orbitParam === "" || orbitParam === "1" || orbitParam === "true";
+  const orbital = {enabled:initialOrbit, offset:0, speed:ORBITAL_SURFACE_SPEED};
+  resize(); window.addEventListener("resize", resize);
+
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+  function lerp(a, b, t){ return a + (b - a) * t; }
+  function randomRange(lo, hi){ return lo + Math.random() * (hi - lo); }
+  function wrapWorldX(x){
+    return ((x % VIRTUAL_W) + VIRTUAL_W) % VIRTUAL_W;
+  }
+  function normalizeAngle(a){
+    return Math.atan2(Math.sin(a), Math.cos(a));
+  }
+  function smoothstep(edge0, edge1, x){
+    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function vtx(x, y){ // transform world->screen through the current vector camera
+    return [
+      viewOffsetX + (x - camera.x) * screenScale * camera.zoom,
+      viewOffsetY + (y - camera.y) * screenScale * camera.zoom
+    ];
+  }
+  function drawLine(x1,y1,x2,y2){
+    const a = vtx(x1,y1), b = vtx(x2,y2);
+    ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+  }
+
+  function surfaceVelocity(){
+    return orbital.enabled ? -orbital.speed : 0;
+  }
+  function relativeHVelocity(){
+    return lander ? lander.vx - surfaceVelocity() : 0;
+  }
+  function surfaceSegmentCopies(a, b) {
+    const baseX1 = orbital.enabled ? a.x - orbital.offset : a.x;
+    const baseX2 = orbital.enabled ? b.x - orbital.offset : b.x;
+    if (!orbital.enabled) return [{x1:baseX1, y1:a.y, x2:baseX2, y2:b.y}];
+
+    const copies = [];
+    for (const k of ORBITAL_COPY_RANGE) {
+      const dx = k * VIRTUAL_W;
+      copies.push({x1:baseX1 + dx, y1:a.y, x2:baseX2 + dx, y2:b.y});
+    }
+    return copies;
+  }
+  function padCopies(p) {
+    const baseX = orbital.enabled ? p.x - orbital.offset : p.x;
+    if (!orbital.enabled) return [{...p, source:p}];
+
+    const copies = [];
+    for (const k of ORBITAL_COPY_RANGE) {
+      copies.push({...p, x:baseX + k * VIRTUAL_W, source:p});
+    }
+    return copies;
+  }
+  function drawXCopies(baseX, radius=0, margin=80) {
+    if (!orbital.enabled) return [baseX];
+    const viewW = VIRTUAL_W / Math.max(camera.zoom, 0.01);
+    const left = camera.x - margin;
+    const right = camera.x + viewW + margin;
+    const copies = [];
+    for (const k of ORBITAL_COPY_RANGE) {
+      const x = baseX + k * VIRTUAL_W;
+      if (x + radius >= left && x - radius <= right) copies.push(x);
+    }
+    return copies.length ? copies : [baseX];
+  }
+
+  // -------- Minimal synth FX (oscillator beeps) ----------
+  let audioCtx = null;
+  let soundOn = true;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = AC ? new AC() : null;
+    }
+  }
+  function beep(freq=220, duration=0.08, type="square", gain=0.02) {
+    if (!soundOn || !audioCtx) return;
+    const t0 = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    g.gain.value = gain;
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start(t0);
+    g.gain.exponentialRampToValueAtTime(1e-4, t0 + duration);
+    osc.stop(t0 + duration);
+  }
+  function thrusterSound(on) {
+    if (!soundOn || !audioCtx) return;
+    if (!thrusterSound.node) {
+      const t0 = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "sawtooth"; osc.frequency.value = 110;
+      g.gain.value = 0.0001;
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(t0);
+      thrusterSound.node = {osc, g};
+    }
+    thrusterSound.node.g.gain.linearRampToValueAtTime(on ? 0.06 : 0.0001, audioCtx.currentTime + 0.06);
+  }
+
+  // -------- Input ----------
+  const keys = Object.create(null);
+  window.addEventListener("keydown", (e)=>{
+    keys[e.key.toLowerCase()] = true;
+    // resume audio on user gesture
+    if (!audioCtx) ensureAudio();
+    if (e.key === "m" || e.key === "M") {
+      soundOn = !soundOn;
+      if (!soundOn && thrusterSound.node) thrusterSound.node.g.gain.value = 0.0001;
+      beep(660, 0.05, "square", 0.01);
+    }
+    if (!e.repeat && (e.key === "o" || e.key === "O")) {
+      toggleOrbitalMode();
+    }
+    if (state === "playing" && !e.repeat && (e.code === "Space" || e.key.toLowerCase() === "x")) {
+      triggerAbort();
+    }
+    if (state !== "playing" && (e.key === "r" || e.key === "R" || e.key === "Enter")) {
+      resetGame();
+    }
+  }, {passive:true});
+  window.addEventListener("keyup", (e)=>{ keys[e.key.toLowerCase()] = false; }, {passive:true});
+
+  // -------- Terrain & pads ----------
+  let terrain = [];
+  let pads = [];
+  function generateTerrain() {
+    terrain = [];
+    const specs = [
+      {x: 110, w: 118, mult: 2},
+      {x: 340, w: 64,  mult: 5},
+      {x: 575, w: 132, mult: 2},
+      {x: 830, w: 72,  mult: 5}
+    ];
+    pads = specs.map((p, i) => ({
+      x: p.x,
+      w: p.w,
+      mult: p.mult,
+      y: Math.round(VIRTUAL_H * (0.69 + i * 0.01) + randomRange(-34, 34)),
+      label: `X${p.mult}`
+    }));
+
+    function addPoint(x, y) {
+      x = Math.round(clamp(x, 0, VIRTUAL_W));
+      y = Math.round(clamp(y, VIRTUAL_H * 0.48, VIRTUAL_H * 0.86));
+      const last = terrain[terrain.length - 1];
+      if (last && x <= last.x) return;
+      terrain.push({x, y});
+    }
+
+    addPoint(0, randomRange(VIRTUAL_H * 0.68, VIRTUAL_H * 0.78));
+
+    for (const pad of pads) {
+      const left = pad.x;
+      const right = pad.x + pad.w;
+      let cursor = terrain[terrain.length - 1].x;
+
+      while (cursor < left - 64) {
+        cursor += randomRange(38, 72);
+        const y = randomRange(VIRTUAL_H * 0.56, VIRTUAL_H * 0.82);
+        addPoint(Math.min(cursor, left - 64), y);
+      }
+
+      addPoint(left - randomRange(24, 42), pad.y + randomRange(-72, 72));
+      addPoint(left, pad.y);
+      addPoint(right, pad.y);
+      addPoint(right + randomRange(24, 42), pad.y + randomRange(-72, 72));
+    }
+
+    let cursor = terrain[terrain.length - 1].x;
+    while (cursor < VIRTUAL_W - 1) {
+      cursor += randomRange(38, 72);
+      addPoint(cursor, randomRange(VIRTUAL_H * 0.56, VIRTUAL_H * 0.84));
+    }
+
+    addPoint(VIRTUAL_W, terrain[0].y);
+    terrain.sort((a,b)=>a.x-b.x);
+  }
+
+  // -------- Ship ----------
+  const shipOutline = [
+    // Simple wireframe lander (units ~pixels at scale=1), centered at (0,0)
+    // hull
+    [-10,10], [10,10],
+    [10,3], [5,-4],
+    [5,-10], [-5,-10],
+    [-5,-4], [-10,3],
+    [-10,10],
+    // legs
+    [-8,10], [-15,16],
+    [-8,10], [-4,14],
+    [8,10], [15,16],
+    [8,10], [4,14]
+  ];
+  const flameBase = [[-4, 11], [0, 24], [4, 11]];
+
+  let lander, score=0, best=0, state="title", message="", submsg="";
+
+  function resetGame() {
+    generateTerrain();
+    particles.length = 0;
+    orbital.offset = 0;
+    camera.zoom = 1;
+    camera.x = 0;
+    camera.y = 0;
+    lander = {
+      x: VIRTUAL_W*0.5,
+      y: 80,
+      vx: randomRange(-12, 12),
+      vy: 0,
+      a: 0, // angle 0 is upright; thrust follows the lander's nose
+      fuel: START_FUEL,
+      alive: true,
+      landed: false,
+      time: 0,
+      abortCooldown: 0,
+      abortFlash: 0,
+    };
+    message = "LUNAR LANDER";
+    submsg = orbital.enabled ? "ORBITAL SURFACE ROTATION ENABLED" : "USE THRUST TO CONTROL DESCENT";
+    state = "playing";
+  }
+
+  function toggleOrbitalMode() {
+    orbital.enabled = !orbital.enabled;
+    resetGame();
+    beep(orbital.enabled ? 740 : 370, 0.07, "square", 0.012);
+    setTimeout(()=>beep(orbital.enabled ? 880 : 294, 0.08, "square", 0.012), 90);
+  }
+
+  // -------- Collision helpers ----------
+  function segIntersect(ax,ay,bx,by,cx,cy,dx,dy){
+    // standard 2D segment intersection (excluding collinear edge cases for speed)
+    const abx = bx-ax, aby = by-ay, cdx = dx-cx, cdy = dy-cy;
+    const denom = abx*cdy - aby*cdx;
+    if (Math.abs(denom) < 1e-9) return false;
+    const acx = cx-ax, acy = cy-ay;
+    const u = (acx*cdy - acy*cdx) / denom;
+    const v = (acx*aby - acy*abx) / denom;
+    return (u>=0 && u<=1 && v>=0 && v<=1);
+  }
+
+  function pointTerrainY(px){
+    // linear interpolate terrain Y for x=px
+    if (terrain.length === 0) return VIRTUAL_H + 100;
+    for (let i=1;i<terrain.length;i++){
+      const a=terrain[i-1], b=terrain[i];
+      for (const s of surfaceSegmentCopies(a, b)) {
+        if (px>=s.x1 && px<=s.x2){
+          if (s.x2 === s.x1) return s.y2;
+          const t=(px-s.x1)/(s.x2-s.x1);
+          return s.y1 + t*(s.y2-s.y1);
+        }
+      }
+    }
+    if (!orbital.enabled) {
+      if (px <= terrain[0].x) return terrain[0].y;
+      if (px >= terrain[terrain.length - 1].x) return terrain[terrain.length - 1].y;
+    }
+    return VIRTUAL_H+100;
+  }
+
+  function shipPoint(x, y) {
+    const c = Math.cos(lander.a), s = Math.sin(lander.a);
+    return {
+      x: lander.x + (x*c - y*s),
+      y: lander.y + (x*s + y*c)
+    };
+  }
+
+  function shipSegments() {
+    const segments = [];
+    for (let i=1; i<shipOutline.length; i++) {
+      const a = shipPoint(shipOutline[i-1][0], shipOutline[i-1][1]);
+      const b = shipPoint(shipOutline[i][0], shipOutline[i][1]);
+      segments.push([a, b]);
+    }
+    return segments;
+  }
+
+  function detectTerrainContact() {
+    const points = shipOutline.map(([x, y]) => shipPoint(x, y));
+    points.push(shipPoint(0, 16), shipPoint(0, -10));
+
+    for (const p of points) {
+      const groundY = pointTerrainY(p.x);
+      if (p.y >= groundY - 0.5) {
+        return {x:p.x, y:groundY};
+      }
+    }
+
+    const segments = shipSegments();
+    for (let i=1; i<terrain.length; i++) {
+      const a = terrain[i-1], b = terrain[i];
+      for (const ground of surfaceSegmentCopies(a, b)) {
+        for (const [s1, s2] of segments) {
+          if (segIntersect(s1.x, s1.y, s2.x, s2.y, ground.x1, ground.y1, ground.x2, ground.y2)) {
+            return {x:(s1.x + s2.x) * 0.5, y:pointTerrainY((s1.x + s2.x) * 0.5)};
+          }
+        }
+      }
+    }
+
+    return null;
+  }
+
+  function padUnderFeet() {
+    const leftFoot = shipPoint(-15, 16);
+    const rightFoot = shipPoint(15, 16);
+    const footMinX = Math.min(leftFoot.x, rightFoot.x);
+    const footMaxX = Math.max(leftFoot.x, rightFoot.x);
+
+    for (const p of pads) {
+      for (const copy of padCopies(p)) {
+        const feetAreOnPad = footMinX >= copy.x - 1 && footMaxX <= copy.x + copy.w + 1;
+        const padIsFlat = Math.abs(pointTerrainY(lander.x) - copy.y) < 0.5;
+        if (feetAreOnPad && padIsFlat) return copy;
+      }
+    }
+    return null;
+  }
+
+  function altitudeAboveTerrain() {
+    if (!lander) return 0;
+    const feet = [shipPoint(-15, 16), shipPoint(15, 16), shipPoint(0, 16)];
+    let minAltitude = Infinity;
+    for (const foot of feet) {
+      minAltitude = Math.min(minAltitude, pointTerrainY(foot.x) - foot.y);
+    }
+    return Math.max(0, minAltitude);
+  }
+
+  // -------- Game loop ----------
+  let lastTs = 0;
+  function loop(ts){
+    requestAnimationFrame(loop);
+    if (!lastTs) { lastTs = ts; return; }
+    const dt = Math.min(0.033, (ts - lastTs) / 1000); // clamp delta for stability
+    lastTs = ts;
+
+    update(dt);
+    updateParticles(dt);
+    render();
+  }
+
+  function triggerAbort() {
+    if (!lander || lander.fuel < ABORT_FUEL_COST || lander.abortCooldown > 0) return;
+    const nx = Math.sin(lander.a);
+    const ny = -Math.cos(lander.a);
+    lander.vx += nx * ABORT_IMPULSE;
+    lander.vy += ny * ABORT_IMPULSE;
+    lander.fuel -= ABORT_FUEL_COST;
+    lander.abortCooldown = 0.9;
+    lander.abortFlash = 0.2;
+    beep(880, 0.06, "square", 0.018);
+    setTimeout(()=>beep(220, 0.08, "square", 0.014), 70);
+  }
+
+  function update(dt){
+    if (state !== "playing") {
+      thrusterSound(false);
+      return;
+    }
+
+    // Controls
+    const left = keys["arrowleft"] || keys["a"];
+    const right = keys["arrowright"] || keys["d"];
+    const thrust = (keys["arrowup"] || keys["w"]) && lander.fuel > 0;
+
+    lander.time += dt;
+    lander.abortCooldown = Math.max(0, lander.abortCooldown - dt);
+    lander.abortFlash = Math.max(0, lander.abortFlash - dt);
+    if (orbital.enabled) {
+      orbital.offset = wrapWorldX(orbital.offset + orbital.speed * dt);
+    }
+
+    // Rotate
+    if (left) lander.a -= ROT_SPEED * dt;
+    if (right) lander.a += ROT_SPEED * dt;
+    lander.a = normalizeAngle(lander.a);
+
+    // Main engine thrust follows the lander's nose. Angle 0 points straight up.
+    if (thrust) {
+      const ax = Math.sin(lander.a) * THRUST;
+      const ay = -Math.cos(lander.a) * THRUST;
+      lander.vx += ax * dt;
+      lander.vy += ay * dt;
+      lander.fuel = Math.max(0, lander.fuel - FUEL_BURN * dt);
+    }
+
+    // Gravity
+    lander.vy += GRAVITY * dt;
+
+    // Integrate
+    lander.x += lander.vx * dt;
+    lander.y += lander.vy * dt;
+
+    // World bounds
+    if (orbital.enabled) {
+      lander.x = wrapWorldX(lander.x);
+    } else {
+      if (lander.x < 6) { lander.x = 6; lander.vx *= -0.15; }
+      if (lander.x > VIRTUAL_W - 6) { lander.x = VIRTUAL_W - 6; lander.vx *= -0.15; }
+    }
+    if (lander.y < 24) { lander.y = 24; lander.vy = Math.max(0, lander.vy); }
+
+    // Check landing/crash
+    const contact = detectTerrainContact();
+    if (contact){
+      const pad = padUnderFeet();
+      const hVel = relativeHVelocity();
+      const hSpeed = Math.abs(hVel);
+      const vSpeed = Math.abs(lander.vy);
+      const angleOff = Math.abs(normalizeAngle(lander.a));
+      const okHSpeed = hSpeed <= MAX_SAFE_HSPEED;
+      const okVSpeed = vSpeed <= MAX_SAFE_VSPEED;
+      const okAngle = angleOff <= MAX_SAFE_ANGLE;
+
+      if (pad && okHSpeed && okVSpeed && okAngle){
+        // Landed!
+        state = "landed";
+        lander.landed = true;
+        lander.alive = true;
+        lander.vx = lander.vy = 0;
+        lander.a = 0;
+        lander.y = pad.y - 16;
+        const touchdownX = clamp(lander.x, pad.x + 18, pad.x + pad.w - 18);
+        lander.x = orbital.enabled ? wrapWorldX(touchdownX) : touchdownX;
+        const controlBonus = Math.round((MAX_SAFE_HSPEED - hSpeed) + (MAX_SAFE_VSPEED - vSpeed));
+        const fuelBonus = Math.round(lander.fuel * 0.04);
+        const landingScore = Math.round(Math.max(10, 50 + controlBonus + fuelBonus) * pad.mult * (orbital.enabled ? ORBITAL_SCORE_BONUS : 1));
+        score += landingScore;
+        best = Math.max(best, score);
+        message = "CONTACT";
+        submsg = `${pad.label} PAD  +${landingScore}  FUEL ${Math.round(lander.fuel)}`;
+        beep(523.25, 0.1, "square", 0.02); setTimeout(()=>beep(659.25,0.12,"square",0.02),120);
+      } else {
+        // Crash
+        state = "crashed";
+        lander.alive = false;
+        explodeParticles(contact.x, contact.y-8);
+        if (!pad) message = "MISSED LANDING AREA";
+        else if (!okAngle) message = "NOT VERTICAL";
+        else if (!okHSpeed) message = "HORIZONTAL SPEED TOO HIGH";
+        else if (!okVSpeed) message = "VERTICAL SPEED TOO HIGH";
+        else message = "100 MEGABUCK LANDER DESTROYED";
+        submsg = `H ${Math.round(hVel)}  V ${Math.round(lander.vy)}  ANG ${Math.round(angleOff/DEG)}°  SCORE ${score}`;
+        beep(110, 0.25, "sawtooth", 0.04);
+        beep(73.4, 0.35, "sawtooth", 0.05);
+      }
+    }
+
+    // Thruster sound envelope
+    thrusterSound(thrust && state==="playing");
+  }
+
+  // -------- Particles (crash boom) ----------
+  const particles = [];
+  function explodeParticles(x,y){
+    for (let i=0;i<120;i++){
+      const a = Math.random()*Math.PI*2;
+      const s = 50 + Math.random()*220;
+      particles.push({
+        x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s,
+        life: 0.8+Math.random()*0.6
+      });
+    }
+  }
+  function updateParticles(dt){
+    for (let i=particles.length-1;i>=0;i--){
+      const p = particles[i];
+      p.vy += GRAVITY*0.2; // tiny gravity
+      p.x += p.vx*dt;
+      p.y += p.vy*dt;
+      p.life -= dt;
+      if (p.life<=0) particles.splice(i,1);
+    }
+  }
+
+  function updateCamera() {
+    const alt = altitudeAboveTerrain();
+    const zoomIn = lander ? smoothstep(260, 50, alt) : 0;
+    const targetZoom = lerp(1, 2.45, zoomIn);
+    camera.zoom += (targetZoom - camera.zoom) * 0.12;
+
+    const viewW = VIRTUAL_W / camera.zoom;
+    const viewH = VIRTUAL_H / camera.zoom;
+    const targetCenterX = lander ? lander.x : VIRTUAL_W * 0.5;
+    const groundY = lander ? pointTerrainY(lander.x) : VIRTUAL_H * 0.74;
+    const targetCenterY = lander ? lerp(VIRTUAL_H * 0.5, (lander.y + groundY) * 0.5 - 26, zoomIn) : VIRTUAL_H * 0.5;
+
+    camera.x = clamp(targetCenterX - viewW * 0.5, 0, VIRTUAL_W - viewW);
+    camera.y = clamp(targetCenterY - viewH * 0.5, 0, VIRTUAL_H - viewH);
+  }
+
+  // -------- Render ----------
+  function render(){
+    updateCamera();
+
+    // Clear screen area only (respect letterbox)
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+
+    // Letterbox bars
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0,0,cvs.width,viewOffsetY);
+    ctx.fillRect(0,cvs.height-viewOffsetY,cvs.width,viewOffsetY);
+    ctx.fillRect(0,0,viewOffsetX,cvs.height);
+    ctx.fillRect(cvs.width-viewOffsetX,0,viewOffsetX,cvs.height);
+
+    // Glow line style
+    ctx.save();
+    ctx.strokeStyle = LINE_COLOR;
+    ctx.lineWidth = Math.max(1, 1.2 * DPR);
+    ctx.shadowColor = LINE_COLOR;
+    ctx.shadowBlur = GLOW;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.rect(viewOffsetX, viewOffsetY, VIRTUAL_W*screenScale, VIRTUAL_H*screenScale);
+    ctx.clip();
+
+    // Terrain
+    ctx.beginPath();
+    for (let i=1;i<terrain.length;i++){
+      for (const s of surfaceSegmentCopies(terrain[i-1], terrain[i])) {
+        drawLine(s.x1, s.y1, s.x2, s.y2);
+      }
+    }
+    ctx.stroke();
+
+    // Pads (draw top lines & marker ticks)
+    for (const p of pads){
+      for (const copy of padCopies(p)) {
+        ctx.beginPath();
+        drawLine(copy.x, copy.y, copy.x+copy.w, copy.y);
+        ctx.stroke();
+
+        // pad posts
+        ctx.beginPath();
+        drawLine(copy.x, copy.y, copy.x, copy.y+10);
+        drawLine(copy.x+copy.w, copy.y, copy.x+copy.w, copy.y+10);
+        ctx.stroke();
+      }
+    }
+
+    function drawShipAt(shipX) {
+      ctx.beginPath();
+      for (let i=1;i<shipOutline.length;i++){
+        const [x1,y1] = shipOutline[i-1], [x2,y2] = shipOutline[i];
+        const c = Math.cos(lander.a), s = Math.sin(lander.a);
+        const rx1 = shipX + (x1*c - y1*s);
+        const ry1 = lander.y + (x1*s + y1*c);
+        const rx2 = shipX + (x2*c - y2*s);
+        const ry2 = lander.y + (x2*s + y2*c);
+        drawLine(rx1, ry1, rx2, ry2);
+      }
+      ctx.stroke();
+
+      // flame when thrusting or during an abort burn
+      if (state==="playing" && (((keys["arrowup"] || keys["w"]) && lander.fuel>0) || lander.abortFlash>0)){
+        const c = Math.cos(lander.a), s = Math.sin(lander.a);
+        const flameLen = flameBase[1][1] + Math.random()*12 + (lander.abortFlash > 0 ? 16 : 0);
+        const flameShape = [[flameBase[0][0], flameBase[0][1]], [0, flameLen], [flameBase[2][0], flameBase[2][1]]];
+        const fs = flameShape.map(([x,y])=>{
+          const rx = shipX + (x*c - y*s);
+          const ry = lander.y + (x*s + y*c);
+          return [rx, ry];
+        });
+        ctx.beginPath();
+        drawLine(fs[0][0], fs[0][1], fs[1][0], fs[1][1]);
+        drawLine(fs[1][0], fs[1][1], fs[2][0], fs[2][1]);
+        ctx.stroke();
+      }
+    }
+
+    // Ship
+    if (lander){
+      for (const shipX of drawXCopies(lander.x, 34)) {
+        drawShipAt(shipX);
+      }
+    }
+
+    // Particles
+    ctx.beginPath();
+    for (const p of particles){
+      const f = Math.max(0, Math.min(1, p.life));
+      ctx.globalAlpha = f;
+      const a = vtx(p.x, p.y), b = vtx(p.x+0.001, p.y+0.001);
+      ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    ctx.restore();
+
+    drawHUD();
+  }
+
+  function drawHUD(){
+    const pad = (n, w) => (n+"").padStart(w, " ");
+
+    const hSpeed = lander ? Math.round(relativeHVelocity()) : 0;
+    const vSpeed = lander ? Math.round(lander.vy) : 0;
+    const angle = lander ? Math.round(normalizeAngle(lander.a) / DEG) : 0;
+    const alt = lander ? Math.round(altitudeAboveTerrain()) : 0;
+    const fuel = lander ? Math.max(0, Math.round(lander.fuel)) : 0;
+    const time = lander ? Math.floor(lander.time) : 0;
+
+    ctx.save();
+    ctx.fillStyle = HUD_COLOR;
+    ctx.shadowColor = HUD_COLOR;
+    ctx.shadowBlur = 8;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+
+    const fontSize = 18 * screenScale;
+    ctx.font = `bold ${fontSize}px ui-monospace, monospace`;
+
+    // Left side indicators
+    const leftX = viewOffsetX + 16*screenScale;
+    const topY = viewOffsetY + 16*screenScale;
+
+    ctx.fillText(`FUEL ${pad(fuel, 4)}`, leftX, topY);
+    ctx.fillText(`ALT  ${pad(alt, 4)}`, leftX, topY + 26*screenScale);
+    ctx.fillText(`H SPD ${pad(hSpeed, 4)}`, leftX, topY + 52*screenScale);
+    ctx.fillText(`V SPD ${pad(vSpeed, 4)}`, leftX, topY + 78*screenScale);
+    ctx.fillText(`ANGLE ${pad(angle, 4)}°`, leftX, topY + 104*screenScale);
+
+    // Right side score
+    ctx.textAlign = "right";
+    const rightX = cvs.width - viewOffsetX - 16*screenScale;
+    ctx.fillText(`SCORE ${pad(score,5)}`, rightX, topY);
+    ctx.fillText(`BEST  ${pad(best,5)}`, rightX, topY + 26*screenScale);
+    ctx.fillText(`TIME  ${pad(time,5)}`, rightX, topY + 52*screenScale);
+    ctx.fillText(orbital.enabled ? `ORBIT ${pad(orbital.speed,4)}` : "ORBIT  OFF", rightX, topY + 78*screenScale);
+
+    // Center messages
+    if (state !== "playing"){
+      ctx.textAlign = "center";
+      ctx.fillStyle = state === "crashed" ? WARNING_COLOR : HUD_COLOR;
+      ctx.font = `bold ${Math.floor(38*screenScale)}px ui-monospace, monospace`;
+      ctx.fillText(message, cvs.width/2, cvs.height/2 - 50*screenScale);
+      ctx.font = `bold ${Math.floor(18*screenScale)}px ui-monospace, monospace`;
+      ctx.fillText(submsg, cvs.width/2, cvs.height/2 - 8*screenScale);
+      ctx.fillStyle = HUD_COLOR;
+      ctx.fillText("PRESS R OR ENTER FOR NEW MISSION", cvs.width/2, cvs.height/2 + 24*screenScale);
+    } else {
+      // original-style landing-site multipliers
+      ctx.textAlign = "center";
+      ctx.font = `bold ${Math.floor(13*screenScale*camera.zoom)}px ui-monospace, monospace`;
+      for (const p of pads){
+        for (const copy of padCopies(p)) {
+          const mid = copy.x + copy.w/2;
+          const pos = vtx(mid, copy.y - 14);
+          ctx.fillText(copy.label, pos[0], pos[1]);
+        }
+      }
+    }
+
+    ctx.restore();
+  }
+
+  // -------- Start ----------
+  resetGame();
+  requestAnimationFrame(loop);
+
+  // Prevent arrow keys from scrolling page
+  window.addEventListener('keydown', function(e){
+    if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key)) {
+      e.preventDefault();
+    }
+  }, {passive:false});
+})();
+</script>
+</body>
+</html>

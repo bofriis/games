@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3‑D Aquarium Demo (Three.js)</title>
+<style>
+    body { margin:0; overflow:hidden; background:#001e3d; }
+</style>
+
+<!-- Three.js core -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+<!-- OrbitControls – mouse‑drag camera orbit (non‑module version) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.152/examples/js/controls/OrbitControls.js"></script>
+</head>
+
+<body>
+<script>
+// ----------------------------------------------------------
+// 1️⃣ CONSTANTS & GLOBAL STATE
+// ----------------------------------------------------------
+const AQUARIUM = {
+    halfX:   20,               // X‑extent = –20 … +20
+    halfY:   15,               // Y‑extent = –15 … +15 (vertical)
+    halfZ:   20,               // Z‑extent = –20 … +20
+    surfaceY: 14                // a little below the top wall where food appears
+};
+
+let scene, camera, renderer, controls, clock;
+const fishes = [];   // array of Fish objects
+const foods  = [];   // array of Meshes (food)
+
+// ----------------------------------------------------------
+// 2️⃣ INITIALISE THREE.js scene
+// ----------------------------------------------------------
+init();
+animate();
+
+function init() {
+    // ----- Scene & fog (gives depth and underwater vibe) -----
+    scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x001e3d, 0.03);
+
+    // ----- Camera -----
+    const aspect = window.innerWidth / window.innerHeight;
+    camera = new THREE.PerspectiveCamera(60, aspect, 0.1, 500);
+    camera.position.set(30, 20, 30);   // a good initial view
+
+    // ----- Renderer -----
+    renderer = new THREE.WebGLRenderer({ antialias:true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // ----- OrbitControls (mouse drag) -----
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+
+    // ----- Lights -----
+    scene.add(new THREE.AmbientLight(0x666666));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+    dirLight.position.set(15, 30, 10);
+    scene.add(dirLight);
+
+    // ----- Transparent aquarium box (inside faces only) -----
+    const boxGeom = new THREE.BoxGeometry(
+        AQUARIUM.halfX * 2,
+        AQUARIUM.halfY * 2,
+        AQUARIUM.halfZ * 2
+    );
+    const boxMat = new THREE.MeshPhongMaterial({
+        color:      0x004488,
+        transparent:true,
+        opacity:    0.15,
+        side:       THREE.BackSide   // render interior, not exterior
+    });
+    const aquariumBox = new THREE.Mesh(boxGeom, boxMat);
+    scene.add(aquariumBox);
+
+    // Optional wireframe helper to see the walls clearly
+    const boxHelper = new THREE.BoxHelper(aquariumBox, 0x00aaff);
+    scene.add(boxHelper);
+
+    // ----- Clock (for delta time) -----
+    clock = new THREE.Clock();
+
+    // ----- Spawn fish ----------------------------------------------------
+    for (let i = 0; i < 12; i++) {
+        const f = new Fish();
+        fishes.push(f);
+        scene.add(f.mesh);
+    }
+
+    // ----- Spawn initial food pieces --------------------------------------
+    for (let i = 0; i < 20; i++) {
+        const food = createFood();          // random position near surface
+        foods.push(food);
+        scene.add(food);
+    }
+
+    // ----- Interaction: click to drop a piece of food --------------------
+    renderer.domElement.addEventListener('pointerdown', onPointerDown);
+
+    // ----- Resize handling -------------------------------------------------
+    window.addEventListener('resize', onWindowResize);
+}
+
+// ----------------------------------------------------------
+// 3️⃣ WINDOW RESIZE
+// ----------------------------------------------------------
+function onWindowResize() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+}
+
+// ----------------------------------------------------------
+// 4️⃣ CLICK‑TO‑FEED (drop food at water surface)
+// ----------------------------------------------------------
+function onPointerDown(event) {
+    // Normalised device coordinates (-1 … +1)
+    const rect = renderer.domElement.getBoundingClientRect();
+    const ndcX = ((event.clientX - rect.left) / rect.width ) * 2 - 1;
+    const ndcY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    const mouse = new THREE.Vector2(ndcX, ndcY);
+    const raycaster = new THREE.Raycaster();
+    raycaster.setFromCamera(mouse, camera);
+
+    // Plane that represents the water surface (y = AQUARIUM.surfaceY)
+    const surfacePlane = new THREE.Plane(
+        new THREE.Vector3(0, 1, 0),            // normal pointing up
+        -AQUARIUM.surfaceY                     // constant = –surfaceY → y = surfaceY
+    );
+
+    const intersectPoint = new THREE.Vector3();
+    if (raycaster.ray.intersectPlane(surfacePlane, intersectPoint)) {
+        // Clamp to stay inside the aquarium walls
+        intersectPoint.x = Math.max(-AQUARIUM.halfX, Math.min(AQUARIUM.halfX, intersectPoint.x));
+        intersectPoint.y = AQUARIUM.surfaceY;
+        intersectPoint.z = Math.max(-AQUARIUM.halfZ, Math.min(AQUARIUM.halfZ, intersectPoint.z));
+
+        const food = createFood(intersectPoint);
+        foods.push(food);
+        scene.add(food);
+    }
+}
+
+// ----------------------------------------------------------
+// 5️⃣ HELPER: random pastel‑ish colour for fish
+// ----------------------------------------------------------
+function getRandomColor() {
+    return new THREE.Color(`hsl(${Math.random()*360},70%,50%)`);
+}
+
+// ----------------------------------------------------------
+// 6️⃣ FISH CLASS – geometry, movement & eating logic
+// ----------------------------------------------------------
+class Fish {
+    constructor() {
+        // ----- Geometry (simple body + head) -----
+        const bodyGeom = new THREE.CylinderGeometry(0.2, 0.5, 1.6, 8);
+        const headGeom = new THREE.SphereGeometry(0.35, 12, 12);
+
+        // ----- Material – each fish gets a unique hue -----
+        const material = new THREE.MeshStandardMaterial({ color: getRandomColor() });
+
+        this.body = new THREE.Mesh(bodyGeom, material);
+        this.head = new THREE.Mesh(headGeom, material);
+
+        // Align body so it points along +X (cylinder default is Y)
+        this.body.rotation.z = Math.PI / 2;
+        // Position head just in front of the body tip
+        this.head.position.set(0.9, 0, 0);
+
+        // Group everything – we will translate/rotate the group as a whole
+        this.mesh = new THREE.Group();
+        this.mesh.add(this.body);
+        this.mesh.add(this.head);
+
+        // ----- Random start position inside aquarium -----
+        this.mesh.position.set(
+            (Math.random() - 0.5) * AQUARIUM.halfX * 2,
+            (Math.random() - 0.5) * AQUARIUM.halfY * 2,
+            (Math.random() - 0.5) * AQUARIUM.halfZ * 2
+        );
+
+        // ----- Movement parameters -----
+        this.maxSpeed = 0.07 + Math.random() * 0.04;   // units per frame at ~60 fps
+        const dir = new THREE.Vector3(
+            Math.random() - 0.5,
+            Math.random() - 0.5,
+            Math.random() - 0.5
+        ).normalize();
+        this.velocity = dir.multiplyScalar(this.maxSpeed * 0.5);
+    }
+
+    // Find the nearest food item (if any)
+    findClosestFood() {
+        let closest = null;
+        let minDistSq = Infinity;
+
+        for (const food of foods) {
+            const d2 = this.mesh.position.distanceToSquared(food.position);
+            if (d2 < minDistSq) {
+                minDistSq = d2;
+                closest   = food;
+            }
+        }
+        return {closest, minDistSq};
+    }
+
+    // Per‑frame update
+    update(delta) {
+        const perceptionRadiusSq = 120 * 120;   // fish “see” this far
+
+        const {closest, minDistSq} = this.findClosestFood();
+
+        // ----- Steering ----------------------------------------------------
+        if (closest && minDistSq < perceptionRadiusSq) {
+            // Desired velocity points straight at the food
+            const desired = new THREE.Vector3()
+                .subVectors(closest.position, this.mesh.position)
+                .normalize()
+                .multiplyScalar(this.maxSpeed);
+            const steer = new THREE.Vector3().subVectors(desired, this.velocity);
+            steer.clampLength(0, 0.001);          // limit turning acceleration
+            this.velocity.add(steer);
+        } else {
+            // Wander a tiny bit when no food is nearby
+            this.velocity.x += (Math.random() - 0.5) * 0.0003;
+            this.velocity.y += (Math.random() - 0.5) * 0.0003;
+            this.velocity.z += (Math.random() - 0.5) * 0.0003;
+        }
+
+        // Clamp speed
+        this.velocity.clampLength(0, this.maxSpeed);
+
+        // ----- Move --------------------------------------------------------
+        this.mesh.position.addScaledVector(this.velocity, delta * 60); // convert sec → frames
+
+        // ----- Bounce off aquarium walls ------------------------------------
+        if (this.mesh.position.x < -AQUARIUM.halfX) { this.mesh.position.x = -AQUARIUM.halfX; this.velocity.x *= -1; }
+        if (this.mesh.position.x >  AQUARIUM.halfX) { this.mesh.position.x =  AQUARIUM.halfX; this.velocity.x *= -1; }
+        if (this.mesh.position.y < -AQUARIUM.halfY) { this.mesh.position.y = -AQUARIUM.halfY; this.velocity.y *= -1; }
+        if (this.mesh.position.y >  AQUARIUM.halfY) { this.mesh.position.y =  AQUARIUM.halfY; this.velocity.y *= -1; }
+        if (this.mesh.position.z < -AQUARIUM.halfZ) { this.mesh.position.z = -AQUARIUM.halfZ; this.velocity.z *= -1; }
+        if (this.mesh.position.z >  AQUARIUM.halfZ) { this.mesh.position.z =  AQUARIUM.halfZ; this.velocity.z *= -1; }
+
+        // ----- Face the direction of travel ---------------------------------
+        const forward = new THREE.Vector3(1, 0, 0);   // default fish orientation (+X)
+        if (this.velocity.lengthSq() > 1e-6) {
+            const targetQuat = new THREE.Quaternion()
+                .setFromUnitVectors(forward, this.velocity.clone().normalize());
+            this.mesh.quaternion.slerp(targetQuat, 0.15);   // smooth turn
+        }
+
+        // ----- Eating -------------------------------------------------------
+        if (closest && minDistSq < 1) {               // within ~1 unit distance
+            scene.remove(closest);
+            const idx = foods.indexOf(closest);
+            if (idx !== -1) foods.splice(idx, 1);
+
+            // Keep the ecosystem alive – spawn a fresh piece of food
+            const newFood = createFood();
+            foods.push(newFood);
+            scene.add(newFood);
+        }
+    }
+}
+
+// ----------------------------------------------------------
+// 7️⃣ FOOD CREATION (optionally at a given position)
+// ----------------------------------------------------------
+function createFood(position) {
+    const geometry = new THREE.SphereGeometry(0.2, 8, 8);
+    const material = new THREE.MeshStandardMaterial({ color: 0xffd700 });
+    const mesh = new THREE.Mesh(geometry, material);
+
+    if (position instanceof THREE.Vector3) {
+        // Use the supplied click‑derived position
+        mesh.position.copy(position);
+    } else {
+        // Random spot near the water surface
+        mesh.position.set(
+            (Math.random() - 0.5) * AQUARIUM.halfX * 2,
+            AQUARIUM.surfaceY,
+            (Math.random() - 0.5) * AQUARIUM.halfZ * 2
+        );
+    }
+
+    // Food slowly sinks – store its own tiny downward velocity
+    mesh.userData.velocity = new THREE.Vector3(
+        0,
+        -0.01 - Math.random() * 0.02,   // a few centimeters per frame (scaled later)
+        0
+    );
+
+    return mesh;
+}
+
+// ----------------------------------------------------------
+// 8️⃣ MAIN ANIMATION LOOP
+// ----------------------------------------------------------
+function animate() {
+    requestAnimationFrame(animate);
+    const delta = clock.getDelta();          // seconds since previous frame
+
+    // Update every fish
+    for (const fish of fishes) fish.update(delta);
+
+    // Let food drift downwards; recycle when it hits the bottom
+    const bottomY = -AQUARIUM.halfY + 1;
+    for (const food of foods) {
+        food.position.addScaledVector(food.userData.velocity, delta * 60);
+        if (food.position.y < bottomY) food.position.y = AQUARIUM.surfaceY;
+    }
+
+    controls.update();                      // smooth camera motion
+    renderer.render(scene, camera);
+}
+</script>
+</body>
+</html>

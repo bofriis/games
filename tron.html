@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TRON Light Cycles (JS)</title>
+<style>
+    body {
+        background: #000;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #0ff;
+        font-family: monospace;
+        user-select: none;
+    }
+    #hud {
+        margin: 8px;
+        text-align: center;
+    }
+    canvas {
+        border: 4px solid #0ff;
+        image-rendering: pixelated;
+        background: #000;
+    }
+</style>
+</head>
+<body>
+<div id="hud">
+    <div>TRON Light Cycles – Arrow keys to steer, SPACE to start</div>
+    <div id="info"></div>
+</div>
+<canvas id="game" width="720" height="480"></canvas>
+
+
+<script>
+    /*
+     * TRON Light Cycles clone
+     * - 1 human vs 3 AI cycles
+     * - Grid-based, trails, collisions, level progression
+     * - Controls: Arrow keys, SPACE to start/reset
+     */
+    
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const infoEl = document.getElementById('info');
+    
+    // Grid config
+    const COLS = 60;
+    const ROWS = 40;
+    const CELL = 12; // 60*12=720, 40*12=480
+    
+    // Game state
+    let grid;
+    let cycles;
+    let playerIndex = 0;
+    let level = 1;
+    let score = 0;
+    let lives = 3;
+    
+    let state = 'waiting'; // 'waiting' | 'playing' | 'levelComplete' | 'gameover';
+    
+    let lastTime = 0;
+    let accumulator = 0;
+    let tickDuration = 150; // ms per step, adjusted by level
+    
+    // Input
+    let pendingDir = null;
+    
+    // Directions
+    const DIRS = {
+        UP:    { dx: 0, dy: -1 },
+        DOWN:  { dx: 0, dy:  1 },
+        LEFT:  { dx: -1, dy: 0 },
+        RIGHT: { dx:  1, dy: 0 }
+    };
+    
+    function isOpposite(a, b) {
+        return a && b && a.dx === -b.dx && a.dy === -b.dy;
+    }
+    
+    function leftOf(dir) {
+        return { dx: -dir.dy, dy: dir.dx };
+    }
+    
+    function rightOf(dir) {
+        return { dx: dir.dy, dy: -dir.dx };
+    }
+    
+    function initGrid() {
+        grid = new Array(COLS);
+        for (let x = 0; x < COLS; x++) {
+            grid[x] = new Array(ROWS).fill(null);
+        }
+    }
+    
+    function createCycles() {
+        cycles = [];
+    
+        // Player: bottom center, going up (light blue)
+        cycles.push({
+            x: Math.floor(COLS / 2),
+            y: ROWS - 4,
+            dir: DIRS.UP,
+            color: '#00ffff',
+            alive: true,
+            ai: false,
+            nextX: null,
+            nextY: null
+        });
+    
+        // AI1: top-left, going right (yellow)
+        cycles.push({
+            x: 3,
+            y: 3,
+            dir: DIRS.RIGHT,
+            color: '#ffff00',
+            alive: true,
+            ai: true,
+            nextX: null,
+            nextY: null
+        });
+    
+        // AI2: top-right, going left (purple)
+        cycles.push({
+            x: COLS - 4,
+            y: 3,
+            dir: DIRS.LEFT,
+            color: '#ff00ff',
+            alive: true,
+            ai: true,
+            nextX: null,
+            nextY: null
+        });
+    
+        // AI3: middle-left, going right (orange)
+        cycles.push({
+            x: 3,
+            y: Math.floor(ROWS / 2),
+            dir: DIRS.RIGHT,
+            color: '#ff8800',
+            alive: true,
+            ai: true,
+            nextX: null,
+            nextY: null
+        });
+    
+        // Mark starting cells
+        for (let i = 0; i < cycles.length; i++) {
+            const c = cycles[i];
+            grid[c.x][c.y] = i;
+        }
+    }
+    
+    function resetLevel() {
+        initGrid();
+        createCycles();
+        pendingDir = null;
+        tickDuration = Math.max(50, 150 - (level - 1) * 10);
+        state = 'playing';
+        infoEl.textContent = `Level: ${level}  Score: ${score}  Lives: ${lives}`;
+    }
+    
+    function resetGame() {
+        level = 1;
+        score = 0;
+        lives = 3;
+        resetLevel();
+    }
+    
+    // AI logic: prefer forward, then left, then right, avoiding immediate crash
+    function chooseAIDirection(cycle) {
+        const dirs = [cycle.dir, leftOf(cycle.dir), rightOf(cycle.dir)];
+        for (let d of dirs) {
+            const nx = cycle.x + d.dx;
+            const ny = cycle.y + d.dy;
+            if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) continue;
+            if (grid[nx][ny] == null) {
+                return d;
+            }
+        }
+        return cycle.dir;
+    }
+    
+    // Input handling
+    window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') {
+            if (state === 'waiting' || state === 'gameover') {
+                resetGame();
+            } else if (state === 'levelComplete') {
+                level++;
+                resetLevel();
+            } else if (state !== 'playing') {
+                resetLevel();
+            }
+            e.preventDefault();
+            return;
+        }
+    
+        if (state !== 'playing') return;
+    
+        const c = cycles[playerIndex];
+        if (!c.alive) return;
+    
+        let newDir = null;
+        switch (e.code) {
+            case 'ArrowUp':    newDir = DIRS.UP; break;
+            case 'ArrowDown':  newDir = DIRS.DOWN; break;
+            case 'ArrowLeft':  newDir = DIRS.LEFT; break;
+            case 'ArrowRight': newDir = DIRS.RIGHT; break;
+        }
+        if (newDir) {
+            if (!isOpposite(newDir, c.dir)) {
+                pendingDir = newDir;
+            }
+            e.preventDefault();
+        }
+    });
+    
+    // NEW: clear all trail cells belonging to a dead cycle
+    function clearTrail(cycleIndex) {
+        for (let x = 0; x < COLS; x++) {
+            for (let y = 0; y < ROWS; y++) {
+                if (grid[x][y] === cycleIndex) {
+                    grid[x][y] = null;
+                }
+            }
+        }
+    }
+    
+    // Core update
+    function step() {
+        if (state !== 'playing') return;
+    
+        const diedThisStep = [];
+    
+        // 1. Decide directions and intended positions
+        for (let i = 0; i < cycles.length; i++) {
+            const c = cycles[i];
+            if (!c.alive) {
+                c.nextX = c.x;
+                c.nextY = c.y;
+                continue;
+            }
+    
+            let dir = c.dir;
+            if (!c.ai) {
+                if (pendingDir && !isOpposite(pendingDir, c.dir)) {
+                    dir = pendingDir;
+                }
+            } else {
+                dir = chooseAIDirection(c);
+            }
+            c.dir = dir;
+    
+            c.nextX = c.x + dir.dx;
+            c.nextY = c.y + dir.dy;
+        }
+    
+        // 2. Evaluate collisions
+        const posCount = {};
+        for (let i = 0; i < cycles.length; i++) {
+            const c = cycles[i];
+            if (!c.alive) continue;
+            const nx = c.nextX;
+            const ny = c.nextY;
+    
+            // Out of bounds
+            if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) {
+                if (c.alive) {
+                    c.alive = false;
+                    diedThisStep.push(i);
+                }
+                continue;
+            }
+    
+            const key = nx + ',' + ny;
+            posCount[key] = (posCount[key] || 0) + 1;
+        }
+    
+        for (let i = 0; i < cycles.length; i++) {
+            const c = cycles[i];
+            if (!c.alive) continue;
+    
+            const nx = c.nextX;
+            const ny = c.nextY;
+    
+            if (!c.alive) continue;
+    
+            const key = nx + ',' + ny;
+    
+            // Cell already occupied by trail
+            if (grid[nx][ny] != null) {
+                if (c.alive) {
+                    c.alive = false;
+                    diedThisStep.push(i);
+                }
+                continue;
+            }
+    
+            // Multiple cycles entering same cell
+            if (posCount[key] > 1) {
+                if (c.alive) {
+                    c.alive = false;
+                    diedThisStep.push(i);
+                }
+            }
+        }
+    
+        // 3. Commit moves for survivors
+        for (let i = 0; i < cycles.length; i++) {
+            const c = cycles[i];
+            if (!c.alive) continue;
+            c.x = c.nextX;
+            c.y = c.nextY;
+            grid[c.x][c.y] = i; // leave trail
+        }
+    
+        // 4. Remove trails of dead cycles so their space is freed
+        for (const idx of diedThisStep) {
+            clearTrail(idx);
+        }
+    
+        // 5. Check player status and level completion
+        const player = cycles[playerIndex];
+        if (!player.alive) {
+            lives--;
+            if (lives <= 0) {
+                state = 'gameover';
+                infoEl.textContent = `GAME OVER – Score: ${score}. Press SPACE to restart.`;
+            } else {
+                state = 'waiting';
+                infoEl.textContent = `You crashed. Lives left: ${lives}. Press SPACE to retry level.`;
+            }
+            return;
+        }
+    
+        // Count remaining AI
+        let aiAlive = 0;
+        for (let i = 0; i < cycles.length; i++) {
+            if (i === playerIndex) continue;
+            if (cycles[i].alive) aiAlive++;
+        }
+    
+        if (aiAlive === 0) {
+            score += 100 * level;
+            state = 'levelComplete';
+            infoEl.textContent = `Level ${level} complete! Score: ${score}. Press SPACE for next level.`;
+        } else {
+            infoEl.textContent = `Level: ${level}  Score: ${score}  Lives: ${lives}`;
+        }
+    }
+    
+    // Rendering
+    function render() {
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+        // Draw trails
+        for (let x = 0; x < COLS; x++) {
+            for (let y = 0; y < ROWS; y++) {
+                const idx = grid[x][y];
+                if (idx != null) {
+                    const c = cycles[idx];
+                    ctx.fillStyle = c.color;
+                    ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
+                }
+            }
+        }
+    
+        // Draw current cycle heads as brighter squares
+        for (let i = 0; i < cycles.length; i++) {
+            const c = cycles[i];
+            if (!c.alive) continue;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(c.x * CELL, c.y * CELL, CELL, CELL);
+            ctx.fillStyle = c.color;
+            ctx.fillRect(c.x * CELL + 2, c.y * CELL + 2, CELL - 4, CELL - 4);
+        }
+    
+        // Optional center line
+        ctx.strokeStyle = '#002244';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(canvas.width / 2, 0);
+        ctx.lineTo(canvas.width / 2, canvas.height);
+        ctx.stroke();
+    }
+    
+    // Main loop
+    function loop(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const delta = timestamp - lastTime;
+        lastTime = timestamp;
+    
+        accumulator += delta;
+        while (accumulator >= tickDuration) {
+            step();
+            accumulator -= tickDuration;
+        }
+    
+        if (grid && cycles) {
+            render();
+        }
+    
+        requestAnimationFrame(loop);
+    }
+    
+    // Initial screen
+    infoEl.textContent = 'Press SPACE to start. Arrow keys to steer. Avoid walls and trails.';
+    
+    // Start loop
+    requestAnimationFrame(loop);
+    </script>
+</body>
+</html>

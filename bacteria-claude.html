@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bacteria 3D — Fluorescence Lab</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #000000;
+    --panel: rgba(0,6,2,0.88);
+    --line: rgba(62,255,128,0.15);
+    --text: #edfff4;
+    --muted: #5a9e72;
+    --green: #3dff7a;
+    --cyan: #63d8ff;
+    --amber: #ffbd59;
+    --red: #ff6e61;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  #scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:grab}
+  #scene:active{cursor:grabbing}
+  .topbar{position:fixed;z-index:4;top:max(12px,env(safe-area-inset-top));
+    left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));
+    display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px;pointer-events:none}
+  .brand,.toolbar,.metrics{border:1px solid var(--line);background:var(--panel);
+    box-shadow:0 18px 46px rgba(0,0,0,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .brand{pointer-events:auto;min-height:44px;display:flex;align-items:center;gap:9px;
+    padding:0 13px;border-radius:8px;color:var(--text);white-space:nowrap}
+  .brand strong{font-size:.86rem}
+  .brand span{color:var(--muted);font-size:.74rem;font-weight:760;text-transform:uppercase;letter-spacing:.08em}
+  .toolbar{pointer-events:auto;justify-self:end;min-width:0;display:flex;align-items:center;
+    gap:8px;padding:6px;border-radius:8px;flex-wrap:wrap}
+  button,input{font:inherit}
+  .icon-btn{min-width:0;width:36px;height:36px;border:0;border-radius:8px;color:var(--text);
+    background:transparent;cursor:pointer;display:grid;place-items:center;
+    transition:transform 120ms ease,background 120ms ease,color 120ms ease}
+  .icon-btn:hover{background:rgba(255,255,255,.10)}
+  .icon-btn[aria-pressed="true"]{color:#020d04;background:var(--green)}
+  .icon-btn[data-danger][aria-pressed="true"]{background:var(--red);color:#fff}
+  .icon-btn:active{transform:translateY(1px)}
+  .icon-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .slider-ctrl{height:36px;min-width:140px;display:grid;
+    grid-template-columns:20px minmax(64px,1fr) 44px;align-items:center;gap:7px;
+    padding:0 8px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--text)}
+  .slider-ctrl output{color:var(--muted);font-size:.74rem;font-weight:820;
+    text-align:right;font-variant-numeric:tabular-nums}
+  input[type="range"]{width:100%;accent-color:var(--green)}
+  input[type="range"]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  svg{width:19px;height:19px;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;
+    stroke-linejoin:round;fill:none;flex:0 0 auto}
+  .metrics{position:fixed;z-index:3;left:max(12px,env(safe-area-inset-left));
+    right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;overflow:hidden;border-radius:8px}
+  .metric{min-width:0;min-height:58px;display:grid;align-content:center;gap:3px;
+    padding:8px 11px;background:rgba(62,255,128,.035)}
+  .metric b{color:var(--text);font-size:clamp(.86rem,2vw,1.08rem);line-height:1.05;
+    font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .metric span{color:var(--muted);font-size:.65rem;font-weight:830;line-height:1;
+    letter-spacing:.08em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #scalebar{position:fixed;z-index:3;left:max(14px,env(safe-area-inset-left));
+    bottom:calc(max(12px,env(safe-area-inset-bottom)) + 68px);
+    color:var(--muted);font-size:.62rem;font-weight:820;letter-spacing:.06em;
+    display:flex;align-items:center;gap:5px;pointer-events:none}
+  #scalebar::before{content:'';display:block;width:38px;height:1px;
+    border-top:1px solid var(--muted);border-left:3px solid var(--muted);border-right:3px solid var(--muted)}
+  #status{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);
+    color:var(--text);padding:10px 14px;border:1px solid var(--line);border-radius:8px;
+    background:var(--panel);font-size:.84rem;font-weight:820;pointer-events:none}
+  #status[hidden]{display:none}
+  @media(max-width:860px){
+    .topbar{grid-template-columns:1fr}
+    .brand{justify-self:start}
+    .toolbar{justify-self:stretch}
+    .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:520px){
+    .brand span{display:none}
+    .brand{min-height:38px;padding:0 11px}
+    .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .metric{min-height:50px;padding:7px 9px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="3D fluorescence bacteria simulation"></canvas>
+
+<div class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" style="color:#3dff7a"><circle cx="12" cy="9" r="4"/><path d="M12 13c-4 0-7 2-7 4"/><circle cx="7" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg>
+    <strong>Bacteria 3D</strong>
+    <span>Fluorescence Lab</span>
+  </div>
+  <div class="toolbar" aria-label="Simulation controls">
+    <label class="slider-ctrl" title="Temperature (°C)">
+      <svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z"/></svg>
+      <input id="tempSlider" type="range" min="10" max="50" value="37" aria-label="Temperature">
+      <output id="tempOut">37°C</output>
+    </label>
+    <label class="slider-ctrl" title="Nutrient supply">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+      <input id="nutSlider" type="range" min="0" max="100" value="80" aria-label="Nutrients">
+      <output id="nutOut">80%</output>
+    </label>
+    <button class="icon-btn" id="abBtn" type="button" data-danger aria-label="Antibiotic" title="Toggle antibiotic" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="m18 6-12 12"/><path d="m6 6 12 12"/><circle cx="12" cy="12" r="9"/></svg>
+    </button>
+    <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause" title="Pause / Resume" aria-pressed="false">
+      <svg viewBox="0 0 24 24" id="pauseIcon"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <button class="icon-btn" id="rotBtn" type="button" aria-label="Auto-rotate" title="Toggle rotation" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.3 6.4"/><path d="M3 12A9 9 0 0 1 18.3 5.6"/><path d="M18 2v4h-4"/><path d="M6 22v-4h4"/></svg>
+    </button>
+    <button class="icon-btn" id="topBtn" type="button" aria-label="Top view" title="Toggle top / angled view" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+    </button>
+    <button class="icon-btn" id="resetBtn" type="button" aria-label="Reset" title="Reset simulation">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v6h6"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="metrics" aria-label="Colony telemetry">
+  <div class="metric"><b id="mPop">0</b><span>Population</span></div>
+  <div class="metric"><b id="mPhase" style="color:#63d8ff">LAG</b><span>Phase</span></div>
+  <div class="metric"><b id="mRate">+0/min</b><span>Growth Rate</span></div>
+  <div class="metric"><b id="mTemp">37°C</b><span>Temperature</span></div>
+  <div class="metric"><b id="mNut">80%</b><span>Nutrients</span></div>
+  <div class="metric"><b id="mTime">0:00</b><span>Elapsed</span></div>
+</div>
+
+<div id="scalebar">10 μm</div>
+<div id="status">Initializing culture…</div>
+
+<script type="module">
+import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
+import { EffectComposer }  from "https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass }      from "https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass }      from "https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/OutputPass.js";
+
+(() => {
+"use strict";
+
+// ── Constants ────────────────────────────────────────────────────────────────
+const TAU         = Math.PI * 2;
+const MAX_B       = 340;          // max live bacteria
+const START_B     = 18;
+const DISH_R      = 4.1;
+const Y_MIN       = 0.06;
+const Y_MAX       = 0.72;
+const CAP_R       = 0.060;        // capsule hemisphere radius
+const CAP_LEN     = 0.22;         // capsule cylinder section length
+const NUT_N       = 110;
+const EAT_R2      = 0.34 * 0.34;
+const SENSE_R2    = 2.0 * 2.0;
+const OPT_TEMP    = 37;
+const GROW_BASE   = 0.024;        // growth/sec at optimal
+const SPEED_BASE  = 1.5;
+const AB_RATE     = 1.1;
+// Flagella
+const F_FLAGS     = 4;            // flagella per cell
+const F_SEGS      = 8;            // particles per flagellum
+const F_LEN       = 1.4;          // total flagellum length (units)
+const F_TOTAL     = MAX_B * F_FLAGS * F_SEGS;  // max flagella instances
+const QUORUM_FRAC = 0.38;         // fraction of MAX_B triggering quorum
+
+// ── Simulation state ──────────────────────────────────────────────────────────
+const sim = {
+  temp: 37, nutSupply: 80, abActive: false,
+  paused: false, rotating: true, topView: false,
+  elapsed: 0, liveCount: 0, phase: "lag",
+  growthRate: 0, lastSamplePop: 0, lastSampleT: 0,
+  firstFrame: true
+};
+
+// ── Renderer / Scene / Camera ─────────────────────────────────────────────────
+const canvas   = document.getElementById("scene");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping        = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled  = false;
+
+const scene  = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+
+const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 60);
+const clock  = new THREE.Clock();
+const dummy  = new THREE.Object3D();
+
+// ── Post-processing ───────────────────────────────────────────────────────────
+const composer   = new EffectComposer(renderer);
+const renderPass = new RenderPass(scene, camera);
+const bloomPass  = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth, window.innerHeight),
+  1.55,  // strength
+  0.88,  // radius
+  0.12   // threshold
+);
+composer.addPass(renderPass);
+composer.addPass(bloomPass);
+composer.addPass(new OutputPass());
+
+// ── View ──────────────────────────────────────────────────────────────────────
+const view = {
+  yaw: -0.44, pitch: 0.68, distance: 11.8,
+  target: new THREE.Vector3(0, 0.38, 0),
+  dragging: false, lastX: 0, lastY: 0
+};
+
+// ── Materials ─────────────────────────────────────────────────────────────────
+const matBact  = new THREE.MeshBasicMaterial({ vertexColors: true });
+const matFlag  = new THREE.MeshBasicMaterial({ color: 0x18ff58 });
+const matRing  = new THREE.MeshBasicMaterial({ color: 0xffee22, transparent: true, opacity: 0.92 });
+const matNut   = new THREE.MeshBasicMaterial({ color: 0x4dcbff });
+const matNutG  = new THREE.MeshBasicMaterial({ color: 0x1a88ff, transparent: true, opacity: 0.35,
+                   blending: THREE.AdditiveBlending, depthWrite: false });
+const matAgar  = new THREE.MeshStandardMaterial({ color: 0x040e06, roughness: 0.95, metalness: 0 });
+const matDish  = new THREE.MeshStandardMaterial({ color: 0x091408, roughness: 0.8,  metalness: 0.04 });
+const matGlass = new THREE.MeshPhysicalMaterial({
+  color: 0x0a2a12, roughness: 0.04, transparent: true, opacity: 0.08,
+  transmission: 0.5, side: THREE.DoubleSide, depthWrite: false
+});
+
+// ── Instanced meshes ──────────────────────────────────────────────────────────
+const bGeo   = new THREE.CapsuleGeometry(CAP_R, CAP_LEN, 6, 16);
+const bMesh  = new THREE.InstancedMesh(bGeo, matBact, MAX_B);
+bMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+bMesh.count = 0;
+
+// FtsZ division ring (TorusGeometry lies in XY plane, hole axis = Z)
+const ringGeo  = new THREE.TorusGeometry(CAP_R * 1.25, CAP_R * 0.10, 5, 24);
+const ringMesh = new THREE.InstancedMesh(ringGeo, matRing, MAX_B);
+ringMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ringMesh.count = 0;
+
+// Flagella particles
+const flagGeo  = new THREE.SphereGeometry(0.009, 4, 4);
+const flagMesh = new THREE.InstancedMesh(flagGeo, matFlag, F_TOTAL);
+flagMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+flagMesh.count = F_TOTAL;
+
+// Nutrients
+const nGeo  = new THREE.SphereGeometry(0.048, 8, 6);
+const nGGeo = new THREE.SphereGeometry(0.12, 8, 6);
+const nMesh = new THREE.InstancedMesh(nGeo, matNut, NUT_N);
+const nGMesh = new THREE.InstancedMesh(nGGeo, matNutG, NUT_N);
+nMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+nGMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+nGMesh.renderOrder = 1;
+
+// Initialise instance color buffer for bacteria
+const _ic = new THREE.Color(0x3dff7a);
+for (let i = 0; i < MAX_B; i++) bMesh.setColorAt(i, _ic);
+bMesh.instanceColor.needsUpdate = true;
+
+// ── Flash pool ─────────────────────────────────────────────────────────────────
+const FLASH_N = 16;
+const flashGeo = new THREE.SphereGeometry(1, 7, 7);
+const flashes = [];
+for (let i = 0; i < FLASH_N; i++) {
+  const m = new THREE.Mesh(flashGeo,
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 }));
+  m.visible = false; m.renderOrder = 8;
+  scene.add(m);
+  flashes.push({ mesh: m, active: false, t: 0, pos: new THREE.Vector3() });
+}
+
+// ── Dynamic lights (subtle — bacteria are self-luminous via bloom) ─────────────
+const abLight = new THREE.PointLight(0xff2211, 0, 14);
+abLight.position.set(0, 3, 0);
+scene.add(new THREE.AmbientLight(0x050e07, 1));
+scene.add(abLight);
+
+// ── Arrays ────────────────────────────────────────────────────────────────────
+const bacteria  = [];
+const nutrients = [];
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t)  { return a + (b - a) * t; }
+function smooth(c, t, k, dt) { return c + (t - c) * (1 - Math.exp(-k * dt)); }
+
+function computeTangentFrame(dir, p1, p2) {
+  const ax = Math.abs(dir.x), ay = Math.abs(dir.y), az = Math.abs(dir.z);
+  const ref = (ay <= ax && ay <= az)
+    ? new THREE.Vector3(0, 1, 0)
+    : (ax <= ay && ax <= az)
+      ? new THREE.Vector3(1, 0, 0)
+      : new THREE.Vector3(0, 0, 1);
+  p1.crossVectors(dir, ref).normalize();
+  p2.crossVectors(dir, p1);  // already unit length
+}
+
+function tempFactor(t) {
+  if (t < 5 || t > 52) return 0;
+  const d = (t - OPT_TEMP) / 9;
+  return Math.exp(-d * d * 0.5);
+}
+
+function randDir() {
+  const a = Math.random() * TAU, p = (Math.random() - 0.5) * 0.55;
+  return new THREE.Vector3(Math.cos(a) * Math.cos(p), Math.sin(p), Math.sin(a) * Math.cos(p)).normalize();
+}
+
+// ── Bacterium factory ──────────────────────────────────────────────────────────
+function makeBact(x, y, z, growth) {
+  const dir = randDir();
+  const p1 = new THREE.Vector3(), p2 = new THREE.Vector3();
+  computeTangentFrame(dir, p1, p2);
+  const flagPhases = Array.from({ length: F_FLAGS }, (_, j) => j * TAU / F_FLAGS + (Math.random() - 0.5) * 0.4);
+  return {
+    pos: new THREE.Vector3(x, y, z),
+    dir, p1, p2,
+    speed: SPEED_BASE * (0.80 + Math.random() * 0.40),
+    growth: growth ?? Math.random() * 0.4,
+    alive: true, age: 0,
+    runTime: 0.3 + Math.random() * 2.8,
+    tumbling: false, tumbleTime: 0,
+    tumbleAnim: 0,       // 0=running, 1=tumbling (smooth blend)
+    flagElapsed: Math.random() * TAU,
+    flagPhases,
+    deadTime: 0
+  };
+}
+
+// ── Nutrient factory ───────────────────────────────────────────────────────────
+function spawnNut(idx) {
+  const r = Math.random() * DISH_R * 0.93, a = Math.random() * TAU;
+  const y = Y_MIN + Math.random() * (Y_MAX - Y_MIN);
+  const p = { pos: new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a)), active: true, respawn: 0 };
+  if (idx === undefined) nutrients.push(p); else { Object.assign(nutrients[idx], p); }
+}
+
+function initNutrients() { nutrients.length = 0; for (let i = 0; i < NUT_N; i++) spawnNut(); }
+
+function initBacteria() {
+  bacteria.length = 0;
+  for (let i = 0; i < START_B; i++) {
+    const r = Math.random() * 1.4, a = Math.random() * TAU;
+    bacteria.push(makeBact(r * Math.cos(a),
+      Y_MIN + 0.05 + Math.random() * (Y_MAX - Y_MIN - 0.1), r * Math.sin(a)));
+  }
+  sim.elapsed = 0; sim.growthRate = 0; sim.lastSamplePop = START_B; sim.lastSampleT = 0;
+}
+
+// ── Chemotaxis: pick new direction with nutrient bias ─────────────────────────
+function pickDir(b, activeNuts) {
+  let bD2 = SENSE_R2, bN = null;
+  for (const n of activeNuts) {
+    const dx = n.pos.x - b.pos.x, dy = n.pos.y - b.pos.y, dz = n.pos.z - b.pos.z;
+    const d2 = dx*dx + dy*dy + dz*dz;
+    if (d2 < bD2) { bD2 = d2; bN = n; }
+  }
+  if (bN) {
+    const toN = new THREE.Vector3().subVectors(bN.pos, b.pos).normalize();
+    b.dir.copy(toN).multiplyScalar(0.58).addScaledVector(randDir(), 0.42).normalize();
+  } else {
+    b.dir.copy(randDir());
+  }
+  computeTangentFrame(b.dir, b.p1, b.p2);
+}
+
+// ── Division flash ────────────────────────────────────────────────────────────
+function spawnFlash(pos) {
+  const f = flashes.find(x => !x.active);
+  if (!f) return;
+  f.active = true; f.t = 0; f.pos.copy(pos); f.mesh.visible = true;
+}
+
+// ── Divide ────────────────────────────────────────────────────────────────────
+function divide(parent) {
+  parent.growth = 0.05;
+  spawnFlash(parent.pos);
+  const px = -parent.dir.z, pz = parent.dir.x;
+  const d = 0.18;
+  bacteria.push(makeBact(
+    parent.pos.x + px * d + (Math.random() - 0.5) * 0.06,
+    parent.pos.y + (Math.random() - 0.5) * 0.04,
+    parent.pos.z + pz * d + (Math.random() - 0.5) * 0.06,
+    0.06
+  ));
+}
+
+// ── Growth phase ──────────────────────────────────────────────────────────────
+function computePhase(nutPct) {
+  if (sim.elapsed < 14) return "lag";
+  if (nutPct < 5 && !sim.abActive) return "death";
+  if (sim.abActive && sim.liveCount < 10) return "death";
+  if (sim.liveCount > MAX_B * 0.58 || nutPct < 28) return "stat";
+  return "exp";
+}
+
+// ── Simulation update ──────────────────────────────────────────────────────────
+function updateSim(dt) {
+  if (sim.paused) return;
+  sim.elapsed += dt;
+
+  const tf      = tempFactor(sim.temp);
+  const nutF    = sim.nutSupply / 100;
+  const gRate   = GROW_BASE * tf * nutF;
+  const quorum  = sim.liveCount > MAX_B * QUORUM_FRAC;
+  const activeNuts = nutrients.filter(n => n.active);
+  const nutPct  = activeNuts.length / NUT_N * 100;
+  sim.phase     = computePhase(nutPct);
+
+  // Sample growth rate every 15 seconds
+  if (sim.elapsed - sim.lastSampleT >= 15) {
+    sim.growthRate = (sim.liveCount - sim.lastSamplePop) / 15 * 60;
+    sim.lastSamplePop = sim.liveCount;
+    sim.lastSampleT = sim.elapsed;
+  }
+
+  for (let i = bacteria.length - 1; i >= 0; i--) {
+    const b = bacteria[i];
+    if (!b.alive) {
+      b.deadTime += dt;
+      if (b.deadTime > 2.4) bacteria.splice(i, 1);
+      continue;
+    }
+    b.age += dt;
+    b.flagElapsed += dt;
+
+    // Tumble animation blend
+    b.tumbleAnim = b.tumbling
+      ? Math.min(1, b.tumbleAnim + dt / 0.12)
+      : Math.max(0, b.tumbleAnim - dt / 0.28);
+
+    // Run-and-tumble
+    if (b.tumbling) {
+      b.tumbleTime -= dt;
+      if (b.tumbleTime <= 0) {
+        b.tumbling = false;
+        b.runTime = 0.4 + Math.random() * 3.2;
+        pickDir(b, activeNuts);
+      }
+    } else {
+      b.runTime -= dt;
+      if (b.runTime <= 0) { b.tumbling = true; b.tumbleTime = 0.06 + Math.random() * 0.10; }
+
+      // Swim (quorum sensing: reduced speed when crowded)
+      const speed = b.speed * tf * (quorum ? 0.5 : 1.0);
+      b.pos.addScaledVector(b.dir, speed * dt);
+
+      // Brownian motion
+      b.pos.x += (Math.random() - 0.5) * 0.005;
+      b.pos.y += (Math.random() - 0.5) * 0.004;
+      b.pos.z += (Math.random() - 0.5) * 0.005;
+      b.pos.y  = clamp(b.pos.y, Y_MIN + 0.05, Y_MAX - 0.05);
+
+      // Wall reflect
+      const xzL = Math.sqrt(b.pos.x * b.pos.x + b.pos.z * b.pos.z);
+      const wb  = DISH_R - 0.13;
+      if (xzL > wb) {
+        const nx = b.pos.x / xzL, nz = b.pos.z / xzL;
+        const dot = b.dir.x * nx + b.dir.z * nz;
+        if (dot > 0) { b.dir.x -= 2*dot*nx; b.dir.z -= 2*dot*nz; b.dir.normalize(); computeTangentFrame(b.dir, b.p1, b.p2); }
+        b.pos.x = wb * nx; b.pos.z = wb * nz;
+      }
+    }
+
+    // Eat nutrients
+    for (const n of activeNuts) {
+      const dx = b.pos.x - n.pos.x, dy = b.pos.y - n.pos.y, dz = b.pos.z - n.pos.z;
+      if (dx*dx + dy*dy + dz*dz < EAT_R2) {
+        n.active = false;
+        const ni = nutrients.indexOf(n);
+        if (ni >= 0) nutrients[ni].respawn = Math.max(2, 9 - nutF * 5.5) * (0.8 + Math.random() * 1.2);
+        break;
+      }
+    }
+
+    // Growth
+    let nearNut = false;
+    for (const n of activeNuts) {
+      const dx = n.pos.x - b.pos.x, dy = n.pos.y - b.pos.y, dz = n.pos.z - b.pos.z;
+      if (dx*dx + dy*dy + dz*dz < SENSE_R2) { nearNut = true; break; }
+    }
+    // Phase modifies growth rate
+    const phaseG = sim.phase === "lag" ? 0.25 : sim.phase === "stat" ? 0.55 : 1.0;
+    b.growth = Math.min(1, b.growth + gRate * (nearNut ? 1.4 : 0.4) * phaseG * dt);
+    if (b.growth >= 1 && bacteria.length < MAX_B) divide(b);
+
+    // Antibiotic
+    if (sim.abActive && Math.random() < AB_RATE * dt) { b.alive = false; b.deadTime = 0; }
+  }
+
+  // Nutrient respawn
+  for (let i = 0; i < nutrients.length; i++) {
+    if (!nutrients[i].active) {
+      nutrients[i].respawn -= dt;
+      if (nutrients[i].respawn <= 0) spawnNut(i);
+    }
+  }
+
+  sim.liveCount = bacteria.filter(b => b.alive).length;
+}
+
+// ── 3D visual update ───────────────────────────────────────────────────────────
+const _HIDE = new THREE.Matrix4().makeScale(1e-5, 1e-5, 1e-5);
+const _col  = new THREE.Color();
+const _col2 = new THREE.Color();
+const _up   = new THREE.Vector3(0, 1, 0);
+const _fwdZ = new THREE.Vector3(0, 0, 1);  // TorusGeometry hole axis
+const _tail = new THREE.Vector3();
+const _fPos = new THREE.Vector3();
+
+function update3D(dt) {
+  let bIdx = 0, rIdx = 0;
+
+  for (const b of bacteria) {
+    if (bIdx >= MAX_B) break;
+    const dead   = !b.alive;
+    const fade   = dead ? Math.max(0, 1 - b.deadTime / 2.0) : 1;
+    const scaleY = dead ? Math.max(1e-4, fade) : 1 + b.growth;
+
+    // Position and orient bacteria body (capsule Y-axis → b.dir)
+    dummy.position.copy(b.pos);
+    if (!dead && b.dir.lengthSq() > 1e-6) {
+      const d = b.dir;
+      if      (d.dot(_up) >  0.9999) dummy.quaternion.identity();
+      else if (d.dot(_up) < -0.9999) dummy.quaternion.setFromAxisAngle(new THREE.Vector3(1,0,0), Math.PI);
+      else                            dummy.quaternion.setFromUnitVectors(_up, d);
+    } else { dummy.quaternion.identity(); }
+    dummy.scale.set(dead ? fade : 1, scaleY, dead ? fade : 1);
+    dummy.updateMatrix();
+    bMesh.setMatrixAt(bIdx, dummy.matrix);
+
+    // Per-instance color
+    if (dead) {
+      _col.setHSL(0.05, 0.92, 0.48 * fade);
+    } else if (sim.phase === "lag") {
+      _col.setHSL(0.43, 0.80, 0.30 + b.growth * 0.20);
+    } else if (b.growth > 0.80) {
+      const t = (b.growth - 0.80) / 0.20;
+      _col.lerpColors(_col2.set(0x38ff7a), _col2.clone().set(0xe0ffee), t);
+    } else {
+      _col.setHSL(0.35 + b.growth * 0.04, 0.95, 0.32 + b.growth * 0.28);
+    }
+    bMesh.setColorAt(bIdx, _col);
+
+    // FtsZ constriction ring when growth > 0.72
+    if (!dead && b.growth > 0.72 && rIdx < MAX_B) {
+      const prog = (b.growth - 0.72) / 0.28;  // 0..1
+      dummy.position.copy(b.pos);
+      // Ring normal should align with b.dir → rotate Z → b.dir
+      if      (b.dir.dot(_fwdZ) >  0.9999) dummy.quaternion.identity();
+      else if (b.dir.dot(_fwdZ) < -0.9999) dummy.quaternion.setFromAxisAngle(new THREE.Vector3(1,0,0), Math.PI);
+      else                                  dummy.quaternion.setFromUnitVectors(_fwdZ, b.dir);
+      const ringR = Math.max(0.02, 1 - prog * 0.82);
+      dummy.scale.set(ringR, ringR, 1);
+      dummy.updateMatrix();
+      ringMesh.setMatrixAt(rIdx, dummy.matrix);
+      rIdx++;
+    }
+
+    // Flagella
+    if (!dead) {
+      const halfLen  = (CAP_R + CAP_LEN * 0.5 * (1 + b.growth));
+      _tail.copy(b.pos).addScaledVector(b.dir, -halfLen);
+      const spinRate = b.flagElapsed * TAU * 4;  // 4 rev/sec
+
+      for (let f = 0; f < F_FLAGS; f++) {
+        const baseA = b.flagPhases[f];
+        for (let s = 0; s < F_SEGS; s++) {
+          const t_along = (s + 1) / F_SEGS;
+          const wind    = t_along * TAU * 2.8;  // 2.8 helix turns
+          // Bundle: all in sync. Tumble: each flag separate
+          const phaseRun    = wind + spinRate;
+          const phaseTumble = wind + spinRate + baseA;
+          const helixPhase  = lerp(phaseRun, phaseTumble, b.tumbleAnim);
+          const amp         = lerp(0.048, 0.185, b.tumbleAnim);
+          // 3D helix position using precomputed tangent frame
+          const cx = Math.cos(helixPhase), sx = Math.sin(helixPhase);
+          _fPos.set(
+            _tail.x - b.dir.x * t_along * F_LEN + (b.p1.x * cx + b.p2.x * sx) * amp,
+            _tail.y - b.dir.y * t_along * F_LEN + (b.p1.y * cx + b.p2.y * sx) * amp,
+            _tail.z - b.dir.z * t_along * F_LEN + (b.p1.z * cx + b.p2.z * sx) * amp
+          );
+          dummy.position.copy(_fPos);
+          dummy.quaternion.identity();
+          // Scale down along flagellum (fades toward tip)
+          const tipFade = 1 - t_along * 0.55;
+          dummy.scale.setScalar(tipFade);
+          dummy.updateMatrix();
+          flagMesh.setMatrixAt(bIdx * F_FLAGS * F_SEGS + f * F_SEGS + s, dummy.matrix);
+        }
+      }
+    } else {
+      // Hide flagella for dead bacteria
+      for (let f = 0; f < F_FLAGS; f++) {
+        for (let s = 0; s < F_SEGS; s++) {
+          flagMesh.setMatrixAt(bIdx * F_FLAGS * F_SEGS + f * F_SEGS + s, _HIDE);
+        }
+      }
+    }
+
+    bIdx++;
+  }
+
+  // Hide unused bacteria / rings / flagella
+  for (let i = bIdx; i < MAX_B; i++) {
+    bMesh.setMatrixAt(i, _HIDE);
+    for (let q = 0; q < F_FLAGS * F_SEGS; q++) flagMesh.setMatrixAt(i * F_FLAGS * F_SEGS + q, _HIDE);
+  }
+  for (let i = rIdx; i < MAX_B; i++) ringMesh.setMatrixAt(i, _HIDE);
+
+  bMesh.count = bIdx; bMesh.instanceMatrix.needsUpdate = true; bMesh.instanceColor.needsUpdate = true;
+  ringMesh.count = rIdx; ringMesh.instanceMatrix.needsUpdate = true;
+  flagMesh.instanceMatrix.needsUpdate = true;
+
+  // Nutrients
+  for (let i = 0; i < nutrients.length; i++) {
+    const n = nutrients[i];
+    if (n.active) {
+      dummy.position.copy(n.pos); dummy.quaternion.identity(); dummy.scale.setScalar(1);
+    } else {
+      dummy.position.set(0, -12, 0); dummy.scale.setScalar(0);
+    }
+    dummy.updateMatrix();
+    nMesh.setMatrixAt(i, dummy.matrix);
+    nGMesh.setMatrixAt(i, dummy.matrix);
+  }
+  nMesh.instanceMatrix.needsUpdate = true; nGMesh.instanceMatrix.needsUpdate = true;
+
+  // Division flashes
+  for (const f of flashes) {
+    if (!f.active) continue;
+    f.t += dt;
+    const p = f.t / 0.45;
+    if (p >= 1) { f.active = false; f.mesh.visible = false; continue; }
+    f.mesh.position.copy(f.pos);
+    f.mesh.scale.setScalar(p * 0.28);
+    f.mesh.material.opacity = 0.9 * (1 - p);
+  }
+
+  // Antibiotic red fill light
+  abLight.intensity = smooth(abLight.intensity, sim.abActive ? 5.5 : 0, 3, dt);
+
+  updateCamera(dt);
+}
+
+function updateCamera(dt) {
+  const easedYaw = sim.topView
+    ? (view.yaw += dt * 0.0)
+    : (sim.rotating && !view.dragging ? (view.yaw += dt * 0.072) : view.yaw);
+
+  const targetPitch = sim.topView ? 1.52 : view.pitch;
+  const targetDist  = sim.topView ? 10.5 : view.distance;
+  // Smooth pitch/dist when toggling top view
+  view._smoothPitch = view._smoothPitch ?? view.pitch;
+  view._smoothDist  = view._smoothDist  ?? view.distance;
+  view._smoothPitch = smooth(view._smoothPitch, targetPitch, 3.5, dt);
+  view._smoothDist  = smooth(view._smoothDist,  targetDist,  3.5, dt);
+
+  const cp = Math.cos(view._smoothPitch);
+  const d  = view._smoothDist;
+  camera.position.set(
+    view.target.x + Math.sin(view.yaw) * cp * d,
+    view.target.y + Math.sin(view._smoothPitch) * d,
+    view.target.z + Math.cos(view.yaw) * cp * d
+  );
+  camera.lookAt(view.target);
+}
+
+// ── DOM metrics ───────────────────────────────────────────────────────────────
+const phaseColors = { lag: '#63d8ff', exp: '#3dff7a', stat: '#ffbd59', death: '#ff6e61' };
+const phaseNames  = { lag: 'LAG', exp: 'EXP', stat: 'STAT', death: 'DEATH' };
+
+function updateDOM() {
+  const e = Math.floor(sim.elapsed);
+  document.getElementById("mPop").textContent  = sim.liveCount;
+  const phaseEl = document.getElementById("mPhase");
+  phaseEl.textContent  = phaseNames[sim.phase];
+  phaseEl.style.color  = phaseColors[sim.phase];
+  const rateText = sim.growthRate >= 0 ? `+${Math.round(sim.growthRate)}/min` : `${Math.round(sim.growthRate)}/min`;
+  document.getElementById("mRate").textContent = rateText;
+  document.getElementById("mRate").style.color = sim.growthRate >= 0 ? '#3dff7a' : '#ff6e61';
+  document.getElementById("mTemp").textContent = `${Math.round(sim.temp)}°C`;
+  document.getElementById("mNut").textContent  = `${Math.round(nutrients.filter(n=>n.active).length / NUT_N * 100)}%`;
+  document.getElementById("mTime").textContent = `${Math.floor(e/60)}:${String(e%60).padStart(2,"0")}`;
+}
+
+// ── Scene construction ────────────────────────────────────────────────────────
+function createScene() {
+  // Petri dish base (barely visible dark reference frame)
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(5.1, 5.1, 0.12, 96), matDish);
+  base.position.y = -0.06; scene.add(base);
+
+  const agar = new THREE.Mesh(new THREE.CylinderGeometry(4.95, 4.95, 0.07, 96), matAgar);
+  agar.position.y = 0.035; scene.add(agar);
+
+  // Subtle grid reference
+  const grid = new THREE.GridHelper(9.6, 24, 0x06160a, 0x040e06);
+  grid.position.y = 0.072;
+  grid.material.transparent = true; grid.material.opacity = 0.65;
+  scene.add(grid);
+
+  // Dish walls (barely visible glass)
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(5.15, 5.15, 0.90, 96, 1, true), matGlass);
+  wall.position.y = 0.45; wall.renderOrder = 3; scene.add(wall);
+
+  // Lid
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(5.1, 5.1, 0.04, 96), matGlass);
+  lid.position.y = 0.92; lid.renderOrder = 4; scene.add(lid);
+
+  // Add instanced meshes
+  scene.add(bMesh, ringMesh, flagMesh, nMesh, nGMesh);
+}
+
+// ── Events ────────────────────────────────────────────────────────────────────
+function bindEvents() {
+  const tempSlider = document.getElementById("tempSlider");
+  const tempOut    = document.getElementById("tempOut");
+  tempSlider.addEventListener("input", () => { sim.temp = +tempSlider.value; tempOut.textContent = `${sim.temp}°C`; });
+
+  const nutSlider = document.getElementById("nutSlider");
+  const nutOut    = document.getElementById("nutOut");
+  nutSlider.addEventListener("input", () => {
+    sim.nutSupply = +nutSlider.value;
+    nutOut.textContent = `${sim.nutSupply}%`;
+    const target = Math.round(NUT_N * sim.nutSupply / 100);
+    let added = 0;
+    for (let i = 0; i < nutrients.length && nutrients.filter(n=>n.active).length + added < target; i++) {
+      if (!nutrients[i].active) { spawnNut(i); added++; }
+    }
+  });
+
+  const abBtn = document.getElementById("abBtn");
+  abBtn.addEventListener("click", () => {
+    sim.abActive = !sim.abActive;
+    abBtn.setAttribute("aria-pressed", String(sim.abActive));
+  });
+
+  const pauseBtn  = document.getElementById("pauseBtn");
+  const pauseIcon = document.getElementById("pauseIcon");
+  pauseBtn.addEventListener("click", () => {
+    sim.paused = !sim.paused;
+    pauseBtn.setAttribute("aria-pressed", String(sim.paused));
+    pauseIcon.innerHTML = sim.paused
+      ? '<polygon points="5 3 19 12 5 21 5 3"/>'
+      : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  });
+
+  const rotBtn = document.getElementById("rotBtn");
+  rotBtn.addEventListener("click", () => { sim.rotating = !sim.rotating; rotBtn.setAttribute("aria-pressed", String(sim.rotating)); });
+
+  const topBtn = document.getElementById("topBtn");
+  topBtn.addEventListener("click", () => { sim.topView = !sim.topView; topBtn.setAttribute("aria-pressed", String(sim.topView)); });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    initBacteria(); initNutrients();
+    sim.abActive = false; sim.paused = false; sim.rotating = true; sim.topView = false;
+    document.getElementById("abBtn").setAttribute("aria-pressed","false");
+    document.getElementById("pauseBtn").setAttribute("aria-pressed","false");
+    document.getElementById("rotBtn").setAttribute("aria-pressed","true");
+    document.getElementById("topBtn").setAttribute("aria-pressed","false");
+    pauseIcon.innerHTML = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+    view.yaw = -0.44; view.pitch = 0.68; view.distance = 11.8; view.target.set(0,0.38,0);
+    view._smoothPitch = view.pitch; view._smoothDist = view.distance;
+    sim.nutSupply = 80; nutSlider.value = 80; nutOut.textContent = "80%";
+    sim.temp = 37;     tempSlider.value = 37; tempOut.textContent = "37°C";
+  });
+
+  canvas.addEventListener("pointerdown", (e) => {
+    view.dragging = true; view.lastX = e.clientX; view.lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!view.dragging) return;
+    view.yaw  -= (e.clientX - view.lastX) * 0.006;
+    view.pitch = clamp(view.pitch - (e.clientY - view.lastY) * 0.005, 0.08, 1.48);
+    view.lastX = e.clientX; view.lastY = e.clientY;
+  });
+  const release = (e) => { view.dragging = false; if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId); };
+  canvas.addEventListener("pointerup", release);
+  canvas.addEventListener("pointercancel", release);
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    view.distance = clamp(view.distance + Math.sign(e.deltaY) * 0.55, 4.5, 20);
+    view._smoothDist = view.distance;
+  }, { passive: false });
+}
+
+// ── Resize ────────────────────────────────────────────────────────────────────
+function resize() {
+  const w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight);
+  renderer.setSize(w, h, false);
+  composer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+
+// ── Animate ───────────────────────────────────────────────────────────────────
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.034);
+  updateSim(dt);
+  update3D(dt);
+  updateDOM();
+  composer.render();
+  if (sim.firstFrame) {
+    sim.firstFrame = false;
+    document.getElementById("status").hidden = true;
+  }
+}
+
+// ── Bootstrap ─────────────────────────────────────────────────────────────────
+function init() {
+  createScene();
+  initNutrients();
+  initBacteria();
+  bindEvents();
+  resize();
+  window.addEventListener("resize", resize);
+  view._smoothPitch = view.pitch;
+  view._smoothDist  = view.distance;
+  animate();
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>

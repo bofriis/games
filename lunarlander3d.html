@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lunar Lander 3D</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #020303;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  #scene {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    cursor: crosshair;
+  }
+  .hud {
+    position: fixed;
+    top: 14px;
+    color: #e9fff3;
+    text-shadow: 0 0 8px #c6ffdd;
+    font-size: 14px;
+    line-height: 1.65;
+    letter-spacing: 0;
+    pointer-events: none;
+    user-select: none;
+    white-space: pre;
+  }
+  #hudLeft { left: 14px; text-align: left; }
+  #hudRight { right: 14px; text-align: right; }
+  #message {
+    position: fixed;
+    left: 50%;
+    top: 42%;
+    transform: translate(-50%, -50%);
+    width: min(720px, 88vw);
+    color: #e9fff3;
+    text-align: center;
+    text-shadow: 0 0 12px #c6ffdd;
+    pointer-events: none;
+    user-select: none;
+  }
+  #message .title {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+  #message .sub {
+    margin-top: 9px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .warn {
+    color: #ffd9bd;
+    text-shadow: 0 0 12px #ffb36e;
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="hudLeft" class="hud"></div>
+<div id="hudRight" class="hud"></div>
+<div id="message"></div>
+
+<script type="module">
+import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
+
+(() => {
+  const WORLD_SIZE = 900;
+  const GRID = 96;
+  const HALF = WORLD_SIZE * 0.5;
+  const FOOT_Y = -16;
+  const GRAVITY = 16.5;
+  const MAIN_THRUST = 36;
+  const RCS_THRUST = 22;
+  const MAIN_BURN = 17;
+  const RCS_BURN = 7;
+  const START_FUEL = 760;
+  const YAW_SPEED = 1.25;
+  const SAFE_VERTICAL = 13;
+  const SAFE_HORIZONTAL = 10;
+  const SAFE_TILT = 11 * Math.PI / 180;
+  const SHIP_RADIUS = 18;
+
+  const canvas = document.getElementById("scene");
+  const hudLeft = document.getElementById("hudLeft");
+  const hudRight = document.getElementById("hudRight");
+  const message = document.getElementById("message");
+
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x020303, 1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x020303, 520, 1350);
+
+  const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 2200);
+
+  const clock = new THREE.Clock();
+  const keys = Object.create(null);
+  const tmpVec = new THREE.Vector3();
+  const tmpVec2 = new THREE.Vector3();
+
+  const pads = [
+    {x: -275, z: -160, w: 118, d: 96, mult: 2, y: 0},
+    {x: 90, z: -250, w: 76, d: 72, mult: 5, y: 0},
+    {x: 260, z: 70, w: 138, d: 116, mult: 2, y: 0},
+    {x: -115, z: 240, w: 84, d: 78, mult: 5, y: 0}
+  ];
+
+  const state = {
+    mode: "playing",
+    score: 0,
+    best: 0,
+    fuel: START_FUEL,
+    time: 0,
+    yaw: Math.PI * 0.25,
+    leanPitch: 0,
+    leanRoll: 0,
+    pos: new THREE.Vector3(0, 190, 0),
+    vel: new THREE.Vector3(3, -2, -4),
+    camReady: false,
+    outcomeTitle: "",
+    outcomeSub: "",
+    targetPad: null
+  };
+
+  let terrainGeometry;
+  let terrainMesh;
+  let terrainWire;
+  let ship;
+  let flame;
+  let flameLight;
+  let stars;
+  let particles;
+  let particleVelocities = [];
+  let particleLife = [];
+  let terrainHeights = new Float32Array((GRID + 1) * (GRID + 1));
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function rawHeight(x, z) {
+    return -46
+      + Math.sin(x * 0.012) * 17
+      + Math.cos(z * 0.015) * 15
+      + Math.sin((x + z) * 0.020) * 8
+      + Math.cos((x - z) * 0.027) * 5;
+  }
+
+  function softenedPadHeight(x, z, raw) {
+    let h = raw;
+    for (const pad of pads) {
+      const padY = pad.y;
+      const ax = Math.abs(x - pad.x);
+      const az = Math.abs(z - pad.z);
+      const insideX = ax <= pad.w * 0.5;
+      const insideZ = az <= pad.d * 0.5;
+      if (insideX && insideZ) return padY;
+
+      const blendX = smoothstep(pad.w * 0.5 + 42, pad.w * 0.5, ax);
+      const blendZ = smoothstep(pad.d * 0.5 + 42, pad.d * 0.5, az);
+      const blend = blendX * blendZ;
+      if (blend > 0) h = lerp(h, padY, blend);
+    }
+    return h;
+  }
+
+  function heightIndex(ix, iz) {
+    return iz * (GRID + 1) + ix;
+  }
+
+  function terrainHeightAt(x, z) {
+    const gx = clamp((x + HALF) / WORLD_SIZE * GRID, 0, GRID - 0.0001);
+    const gz = clamp((z + HALF) / WORLD_SIZE * GRID, 0, GRID - 0.0001);
+    const ix = Math.floor(gx);
+    const iz = Math.floor(gz);
+    const tx = gx - ix;
+    const tz = gz - iz;
+    const h00 = terrainHeights[heightIndex(ix, iz)];
+    const h10 = terrainHeights[heightIndex(ix + 1, iz)];
+    const h01 = terrainHeights[heightIndex(ix, iz + 1)];
+    const h11 = terrainHeights[heightIndex(ix + 1, iz + 1)];
+    return lerp(lerp(h00, h10, tx), lerp(h01, h11, tx), tz);
+  }
+
+  function findPadAt(x, z) {
+    for (const pad of pads) {
+      if (
+        Math.abs(x - pad.x) <= pad.w * 0.5 - 9 &&
+        Math.abs(z - pad.z) <= pad.d * 0.5 - 9
+      ) return pad;
+    }
+    return null;
+  }
+
+  function nearestPad() {
+    let best = pads[0];
+    let bestD = Infinity;
+    for (const pad of pads) {
+      const d = (state.pos.x - pad.x) ** 2 + (state.pos.z - pad.z) ** 2;
+      if (d < bestD) {
+        best = pad;
+        bestD = d;
+      }
+    }
+    return best;
+  }
+
+  function buildTerrain() {
+    for (const pad of pads) {
+      pad.y = Math.round(rawHeight(pad.x, pad.z));
+    }
+
+    const vertices = [];
+    const colors = [];
+    const indices = [];
+    const low = new THREE.Color(0x2f3430);
+    const high = new THREE.Color(0x9ca39d);
+    const color = new THREE.Color();
+
+    for (let iz = 0; iz <= GRID; iz++) {
+      const z = -HALF + iz / GRID * WORLD_SIZE;
+      for (let ix = 0; ix <= GRID; ix++) {
+        const x = -HALF + ix / GRID * WORLD_SIZE;
+        const y = softenedPadHeight(x, z, rawHeight(x, z));
+        terrainHeights[heightIndex(ix, iz)] = y;
+        vertices.push(x, y, z);
+        color.copy(low).lerp(high, clamp((y + 82) / 90, 0, 1));
+        colors.push(color.r, color.g, color.b);
+      }
+    }
+
+    for (let iz = 0; iz < GRID; iz++) {
+      for (let ix = 0; ix < GRID; ix++) {
+        const a = heightIndex(ix, iz);
+        const b = heightIndex(ix + 1, iz);
+        const c = heightIndex(ix, iz + 1);
+        const d = heightIndex(ix + 1, iz + 1);
+        indices.push(a, c, b, b, c, d);
+      }
+    }
+
+    terrainGeometry = new THREE.BufferGeometry();
+    terrainGeometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+    terrainGeometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    terrainGeometry.setIndex(indices);
+    terrainGeometry.computeVertexNormals();
+
+    const material = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.95,
+      metalness: 0.02,
+      flatShading: false
+    });
+
+    terrainMesh = new THREE.Mesh(terrainGeometry, material);
+    terrainMesh.receiveShadow = true;
+    scene.add(terrainMesh);
+
+    const linePositions = [];
+    const step = 4;
+    for (let iz = 0; iz <= GRID; iz += step) {
+      for (let ix = 0; ix < GRID; ix += step) {
+        addGridLine(linePositions, ix, iz, ix + step, iz);
+      }
+    }
+    for (let ix = 0; ix <= GRID; ix += step) {
+      for (let iz = 0; iz < GRID; iz += step) {
+        addGridLine(linePositions, ix, iz, ix, iz + step);
+      }
+    }
+    const wireGeometry = new THREE.BufferGeometry();
+    wireGeometry.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
+    terrainWire = new THREE.LineSegments(
+      wireGeometry,
+      new THREE.LineBasicMaterial({color: 0xcfffee, transparent: true, opacity: 0.22})
+    );
+    scene.add(terrainWire);
+  }
+
+  function addGridLine(target, ax, az, bx, bz) {
+    ax = clamp(ax, 0, GRID);
+    az = clamp(az, 0, GRID);
+    bx = clamp(bx, 0, GRID);
+    bz = clamp(bz, 0, GRID);
+    const x1 = -HALF + ax / GRID * WORLD_SIZE;
+    const z1 = -HALF + az / GRID * WORLD_SIZE;
+    const x2 = -HALF + bx / GRID * WORLD_SIZE;
+    const z2 = -HALF + bz / GRID * WORLD_SIZE;
+    target.push(x1, terrainHeightAt(x1, z1) + 0.5, z1, x2, terrainHeightAt(x2, z2) + 0.5, z2);
+  }
+
+  function buildPads() {
+    const padMaterial = new THREE.MeshStandardMaterial({
+      color: 0x182b23,
+      emissive: 0x38ff9b,
+      emissiveIntensity: 0.32,
+      roughness: 0.65
+    });
+    const edgeMaterial = new THREE.LineBasicMaterial({color: 0xbffff0, transparent: true, opacity: 0.92});
+    const beaconMaterial = new THREE.MeshBasicMaterial({color: 0x8dffd0});
+
+    for (const pad of pads) {
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(pad.w, 1.2, pad.d), padMaterial);
+      deck.position.set(pad.x, pad.y + 0.8, pad.z);
+      deck.receiveShadow = true;
+      deck.castShadow = false;
+      deck.userData.pad = pad;
+      scene.add(deck);
+
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(deck.geometry), edgeMaterial);
+      edges.position.copy(deck.position);
+      scene.add(edges);
+
+      const beacon = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 14, 12), beaconMaterial);
+      beacon.position.set(pad.x + pad.w * 0.5 - 10, pad.y + 8, pad.z + pad.d * 0.5 - 10);
+      scene.add(beacon);
+
+      const light = new THREE.PointLight(0x74ffc2, 0.55, 130);
+      light.position.set(pad.x, pad.y + 28, pad.z);
+      scene.add(light);
+    }
+  }
+
+  function cylinderBetween(a, b, radius, material) {
+    const delta = tmpVec.copy(b).sub(a);
+    const length = delta.length();
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, length, 10), material);
+    mesh.position.copy(a).add(b).multiplyScalar(0.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.normalize());
+    mesh.castShadow = true;
+    return mesh;
+  }
+
+  function buildShip() {
+    ship = new THREE.Group();
+    ship.rotation.order = "YXZ";
+
+    const hullMaterial = new THREE.MeshStandardMaterial({
+      color: 0xdde6df,
+      metalness: 0.35,
+      roughness: 0.42,
+      emissive: 0x0b1310,
+      emissiveIntensity: 0.12
+    });
+    const darkMaterial = new THREE.MeshStandardMaterial({color: 0x27312f, metalness: 0.2, roughness: 0.65});
+    const legMaterial = new THREE.MeshStandardMaterial({color: 0xb5c1bb, metalness: 0.55, roughness: 0.5});
+
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 7.2, 15, 24), hullMaterial);
+    body.position.y = 1;
+    body.castShadow = true;
+    ship.add(body);
+
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(5.0, 9, 24), hullMaterial);
+    nose.position.y = 13;
+    nose.castShadow = true;
+    ship.add(nose);
+
+    const cabin = new THREE.Mesh(new THREE.SphereGeometry(3.9, 20, 12), darkMaterial);
+    cabin.position.set(0, 6, 4.4);
+    cabin.scale.set(1, 0.72, 0.72);
+    cabin.castShadow = true;
+    ship.add(cabin);
+
+    const engine = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.8, 4, 20), darkMaterial);
+    engine.position.y = -9.3;
+    engine.castShadow = true;
+    ship.add(engine);
+
+    const lowerPoints = [
+      new THREE.Vector3(-5.4, -6, -5.4),
+      new THREE.Vector3(5.4, -6, -5.4),
+      new THREE.Vector3(-5.4, -6, 5.4),
+      new THREE.Vector3(5.4, -6, 5.4)
+    ];
+    const feet = [
+      new THREE.Vector3(-14, FOOT_Y, -14),
+      new THREE.Vector3(14, FOOT_Y, -14),
+      new THREE.Vector3(-14, FOOT_Y, 14),
+      new THREE.Vector3(14, FOOT_Y, 14)
+    ];
+    for (let i = 0; i < feet.length; i++) {
+      ship.add(cylinderBetween(lowerPoints[i], feet[i], 0.72, legMaterial));
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(9, 1.4, 5), legMaterial);
+      foot.position.copy(feet[i]);
+      foot.rotation.y = i < 2 ? 0 : Math.PI * 0.5;
+      foot.castShadow = true;
+      ship.add(foot);
+    }
+
+    const flameMaterial = new THREE.MeshBasicMaterial({
+      color: 0xffb13d,
+      transparent: true,
+      opacity: 0.72,
+      depthWrite: false
+    });
+    flame = new THREE.Mesh(new THREE.ConeGeometry(5.4, 22, 24), flameMaterial);
+    flame.rotation.x = Math.PI;
+    flame.position.y = -22;
+    flame.visible = false;
+    ship.add(flame);
+
+    flameLight = new THREE.PointLight(0xffa546, 0, 85);
+    flameLight.position.set(0, -24, 0);
+    ship.add(flameLight);
+
+    scene.add(ship);
+  }
+
+  function buildStars() {
+    const positions = [];
+    for (let i = 0; i < 950; i++) {
+      const r = 900 + Math.random() * 760;
+      const theta = Math.random() * Math.PI * 2;
+      const y = 230 + Math.random() * 760;
+      positions.push(Math.cos(theta) * r, y, Math.sin(theta) * r);
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    stars = new THREE.Points(
+      geometry,
+      new THREE.PointsMaterial({color: 0xd9f7ff, size: 2.2, sizeAttenuation: true})
+    );
+    scene.add(stars);
+  }
+
+  function buildParticles() {
+    const count = 180;
+    const positions = [];
+    particleVelocities = [];
+    particleLife = [];
+    for (let i = 0; i < count; i++) {
+      positions.push(0, -1000, 0);
+      particleVelocities.push(new THREE.Vector3());
+      particleLife.push(0);
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    particles = new THREE.Points(
+      geometry,
+      new THREE.PointsMaterial({color: 0xffd28a, size: 3.5, sizeAttenuation: true, transparent: true, opacity: 0.86})
+    );
+    scene.add(particles);
+  }
+
+  function spawnCrashParticles(origin) {
+    const positions = particles.geometry.attributes.position;
+    for (let i = 0; i < particleLife.length; i++) {
+      const dir = new THREE.Vector3(
+        Math.random() - 0.5,
+        Math.random() * 0.8,
+        Math.random() - 0.5
+      ).normalize();
+      particleVelocities[i].copy(dir).multiplyScalar(22 + Math.random() * 65);
+      particleLife[i] = 0.8 + Math.random() * 1.0;
+      positions.setXYZ(i, origin.x, origin.y, origin.z);
+    }
+    positions.needsUpdate = true;
+  }
+
+  function updateParticles(dt) {
+    const positions = particles.geometry.attributes.position;
+    for (let i = 0; i < particleLife.length; i++) {
+      if (particleLife[i] <= 0) continue;
+      particleLife[i] -= dt;
+      particleVelocities[i].y -= GRAVITY * 0.38 * dt;
+      const x = positions.getX(i) + particleVelocities[i].x * dt;
+      const y = positions.getY(i) + particleVelocities[i].y * dt;
+      const z = positions.getZ(i) + particleVelocities[i].z * dt;
+      positions.setXYZ(i, x, y, z);
+      if (particleLife[i] <= 0) positions.setXYZ(i, 0, -1000, 0);
+    }
+    positions.needsUpdate = true;
+  }
+
+  function resetGame() {
+    state.mode = "playing";
+    state.fuel = START_FUEL;
+    state.time = 0;
+    state.yaw = Math.PI * 0.25;
+    state.leanPitch = 0;
+    state.leanRoll = 0;
+    state.pos.set(-80 + Math.random() * 160, 185, -70 + Math.random() * 140);
+    state.vel.set(-3 + Math.random() * 6, -2, -5 + Math.random() * 10);
+    state.outcomeTitle = "";
+    state.outcomeSub = "";
+    state.camReady = false;
+    for (let i = 0; i < particleLife.length; i++) particleLife[i] = 0;
+    message.innerHTML = "";
+  }
+
+  function updatePhysics(dt) {
+    state.time += dt;
+
+    const yawLeft = keys.q || keys.arrowleft;
+    const yawRight = keys.e || keys.arrowright;
+    state.yaw += ((yawLeft ? 1 : 0) - (yawRight ? 1 : 0)) * YAW_SPEED * dt;
+
+    const mainThrust = (keys[" "] || keys.space || keys.arrowup) && state.fuel > 0;
+    const forwardInput = (keys.w ? 1 : 0) - (keys.s ? 1 : 0);
+    const rightInput = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
+
+    const forward = tmpVec.set(Math.sin(state.yaw), 0, Math.cos(state.yaw));
+    const right = tmpVec2.set(Math.cos(state.yaw), 0, -Math.sin(state.yaw));
+    const lateral = new THREE.Vector3()
+      .copy(forward).multiplyScalar(forwardInput)
+      .addScaledVector(right, rightInput);
+
+    if (mainThrust) {
+      state.vel.y += MAIN_THRUST * dt;
+      state.fuel = Math.max(0, state.fuel - MAIN_BURN * dt);
+    }
+
+    if (lateral.lengthSq() > 0 && state.fuel > 0) {
+      const amount = clamp(lateral.length(), 0, 1);
+      lateral.normalize();
+      state.vel.addScaledVector(lateral, RCS_THRUST * amount * dt);
+      state.fuel = Math.max(0, state.fuel - RCS_BURN * amount * dt);
+    }
+
+    state.vel.y -= GRAVITY * dt;
+    state.pos.addScaledVector(state.vel, dt);
+
+    const edge = HALF - 24;
+    if (state.pos.x < -edge) { state.pos.x = -edge; state.vel.x *= -0.22; }
+    if (state.pos.x > edge) { state.pos.x = edge; state.vel.x *= -0.22; }
+    if (state.pos.z < -edge) { state.pos.z = -edge; state.vel.z *= -0.22; }
+    if (state.pos.z > edge) { state.pos.z = edge; state.vel.z *= -0.22; }
+
+    const localForwardSpeed = state.vel.x * forward.x + state.vel.z * forward.z;
+    const localRightSpeed = state.vel.x * right.x + state.vel.z * right.z;
+    const targetPitch = clamp(-localForwardSpeed * 0.018, -0.24, 0.24);
+    const targetRoll = clamp(localRightSpeed * 0.018, -0.24, 0.24);
+    state.leanPitch = lerp(state.leanPitch, targetPitch, 1 - Math.exp(-dt * 5));
+    state.leanRoll = lerp(state.leanRoll, targetRoll, 1 - Math.exp(-dt * 5));
+
+    flame.visible = mainThrust;
+    flame.scale.y = mainThrust ? 0.78 + Math.random() * 0.45 : 1;
+    flameLight.intensity = mainThrust ? 1.7 : 0;
+
+    checkSurfaceContact();
+  }
+
+  function checkSurfaceContact() {
+    const ground = terrainHeightAt(state.pos.x, state.pos.z);
+    const footY = state.pos.y + FOOT_Y;
+    if (footY > ground) return;
+
+    const pad = findPadAt(state.pos.x, state.pos.z);
+    const horizontalSpeed = Math.hypot(state.vel.x, state.vel.z);
+    const verticalSpeed = Math.abs(state.vel.y);
+    const tilt = Math.hypot(state.leanPitch, state.leanRoll);
+    const safe = pad && verticalSpeed <= SAFE_VERTICAL && horizontalSpeed <= SAFE_HORIZONTAL && tilt <= SAFE_TILT;
+
+    state.pos.y = ground - FOOT_Y;
+
+    if (safe) {
+      state.mode = "landed";
+      state.vel.set(0, 0, 0);
+      state.leanPitch = 0;
+      state.leanRoll = 0;
+      const gained = Math.round((100 + state.fuel * 0.16) * pad.mult);
+      state.score += gained;
+      state.best = Math.max(state.best, state.score);
+      state.outcomeTitle = "TOUCHDOWN";
+      state.outcomeSub = `PAD X${pad.mult}   +${gained}   FUEL ${Math.round(state.fuel)}`;
+    } else {
+      state.mode = "crashed";
+      state.outcomeTitle = !pad ? "MISSED LANDING ZONE" :
+        verticalSpeed > SAFE_VERTICAL ? "VERTICAL SPEED TOO HIGH" :
+        horizontalSpeed > SAFE_HORIZONTAL ? "HORIZONTAL SPEED TOO HIGH" :
+        "LANDER NOT LEVEL";
+      state.outcomeSub = `H ${Math.round(horizontalSpeed)}   V ${Math.round(state.vel.y)}   TILT ${Math.round(tilt * 180 / Math.PI)} deg`;
+      spawnCrashParticles(state.pos);
+    }
+
+    updateMessage();
+  }
+
+  function updateMessage() {
+    if (state.mode === "playing") {
+      message.innerHTML = "";
+      return;
+    }
+    const warn = state.mode === "crashed" ? " warn" : "";
+    message.innerHTML = `<div class="title${warn}">${state.outcomeTitle}</div><div class="sub">${state.outcomeSub}</div>`;
+  }
+
+  function updateShip() {
+    ship.position.copy(state.pos);
+    ship.rotation.order = "YXZ";
+    ship.rotation.y = state.yaw;
+    ship.rotation.x = state.leanPitch;
+    ship.rotation.z = state.leanRoll;
+  }
+
+  function updateCamera(dt) {
+    const forward = tmpVec.set(Math.sin(state.yaw), 0, Math.cos(state.yaw));
+    const target = tmpVec2.copy(state.pos).add(new THREE.Vector3(0, 9, 0));
+    const desired = new THREE.Vector3()
+      .copy(state.pos)
+      .addScaledVector(forward, -104)
+      .add(new THREE.Vector3(0, 68, 0));
+
+    if (!state.camReady) {
+      camera.position.copy(desired);
+      state.camReady = true;
+    } else {
+      camera.position.lerp(desired, 1 - Math.exp(-dt * 4.5));
+    }
+    camera.lookAt(target);
+  }
+
+  function updateHud() {
+    const ground = terrainHeightAt(state.pos.x, state.pos.z);
+    const altitude = Math.max(0, state.pos.y + FOOT_Y - ground);
+    const hSpeed = Math.hypot(state.vel.x, state.vel.z);
+    const tilt = Math.hypot(state.leanPitch, state.leanRoll) * 180 / Math.PI;
+    state.targetPad = nearestPad();
+    const targetDistance = Math.hypot(state.pos.x - state.targetPad.x, state.pos.z - state.targetPad.z);
+
+    hudLeft.textContent =
+`LUNARLANDER3D
+FUEL ${Math.round(state.fuel).toString().padStart(4, " ")}
+ALT  ${Math.round(altitude).toString().padStart(4, " ")}
+VSPD ${Math.round(state.vel.y).toString().padStart(4, " ")}
+HSPD ${Math.round(hSpeed).toString().padStart(4, " ")}
+TILT ${Math.round(tilt).toString().padStart(4, " ")}`;
+
+    hudRight.textContent =
+`SCORE ${state.score.toString().padStart(5, " ")}
+BEST  ${state.best.toString().padStart(5, " ")}
+TIME  ${Math.floor(state.time).toString().padStart(5, " ")}
+ZONE  X${state.targetPad.mult}
+RANGE ${Math.round(targetDistance).toString().padStart(5, " ")}`;
+  }
+
+  function addLights() {
+    const hemi = new THREE.HemisphereLight(0xdff8ff, 0x111412, 1.35);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(0xffffff, 2.3);
+    sun.position.set(-260, 520, 210);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.left = -520;
+    sun.shadow.camera.right = 520;
+    sun.shadow.camera.top = 520;
+    sun.shadow.camera.bottom = -520;
+    sun.shadow.camera.near = 60;
+    sun.shadow.camera.far = 1200;
+    scene.add(sun);
+  }
+
+  function resize() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.033);
+
+    if (state.mode === "playing") updatePhysics(dt);
+    else flame.visible = false;
+
+    updateParticles(dt);
+    updateShip();
+    updateCamera(dt);
+    updateHud();
+    renderer.render(scene, camera);
+  }
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("keydown", (e) => {
+    const key = e.key.toLowerCase();
+    keys[key] = true;
+    if (e.code === "Space") keys[" "] = true;
+    if (key === "r") resetGame();
+    if ([" ", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)) e.preventDefault();
+  }, {passive: false});
+  window.addEventListener("keyup", (e) => {
+    keys[e.key.toLowerCase()] = false;
+    if (e.code === "Space") keys[" "] = false;
+  }, {passive: true});
+
+  buildTerrain();
+  buildPads();
+  addLights();
+  buildStars();
+  buildParticles();
+  buildShip();
+  resize();
+  resetGame();
+  animate();
+})();
+</script>
+</body>
+</html>

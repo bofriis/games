@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bacteria 3D Culture Simulation</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #050707;
+    --panel: rgba(12, 16, 16, 0.78);
+    --line: rgba(225, 242, 235, 0.18);
+    --text: #f0fbf6;
+    --muted: #a9b9b2;
+    --green: #5be28c;
+    --cyan: #62d7ff;
+    --amber: #ffbd59;
+    --red: #ff5e64;
+    --violet: #cf85ff;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--bg);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0) 0 54%, rgba(0, 0, 0, 0.24) 75%, rgba(0, 0, 0, 0.68) 100%),
+      linear-gradient(115deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 38%);
+    mix-blend-mode: multiply;
+  }
+
+  #scene {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  #scene:active {
+    cursor: grabbing;
+  }
+
+  .topbar {
+    position: fixed;
+    z-index: 4;
+    top: max(12px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .brand,
+  .toolbar,
+  .metrics {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+    backdrop-filter: blur(16px);
+  }
+
+  .brand {
+    pointer-events: auto;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 13px;
+    border-radius: 8px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .brand strong {
+    font-size: 0.86rem;
+    letter-spacing: 0;
+  }
+
+  .brand span {
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 760;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .toolbar {
+    pointer-events: auto;
+    justify-self: end;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 8px;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  .slider-control {
+    height: 36px;
+    min-width: 168px;
+    display: grid;
+    grid-template-columns: 20px minmax(76px, 1fr) 42px;
+    align-items: center;
+    gap: 7px;
+    padding: 0 8px;
+    border-radius: 8px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .slider-control output {
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 820;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--green);
+  }
+
+  .icon-button {
+    min-width: 0;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    background: transparent;
+    cursor: pointer;
+    transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+  }
+
+  .icon-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .icon-button[aria-pressed="true"] {
+    color: #07100b;
+    background: var(--green);
+  }
+
+  .icon-button[data-danger][aria-pressed="true"] {
+    color: #fff;
+    background: var(--red);
+  }
+
+  .icon-button:active {
+    transform: translateY(1px);
+  }
+
+  .icon-button:focus-visible,
+  input[type="range"]:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    flex: 0 0 auto;
+  }
+
+  .metrics {
+    position: fixed;
+    z-index: 3;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .metric {
+    min-width: 0;
+    min-height: 58px;
+    display: grid;
+    align-content: center;
+    gap: 3px;
+    padding: 8px 11px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .metric b {
+    color: var(--text);
+    font-size: clamp(0.86rem, 2vw, 1.08rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .metric span {
+    color: var(--muted);
+    font-size: 0.65rem;
+    font-weight: 830;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #status {
+    position: fixed;
+    z-index: 5;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--text);
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    font-size: 0.84rem;
+    font-weight: 820;
+    pointer-events: none;
+  }
+
+  #status[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .topbar {
+      grid-template-columns: 1fr;
+    }
+
+    .brand {
+      justify-self: start;
+    }
+
+    .toolbar {
+      justify-self: stretch;
+      flex-wrap: wrap;
+    }
+
+    .slider-control {
+      flex: 1 1 160px;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .brand span {
+      display: none;
+    }
+
+    .brand {
+      min-height: 38px;
+      padding: 0 11px;
+    }
+
+    .toolbar {
+      gap: 6px;
+      padding: 5px;
+    }
+
+    .slider-control,
+    .icon-button {
+      height: 34px;
+    }
+
+    .slider-control {
+      min-width: 136px;
+      grid-template-columns: 18px minmax(58px, 1fr) 38px;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metric {
+      min-height: 50px;
+      padding: 7px 9px;
+    }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D bacteria culture simulation"></canvas>
+
+<div class="topbar">
+  <div class="brand">
+    <strong>Bacteria 3D</strong>
+    <span>Culture lab</span>
+  </div>
+
+  <div class="toolbar" aria-label="Simulation controls">
+    <label class="slider-control" title="Temperature">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14 14.76V4a2 2 0 0 0-4 0v10.76a4 4 0 1 0 4 0Z"></path>
+      </svg>
+      <input id="tempSlider" type="range" min="18" max="46" value="37" aria-label="Temperature">
+      <output id="tempOutput">37 C</output>
+    </label>
+
+    <label class="slider-control" title="Nutrients">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M12 2v4"></path>
+        <path d="M12 18v4"></path>
+        <path d="M2 12h4"></path>
+        <path d="M18 12h4"></path>
+        <path d="m4.9 4.9 2.8 2.8"></path>
+        <path d="m16.3 16.3 2.8 2.8"></path>
+        <path d="m19.1 4.9-2.8 2.8"></path>
+        <path d="m7.7 16.3-2.8 2.8"></path>
+      </svg>
+      <input id="foodSlider" type="range" min="5" max="100" value="74" aria-label="Nutrients">
+      <output id="foodOutput">74%</output>
+    </label>
+
+    <button class="icon-button" id="drugButton" type="button" data-danger aria-label="Toggle antibiotic" title="Antibiotic" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m7 17 10-10"></path>
+        <path d="m7 7 10 10"></path>
+        <circle cx="12" cy="12" r="9"></circle>
+      </svg>
+    </button>
+
+    <button class="icon-button" id="pauseButton" type="button" aria-label="Pause" title="Pause / resume" aria-pressed="false">
+      <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 4h3v16H7z"></path>
+        <path d="M14 4h3v16h-3z"></path>
+      </svg>
+    </button>
+
+    <button class="icon-button" id="rotateButton" type="button" aria-label="Toggle rotation" title="Auto-rotate" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12a9 9 0 0 1-15.3 6.4"></path>
+        <path d="M3 12A9 9 0 0 1 18.3 5.6"></path>
+        <path d="M18 2v4h-4"></path>
+        <path d="M6 22v-4h4"></path>
+      </svg>
+    </button>
+
+    <button class="icon-button" id="resetButton" type="button" aria-label="Reset simulation" title="Reset simulation">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+        <path d="M3 4v6h6"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<div class="metrics" aria-label="Culture telemetry">
+  <div class="metric"><b id="populationMetric">0</b><span>Population</span></div>
+  <div class="metric"><b id="divisionMetric">0</b><span>Divisions</span></div>
+  <div class="metric"><b id="nutrientMetric">0%</b><span>Nutrients</span></div>
+  <div class="metric"><b id="resistMetric">0%</b><span>Resistant</span></div>
+  <div class="metric"><b id="phaseMetric">Stable</b><span>Phase</span></div>
+  <div class="metric"><b id="timeMetric">0:00</b><span>Elapsed</span></div>
+</div>
+
+<div id="status">Initializing culture...</div>
+
+<script type="module">
+import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
+
+(() => {
+  "use strict";
+
+  const TAU = Math.PI * 2;
+  const MAX_BACTERIA = 520;
+  const START_BACTERIA = 28;
+  const HERO_BACTERIA = 18;
+  const FOOD_COUNT = 150;
+  const BIOFILM_PATCHES = 34;
+  const DROPLET_COUNT = 160;
+  const SEDIMENT_COUNT = 760;
+  const DISH_RADIUS = 4.35;
+  const CULTURE_Y_MIN = 0.09;
+  const CULTURE_Y_MAX = 0.68;
+  const EAT_RADIUS_SQ = 0.24 * 0.24;
+  const SENSE_RADIUS_SQ = 1.75 * 1.75;
+  const OPT_TEMP = 37;
+
+  const canvas = document.getElementById("scene");
+  const status = document.getElementById("status");
+  const tempSlider = document.getElementById("tempSlider");
+  const foodSlider = document.getElementById("foodSlider");
+  const tempOutput = document.getElementById("tempOutput");
+  const foodOutput = document.getElementById("foodOutput");
+  const drugButton = document.getElementById("drugButton");
+  const pauseButton = document.getElementById("pauseButton");
+  const pauseIcon = document.getElementById("pauseIcon");
+  const rotateButton = document.getElementById("rotateButton");
+  const resetButton = document.getElementById("resetButton");
+  const metrics = {
+    population: document.getElementById("populationMetric"),
+    divisions: document.getElementById("divisionMetric"),
+    nutrients: document.getElementById("nutrientMetric"),
+    resistant: document.getElementById("resistMetric"),
+    phase: document.getElementById("phaseMetric"),
+    time: document.getElementById("timeMetric")
+  };
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sim = {
+    temp: Number(tempSlider.value),
+    foodSupply: Number(foodSlider.value),
+    antibiotic: false,
+    paused: false,
+    rotating: !prefersReducedMotion,
+    elapsed: 0,
+    divisions: 0,
+    liveCount: 0,
+    resistantCount: 0,
+    firstFrame: true
+  };
+
+  const view = {
+    yaw: -0.62,
+    pitch: 0.66,
+    distance: 12.4,
+    target: new THREE.Vector3(0, 0.42, 0),
+    dragging: false,
+    lastX: 0,
+    lastY: 0
+  };
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    powerPreference: "high-performance",
+    preserveDrawingBuffer: true
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x050707, 1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.28;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x050707);
+  scene.fog = new THREE.FogExp2(0x050707, 0.036);
+
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 90);
+  const clock = new THREE.Clock();
+  const dummy = new THREE.Object3D();
+  const up = new THREE.Vector3(0, 1, 0);
+  const colorA = new THREE.Color();
+  const colorB = new THREE.Color();
+  const colorC = new THREE.Color();
+
+  function makeAgarTexture() {
+    const textureCanvas = document.createElement("canvas");
+    textureCanvas.width = 768;
+    textureCanvas.height = 768;
+    const ctx = textureCanvas.getContext("2d");
+    const image = ctx.createImageData(textureCanvas.width, textureCanvas.height);
+    for (let y = 0; y < textureCanvas.height; y += 1) {
+      for (let x = 0; x < textureCanvas.width; x += 1) {
+        const dx = x / textureCanvas.width - 0.5;
+        const dy = y / textureCanvas.height - 0.5;
+        const r = Math.sqrt(dx * dx + dy * dy);
+        const swirl = Math.sin((dx * 18 + dy * 11) + Math.sin(dy * 22) * 1.7);
+        const grain = Math.random() * 16 - 8;
+        const stain = Math.max(0, 1 - r * 1.75);
+        const i = (y * textureCanvas.width + x) * 4;
+        image.data[i] = clamp(93 + stain * 26 + swirl * 4 + grain, 0, 255);
+        image.data[i + 1] = clamp(86 + stain * 22 + swirl * 3 + grain * 0.75, 0, 255);
+        image.data[i + 2] = clamp(61 + stain * 13 + swirl * 2 + grain * 0.55, 0, 255);
+        image.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    ctx.globalAlpha = 0.18;
+    for (let i = 0; i < 90; i += 1) {
+      const x = Math.random() * textureCanvas.width;
+      const y = Math.random() * textureCanvas.height;
+      const radius = 12 + Math.random() * 76;
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      gradient.addColorStop(0, "rgba(190, 174, 118, 0.7)");
+      gradient.addColorStop(0.62, "rgba(120, 116, 78, 0.18)");
+      gradient.addColorStop(1, "rgba(80, 78, 58, 0)");
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    const texture = new THREE.CanvasTexture(textureCanvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    return texture;
+  }
+
+  function makeBumpTexture() {
+    const textureCanvas = document.createElement("canvas");
+    textureCanvas.width = 512;
+    textureCanvas.height = 512;
+    const ctx = textureCanvas.getContext("2d");
+    const image = ctx.createImageData(textureCanvas.width, textureCanvas.height);
+    for (let y = 0; y < textureCanvas.height; y += 1) {
+      for (let x = 0; x < textureCanvas.width; x += 1) {
+        const value = clamp(118 + Math.sin(x * 0.065) * 10 + Math.sin(y * 0.041) * 8 + Math.random() * 34, 0, 255);
+        const i = (y * textureCanvas.width + x) * 4;
+        image.data[i] = value;
+        image.data[i + 1] = value;
+        image.data[i + 2] = value;
+        image.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    const texture = new THREE.CanvasTexture(textureCanvas);
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    return texture;
+  }
+
+  const agarTexture = makeAgarTexture();
+  const agarBumpTexture = makeBumpTexture();
+  const benchTexture = makeBumpTexture();
+
+  const materials = {
+    agar: new THREE.MeshStandardMaterial({
+      color: 0x8d7c55,
+      map: agarTexture,
+      bumpMap: agarBumpTexture,
+      bumpScale: 0.036,
+      roughness: 0.93,
+      metalness: 0.01
+    }),
+    dish: new THREE.MeshPhysicalMaterial({
+      color: 0xe7eee7,
+      roughness: 0.09,
+      metalness: 0,
+      transmission: 0.25,
+      transparent: true,
+      opacity: 0.42,
+      clearcoat: 1,
+      clearcoatRoughness: 0.025
+    }),
+    glass: new THREE.MeshPhysicalMaterial({
+      color: 0xf3fff9,
+      roughness: 0.025,
+      metalness: 0,
+      transmission: 0.48,
+      transparent: true,
+      opacity: 0.24,
+      clearcoat: 1,
+      clearcoatRoughness: 0.015,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    }),
+    bacteria: new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      roughness: 0.44,
+      metalness: 0,
+      transmission: 0.08,
+      transparent: true,
+      opacity: 0.94,
+      clearcoat: 0.45,
+      clearcoatRoughness: 0.18
+    }),
+    glow: new THREE.MeshBasicMaterial({
+      color: 0xb8ffe2,
+      transparent: true,
+      opacity: 0.08,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }),
+    nutrient: new THREE.MeshBasicMaterial({
+      color: 0xf2d989,
+      transparent: true,
+      opacity: 0.62,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }),
+    nutrientGlow: new THREE.MeshBasicMaterial({
+      color: 0xffcf7a,
+      transparent: true,
+      opacity: 0.13,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }),
+    colonyGlow: new THREE.MeshBasicMaterial({
+      color: 0xe5d5a2,
+      transparent: true,
+      opacity: 0.05,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }),
+    antibiotic: new THREE.PointsMaterial({
+      color: 0xff5e64,
+      size: 0.045,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }),
+    liquid: new THREE.MeshPhysicalMaterial({
+      color: 0xd7cfa4,
+      roughness: 0.25,
+      metalness: 0,
+      transmission: 0.22,
+      transparent: true,
+      opacity: 0.22,
+      clearcoat: 0.7,
+      clearcoatRoughness: 0.2,
+      depthWrite: false
+    }),
+    biofilm: new THREE.MeshBasicMaterial({
+      color: 0xf1dfad,
+      transparent: true,
+      opacity: 0.16,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    }),
+    droplet: new THREE.MeshPhysicalMaterial({
+      color: 0xf8fff9,
+      roughness: 0.03,
+      metalness: 0,
+      transmission: 0.5,
+      transparent: true,
+      opacity: 0.42,
+      clearcoat: 1,
+      clearcoatRoughness: 0.01,
+      depthWrite: false
+    }),
+    sediment: new THREE.MeshStandardMaterial({
+      color: 0xc8a66d,
+      roughness: 0.8,
+      metalness: 0
+    }),
+    cytoplasm: new THREE.MeshPhysicalMaterial({
+      color: 0xa8f3ce,
+      roughness: 0.5,
+      metalness: 0,
+      transmission: 0.12,
+      transparent: true,
+      opacity: 0.88,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.22
+    }),
+    membrane: new THREE.MeshPhysicalMaterial({
+      color: 0xe9fff4,
+      roughness: 0.18,
+      metalness: 0,
+      transmission: 0.35,
+      transparent: true,
+      opacity: 0.34,
+      clearcoat: 1,
+      clearcoatRoughness: 0.08,
+      depthWrite: false
+    }),
+    nucleoid: new THREE.MeshBasicMaterial({
+      color: 0xf7e6a6,
+      transparent: true,
+      opacity: 0.72
+    }),
+    ribosome: new THREE.PointsMaterial({
+      color: 0xfaf0ce,
+      size: 0.012,
+      transparent: true,
+      opacity: 0.76,
+      depthWrite: false
+    }),
+    flagella: new THREE.MeshBasicMaterial({
+      color: 0xd8fff1,
+      transparent: true,
+      opacity: 0.5,
+      depthWrite: false
+    })
+  };
+
+  const bacteriaGeo = new THREE.CapsuleGeometry(0.064, 0.34, 9, 22);
+  const bacteriaGlowGeo = new THREE.CapsuleGeometry(0.14, 0.36, 5, 14);
+  const nutrientGeo = new THREE.SphereGeometry(0.038, 10, 8);
+  const nutrientGlowGeo = new THREE.SphereGeometry(0.105, 10, 8);
+  const bacteriaMesh = new THREE.InstancedMesh(bacteriaGeo, materials.bacteria, MAX_BACTERIA);
+  const bacteriaGlowMesh = new THREE.InstancedMesh(bacteriaGlowGeo, materials.glow, MAX_BACTERIA);
+  const nutrientMesh = new THREE.InstancedMesh(nutrientGeo, materials.nutrient, FOOD_COUNT);
+  const nutrientGlowMesh = new THREE.InstancedMesh(nutrientGlowGeo, materials.nutrientGlow, FOOD_COUNT);
+
+  bacteriaMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  bacteriaGlowMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  nutrientMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  nutrientGlowMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  bacteriaMesh.castShadow = true;
+  bacteriaMesh.receiveShadow = true;
+  bacteriaGlowMesh.renderOrder = 3;
+  nutrientGlowMesh.renderOrder = 2;
+
+  const bacteria = [];
+  const nutrients = [];
+  const heroBacteria = [];
+  const hiddenMatrix = new THREE.Matrix4().makeScale(0.0001, 0.0001, 0.0001);
+  let drugCloud;
+  let colonyGlow;
+  let liquidSurface;
+  let sedimentMesh;
+  let dropletMesh;
+  let pulseLight;
+  let drugLight;
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function smooth(current, target, speed, dt) {
+    return current + (target - current) * (1 - Math.exp(-speed * dt));
+  }
+
+  function tempFactor(temp) {
+    const delta = (temp - OPT_TEMP) / 8.5;
+    return clamp(Math.exp(-0.5 * delta * delta), 0.03, 1);
+  }
+
+  function randomDisk(radius) {
+    const r = Math.sqrt(Math.random()) * radius;
+    const a = Math.random() * TAU;
+    return { x: Math.cos(a) * r, z: Math.sin(a) * r };
+  }
+
+  function randomDir() {
+    const a = Math.random() * TAU;
+    const y = (Math.random() - 0.5) * 0.28;
+    return new THREE.Vector3(Math.cos(a), y, Math.sin(a)).normalize();
+  }
+
+  function makeBacterium(x, y, z, resistant = false, growth = Math.random() * 0.45) {
+    return {
+      pos: new THREE.Vector3(x, y, z),
+      dir: randomDir(),
+      speed: 0.88 + Math.random() * 0.52,
+      growth,
+      resistant,
+      alive: true,
+      age: 0,
+      runTime: 0.45 + Math.random() * 2.4,
+      tumbleTime: 0,
+      deadTime: 0
+    };
+  }
+
+  function makeTube(points, radius, material, segments = 44) {
+    const curve = new THREE.CatmullRomCurve3(points);
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, segments, radius, 8), material);
+    mesh.renderOrder = 6;
+    return mesh;
+  }
+
+  function makeNucleoid() {
+    const points = [];
+    for (let i = 0; i <= 56; i += 1) {
+      const t = i / 56;
+      const angle = t * TAU * 5.2;
+      points.push(new THREE.Vector3(
+        Math.cos(angle) * (0.022 + Math.sin(t * TAU * 2) * 0.004),
+        lerp(-0.19, 0.19, t),
+        Math.sin(angle) * 0.026
+      ));
+    }
+    return makeTube(points, 0.0048, materials.nucleoid, 56);
+  }
+
+  function makeRibosomes() {
+    const count = 42;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * TAU;
+      const radius = Math.sqrt(Math.random()) * 0.055;
+      positions[i * 3] = Math.cos(angle) * radius;
+      positions[i * 3 + 1] = lerp(-0.2, 0.2, Math.random());
+      positions[i * 3 + 2] = Math.sin(angle) * radius;
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    return new THREE.Points(geometry, materials.ribosome);
+  }
+
+  function makeFlagellum(offset, mirror) {
+    const points = [];
+    for (let i = 0; i <= 26; i += 1) {
+      const t = i / 26;
+      points.push(new THREE.Vector3(
+        Math.sin(t * TAU * 1.4 + mirror) * 0.045 + offset,
+        -0.24 - t * 0.58,
+        Math.cos(t * TAU * 1.15 + mirror) * 0.035
+      ));
+    }
+    return makeTube(points, 0.0045, materials.flagella, 36);
+  }
+
+  function createHeroBacterium(index) {
+    const group = new THREE.Group();
+    const cytoplasm = new THREE.Mesh(new THREE.CapsuleGeometry(0.084, 0.47, 12, 28), materials.cytoplasm.clone());
+    const membrane = new THREE.Mesh(new THREE.CapsuleGeometry(0.098, 0.5, 12, 28), materials.membrane.clone());
+    const nucleoid = makeNucleoid();
+    const ribosomes = makeRibosomes();
+    const flagella = [
+      makeFlagellum(-0.032, index * 0.7),
+      makeFlagellum(0.035, index * 0.9 + Math.PI)
+    ];
+    cytoplasm.castShadow = true;
+    cytoplasm.receiveShadow = true;
+    membrane.renderOrder = 7;
+    group.add(cytoplasm, membrane, nucleoid, ribosomes, ...flagella);
+    group.visible = false;
+    group.userData = { cytoplasm, membrane, nucleoid, ribosomes, flagella, index };
+    heroBacteria.push(group);
+    scene.add(group);
+  }
+
+  function orientObject(object, bacterium) {
+    object.position.copy(bacterium.pos);
+    if (bacterium.dir.lengthSq() > 0.0001) {
+      object.quaternion.setFromUnitVectors(up, bacterium.dir);
+    } else {
+      object.quaternion.identity();
+    }
+  }
+
+  function spawnNutrient(index) {
+    const p = randomDisk(DISH_RADIUS * 0.92);
+    const nutrient = {
+      pos: new THREE.Vector3(p.x, lerp(CULTURE_Y_MIN, CULTURE_Y_MAX, Math.random()), p.z),
+      active: true,
+      respawn: 0
+    };
+    if (index === undefined) {
+      nutrients.push(nutrient);
+    } else {
+      nutrients[index] = nutrient;
+    }
+  }
+
+  function resetCulture() {
+    bacteria.length = 0;
+    nutrients.length = 0;
+    for (let i = 0; i < START_BACTERIA; i += 1) {
+      const p = randomDisk(1.6);
+      bacteria.push(makeBacterium(p.x, lerp(0.18, 0.58, Math.random()), p.z, Math.random() < 0.06));
+    }
+    for (let i = 0; i < FOOD_COUNT; i += 1) {
+      spawnNutrient();
+    }
+    sim.elapsed = 0;
+    sim.divisions = 0;
+    sim.antibiotic = false;
+    sim.paused = false;
+    sim.rotating = !prefersReducedMotion;
+    view.yaw = -0.62;
+    view.pitch = 0.66;
+    view.distance = 12.4;
+    updateButtons();
+    updateTelemetry();
+  }
+
+  function steerTowardFood(bacterium, activeNutrients) {
+    let bestDistance = SENSE_RADIUS_SQ;
+    let best = null;
+    for (const nutrient of activeNutrients) {
+      const d2 = bacterium.pos.distanceToSquared(nutrient.pos);
+      if (d2 < bestDistance) {
+        bestDistance = d2;
+        best = nutrient;
+      }
+    }
+    if (best) {
+      bacterium.dir.subVectors(best.pos, bacterium.pos).normalize();
+      bacterium.dir.multiplyScalar(0.68).addScaledVector(randomDir(), 0.32).normalize();
+    } else {
+      bacterium.dir.copy(randomDir());
+    }
+  }
+
+  function divide(parent) {
+    if (bacteria.length >= MAX_BACTERIA) return;
+    const offset = new THREE.Vector3(-parent.dir.z, 0, parent.dir.x).normalize().multiplyScalar(0.18);
+    const childPos = parent.pos.clone().add(offset);
+    const resistant = parent.resistant || Math.random() < (sim.antibiotic ? 0.03 : 0.006);
+    childPos.y = clamp(childPos.y + (Math.random() - 0.5) * 0.05, CULTURE_Y_MIN, CULTURE_Y_MAX);
+    const radius = Math.hypot(childPos.x, childPos.z);
+    if (radius > DISH_RADIUS - 0.18) {
+      childPos.multiplyScalar((DISH_RADIUS - 0.18) / radius);
+    }
+    parent.growth = 0.08;
+    bacteria.push(makeBacterium(childPos.x, childPos.y, childPos.z, resistant, 0.08));
+    sim.divisions += 1;
+  }
+
+  function updateSimulation(dt) {
+    if (sim.paused) return;
+    sim.elapsed += dt;
+
+    const tf = tempFactor(sim.temp);
+    const supply = sim.foodSupply / 100;
+    const growthRate = 0.037 * tf * (0.18 + supply * 0.82);
+    const activeNutrients = nutrients.filter((nutrient) => nutrient.active);
+
+    for (let i = bacteria.length - 1; i >= 0; i -= 1) {
+      const bacterium = bacteria[i];
+      if (!bacterium.alive) {
+        bacterium.deadTime += dt;
+        if (bacterium.deadTime > 2.4) {
+          bacteria.splice(i, 1);
+        }
+        continue;
+      }
+
+      bacterium.age += dt;
+      bacterium.runTime -= dt;
+      if (bacterium.tumbleTime > 0) {
+        bacterium.tumbleTime -= dt;
+      } else if (bacterium.runTime <= 0) {
+        bacterium.tumbleTime = 0.05 + Math.random() * 0.14;
+        bacterium.runTime = 0.5 + Math.random() * 2.8;
+        steerTowardFood(bacterium, activeNutrients);
+      } else {
+        const swimSpeed = bacterium.speed * lerp(0.18, 1.12, tf);
+        bacterium.pos.addScaledVector(bacterium.dir, swimSpeed * dt);
+        bacterium.pos.y += Math.sin(sim.elapsed * 5 + bacterium.age) * 0.0025;
+      }
+
+      bacterium.pos.y = clamp(bacterium.pos.y, CULTURE_Y_MIN, CULTURE_Y_MAX);
+      const radius = Math.hypot(bacterium.pos.x, bacterium.pos.z);
+      const edge = DISH_RADIUS - 0.18;
+      if (radius > edge) {
+        const nx = bacterium.pos.x / radius;
+        const nz = bacterium.pos.z / radius;
+        const dot = bacterium.dir.x * nx + bacterium.dir.z * nz;
+        if (dot > 0) {
+          bacterium.dir.x -= dot * 2 * nx;
+          bacterium.dir.z -= dot * 2 * nz;
+          bacterium.dir.normalize();
+        }
+        bacterium.pos.x = nx * edge;
+        bacterium.pos.z = nz * edge;
+      }
+
+      let nearFood = false;
+      for (const nutrient of activeNutrients) {
+        const d2 = bacterium.pos.distanceToSquared(nutrient.pos);
+        if (d2 < EAT_RADIUS_SQ) {
+          nutrient.active = false;
+          nutrient.respawn = lerp(10, 2.2, supply) * (0.65 + Math.random() * 0.85);
+          bacterium.growth = Math.min(1, bacterium.growth + 0.12);
+          nearFood = true;
+          break;
+        }
+        if (d2 < SENSE_RADIUS_SQ) {
+          nearFood = true;
+        }
+      }
+
+      bacterium.growth = Math.min(1, bacterium.growth + growthRate * (nearFood ? 1.7 : 0.42) * dt);
+      if (bacterium.growth >= 1) {
+        divide(bacterium);
+      }
+
+      if (sim.antibiotic) {
+        const killRate = bacterium.resistant ? 0.045 : 0.48;
+        if (Math.random() < killRate * dt) {
+          bacterium.alive = false;
+          bacterium.deadTime = 0;
+        } else if (!bacterium.resistant && Math.random() < 0.012 * dt) {
+          bacterium.resistant = true;
+        }
+      }
+    }
+
+    const targetActive = Math.round(FOOD_COUNT * supply);
+    let activeCount = nutrients.filter((nutrient) => nutrient.active).length;
+    for (let i = 0; i < nutrients.length; i += 1) {
+      const nutrient = nutrients[i];
+      if (!nutrient.active) {
+        nutrient.respawn -= dt;
+        if (nutrient.respawn <= 0 && activeCount < targetActive) {
+          spawnNutrient(i);
+          activeCount += 1;
+        }
+      }
+    }
+    if (activeCount > targetActive) {
+      for (const nutrient of nutrients) {
+        if (activeCount <= targetActive) break;
+        if (nutrient.active && Math.random() < 0.08) {
+          nutrient.active = false;
+          nutrient.respawn = 3 + Math.random() * 6;
+          activeCount -= 1;
+        }
+      }
+    }
+
+    sim.liveCount = 0;
+    sim.resistantCount = 0;
+    for (const bacterium of bacteria) {
+      if (bacterium.alive) {
+        sim.liveCount += 1;
+        if (bacterium.resistant) sim.resistantCount += 1;
+      }
+    }
+  }
+
+  function updateHeroBacterium(hero, bacterium, dt) {
+    const dead = !bacterium.alive;
+    const fade = dead ? clamp(1 - bacterium.deadTime / 2.2, 0, 1) : 1;
+    const detail = hero.userData;
+    hero.visible = fade > 0.03;
+    orientObject(hero, bacterium);
+    const width = dead ? Math.max(0.04, fade) : 0.92 + bacterium.growth * 0.1;
+    const length = dead ? Math.max(0.04, fade) : 0.9 + bacterium.growth * 0.42;
+    hero.scale.set(width, length, width);
+
+    if (dead) {
+      detail.cytoplasm.material.color.setHSL(0.05, 0.72, 0.28 * fade);
+      detail.cytoplasm.material.opacity = 0.6 * fade;
+      detail.membrane.material.opacity = 0.18 * fade;
+    } else if (bacterium.resistant) {
+      detail.cytoplasm.material.color.setHSL(0.76, 0.56, 0.54);
+      detail.membrane.material.color.setHSL(0.78, 0.65, 0.74);
+      detail.cytoplasm.material.opacity = 0.9;
+      detail.membrane.material.opacity = 0.34;
+    } else {
+      detail.cytoplasm.material.color.setHSL(0.40 + bacterium.growth * 0.06, 0.46, 0.62);
+      detail.membrane.material.color.setHSL(0.43, 0.38, 0.86);
+      detail.cytoplasm.material.opacity = 0.9;
+      detail.membrane.material.opacity = 0.32;
+    }
+
+    detail.nucleoid.rotation.y += dt * (0.7 + bacterium.growth * 0.45);
+    detail.flagella.forEach((flagellum, index) => {
+      flagellum.rotation.z = Math.sin(sim.elapsed * 7 + detail.index + index) * 0.18;
+      flagellum.rotation.x = Math.cos(sim.elapsed * 5.8 + detail.index * 0.6 + index) * 0.12;
+      flagellum.visible = !dead;
+    });
+    detail.ribosomes.visible = !dead;
+  }
+
+  function update3D(dt) {
+    const liveRatio = sim.liveCount / MAX_BACTERIA;
+    const drugTarget = sim.antibiotic ? 0.72 : 0;
+    materials.antibiotic.opacity = smooth(materials.antibiotic.opacity, drugTarget, 3.8, dt);
+    materials.colonyGlow.opacity = smooth(materials.colonyGlow.opacity, 0.035 + liveRatio * 0.18, 1.2, dt);
+    pulseLight.intensity = 1.1 + liveRatio * 4.2 + Math.sin(sim.elapsed * 1.5) * 0.18;
+    drugLight.intensity = smooth(drugLight.intensity, sim.antibiotic ? 4.2 : 0, 3.5, dt);
+
+    let visible = 0;
+    let heroIndex = 0;
+    for (const bacterium of bacteria) {
+      if (heroIndex < heroBacteria.length) {
+        updateHeroBacterium(heroBacteria[heroIndex], bacterium, dt);
+        heroIndex += 1;
+        continue;
+      }
+      if (visible >= MAX_BACTERIA - HERO_BACTERIA) break;
+      const dead = !bacterium.alive;
+      const fade = dead ? clamp(1 - bacterium.deadTime / 2.2, 0, 1) : 1;
+      dummy.position.copy(bacterium.pos);
+      if (!dead && bacterium.dir.lengthSq() > 0.0001) {
+        dummy.quaternion.setFromUnitVectors(up, bacterium.dir);
+      } else {
+        dummy.quaternion.identity();
+      }
+      const width = dead ? Math.max(0.001, fade) : 1;
+      const length = dead ? Math.max(0.001, fade) : 0.78 + bacterium.growth * 1.34;
+      dummy.scale.set(width, length, width);
+      dummy.updateMatrix();
+      bacteriaMesh.setMatrixAt(visible, dummy.matrix);
+      bacteriaGlowMesh.setMatrixAt(visible, dead ? hiddenMatrix : dummy.matrix);
+
+      if (dead) {
+        colorA.setHSL(0.04, 0.92, 0.34 * fade);
+      } else if (bacterium.resistant) {
+        colorA.setHSL(0.76, 0.88, 0.52 + bacterium.growth * 0.12);
+      } else {
+        colorB.setHSL(0.40, 0.82, 0.42);
+        colorC.setHSL(0.52, 0.95, 0.58);
+        colorA.lerpColors(colorB, colorC, bacterium.growth);
+      }
+      bacteriaMesh.setColorAt(visible, colorA);
+      visible += 1;
+    }
+    for (let i = heroIndex; i < heroBacteria.length; i += 1) {
+      heroBacteria[i].visible = false;
+    }
+    bacteriaMesh.count = visible;
+    bacteriaGlowMesh.count = visible;
+    bacteriaMesh.instanceMatrix.needsUpdate = true;
+    bacteriaMesh.instanceColor.needsUpdate = true;
+    bacteriaGlowMesh.instanceMatrix.needsUpdate = true;
+
+    for (let i = 0; i < nutrients.length; i += 1) {
+      const nutrient = nutrients[i];
+      if (nutrient.active) {
+        dummy.position.copy(nutrient.pos);
+        dummy.quaternion.identity();
+        const pulse = 0.88 + Math.sin(sim.elapsed * 4 + i) * 0.16;
+        dummy.scale.setScalar(pulse);
+        dummy.updateMatrix();
+        nutrientMesh.setMatrixAt(i, dummy.matrix);
+        nutrientGlowMesh.setMatrixAt(i, dummy.matrix);
+      } else {
+        nutrientMesh.setMatrixAt(i, hiddenMatrix);
+        nutrientGlowMesh.setMatrixAt(i, hiddenMatrix);
+      }
+    }
+    nutrientMesh.instanceMatrix.needsUpdate = true;
+    nutrientGlowMesh.instanceMatrix.needsUpdate = true;
+
+    if (drugCloud) {
+      drugCloud.rotation.y += dt * (sim.antibiotic ? 0.22 : 0.04);
+      drugCloud.rotation.x = Math.sin(sim.elapsed * 0.23) * 0.04;
+    }
+    if (liquidSurface) {
+      liquidSurface.rotation.y += dt * 0.018;
+      materials.liquid.opacity = smooth(materials.liquid.opacity, sim.antibiotic ? 0.18 : 0.23, 0.8, dt);
+    }
+    if (dropletMesh) {
+      dropletMesh.rotation.y += dt * 0.004;
+    }
+    colonyGlow.scale.setScalar(1 + liveRatio * 0.12 + Math.sin(sim.elapsed * 1.2) * 0.015);
+    updateCamera(dt);
+  }
+
+  function updateCamera(dt) {
+    if (sim.rotating && !view.dragging) {
+      view.yaw += dt * 0.075;
+    }
+    const aspect = Math.max(0.1, window.innerWidth / Math.max(1, window.innerHeight));
+    const fitDistance = aspect < 0.58 ? view.distance * 1.85 : aspect < 0.85 ? view.distance * 1.32 : view.distance;
+    const cp = Math.cos(view.pitch);
+    camera.position.set(
+      view.target.x + Math.sin(view.yaw) * cp * fitDistance,
+      view.target.y + Math.sin(view.pitch) * fitDistance,
+      view.target.z + Math.cos(view.yaw) * cp * fitDistance
+    );
+    camera.lookAt(view.target);
+  }
+
+  function updateTelemetry() {
+    const activeNutrients = nutrients.filter((nutrient) => nutrient.active).length;
+    const seconds = Math.floor(sim.elapsed);
+    const resistance = sim.liveCount > 0 ? Math.round((sim.resistantCount / sim.liveCount) * 100) : 0;
+    let phase = "Lag";
+    if (sim.antibiotic) {
+      phase = "Stress";
+    } else if (sim.liveCount > 380) {
+      phase = "Crowded";
+    } else if (sim.divisions > 12 && tempFactor(sim.temp) > 0.55) {
+      phase = "Growth";
+    } else if (tempFactor(sim.temp) < 0.28) {
+      phase = "Slow";
+    }
+    metrics.population.textContent = sim.liveCount;
+    metrics.divisions.textContent = sim.divisions;
+    metrics.nutrients.textContent = `${Math.round((activeNutrients / FOOD_COUNT) * 100)}%`;
+    metrics.resistant.textContent = `${resistance}%`;
+    metrics.phase.textContent = phase;
+    metrics.time.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    tempOutput.textContent = `${Math.round(sim.temp)} C`;
+    foodOutput.textContent = `${Math.round(sim.foodSupply)}%`;
+  }
+
+  function createDrugCloud() {
+    const count = 360;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
+      const p = randomDisk(DISH_RADIUS * 0.98);
+      positions[i * 3] = p.x;
+      positions[i * 3 + 1] = lerp(0.15, 0.92, Math.random());
+      positions[i * 3 + 2] = p.z;
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    return new THREE.Points(geometry, materials.antibiotic);
+  }
+
+  function createBiofilmPatches() {
+    const group = new THREE.Group();
+    for (let i = 0; i < BIOFILM_PATCHES; i += 1) {
+      const patchMaterial = materials.biofilm.clone();
+      patchMaterial.color.setHSL(0.11 + Math.random() * 0.13, 0.28 + Math.random() * 0.24, 0.62 + Math.random() * 0.16);
+      patchMaterial.opacity = 0.055 + Math.random() * 0.13;
+      const patch = new THREE.Mesh(new THREE.CircleGeometry(1, 44), patchMaterial);
+      const p = randomDisk(DISH_RADIUS * (0.18 + Math.random() * 0.72));
+      patch.position.set(p.x, 0.148 + i * 0.0004, p.z);
+      patch.rotation.x = -Math.PI / 2;
+      patch.rotation.z = Math.random() * TAU;
+      patch.scale.set(0.22 + Math.random() * 0.85, 0.08 + Math.random() * 0.38, 1);
+      patch.renderOrder = 2;
+      group.add(patch);
+    }
+    scene.add(group);
+  }
+
+  function createSediment() {
+    sedimentMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.012, 6, 4), materials.sediment, SEDIMENT_COUNT);
+    for (let i = 0; i < SEDIMENT_COUNT; i += 1) {
+      const p = randomDisk(DISH_RADIUS * 0.93);
+      dummy.position.set(p.x, 0.153 + Math.random() * 0.012, p.z);
+      dummy.quaternion.identity();
+      dummy.scale.setScalar(0.35 + Math.random() * 1.45);
+      dummy.updateMatrix();
+      sedimentMesh.setMatrixAt(i, dummy.matrix);
+    }
+    sedimentMesh.receiveShadow = true;
+    scene.add(sedimentMesh);
+  }
+
+  function createCondensation() {
+    dropletMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.038, 8, 6), materials.droplet, DROPLET_COUNT);
+    for (let i = 0; i < DROPLET_COUNT; i += 1) {
+      const top = i < DROPLET_COUNT * 0.72;
+      if (top) {
+        const p = randomDisk(4.75);
+        dummy.position.set(p.x, 1.064 + Math.random() * 0.035, p.z);
+        dummy.scale.set(0.8 + Math.random() * 1.8, 0.18 + Math.random() * 0.5, 0.8 + Math.random() * 1.8);
+      } else {
+        const angle = Math.random() * TAU;
+        const radius = 5.18 + Math.random() * 0.035;
+        dummy.position.set(Math.cos(angle) * radius, 0.18 + Math.random() * 0.72, Math.sin(angle) * radius);
+        dummy.scale.set(0.55 + Math.random(), 1.15 + Math.random() * 1.6, 0.55 + Math.random());
+      }
+      dummy.quaternion.identity();
+      dummy.updateMatrix();
+      dropletMesh.setMatrixAt(i, dummy.matrix);
+    }
+    dropletMesh.renderOrder = 6;
+    scene.add(dropletMesh);
+  }
+
+  function createScene() {
+    scene.add(new THREE.HemisphereLight(0xeafff4, 0x14120d, 1.22));
+    const key = new THREE.DirectionalLight(0xfff5e0, 3.05);
+    key.position.set(-3.8, 7.2, 5.8);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.camera.left = -8;
+    key.shadow.camera.right = 8;
+    key.shadow.camera.top = 8;
+    key.shadow.camera.bottom = -8;
+    key.shadow.camera.near = 1;
+    key.shadow.camera.far = 22;
+    scene.add(key);
+
+    const fill = new THREE.DirectionalLight(0xc8e8ff, 0.92);
+    fill.position.set(4.8, 3.4, -5.4);
+    pulseLight = new THREE.PointLight(0xd8ffdf, 2.2, 11);
+    pulseLight.position.set(0, 1.45, 0);
+    drugLight = new THREE.PointLight(0xff5e64, 0, 12);
+    drugLight.position.set(0, 2.0, 0);
+    scene.add(fill, pulseLight, drugLight);
+
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 15), new THREE.MeshStandardMaterial({
+      color: 0x151414,
+      bumpMap: benchTexture,
+      bumpScale: 0.018,
+      roughness: 0.7,
+      metalness: 0.06
+    }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.18;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(5.15, 5.15, 0.13, 128), materials.dish);
+    base.position.y = -0.02;
+    base.receiveShadow = true;
+    scene.add(base);
+
+    const agar = new THREE.Mesh(new THREE.CylinderGeometry(4.96, 4.96, 0.08, 128), materials.agar);
+    agar.position.y = 0.065;
+    agar.receiveShadow = true;
+    scene.add(agar);
+
+    liquidSurface = new THREE.Mesh(new THREE.CylinderGeometry(4.88, 4.88, 0.018, 128), materials.liquid);
+    liquidSurface.position.y = 0.142;
+    liquidSurface.renderOrder = 2;
+    scene.add(liquidSurface);
+
+    const meniscus = new THREE.Mesh(new THREE.TorusGeometry(4.9, 0.028, 12, 128), materials.liquid);
+    meniscus.rotation.x = Math.PI / 2;
+    meniscus.position.y = 0.17;
+    meniscus.renderOrder = 3;
+    scene.add(meniscus);
+
+    colonyGlow = new THREE.Mesh(new THREE.CylinderGeometry(4.84, 4.84, 0.025, 128), materials.colonyGlow);
+    colonyGlow.position.y = 0.125;
+    colonyGlow.renderOrder = 1;
+    scene.add(colonyGlow);
+
+    const grid = new THREE.GridHelper(9.4, 24, 0x554f40, 0x302d25);
+    grid.position.y = 0.13;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.18;
+    scene.add(grid);
+
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 0.98, 128, 1, true), materials.glass);
+    wall.position.y = 0.52;
+    wall.renderOrder = 4;
+    scene.add(wall);
+
+    const rimTop = new THREE.Mesh(new THREE.TorusGeometry(5.2, 0.035, 12, 128), materials.glass);
+    rimTop.rotation.x = Math.PI / 2;
+    rimTop.position.y = 1.02;
+    rimTop.renderOrder = 5;
+    scene.add(rimTop);
+
+    const rimBottom = rimTop.clone();
+    rimBottom.position.y = 0.02;
+    scene.add(rimBottom);
+
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(5.05, 5.05, 0.035, 128), materials.glass);
+    lid.position.y = 1.04;
+    lid.renderOrder = 5;
+    scene.add(lid);
+
+    drugCloud = createDrugCloud();
+    scene.add(drugCloud);
+    createBiofilmPatches();
+    createSediment();
+    createCondensation();
+    for (let i = 0; i < HERO_BACTERIA; i += 1) {
+      createHeroBacterium(i);
+    }
+    scene.add(bacteriaMesh, bacteriaGlowMesh, nutrientMesh, nutrientGlowMesh);
+  }
+
+  function updateButtons() {
+    drugButton.setAttribute("aria-pressed", String(sim.antibiotic));
+    pauseButton.setAttribute("aria-pressed", String(sim.paused));
+    rotateButton.setAttribute("aria-pressed", String(sim.rotating));
+    pauseIcon.innerHTML = sim.paused
+      ? '<path d="m7 4 12 8-12 8z"></path>'
+      : '<path d="M7 4h3v16H7z"></path><path d="M14 4h3v16h-3z"></path>';
+  }
+
+  function resize() {
+    const width = Math.max(1, window.innerWidth);
+    const height = Math.max(1, window.innerHeight);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+
+  function bindEvents() {
+    window.addEventListener("resize", resize);
+    tempSlider.addEventListener("input", () => {
+      sim.temp = Number(tempSlider.value);
+      updateTelemetry();
+    });
+    foodSlider.addEventListener("input", () => {
+      sim.foodSupply = Number(foodSlider.value);
+      updateTelemetry();
+    });
+    drugButton.addEventListener("click", () => {
+      sim.antibiotic = !sim.antibiotic;
+      updateButtons();
+    });
+    pauseButton.addEventListener("click", () => {
+      sim.paused = !sim.paused;
+      updateButtons();
+    });
+    rotateButton.addEventListener("click", () => {
+      sim.rotating = !sim.rotating;
+      updateButtons();
+    });
+    resetButton.addEventListener("click", resetCulture);
+
+    canvas.addEventListener("pointerdown", (event) => {
+      view.dragging = true;
+      view.lastX = event.clientX;
+      view.lastY = event.clientY;
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener("pointermove", (event) => {
+      if (!view.dragging) return;
+      view.yaw -= (event.clientX - view.lastX) * 0.006;
+      view.pitch = clamp(view.pitch - (event.clientY - view.lastY) * 0.005, 0.12, 1.28);
+      view.lastX = event.clientX;
+      view.lastY = event.clientY;
+    });
+    const releasePointer = (event) => {
+      view.dragging = false;
+      if (canvas.hasPointerCapture(event.pointerId)) {
+        canvas.releasePointerCapture(event.pointerId);
+      }
+    };
+    canvas.addEventListener("pointerup", releasePointer);
+    canvas.addEventListener("pointercancel", releasePointer);
+    canvas.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      view.distance = clamp(view.distance + Math.sign(event.deltaY) * 0.55, 6.4, 20);
+    }, { passive: false });
+  }
+
+  function animate() {
+    const dt = Math.min(clock.getDelta(), 0.034);
+    updateSimulation(dt);
+    update3D(dt);
+    updateTelemetry();
+    renderer.render(scene, camera);
+    if (sim.firstFrame) {
+      sim.firstFrame = false;
+      status.hidden = true;
+      document.body.dataset.ready = "true";
+    }
+    requestAnimationFrame(animate);
+  }
+
+  createScene();
+  resetCulture();
+  bindEvents();
+  resize();
+  animate();
+})();
+</script>
+</body>
+</html>

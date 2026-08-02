@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barrel Tower</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --cabinet: #07070d;
+      --cabinet-edge: #2a2034;
+      --screen: #050513;
+      --gold: #ffd763;
+      --ink: #f8f0ff;
+      --muted: #9ba7c8;
+      --button: #1a2034;
+      --button-edge: #58638a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 215, 99, 0.12), transparent 26%),
+        linear-gradient(180deg, #111225 0%, #05050b 74%);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Verdana", sans-serif;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+
+    .cabinet {
+      position: relative;
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      width: min(96vw, 760px);
+      padding: 16px;
+      border: 2px solid var(--cabinet-edge);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.06), transparent 34%),
+        linear-gradient(180deg, #141423, var(--cabinet));
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.58),
+        inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+
+    .marquee {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 900;
+      text-shadow: 0 2px 0 #5f2a23;
+      user-select: none;
+    }
+
+    .marquee small {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-shadow: none;
+    }
+
+    .screen-wrap {
+      position: relative;
+      width: min(100%, 600px, calc((100vh - 112px) * 0.875));
+      min-width: 280px;
+      aspect-ratio: 224 / 256;
+      border: 2px solid #45506c;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #000;
+      box-shadow:
+        inset 0 0 22px rgba(0,0,0,0.75),
+        0 0 0 5px rgba(0,0,0,0.35);
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: auto;
+      background: var(--screen);
+    }
+
+    .screen-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 35%, transparent 48%, rgba(0,0,0,0.42) 100%);
+      background-size: 100% 100%;
+      opacity: 0.22;
+    }
+
+    .touch {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: end;
+      width: 100%;
+      max-width: 520px;
+      user-select: none;
+    }
+
+    .cluster {
+      display: grid;
+      grid-template-columns: repeat(3, 44px);
+      grid-template-rows: repeat(2, 44px);
+      gap: 6px;
+    }
+
+    .cluster button[data-key="up"] { grid-column: 2; }
+    .cluster button[data-key="left"] { grid-column: 1; grid-row: 2; }
+    .cluster button[data-key="down"] { grid-column: 2; grid-row: 2; }
+    .cluster button[data-key="right"] { grid-column: 3; grid-row: 2; }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    button {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--button-edge);
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02)),
+        var(--button);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 900;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.4);
+      touch-action: none;
+    }
+
+    button[data-key="jump"] {
+      width: 74px;
+      border-color: #f3b24c;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02)),
+        #672525;
+      color: #ffe5a3;
+    }
+
+    button[data-key="start"] {
+      width: 62px;
+      font-size: 13px;
+      color: #bde8ff;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .touch { display: none; }
+      .screen-wrap { width: min(100%, 660px, calc((100vh - 92px) * 0.875)); }
+    }
+
+    @media (max-height: 650px) {
+      body { padding: 8px; }
+      .cabinet { padding: 10px; gap: 8px; }
+      .marquee small { display: none; }
+      .touch { display: none; }
+      .screen-wrap { width: min(92vw, calc((100vh - 84px) * 0.875)); }
+    }
+  </style>
+</head>
+<body>
+  <main class="cabinet" aria-label="Barrel Tower arcade game">
+    <div class="marquee">
+      <span>Barrel Tower</span>
+      <small>arrows / wasd + space</small>
+    </div>
+    <div class="screen-wrap">
+      <canvas id="game" width="224" height="256" aria-label="Barrel Tower game canvas"></canvas>
+    </div>
+    <div class="touch" aria-hidden="true">
+      <div class="cluster">
+        <button data-key="up">^</button>
+        <button data-key="left">&lt;</button>
+        <button data-key="down">v</button>
+        <button data-key="right">&gt;</button>
+      </div>
+      <button data-key="start">START</button>
+      <div class="actions">
+        <button data-key="jump">JUMP</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const canvas = document.getElementById("game");
+    const LOGICAL_W = 224;
+    const LOGICAL_H = 256;
+    const WORLD_DETAIL = 2;
+    const RENDER_SCALE = 2;
+    const DRAW_SCALE = WORLD_DETAIL * RENDER_SCALE;
+    canvas.width = LOGICAL_W * DRAW_SCALE;
+    canvas.height = LOGICAL_H * DRAW_SCALE;
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    const W = LOGICAL_W;
+    const H = LOGICAL_H;
+    const GRAVITY = 760;
+    const PLAYER_W = 9;
+    const PLAYER_H = 15;
+    const BARREL_R = 4.6;
+
+    const state = {
+      mode: "title",
+      score: 0,
+      high: Number(localStorage.getItem("barrelTowerHigh") || 0),
+      lives: 3,
+      level: 1,
+      bonus: 5000,
+      time: 0,
+      spawnTimer: 0,
+      barrelSeed: 1,
+      messageTimer: 0,
+      lastFrame: 0
+    };
+
+    const input = {
+      left: false,
+      right: false,
+      up: false,
+      down: false,
+      jump: false,
+      start: false,
+      jumpPressed: false,
+      startPressed: false
+    };
+
+    const platforms = [
+      { x1: 30, y1: 54, x2: 124, y2: 58 },
+      { x1: 24, y1: 82, x2: 210, y2: 73 },
+      { x1: 14, y1: 111, x2: 200, y2: 122 },
+      { x1: 24, y1: 151, x2: 210, y2: 140 },
+      { x1: 14, y1: 180, x2: 200, y2: 191 },
+      { x1: 24, y1: 222, x2: 210, y2: 211 }
+    ];
+
+    const ladders = [
+      { x: 184, y1: 73, y2: 113, broken: false },
+      { x: 62, y1: 85, y2: 113, broken: true },
+      { x: 47, y1: 111, y2: 153, broken: false },
+      { x: 150, y1: 118, y2: 148, broken: false },
+      { x: 91, y1: 151, y2: 181, broken: false },
+      { x: 190, y1: 142, y2: 181, broken: true },
+      { x: 35, y1: 181, y2: 222, broken: false },
+      { x: 132, y1: 185, y2: 214, broken: false }
+    ];
+
+    const hammerSpots = [
+      { x: 118, y: 133, taken: false },
+      { x: 52, y: 165, taken: false }
+    ];
+
+    const player = {
+      x: 34,
+      y: 196,
+      vx: 0,
+      vy: 0,
+      dir: 1,
+      onGround: false,
+      onLadder: null,
+      climbing: false,
+      dead: false,
+      hammer: 0,
+      invuln: 0,
+      jumpLock: false,
+      walkFrame: 0
+    };
+
+    const barrels = [];
+    const sparks = [];
+    const scorePops = [];
+
+    function rand() {
+      state.barrelSeed = (state.barrelSeed * 1664525 + 1013904223) >>> 0;
+      return state.barrelSeed / 4294967296;
+    }
+
+    function platformY(platform, x) {
+      const t = (x - platform.x1) / (platform.x2 - platform.x1);
+      return platform.y1 + (platform.y2 - platform.y1) * t;
+    }
+
+    function platformAt(x, y, allowance = 4) {
+      for (let i = 0; i < platforms.length; i++) {
+        const p = platforms[i];
+        const minX = Math.min(p.x1, p.x2) - 4;
+        const maxX = Math.max(p.x1, p.x2) + 4;
+        if (x < minX || x > maxX) continue;
+        const py = platformY(p, x);
+        if (Math.abs(y - py) <= allowance) return { index: i, p, y: py };
+      }
+      return null;
+    }
+
+    function resetPlayer() {
+      player.x = 34;
+      player.y = platformY(platforms[5], 39) - PLAYER_H;
+      player.vx = 0;
+      player.vy = 0;
+      player.dir = 1;
+      player.onGround = true;
+      player.onLadder = null;
+      player.climbing = false;
+      player.dead = false;
+      player.hammer = 0;
+      player.invuln = 1.4;
+      player.jumpLock = true;
+      player.walkFrame = 0;
+    }
+
+    function resetBoard(keepLives = true) {
+      barrels.length = 0;
+      sparks.length = 0;
+      scorePops.length = 0;
+      hammerSpots.forEach(h => h.taken = false);
+      state.bonus = Math.max(3000, 5200 - (state.level - 1) * 350);
+      state.spawnTimer = 1.0;
+      state.messageTimer = 0;
+      resetPlayer();
+      if (!keepLives) {
+        state.score = 0;
+        state.lives = 3;
+        state.level = 1;
+      }
+    }
+
+    function startGame() {
+      state.mode = "playing";
+      state.score = 0;
+      state.lives = 3;
+      state.level = 1;
+      state.time = 0;
+      state.barrelSeed = (Date.now() >>> 0) || 1;
+      resetBoard(false);
+    }
+
+    function addScore(points, x = player.x, y = player.y) {
+      state.score += points;
+      if (state.score > state.high) {
+        state.high = state.score;
+        localStorage.setItem("barrelTowerHigh", String(state.high));
+      }
+      scorePops.push({ x, y, text: String(points), life: 0.7 });
+    }
+
+    function spawnBarrel() {
+      const p = platforms[0];
+      barrels.push({
+        x: 64,
+        y: platformY(p, 64) - BARREL_R,
+        vx: 44 + state.level * 2.5,
+        vy: 0,
+        platform: 0,
+        rolling: true,
+        ladder: null,
+        jumpScored: false,
+        spin: rand() * Math.PI * 2
+      });
+    }
+
+    function spawnSpark() {
+      sparks.push({
+        x: 194,
+        y: platformY(platforms[5], 194) - 7,
+        vx: -18 - rand() * 18,
+        dir: -1,
+        platform: 5,
+        turn: 0.4 + rand() * 1.4
+      });
+    }
+
+    function rectsOverlap(ax, ay, aw, ah, bx, by, bw, bh) {
+      return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
+    }
+
+    function playerRect(pad = 0) {
+      return {
+        x: player.x + pad,
+        y: player.y + pad,
+        w: PLAYER_W - pad * 2,
+        h: PLAYER_H - pad * 2
+      };
+    }
+
+    function nearestLadder() {
+      const cx = player.x + PLAYER_W / 2;
+      const cy = player.y + PLAYER_H / 2;
+      let best = null;
+      for (const ladder of ladders) {
+        if (Math.abs(cx - ladder.x) > 8) continue;
+        if (cy < ladder.y1 - 8 || cy > ladder.y2 + 8) continue;
+        if (ladder.broken && cy > (ladder.y1 + ladder.y2) / 2 - 2 && cy < (ladder.y1 + ladder.y2) / 2 + 10) continue;
+        best = ladder;
+        break;
+      }
+      return best;
+    }
+
+    function climbPlatformSnap() {
+      const footX = player.x + PLAYER_W / 2;
+      const footY = player.y + PLAYER_H;
+      const hit = platformAt(footX, footY, 7);
+      if (hit) {
+        player.y = hit.y - PLAYER_H;
+        player.vy = 0;
+        player.onGround = true;
+        return true;
+      }
+      return false;
+    }
+
+    function updatePlayer(dt) {
+      if (state.mode !== "playing") return;
+
+      player.invuln = Math.max(0, player.invuln - dt);
+      player.hammer = Math.max(0, player.hammer - dt);
+      const hasHammer = player.hammer > 0;
+      const speed = hasHammer ? 54 : 64;
+      const climbSpeed = 52;
+      const jumpSpeed = -205;
+      const cx = player.x + PLAYER_W / 2;
+      const ladder = nearestLadder();
+      player.onLadder = ladder;
+
+      if (!input.jump) player.jumpLock = false;
+
+      if (ladder && !hasHammer && (input.up || input.down || player.climbing)) {
+        player.climbing = true;
+        player.onGround = false;
+        player.vy = 0;
+        player.x += (ladder.x - PLAYER_W / 2 - player.x) * Math.min(1, dt * 18);
+        if (input.up) player.y -= climbSpeed * dt;
+        if (input.down) player.y += climbSpeed * dt;
+        if (!input.up && !input.down) player.y += 0;
+        if ((input.left || input.right) && climbPlatformSnap()) {
+          player.climbing = false;
+        }
+        if (player.y + PLAYER_H < ladder.y1 - 2 || player.y > ladder.y2 + 2) {
+          player.climbing = false;
+        }
+      } else {
+        player.climbing = false;
+      }
+
+      player.vx = 0;
+      if (!player.climbing) {
+        if (input.left) {
+          player.vx = -speed;
+          player.dir = -1;
+        }
+        if (input.right) {
+          player.vx = speed;
+          player.dir = 1;
+        }
+      }
+
+      if (player.vx !== 0) player.walkFrame += dt * 14;
+
+      if (!player.climbing) {
+        if (input.jump && !player.jumpLock && player.onGround && !hasHammer) {
+          player.vy = jumpSpeed;
+          player.onGround = false;
+          player.jumpLock = true;
+        }
+        player.vy += GRAVITY * dt;
+      }
+
+      const oldBottom = player.y + PLAYER_H;
+      player.x += player.vx * dt;
+      player.x = Math.max(4, Math.min(W - PLAYER_W - 4, player.x));
+      player.y += player.vy * dt;
+
+      if (!player.climbing) {
+        player.onGround = false;
+        const footX = player.x + PLAYER_W / 2;
+        const footY = player.y + PLAYER_H;
+        for (const p of platforms) {
+          const minX = Math.min(p.x1, p.x2) - 4;
+          const maxX = Math.max(p.x1, p.x2) + 4;
+          if (footX < minX || footX > maxX) continue;
+          const py = platformY(p, footX);
+          if (oldBottom <= py + 4 && footY >= py && player.vy >= 0) {
+            player.y = py - PLAYER_H;
+            player.vy = 0;
+            player.onGround = true;
+            break;
+          }
+        }
+      }
+
+      if (player.y > H + 12) killPlayer();
+
+      for (const hammer of hammerSpots) {
+        if (!hammer.taken && rectsOverlap(player.x, player.y, PLAYER_W, PLAYER_H, hammer.x - 5, hammer.y - 7, 10, 10)) {
+          hammer.taken = true;
+          player.hammer = 8;
+          addScore(300, hammer.x, hammer.y);
+        }
+      }
+
+      if (rectsOverlap(player.x, player.y, PLAYER_W, PLAYER_H, 170, 30, 18, 20)) {
+        clearStage();
+      }
+    }
+
+    function killPlayer() {
+      if (player.invuln > 0 || state.mode !== "playing") return;
+      player.invuln = 2;
+      state.lives--;
+      state.mode = state.lives <= 0 ? "gameover" : "lost";
+      state.messageTimer = state.lives <= 0 ? 2.5 : 1.4;
+    }
+
+    function clearStage() {
+      addScore(Math.floor(state.bonus / 10) * 10, 178, 44);
+      state.level++;
+      state.mode = "clear";
+      state.messageTimer = 2.2;
+    }
+
+    function barrelCanDropLadder(barrel, ladder) {
+      if (barrel.ladder || barrel.platform >= platforms.length - 1) return false;
+      if (Math.abs(barrel.x - ladder.x) > 2.5) return false;
+      const footY = barrel.y + BARREL_R;
+      return Math.abs(footY - ladder.y1) < 5 && rand() < 0.42;
+    }
+
+    function updateBarrels(dt) {
+      state.spawnTimer -= dt;
+      if (state.spawnTimer <= 0) {
+        spawnBarrel();
+        state.spawnTimer = Math.max(1.0, 2.25 - state.level * 0.13) + rand() * 0.55;
+      }
+
+      for (let i = barrels.length - 1; i >= 0; i--) {
+        const b = barrels[i];
+        b.spin += Math.abs(b.vx) * dt * 0.12;
+
+        if (b.ladder) {
+          b.x += (b.ladder.x - b.x) * Math.min(1, dt * 14);
+          b.y += 58 * dt;
+          if (b.y + BARREL_R >= b.ladder.y2) {
+            const next = platformAt(b.x, b.ladder.y2, 9);
+            b.ladder = null;
+            if (next) {
+              b.platform = next.index;
+              b.y = next.y - BARREL_R;
+              const p = platforms[b.platform];
+              b.vx = p.y2 > p.y1 ? Math.abs(b.vx) : -Math.abs(b.vx);
+            } else {
+              b.vy = 70;
+            }
+          }
+        } else if (b.rolling) {
+          const p = platforms[b.platform];
+          b.y = platformY(p, b.x) - BARREL_R;
+          b.x += b.vx * dt;
+
+          for (const ladder of ladders) {
+            if (!ladder.broken && barrelCanDropLadder(b, ladder)) {
+              b.ladder = ladder;
+              b.vx = 0;
+              break;
+            }
+          }
+
+          const minX = Math.min(p.x1, p.x2);
+          const maxX = Math.max(p.x1, p.x2);
+          if (!b.ladder && (b.x < minX || b.x > maxX)) {
+            b.rolling = false;
+            b.vy = 80;
+            b.x = Math.max(minX, Math.min(maxX, b.x));
+          }
+        } else {
+          b.vy += GRAVITY * 0.62 * dt;
+          b.y += b.vy * dt;
+          const hit = platformAt(b.x, b.y + BARREL_R, 7);
+          if (hit && hit.index > b.platform) {
+            b.platform = hit.index;
+            b.rolling = true;
+            b.y = hit.y - BARREL_R;
+            const p = platforms[b.platform];
+            b.vx = (p.y2 > p.y1 ? 1 : -1) * (44 + state.level * 2.5 + rand() * 8);
+            b.vy = 0;
+          }
+        }
+
+        if (b.y > H + 18 || b.x < -18 || b.x > W + 18) {
+          barrels.splice(i, 1);
+          continue;
+        }
+
+        const pr = playerRect(1);
+        const near = rectsOverlap(pr.x, pr.y, pr.w, pr.h, b.x - BARREL_R, b.y - BARREL_R, BARREL_R * 2, BARREL_R * 2);
+        if (near && state.mode === "playing") {
+          if (player.hammer > 0) {
+            barrels.splice(i, 1);
+            addScore(500, b.x, b.y);
+            continue;
+          }
+          killPlayer();
+        } else if (!b.jumpScored && player.vy > 0 && player.y + PLAYER_H < b.y - 1 && Math.abs((player.x + PLAYER_W / 2) - b.x) < 13) {
+          b.jumpScored = true;
+          addScore(100, b.x, b.y - 8);
+        }
+      }
+    }
+
+    function updateSparks(dt) {
+      if (state.level > 1 && sparks.length < Math.min(2, state.level - 1) && rand() < dt * 0.25) {
+        spawnSpark();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.turn -= dt;
+        if (s.turn <= 0) {
+          s.dir *= -1;
+          s.vx = Math.abs(s.vx) * s.dir;
+          s.turn = 0.5 + rand() * 1.4;
+        }
+        s.x += s.vx * dt;
+        const p = platforms[s.platform];
+        if (s.x < Math.min(p.x1, p.x2) + 4 || s.x > Math.max(p.x1, p.x2) - 4) {
+          s.dir *= -1;
+          s.vx = Math.abs(s.vx) * s.dir;
+        }
+        s.y = platformY(p, s.x) - 7;
+        if (rectsOverlap(player.x + 1, player.y + 1, PLAYER_W - 2, PLAYER_H - 2, s.x - 5, s.y - 7, 10, 10)) {
+          if (player.hammer > 0) {
+            sparks.splice(i, 1);
+            addScore(700, s.x, s.y);
+          } else {
+            killPlayer();
+          }
+        }
+      }
+    }
+
+    function updateScorePops(dt) {
+      for (let i = scorePops.length - 1; i >= 0; i--) {
+        const pop = scorePops[i];
+        pop.y -= 10 * dt;
+        pop.life -= dt;
+        if (pop.life <= 0) scorePops.splice(i, 1);
+      }
+    }
+
+    function update(dt) {
+      if (input.startPressed) {
+        if (state.mode === "title" || state.mode === "gameover") startGame();
+        input.startPressed = false;
+      }
+      input.jumpPressed = false;
+
+      if (state.mode === "lost") {
+        state.messageTimer -= dt;
+        if (state.messageTimer <= 0) {
+          if (state.lives <= 0) {
+            state.mode = "gameover";
+          } else {
+            state.mode = "playing";
+            resetBoard(true);
+          }
+        }
+        return;
+      }
+
+      if (state.mode === "clear") {
+        state.messageTimer -= dt;
+        if (state.messageTimer <= 0) {
+          state.mode = "playing";
+          resetBoard(true);
+        }
+        return;
+      }
+
+      if (state.mode !== "playing") return;
+
+      state.time += dt;
+      state.bonus = Math.max(0, state.bonus - dt * 78);
+      if (state.bonus <= 0) killPlayer();
+
+      updatePlayer(dt);
+      updateBarrels(dt);
+      updateSparks(dt);
+      updateScorePops(dt);
+    }
+
+    function px(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+    }
+
+    function softRect(x, y, w, h, color, radius = 2) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, w, h, radius);
+      } else {
+        ctx.rect(x, y, w, h);
+      }
+      ctx.fill();
+    }
+
+    function strokeSoftRect(x, y, w, h, color, radius = 2, lineWidth = 1) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, w, h, radius);
+      } else {
+        ctx.rect(x, y, w, h);
+      }
+      ctx.stroke();
+    }
+
+    function ellipse(x, y, rx, ry, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawText(text, x, y, color = "#fff", align = "left") {
+      ctx.fillStyle = color;
+      ctx.font = "700 7.5px Trebuchet MS, Verdana, sans-serif";
+      ctx.textAlign = align;
+      ctx.textBaseline = "top";
+      ctx.fillText(text, x, y);
+    }
+
+    function drawGirder(p, index) {
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(78, 10, 23, 0.75)";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(p.x1, p.y1 + 1.5);
+      ctx.lineTo(p.x2, p.y2 + 1.5);
+      ctx.stroke();
+
+      const rail = ctx.createLinearGradient(0, p.y1 - 5, 0, p.y1 + 6);
+      rail.addColorStop(0, index % 2 ? "#ff8f75" : "#ff776a");
+      rail.addColorStop(0.45, index % 2 ? "#e84b55" : "#dc3347");
+      rail.addColorStop(1, "#8e1729");
+      ctx.strokeStyle = rail;
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.moveTo(p.x1, p.y1);
+      ctx.lineTo(p.x2, p.y2);
+      ctx.stroke();
+
+      const len = Math.hypot(p.x2 - p.x1, p.y2 - p.y1);
+      const steps = Math.floor(len / 12);
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = p.x1 + (p.x2 - p.x1) * t;
+        const y = p.y1 + (p.y2 - p.y1) * t;
+        ellipse(x, y - 0.2, 1.3, 1.3, "#ffd3b6");
+      }
+      ctx.restore();
+    }
+
+    function drawLadder(l) {
+      const split = l.broken ? (l.y1 + l.y2) / 2 : null;
+      function segment(y1, y2) {
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#2db8f2";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(l.x - 5, y1);
+        ctx.lineTo(l.x - 5, y2);
+        ctx.moveTo(l.x + 5, y1);
+        ctx.lineTo(l.x + 5, y2);
+        ctx.stroke();
+        ctx.strokeStyle = "#93e9ff";
+        ctx.lineWidth = 1.7;
+        for (let y = y1 + 4; y < y2; y += 7) {
+          ctx.beginPath();
+          ctx.moveTo(l.x - 5, y);
+          ctx.lineTo(l.x + 5, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if (split) {
+        segment(l.y1, split - 4);
+        segment(split + 11, l.y2);
+      } else {
+        segment(l.y1, l.y2);
+      }
+    }
+
+    function drawBarrel(b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.spin);
+      const body = ctx.createLinearGradient(-5, -5, 5, 5);
+      body.addColorStop(0, "#f0a45b");
+      body.addColorStop(0.45, "#a85a2e");
+      body.addColorStop(1, "#5b2a1a");
+      ellipse(0, 0, 5.8, 4.9, body);
+      ctx.strokeStyle = "#ffd09a";
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(-5, -2.4);
+      ctx.lineTo(5, -2.4);
+      ctx.moveTo(-5, 2.4);
+      ctx.lineTo(5, 2.4);
+      ctx.stroke();
+      ctx.strokeStyle = "#4c2016";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-2.6, -4.1);
+      ctx.lineTo(-2.6, 4.1);
+      ctx.moveTo(2.6, -4.1);
+      ctx.lineTo(2.6, 4.1);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawSpark(s) {
+      const f = Math.floor(state.time * 12) % 2;
+      ellipse(s.x, s.y - 3, 5.5, 5, f ? "#ffeb59" : "#ff8a31");
+      ellipse(s.x - 4, s.y + 1, 3, 3.5, "#ff2e2e");
+      ellipse(s.x + 4, s.y + 1, 3, 3.5, "#ff2e2e");
+      ellipse(s.x, s.y - 8, 2.4, 2.4, "#fff6a6");
+    }
+
+    function drawPlayer() {
+      const blink = player.invuln > 0 && Math.floor(state.time * 16) % 2 === 0;
+      if (blink) return;
+      const x = player.x;
+      const y = player.y;
+      const step = Math.floor(player.walkFrame) % 2;
+      const red = player.hammer > 0 ? "#ffe36e" : "#ff3e38";
+      const blue = player.hammer > 0 ? "#fff3a3" : "#4ba7ff";
+      softRect(x + 1.8, y, 6.6, 3.2, red, 1.4);
+      ellipse(x + 5.8, y + 5, 3.1, 3.4, "#ffd2a3");
+      softRect(x + 2, y + 7.1, 6.5, 5.2, blue, 1.4);
+      softRect(x + (player.dir > 0 ? 7.1 : -0.6), y + 5.6, 3.2, 2.2, "#ffd2a3", 1);
+      softRect(x + 1.8, y + 12, 2.4, 3.4, step ? "#ffd2a3" : blue, 1);
+      softRect(x + 6.1, y + 12, 2.4, 3.4, step ? blue : "#ffd2a3", 1);
+      if (player.hammer > 0) {
+        const hx = x + (player.dir > 0 ? 10 : -6);
+        const hy = y + (Math.floor(state.time * 8) % 2 ? -6 : 1);
+        softRect(hx, hy, 2.6, 11, "#e8d7a1", 1);
+        softRect(hx - 3.2, hy - 3, 9.2, 4, "#c7ccd8", 1.2);
+      }
+    }
+
+    function drawRival() {
+      const x = 47;
+      const y = 30;
+      const sway = Math.floor(state.time * 3) % 2;
+      ellipse(x + 5, y + 18, 16, 12, "#6b3b25");
+      ellipse(x + 5, y + 10, 12, 9, "#8a5134");
+      softRect(x - 14 - sway, y + 13, 6.5, 15, "#8a5134", 3);
+      softRect(x + 17 + sway, y + 11, 6.5, 17, "#8a5134", 3);
+      ellipse(x + 1.5, y + 8.7, 2, 2, "#fff4cf");
+      ellipse(x + 10.2, y + 8.7, 2, 2, "#fff4cf");
+      softRect(x + 0.8, y + 18, 10.5, 3.2, "#24120d", 1.5);
+      softRect(x - 2, y + 26, 7, 5, "#4e2518", 2);
+      softRect(x + 10, y + 26, 7, 5, "#4e2518", 2);
+    }
+
+    function drawGoal() {
+      const x = 176;
+      const y = 32;
+      ellipse(x, y + 2.8, 4.8, 4.2, "#ffc2d8");
+      softRect(x - 5.2, y + 5, 10.4, 11.2, "#ff6fb6", 3);
+      ellipse(x, y - 2.2, 3.8, 2.8, "#f0b16e");
+      softRect(x + 5, y + 7, 2.5, 8, "#ffc2d8", 1.2);
+      drawText("HELP!", x + 12, y - 7, "#ffd763");
+    }
+
+    function drawOilCan() {
+      softRect(193, 210, 12, 11, "#3065c8", 2);
+      softRect(195, 204, 8, 6, "#668cff", 1.5);
+      const f = Math.floor(state.time * 9) % 3;
+      ellipse(199.5, 202 - f, 4, 4.5 + f, "#ff7a2a");
+      ellipse(199.5, 198 - f, 2, 3.2, "#ffe66e");
+    }
+
+    function drawHammer(h) {
+      if (h.taken) return;
+      softRect(h.x - 1.2, h.y - 8, 2.6, 12, "#e8d7a1", 1);
+      softRect(h.x - 6, h.y - 9, 12, 4, "#cad1da", 1.5);
+      softRect(h.x - 5, h.y - 5, 10, 2, "#8c96a3", 1);
+    }
+
+    function drawScene() {
+      ctx.setTransform(DRAW_SCALE, 0, 0, DRAW_SCALE, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.clearRect(0, 0, W, H);
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#080923");
+      bg.addColorStop(0.55, "#050513");
+      bg.addColorStop(1, "#03030d");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      for (let y = 20; y < H; y += 28) {
+        ctx.fillStyle = y % 56 === 20 ? "rgba(58, 75, 128, 0.12)" : "rgba(120, 66, 104, 0.07)";
+        ctx.fillRect(0, y, W, 0.5);
+      }
+
+      drawText("1UP", 8, 4, "#ff5353");
+      drawText(String(state.score).padStart(6, "0"), 4, 13, "#fff");
+      drawText("HIGH", 82, 4, "#ff5353");
+      drawText(String(state.high).padStart(6, "0"), 77, 13, "#fff");
+      drawText("BONUS", 160, 4, "#58d4ff");
+      drawText(String(Math.floor(state.bonus)).padStart(4, "0"), 171, 13, "#fff");
+
+      for (let i = 0; i < Math.max(0, state.lives); i++) {
+        softRect(196 + i * 8, 25, 5.4, 6.4, "#ff3e38", 1.4);
+        softRect(197 + i * 8, 31, 4.2, 3.2, "#4ba7ff", 1);
+      }
+
+      drawGoal();
+      drawRival();
+      drawOilCan();
+      platforms.forEach(drawGirder);
+      ladders.forEach(drawLadder);
+      hammerSpots.forEach(drawHammer);
+      sparks.forEach(drawSpark);
+      barrels.forEach(drawBarrel);
+      drawPlayer();
+
+      for (const pop of scorePops) drawText(pop.text, pop.x, pop.y, "#ffd763", "center");
+
+      if (state.mode === "title") drawTitle();
+      if (state.mode === "lost") drawBanner("READY!");
+      if (state.mode === "clear") drawBanner("STAGE CLEAR");
+      if (state.mode === "gameover") drawBanner("GAME OVER", "PRESS START");
+    }
+
+    function drawTitle() {
+      softRect(18, 76, 188, 94, "rgba(0,0,0,0.68)", 6);
+      strokeSoftRect(20, 78, 184, 90, "#ff5353", 5, 1.4);
+      drawText("BARREL TOWER", W / 2, 88, "#ffd763", "center");
+      drawText("CLIMB THE GIRDERS", W / 2, 108, "#fff", "center");
+      drawText("DODGE BARRELS", W / 2, 120, "#fff", "center");
+      drawText("HAMMER SMASHES HAZARDS", W / 2, 132, "#fff", "center");
+      drawText("PRESS ENTER OR START", W / 2, 152, "#58d4ff", "center");
+    }
+
+    function drawBanner(text, sub = "") {
+      softRect(34, 102, 156, sub ? 46 : 30, "rgba(0,0,0,0.66)", 5);
+      strokeSoftRect(36, 104, 152, sub ? 42 : 26, "#ffd763", 4, 1.2);
+      drawText(text, W / 2, 113, "#ffd763", "center");
+      if (sub) drawText(sub, W / 2, 132, "#58d4ff", "center");
+    }
+
+    function loop(now) {
+      if (!state.lastFrame) state.lastFrame = now;
+      const dt = Math.min(0.033, (now - state.lastFrame) / 1000);
+      state.lastFrame = now;
+      update(dt);
+      drawScene();
+      requestAnimationFrame(loop);
+    }
+
+    function setKey(name, value) {
+      if (name === "jump" && value && !input.jump) input.jumpPressed = true;
+      if (name === "start" && value && !input.start) input.startPressed = true;
+      input[name] = value;
+    }
+
+    const keyMap = new Map([
+      ["ArrowLeft", "left"], ["KeyA", "left"],
+      ["ArrowRight", "right"], ["KeyD", "right"],
+      ["ArrowUp", "up"], ["KeyW", "up"],
+      ["ArrowDown", "down"], ["KeyS", "down"],
+      ["Space", "jump"], ["KeyZ", "jump"],
+      ["Enter", "start"]
+    ]);
+
+    window.addEventListener("keydown", (event) => {
+      const key = keyMap.get(event.code);
+      if (!key) return;
+      event.preventDefault();
+      setKey(key, true);
+    });
+
+    window.addEventListener("keyup", (event) => {
+      const key = keyMap.get(event.code);
+      if (!key) return;
+      event.preventDefault();
+      setKey(key, false);
+    });
+
+    document.querySelectorAll("button[data-key]").forEach((button) => {
+      const key = button.dataset.key;
+      const press = (event) => {
+        event.preventDefault();
+        setKey(key, true);
+      };
+      const release = (event) => {
+        event.preventDefault();
+        setKey(key, false);
+      };
+      button.addEventListener("pointerdown", press);
+      button.addEventListener("pointerup", release);
+      button.addEventListener("pointercancel", release);
+      button.addEventListener("pointerleave", release);
+    });
+
+    resetBoard(false);
+    state.mode = "title";
+    requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>

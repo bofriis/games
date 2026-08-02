@@ -1,0 +1,649 @@
+{
+  "title": {
+    "mode": "title",
+    "titleHidden": false,
+    "startRect": {
+      "x": 257,
+      "y": 487.546875,
+      "width": 166.859375,
+      "height": 44,
+      "top": 487.546875,
+      "right": 423.859375,
+      "bottom": 531.546875,
+      "left": 257
+    }
+  },
+  "started": "playing",
+  "door": {
+    "open": 1
+  },
+  "moveDistance": 0.871505,
+  "turnDelta": 0.744167,
+  "fire": {
+    "beforeAmmo": 18,
+    "afterAmmo": 17,
+    "beforeShots": 0,
+    "afterShots": 1
+  },
+  "automap": {
+    "down": {
+      "held": true
+    },
+    "up": {
+      "hidden": false
+    }
+  },
+  "pause": {
+    "mode": "paused",
+    "tick0": 120,
+    "tick1": 120,
+    "resumed": "playing"
+  },
+  "reach": {
+    "startToKey": true,
+    "keyToWarden": true,
+    "wardenToExit": true
+  },
+  "key": {
+    "has": true,
+    "objective": "Return to the blue reactor gate",
+    "ambushOpen": 0
+  },
+  "gate": {
+    "locked": false,
+    "open": 1,
+    "objective": "Eliminate the Reactor Warden"
+  },
+  "boss": {
+    "alive": false,
+    "objective": "Activate extraction"
+  },
+  "endWin": {
+    "state": {
+      "mode": "won",
+      "tick": 61,
+      "level": "reactor-zero",
+      "objective": "Activate extraction",
+      "simTime": 1.016667,
+      "player": {
+        "x": 25.4,
+        "y": 23.5,
+        "angle": 0,
+        "health": 100,
+        "armor": 0,
+        "ammo": 18,
+        "key": true
+      },
+      "stats": {
+        "shots": 0,
+        "pellets": 0,
+        "hits": 0,
+        "kills": 1,
+        "damageTaken": 0
+      },
+      "enemies": [
+        {
+          "id": "h01",
+          "type": "husk",
+          "x": 9.738283,
+          "y": 4.667179,
+          "health": 46,
+          "state": "chase",
+          "alive": true
+        },
+        {
+          "id": "h02",
+          "type": "husk",
+          "x": 12.449891,
+          "y": 5.584894,
+          "health": 46,
+          "state": "chase",
+          "alive": true
+        },
+        {
+          "id": "h03",
+          "type": "husk",
+          "x": 14.9,
+          "y": 8.1,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "h04",
+          "type": "husk",
+          "x": 17.090725,
+          "y": 3.48516,
+          "health": 46,
+          "state": "attack",
+          "alive": true
+        },
+        {
+          "id": "r01",
+          "type": "reaver",
+          "x": 16.324676,
+          "y": 5.270718,
+          "health": 74,
+          "state": "chase",
+          "alive": true
+        },
+        {
+          "id": "h05",
+          "type": "husk",
+          "x": 6.5,
+          "y": 10.6,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "c01",
+          "type": "cinder",
+          "x": 4.19775,
+          "y": 16.472369,
+          "health": 58,
+          "state": "chase",
+          "alive": true
+        },
+        {
+          "id": "r02",
+          "type": "reaver",
+          "x": 7.783667,
+          "y": 14.607151,
+          "health": 74,
+          "state": "chase",
+          "alive": true
+        },
+        {
+          "id": "a01",
+          "type": "husk",
+          "x": 15.034123,
+          "y": 11.243035,
+          "health": 46,
+          "state": "chase",
+          "alive": true
+        },
+        {
+          "id": "a02",
+          "type": "husk",
+          "x": 14.959472,
+          "y": 12.170329,
+          "health": 46,
+          "state": "chase",
+          "alive": true
+        },
+        {
+          "id": "c02",
+          "type": "cinder",
+          "x": 24.5,
+          "y": 12.1,
+          "health": 58,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "boss",
+          "type": "warden",
+          "x": 16.4,
+          "y": 21.2,
+          "health": 0,
+          "state": "dead",
+          "alive": false
+        },
+        {
+          "id": "r03",
+          "type": "reaver",
+          "x": 19.1,
+          "y": 24.3,
+          "health": 74,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "h06",
+          "type": "husk",
+          "x": 13.3,
+          "y": 18.5,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "h07",
+          "type": "husk",
+          "x": 19.4,
+          "y": 18.2,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        }
+      ],
+      "doors": [
+        {
+          "id": "entry",
+          "open": 0,
+          "locked": false
+        },
+        {
+          "id": "blueGate",
+          "open": 1,
+          "locked": false
+        },
+        {
+          "id": "ambush",
+          "open": 1,
+          "locked": false
+        }
+      ],
+      "counts": {
+        "enemies": 14,
+        "projectiles": 2,
+        "particles": 28,
+        "pickups": 6
+      },
+      "render": {
+        "frames": 342,
+        "internalWidth": 640,
+        "internalHeight": 360,
+        "avgFrameMs": 8.585467
+      }
+    },
+    "endHidden": false,
+    "title": "Citadel secured"
+  },
+  "restartWin": {
+    "mode": "playing",
+    "health": 100,
+    "ammo": 18,
+    "key": false,
+    "enemies": 15,
+    "objective": "Reach the foundry hub"
+  },
+  "endLost": {
+    "state": {
+      "mode": "lost",
+      "tick": 0,
+      "level": "reactor-zero",
+      "objective": "Reach the foundry hub",
+      "simTime": 0,
+      "player": {
+        "x": 3.45,
+        "y": 4.52,
+        "angle": 0,
+        "health": 0,
+        "armor": 0,
+        "ammo": 18,
+        "key": false
+      },
+      "stats": {
+        "shots": 0,
+        "pellets": 0,
+        "hits": 0,
+        "kills": 0,
+        "damageTaken": 999
+      },
+      "enemies": [
+        {
+          "id": "h01",
+          "type": "husk",
+          "x": 8.7,
+          "y": 4.55,
+          "health": 46,
+          "state": "alert",
+          "alive": true
+        },
+        {
+          "id": "h02",
+          "type": "husk",
+          "x": 11.4,
+          "y": 5.6,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "h03",
+          "type": "husk",
+          "x": 14.9,
+          "y": 8.1,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "h04",
+          "type": "husk",
+          "x": 17.1,
+          "y": 3.5,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "r01",
+          "type": "reaver",
+          "x": 15.7,
+          "y": 5.2,
+          "health": 74,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "h05",
+          "type": "husk",
+          "x": 6.5,
+          "y": 10.6,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "c01",
+          "type": "cinder",
+          "x": 3.4,
+          "y": 17.1,
+          "health": 58,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "r02",
+          "type": "reaver",
+          "x": 7.1,
+          "y": 15.2,
+          "health": 74,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "a01",
+          "type": "husk",
+          "x": 14.5,
+          "y": 11.65,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "a02",
+          "type": "husk",
+          "x": 14.5,
+          "y": 13.1,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "c02",
+          "type": "cinder",
+          "x": 24.5,
+          "y": 12.1,
+          "health": 58,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "boss",
+          "type": "warden",
+          "x": 16.4,
+          "y": 21.2,
+          "health": 360,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "r03",
+          "type": "reaver",
+          "x": 19.1,
+          "y": 24.3,
+          "health": 74,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "h06",
+          "type": "husk",
+          "x": 13.3,
+          "y": 18.5,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        },
+        {
+          "id": "h07",
+          "type": "husk",
+          "x": 19.4,
+          "y": 18.2,
+          "health": 46,
+          "state": "idle",
+          "alive": true
+        }
+      ],
+      "doors": [
+        {
+          "id": "entry",
+          "open": 0,
+          "locked": false
+        },
+        {
+          "id": "blueGate",
+          "open": 0,
+          "locked": true
+        },
+        {
+          "id": "ambush",
+          "open": 0,
+          "locked": false
+        }
+      ],
+      "counts": {
+        "enemies": 15,
+        "projectiles": 0,
+        "particles": 0,
+        "pickups": 7
+      },
+      "render": {
+        "frames": 357,
+        "internalWidth": 640,
+        "internalHeight": 360,
+        "avgFrameMs": 8.467711
+      }
+    },
+    "endHidden": false,
+    "title": "System failure"
+  },
+  "restartLost": {
+    "mode": "playing",
+    "health": 100,
+    "ammo": 18,
+    "key": false,
+    "enemies": 15,
+    "objective": "Reach the foundry hub"
+  },
+  "combat": {
+    "beforeHealth": 46,
+    "afterHealth": 0,
+    "kills": 1,
+    "hits": 5
+  },
+  "occlusion": {
+    "beforeHealth": 46,
+    "afterHealth": 46,
+    "hits": 0
+  },
+  "blocked": {
+    "start": {
+      "mode": "playing",
+      "x": 3.45,
+      "angle": 0
+    },
+    "after": {
+      "mode": "paused",
+      "x": 3.794233,
+      "angle": 0.548333,
+      "shots": 1
+    }
+  },
+  "mobile": {
+    "title": {
+      "coarse": true,
+      "overlay": {
+        "clientHeight": 390,
+        "scrollHeight": 390
+      },
+      "panel": {
+        "x": 18,
+        "y": 22.171875,
+        "width": 808,
+        "height": 345.640625,
+        "top": 22.171875,
+        "right": 826,
+        "bottom": 367.8125,
+        "left": 18
+      },
+      "start": {
+        "x": 41,
+        "y": 255.8125,
+        "width": 166.859375,
+        "height": 44,
+        "top": 255.8125,
+        "right": 207.859375,
+        "bottom": 299.8125,
+        "left": 41
+      }
+    },
+    "layout": {
+      "touch": {
+        "hidden": false,
+        "display": "block",
+        "left": 0,
+        "top": 0,
+        "right": 844,
+        "bottom": 390,
+        "width": 844,
+        "height": 390
+      },
+      "controls": [
+        [
+          "movePad",
+          {
+            "hidden": false,
+            "display": "block",
+            "left": 17,
+            "top": 264,
+            "right": 125,
+            "bottom": 372,
+            "width": 108,
+            "height": 108
+          }
+        ],
+        [
+          "fireButton",
+          {
+            "hidden": false,
+            "display": "block",
+            "left": 760,
+            "top": 300,
+            "right": 826,
+            "bottom": 366,
+            "width": 66,
+            "height": 66
+          }
+        ],
+        [
+          "useButton",
+          {
+            "hidden": false,
+            "display": "block",
+            "left": 700,
+            "top": 249,
+            "right": 748,
+            "bottom": 297,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        [
+          "mapButton",
+          {
+            "hidden": false,
+            "display": "block",
+            "left": 778,
+            "top": 230,
+            "right": 826,
+            "bottom": 278,
+            "width": 48,
+            "height": 48
+          }
+        ]
+      ],
+      "hud": [
+        {
+          "i": 0,
+          "left": 12,
+          "top": 331.828125,
+          "right": 64,
+          "bottom": 372,
+          "width": 52,
+          "height": 40.171875
+        },
+        {
+          "i": 1,
+          "left": 69,
+          "top": 331.828125,
+          "right": 121,
+          "bottom": 372,
+          "width": 52,
+          "height": 40.171875
+        },
+        {
+          "i": 2,
+          "left": 396,
+          "top": 331.828125,
+          "right": 448,
+          "bottom": 372,
+          "width": 52,
+          "height": 40.171875
+        }
+      ],
+      "overlaps": [
+        {
+          "control": "movePad",
+          "hud": 0,
+          "area": 1888.078125
+        },
+        {
+          "control": "movePad",
+          "hud": 1,
+          "area": 2088.9375
+        }
+      ],
+      "pauseButtons": []
+    },
+    "fire": {
+      "ammoBefore": 18,
+      "ammoAfter": 17
+    },
+    "doorOpen": 1
+  },
+  "browserErrors": [
+    {
+      "label": "desktop",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failed": []
+    },
+    {
+      "label": "pointer-lock-blocked",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failed": []
+    },
+    {
+      "label": "mobile",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failed": []
+    }
+  ]
+}

@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2017 Porsche Cayenne S E-Hybrid - Black 3D Model</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --panel: rgba(7, 9, 12, 0.72);
+    --panel-border: rgba(214, 221, 224, 0.18);
+    --text: #f4f7f8;
+    --muted: #aeb8bd;
+    --green: #a6ff00;
+    --metal: #c6c9c9;
+    --red: #ff3434;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #07080b;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  #scene {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  #scene:active {
+    cursor: grabbing;
+  }
+
+  .topbar {
+    position: fixed;
+    z-index: 2;
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+    top: max(14px, env(safe-area-inset-top));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    pointer-events: none;
+  }
+
+  .brand,
+  .toolbar,
+  .spec-strip {
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(14px);
+  }
+
+  .brand {
+    pointer-events: auto;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border-radius: 8px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .brand strong {
+    font-size: 0.78rem;
+    line-height: 1;
+    font-weight: 860;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .brand span {
+    min-width: 44px;
+    padding: 4px 7px;
+    border: 1px solid rgba(166, 255, 0, 0.38);
+    border-radius: 999px;
+    color: var(--green);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .toolbar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 8px;
+  }
+
+  .icon-button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.07);
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, transform 120ms ease;
+  }
+
+  .icon-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .icon-button:active {
+    transform: translateY(0);
+  }
+
+  .icon-button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+
+  .icon-button[aria-pressed="true"] {
+    color: #071006;
+    background: var(--green);
+  }
+
+  .icon-button svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2.05;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+
+  .spec-strip {
+    position: fixed;
+    z-index: 2;
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    min-height: 46px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  .spec {
+    display: grid;
+    align-content: center;
+    gap: 3px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.035);
+    min-width: 0;
+  }
+
+  .spec b {
+    color: var(--text);
+    font-size: 0.82rem;
+    line-height: 1;
+    font-weight: 820;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .spec span {
+    color: var(--muted);
+    font-size: 0.64rem;
+    line-height: 1;
+    font-weight: 760;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #status {
+    position: fixed;
+    z-index: 3;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.72);
+    font-size: 0.78rem;
+    font-weight: 820;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  #status[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .topbar {
+      align-items: flex-start;
+    }
+
+    .brand {
+      max-width: calc(100vw - 118px);
+      min-height: 40px;
+      padding: 0 10px;
+      gap: 7px;
+    }
+
+    .brand strong {
+      font-size: 0.68rem;
+      white-space: normal;
+      line-height: 1.1;
+    }
+
+    .brand span {
+      min-width: 38px;
+      font-size: 0.58rem;
+      padding: 3px 6px;
+    }
+
+    .toolbar {
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .icon-button {
+      width: 34px;
+      height: 34px;
+    }
+
+    .spec-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-height: 86px;
+    }
+
+    .spec:nth-child(n + 5) {
+      display: none;
+    }
+
+    .spec b {
+      font-size: 0.76rem;
+    }
+
+    .spec span {
+      font-size: 0.58rem;
+    }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D model of a black 2017 Porsche Cayenne S E-Hybrid"></canvas>
+
+<div class="topbar">
+  <div class="brand">
+    <strong>2017 Cayenne S E-Hybrid</strong>
+    <span>Black</span>
+  </div>
+  <div class="toolbar" aria-label="Model controls">
+    <button class="icon-button" id="rotateButton" type="button" aria-label="Toggle rotation" title="Toggle rotation" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12a9 9 0 0 1-15.3 6.4"></path>
+        <path d="M3 12A9 9 0 0 1 18.3 5.6"></path>
+        <path d="M18 2v4h-4"></path>
+        <path d="M6 22v-4h4"></path>
+      </svg>
+    </button>
+    <button class="icon-button" id="hybridButton" type="button" aria-label="Toggle hybrid details" title="Toggle hybrid details" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z"></path>
+      </svg>
+    </button>
+    <button class="icon-button" id="resetButton" type="button" aria-label="Reset view" title="Reset view">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+        <path d="M3 4v6h6"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<div class="spec-strip" aria-label="2017 Cayenne S E-Hybrid reference specifications">
+  <div class="spec"><b>4,855 mm</b><span>Length</span></div>
+  <div class="spec"><b>1,939 mm</b><span>Width</span></div>
+  <div class="spec"><b>1,705 mm</b><span>Height</span></div>
+  <div class="spec"><b>2,895 mm</b><span>Wheelbase</span></div>
+  <div class="spec"><b>416 hp</b><span>Combined</span></div>
+</div>
+
+<div id="status">Loading model</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js";
+
+(() => {
+  "use strict";
+
+  const canvas = document.getElementById("scene");
+  const status = document.getElementById("status");
+  const rotateButton = document.getElementById("rotateButton");
+  const hybridButton = document.getElementById("hybridButton");
+  const resetButton = document.getElementById("resetButton");
+
+  const TAU = Math.PI * 2;
+  const CAR = {
+    length: 8.52,
+    width: 3.40,
+    height: 2.99,
+    wheelbase: 5.08,
+    ground: 0.42,
+    frontAxle: -2.54,
+    rearAxle: 2.54,
+    wheelTrackFront: 2.92,
+    wheelTrackRear: 2.95
+  };
+
+  const references = {
+    dimensionsMm: { length: 4855, width: 1939, height: 1705, wheelbase: 2895 },
+    cues: [
+      "2017 958-generation facelift SUV silhouette",
+      "black exterior paint",
+      "Acid Green brake calipers and e-hybrid badge surrounds",
+      "rear-left charging connection",
+      "front apron with integrated air inlets",
+      "side aluminium window trim",
+      "two twin tailpipes at the rear"
+    ]
+  };
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const state = {
+    rotating: !prefersReducedMotion,
+    hybridVisible: true
+  };
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    powerPreference: "high-performance",
+    preserveDrawingBuffer: true
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x07080b, 1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.04;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x07080b);
+  scene.fog = new THREE.Fog(0x07080b, 11, 28);
+
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 80);
+  camera.position.set(-8.2, 3.15, 6.9);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.07;
+  controls.minDistance = 5.5;
+  controls.maxDistance = 24;
+  controls.maxPolarAngle = Math.PI * 0.49;
+  controls.target.set(0.12, 1.22, 0);
+  controls.userData = { touched: false };
+  controls.addEventListener("start", () => {
+    controls.userData.touched = true;
+  });
+
+  const clock = new THREE.Clock();
+  const car = new THREE.Group();
+  const hybridDetails = new THREE.Group();
+  car.name = "2017 Porsche Cayenne S E-Hybrid black procedural model";
+  scene.add(car);
+
+  const material = {
+    paint: new THREE.MeshPhysicalMaterial({
+      color: 0x06070a,
+      metalness: 0.58,
+      roughness: 0.2,
+      clearcoat: 1,
+      clearcoatRoughness: 0.12,
+      sheen: 0.35,
+      sheenRoughness: 0.36,
+      side: THREE.DoubleSide
+    }),
+    paintSoft: new THREE.MeshPhysicalMaterial({
+      color: 0x090b0e,
+      metalness: 0.5,
+      roughness: 0.28,
+      clearcoat: 0.82,
+      clearcoatRoughness: 0.18,
+      side: THREE.DoubleSide
+    }),
+    blackPlastic: new THREE.MeshStandardMaterial({ color: 0x030405, roughness: 0.62, metalness: 0.08 }),
+    rubber: new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.84, metalness: 0.02 }),
+    innerBlack: new THREE.MeshStandardMaterial({ color: 0x010101, roughness: 0.68, metalness: 0.05 }),
+    glass: new THREE.MeshPhysicalMaterial({
+      color: 0x0d1720,
+      roughness: 0.05,
+      metalness: 0.05,
+      transmission: 0.18,
+      transparent: true,
+      opacity: 0.54,
+      clearcoat: 1,
+      clearcoatRoughness: 0.04,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    }),
+    glassLight: new THREE.MeshPhysicalMaterial({
+      color: 0xbfd9e4,
+      roughness: 0.03,
+      metalness: 0,
+      transmission: 0.36,
+      transparent: true,
+      opacity: 0.64,
+      clearcoat: 1,
+      side: THREE.DoubleSide
+    }),
+    chrome: new THREE.MeshStandardMaterial({ color: 0xc9cccc, roughness: 0.19, metalness: 1 }),
+    satin: new THREE.MeshStandardMaterial({ color: 0x898d90, roughness: 0.42, metalness: 0.72 }),
+    darkChrome: new THREE.MeshStandardMaterial({ color: 0x24282a, roughness: 0.3, metalness: 0.84 }),
+    acid: new THREE.MeshStandardMaterial({
+      color: 0xa6ff00,
+      emissive: 0x3e7000,
+      emissiveIntensity: 0.35,
+      roughness: 0.34,
+      metalness: 0.1
+    }),
+    amber: new THREE.MeshStandardMaterial({
+      color: 0xff9a1a,
+      emissive: 0xff7a00,
+      emissiveIntensity: 0.45,
+      roughness: 0.28
+    }),
+    redLens: new THREE.MeshPhysicalMaterial({
+      color: 0xe51f2a,
+      emissive: 0x7d0508,
+      emissiveIntensity: 0.35,
+      roughness: 0.08,
+      metalness: 0,
+      transmission: 0.2,
+      transparent: true,
+      opacity: 0.78,
+      clearcoat: 1
+    }),
+    whiteLed: new THREE.MeshStandardMaterial({
+      color: 0xf6fbff,
+      emissive: 0xd8f5ff,
+      emissiveIntensity: 1.15,
+      roughness: 0.12
+    }),
+    brakeDisc: new THREE.MeshStandardMaterial({ color: 0x9a9a96, roughness: 0.36, metalness: 0.82 }),
+    interior: new THREE.MeshStandardMaterial({ color: 0x0b0b0d, roughness: 0.58, metalness: 0.06 }),
+    burgundy: new THREE.MeshStandardMaterial({ color: 0x431415, roughness: 0.64, metalness: 0.04 }),
+    battery: new THREE.MeshStandardMaterial({ color: 0x222a2c, roughness: 0.46, metalness: 0.5 }),
+    cable: new THREE.MeshStandardMaterial({ color: 0xff6a00, emissive: 0x5c2000, emissiveIntensity: 0.18, roughness: 0.48 }),
+    floor: new THREE.MeshStandardMaterial({ color: 0x15181b, roughness: 0.72, metalness: 0.2 }),
+    floorRing: new THREE.MeshStandardMaterial({ color: 0x596066, roughness: 0.38, metalness: 0.7 })
+  };
+
+  function addMesh(parent, mesh, name) {
+    mesh.name = name;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function addBox(parent, name, size, position, mat, rotation = [0, 0, 0]) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]), mat);
+    mesh.position.set(position[0], position[1], position[2]);
+    mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+    return addMesh(parent, mesh, name);
+  }
+
+  function addCylinder(parent, name, radiusTop, radiusBottom, height, position, mat, rotation = [0, 0, 0], radial = 32) {
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radiusTop, radiusBottom, height, radial), mat);
+    mesh.position.set(position[0], position[1], position[2]);
+    mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+    return addMesh(parent, mesh, name);
+  }
+
+  function cylinderBetween(parent, name, start, end, radius, mat, radial = 16) {
+    const a = new THREE.Vector3(start[0], start[1], start[2]);
+    const b = new THREE.Vector3(end[0], end[1], end[2]);
+    const mid = new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5);
+    const dir = new THREE.Vector3().subVectors(b, a);
+    const len = dir.length();
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, radial), mat);
+    mesh.position.copy(mid);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    return addMesh(parent, mesh, name);
+  }
+
+  function quad(parent, name, corners, mat) {
+    const vertices = new Float32Array(corners.flat());
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(vertices, 3));
+    geometry.setIndex([0, 1, 2, 0, 2, 3]);
+    geometry.computeVertexNormals();
+    const mesh = new THREE.Mesh(geometry, mat);
+    return addMesh(parent, mesh, name);
+  }
+
+  function createHullGeometry(sections, pointFactory) {
+    const rings = sections.map(pointFactory);
+    const ringSize = rings[0].length;
+    const vertices = [];
+    const indices = [];
+    for (let i = 0; i < sections.length; i += 1) {
+      for (const point of rings[i]) {
+        vertices.push(sections[i].x, point[1], point[0]);
+      }
+    }
+    for (let i = 0; i < sections.length - 1; i += 1) {
+      for (let j = 0; j < ringSize; j += 1) {
+        const a = i * ringSize + j;
+        const b = i * ringSize + ((j + 1) % ringSize);
+        const c = (i + 1) * ringSize + j;
+        const d = (i + 1) * ringSize + ((j + 1) % ringSize);
+        indices.push(a, c, b, b, c, d);
+      }
+    }
+    for (const capIndex of [0, sections.length - 1]) {
+      const ringStart = capIndex * ringSize;
+      let y = 0;
+      let z = 0;
+      for (let j = 0; j < ringSize; j += 1) {
+        const point = rings[capIndex][j];
+        z += point[0];
+        y += point[1];
+      }
+      vertices.push(sections[capIndex].x, y / ringSize, z / ringSize);
+      const center = vertices.length / 3 - 1;
+      for (let j = 0; j < ringSize; j += 1) {
+        const a = ringStart + j;
+        const b = ringStart + ((j + 1) % ringSize);
+        if (capIndex === 0) {
+          indices.push(center, b, a);
+        } else {
+          indices.push(center, a, b);
+        }
+      }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    return geometry;
+  }
+
+  function bodyRing(section) {
+    const w = section.w;
+    const b = section.b;
+    const side = section.side;
+    const top = section.top;
+    const crown = section.crown;
+    return [
+      [0, b - 0.04],
+      [-w * 0.78, b],
+      [-w * 1.02, b + 0.28],
+      [-w * 1.05, side - 0.18],
+      [-w * 0.98, side],
+      [-w * 0.68, top],
+      [-w * 0.32, top + crown],
+      [0, top + crown * 1.12],
+      [w * 0.32, top + crown],
+      [w * 0.68, top],
+      [w * 0.98, side],
+      [w * 1.05, side - 0.18],
+      [w * 1.02, b + 0.28],
+      [w * 0.78, b]
+    ];
+  }
+
+  function cabinRing(section) {
+    const w = section.w;
+    const sill = section.sill;
+    const shoulder = section.shoulder;
+    const roof = section.roof;
+    const crown = section.crown;
+    return [
+      [-w * 0.95, sill],
+      [-w, shoulder],
+      [-w * 0.72, roof],
+      [-w * 0.25, roof + crown],
+      [0, roof + crown * 1.08],
+      [w * 0.25, roof + crown],
+      [w * 0.72, roof],
+      [w, shoulder],
+      [w * 0.95, sill],
+      [0, sill - 0.06]
+    ];
+  }
+
+  function makeShape(points) {
+    const shape = new THREE.Shape();
+    shape.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i += 1) {
+      shape.lineTo(points[i][0], points[i][1]);
+    }
+    shape.closePath();
+    return shape;
+  }
+
+  function shapePlane(parent, name, points, sideZ, mat) {
+    const mesh = new THREE.Mesh(new THREE.ShapeGeometry(makeShape(points)), mat);
+    mesh.position.z = sideZ;
+    return addMesh(parent, mesh, name);
+  }
+
+  function outline(parent, name, points, sideZ, mat, radius = 0.018) {
+    for (let i = 0; i < points.length; i += 1) {
+      const p = points[i];
+      const q = points[(i + 1) % points.length];
+      cylinderBetween(parent, `${name}-${i}`, [p[0], p[1], sideZ], [q[0], q[1], sideZ], radius, mat, 10);
+    }
+  }
+
+  function makeTextTexture(text, options = {}) {
+    const width = options.width || 1024;
+    const height = options.height || 256;
+    const canvas2d = document.createElement("canvas");
+    canvas2d.width = width;
+    canvas2d.height = height;
+    const ctx = canvas2d.getContext("2d");
+    ctx.clearRect(0, 0, width, height);
+    if (options.background) {
+      ctx.fillStyle = options.background;
+      const radius = options.radius || 28;
+      ctx.beginPath();
+      ctx.roundRect(8, 8, width - 16, height - 16, radius);
+      ctx.fill();
+    }
+    if (options.stroke) {
+      ctx.strokeStyle = options.stroke;
+      ctx.lineWidth = options.strokeWidth || 8;
+      ctx.beginPath();
+      ctx.roundRect(12, 12, width - 24, height - 24, options.radius || 28);
+      ctx.stroke();
+    }
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `${options.weight || 800} ${options.size || 86}px ${options.font || "Arial, Helvetica, sans-serif"}`;
+    ctx.fillStyle = options.color || "#f2f4f3";
+    ctx.fillText(text, width * 0.5, height * 0.52);
+    const texture = new THREE.CanvasTexture(canvas2d);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 4;
+    return texture;
+  }
+
+  function makeCrestTexture() {
+    const canvas2d = document.createElement("canvas");
+    canvas2d.width = 512;
+    canvas2d.height = 640;
+    const ctx = canvas2d.getContext("2d");
+    ctx.clearRect(0, 0, 512, 640);
+    ctx.translate(256, 316);
+    ctx.beginPath();
+    ctx.moveTo(-118, -250);
+    ctx.quadraticCurveTo(0, -286, 118, -250);
+    ctx.lineTo(118, 70);
+    ctx.quadraticCurveTo(80, 202, 0, 268);
+    ctx.quadraticCurveTo(-80, 202, -118, 70);
+    ctx.closePath();
+    ctx.fillStyle = "#d2a83d";
+    ctx.fill();
+    ctx.lineWidth = 18;
+    ctx.strokeStyle = "#16120a";
+    ctx.stroke();
+    ctx.save();
+    ctx.clip();
+    for (let i = -3; i < 4; i += 1) {
+      ctx.fillStyle = i % 2 === 0 ? "#b9151d" : "#0f1113";
+      ctx.fillRect(i * 42, -242, 28, 504);
+    }
+    ctx.fillStyle = "rgba(255, 217, 94, 0.78)";
+    ctx.fillRect(-122, -50, 244, 72);
+    ctx.fillStyle = "#171717";
+    ctx.font = "900 104px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("P", 0, 4);
+    ctx.restore();
+    const texture = new THREE.CanvasTexture(canvas2d);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 4;
+    return texture;
+  }
+
+  function textPlane(parent, name, text, width, height, position, rotation, options = {}) {
+    const texture = makeTextTexture(text, options);
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(width, height),
+      new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.DoubleSide, depthWrite: false })
+    );
+    mesh.position.set(position[0], position[1], position[2]);
+    mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+    mesh.renderOrder = options.renderOrder || 4;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function crestPlane(parent, name, width, height, position, rotation) {
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(width, height),
+      new THREE.MeshBasicMaterial({ map: makeCrestTexture(), transparent: true, side: THREE.DoubleSide, depthWrite: false })
+    );
+    mesh.name = name;
+    mesh.position.set(position[0], position[1], position[2]);
+    mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+    mesh.renderOrder = 5;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function buildEnvironment() {
+    const hemi = new THREE.HemisphereLight(0xf3f8ff, 0x171a1f, 2.05);
+    scene.add(hemi);
+
+    const key = new THREE.DirectionalLight(0xffffff, 2.75);
+    key.position.set(-5, 8, 4);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.camera.near = 1;
+    key.shadow.camera.far = 24;
+    key.shadow.camera.left = -8;
+    key.shadow.camera.right = 8;
+    key.shadow.camera.top = 8;
+    key.shadow.camera.bottom = -8;
+    scene.add(key);
+
+    const stripLeft = new THREE.RectAreaLight(0xe9f7ff, 6.2, 6.0, 1.2);
+    stripLeft.position.set(-2.2, 5.5, 5.2);
+    stripLeft.lookAt(0, 1.1, 0);
+    scene.add(stripLeft);
+
+    const stripRight = new THREE.RectAreaLight(0xffffff, 4.4, 5.4, 1.1);
+    stripRight.position.set(5.4, 4.2, -4.8);
+    stripRight.lookAt(0, 1.0, 0);
+    scene.add(stripRight);
+
+    const greenKick = new THREE.PointLight(0xa6ff00, 1.6, 12, 2.2);
+    greenKick.position.set(2.8, 1.4, -3.8);
+    scene.add(greenKick);
+
+    const frontFill = new THREE.DirectionalLight(0xdde9ff, 1.05);
+    frontFill.position.set(-7, 2.6, 6);
+    scene.add(frontFill);
+
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(8.2, 160), material.floor);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(5.15, 0.018, 12, 180), material.floorRing);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.012;
+    ring.receiveShadow = true;
+    scene.add(ring);
+
+    const centerRing = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.01, 8, 120), material.floorRing);
+    centerRing.rotation.x = -Math.PI / 2;
+    centerRing.position.y = 0.018;
+    scene.add(centerRing);
+
+    for (let i = 0; i < 14; i += 1) {
+      const x = -6.5 + i;
+      cylinderBetween(scene, `floor-long-line-${i}`, [x, 0.015, -4.9], [x, 0.015, 4.9], 0.004, material.darkChrome, 6);
+    }
+  }
+
+  function buildBody() {
+    const bodySections = [
+      { x: -4.26, w: 0.86, b: CAR.ground, side: 1.08, top: 1.17, crown: 0.06 },
+      { x: -3.88, w: 1.32, b: CAR.ground + 0.02, side: 1.30, top: 1.33, crown: 0.08 },
+      { x: -3.12, w: 1.66, b: CAR.ground + 0.03, side: 1.54, top: 1.56, crown: 0.10 },
+      { x: -1.55, w: 1.73, b: CAR.ground + 0.04, side: 1.66, top: 1.76, crown: 0.11 },
+      { x: 0.82, w: 1.74, b: CAR.ground + 0.04, side: 1.66, top: 1.77, crown: 0.10 },
+      { x: 2.68, w: 1.70, b: CAR.ground + 0.04, side: 1.60, top: 1.66, crown: 0.08 },
+      { x: 3.72, w: 1.52, b: CAR.ground + 0.03, side: 1.38, top: 1.40, crown: 0.06 },
+      { x: 4.26, w: 1.13, b: CAR.ground + 0.02, side: 1.18, top: 1.22, crown: 0.04 }
+    ];
+    const body = new THREE.Mesh(createHullGeometry(bodySections, bodyRing), material.paint);
+    addMesh(car, body, "black swept SUV body hull");
+
+    const cabinSections = [
+      { x: -1.78, w: 1.12, sill: 1.53, shoulder: 1.88, roof: 2.46, crown: 0.07 },
+      { x: -0.84, w: 1.26, sill: 1.58, shoulder: 2.12, roof: 2.76, crown: 0.08 },
+      { x: 0.92, w: 1.27, sill: 1.58, shoulder: 2.16, roof: 2.86, crown: 0.07 },
+      { x: 2.33, w: 1.15, sill: 1.54, shoulder: 2.02, roof: 2.66, crown: 0.06 },
+      { x: 3.22, w: 0.86, sill: 1.47, shoulder: 1.78, roof: 2.23, crown: 0.04 }
+    ];
+    const cabin = new THREE.Mesh(createHullGeometry(cabinSections, cabinRing), material.glass);
+    cabin.renderOrder = 2;
+    addMesh(car, cabin, "tinted greenhouse and rear hatch glass volume");
+
+    quad(car, "sloped hood panel", [
+      [-4.05, 1.28, -1.15],
+      [-1.72, 1.74, -1.26],
+      [-1.72, 1.74, 1.26],
+      [-4.05, 1.28, 1.15]
+    ], material.paintSoft);
+
+    quad(car, "front windshield glass", [
+      [-1.74, 1.66, -1.12],
+      [-0.86, 2.67, -0.98],
+      [-0.86, 2.67, 0.98],
+      [-1.74, 1.66, 1.12]
+    ], material.glass);
+
+    quad(car, "rear hatch glass", [
+      [2.46, 2.52, -0.94],
+      [3.44, 1.67, -1.12],
+      [3.44, 1.67, 1.12],
+      [2.46, 2.52, 0.94]
+    ], material.glass);
+
+    quad(car, "panoramic roof dark glass", [
+      [-0.76, 2.89, -0.82],
+      [2.18, 2.82, -0.82],
+      [2.18, 2.82, 0.82],
+      [-0.76, 2.89, 0.82]
+    ], material.glass);
+
+    cylinderBetween(car, "left hood power dome crease", [-3.72, 1.34, 0.43], [-1.78, 1.73, 0.55], 0.014, material.darkChrome, 8);
+    cylinderBetween(car, "right hood power dome crease", [-3.72, 1.34, -0.43], [-1.78, 1.73, -0.55], 0.014, material.darkChrome, 8);
+    cylinderBetween(car, "hood center highlight", [-4.05, 1.29, 0], [-1.78, 1.74, 0], 0.009, material.chrome, 8);
+
+    addBox(car, "rear roof spoiler", [0.62, 0.12, 2.44], [3.48, 2.46, 0], material.paintSoft, [0, 0, -0.1]);
+    cylinderBetween(car, "left roof rail", [-1.1, 2.93, 1.05], [2.55, 2.78, 1.02], 0.025, material.darkChrome, 12);
+    cylinderBetween(car, "right roof rail", [-1.1, 2.93, -1.05], [2.55, 2.78, -1.02], 0.025, material.darkChrome, 12);
+
+    for (const side of [-1, 1]) {
+      buildSide(side);
+    }
+
+    crestPlane(car, "hood crest", 0.27, 0.34, [-2.72, 1.55, 0], [-Math.PI / 2.7, 0, 0]);
+  }
+
+  function buildSide(side) {
+    const z = side * (CAR.width * 0.5 + 0.018);
+    const windowPoints = [
+      [-1.66, 1.58],
+      [-1.15, 2.37],
+      [-0.22, 2.56],
+      [1.28, 2.54],
+      [2.33, 2.24],
+      [3.03, 1.74],
+      [2.72, 1.57],
+      [1.17, 1.55],
+      [-0.22, 1.55]
+    ];
+    shapePlane(car, side > 0 ? "left side window sweep" : "right side window sweep", windowPoints, z, material.glass);
+    outline(car, side > 0 ? "left aluminium window trim" : "right aluminium window trim", windowPoints, z + side * 0.006, material.chrome, 0.012);
+
+    cylinderBetween(car, `side ${side} upper character crease`, [-3.74, 1.42, z], [3.56, 1.38, z], 0.012, material.darkChrome, 8);
+    cylinderBetween(car, `side ${side} lower rocker chrome insert`, [-3.18, 0.78, z + side * 0.01], [2.52, 0.82, z + side * 0.01], 0.027, material.chrome, 12);
+    cylinderBetween(car, `side ${side} lower black sill`, [-3.58, 0.53, z], [3.45, 0.54, z], 0.036, material.blackPlastic, 12);
+
+    for (const x of [-0.95, 1.18, 2.5]) {
+      cylinderBetween(car, `side ${side} door shut ${x}`, [x, 0.72, z + side * 0.012], [x, 1.58, z + side * 0.012], 0.008, material.innerBlack, 8);
+    }
+
+    for (const x of [-1.26, 0.68, 2.02]) {
+      addBox(car, `side ${side} flush black door handle ${x}`, [0.36, 0.065, 0.045], [x, 1.32, z + side * 0.035], material.paintSoft, [0, 0, 0]);
+    }
+
+    const mirror = new THREE.Group();
+    mirror.position.set(-1.62, 1.77, z + side * 0.24);
+    addCylinder(mirror, "mirror stalk", 0.022, 0.032, 0.32, [0, -0.04, -side * 0.13], material.darkChrome, [Math.PI / 2, 0, 0], 10);
+    const housing = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), material.paintSoft);
+    housing.scale.set(0.22, 0.12, 0.34);
+    housing.position.set(0.02, 0.02, side * 0.03);
+    addMesh(mirror, housing, "rounded mirror housing");
+    car.add(mirror);
+
+    addBox(car, `side ${side} front fender e-hybrid chrome badge strip`, [0.62, 0.035, 0.014], [-2.85, 1.27, z + side * 0.036], material.chrome);
+    textPlane(car, `side ${side} e-hybrid text`, "e-hybrid", 0.58, 0.105, [-2.85, 1.272, z + side * 0.048], [0, 0, 0], {
+      width: 768,
+      height: 192,
+      size: 72,
+      weight: 900,
+      color: "#a6ff00",
+      renderOrder: 6
+    });
+
+    if (side > 0) {
+      addCylinder(car, "rear-left charging port acid green ring", 0.21, 0.21, 0.018, [2.78, 1.38, z + 0.045], material.acid, [Math.PI / 2, 0, 0], 48);
+      addCylinder(car, "rear-left charging port dark flap", 0.17, 0.17, 0.022, [2.78, 1.38, z + 0.058], material.paintSoft, [Math.PI / 2, 0, 0], 48);
+      textPlane(car, "charge port plug mark", "EV", 0.18, 0.07, [2.78, 1.38, z + 0.073], [0, 0, 0], {
+        width: 256,
+        height: 128,
+        size: 58,
+        weight: 900,
+        color: "#a6ff00",
+        renderOrder: 7
+      });
+    }
+  }
+
+  function buildFrontRear() {
+    addBox(car, "front central lower grille", [0.055, 0.5, 2.08], [-4.31, 0.95, 0], material.innerBlack);
+    addBox(car, "front upper grille slit", [0.05, 0.16, 1.72], [-4.32, 1.22, 0], material.innerBlack);
+    addBox(car, "front left intake", [0.052, 0.47, 0.78], [-4.33, 0.88, 1.18], material.innerBlack);
+    addBox(car, "front right intake", [0.052, 0.47, 0.78], [-4.33, 0.88, -1.18], material.innerBlack);
+    for (const y of [0.8, 0.96, 1.12]) {
+      addBox(car, `front grille chrome blade ${y}`, [0.04, 0.018, 2.18], [-4.36, y, 0], material.darkChrome);
+    }
+    addBox(car, "front plate holder", [0.045, 0.21, 1.05], [-4.37, 0.73, 0], material.chrome);
+    textPlane(car, "front plate model text", "CAYENNE S E-HYBRID", 0.93, 0.16, [-4.395, 0.735, 0], [0, -Math.PI / 2, 0], {
+      width: 1024,
+      height: 196,
+      size: 54,
+      weight: 900,
+      color: "#0b0d0e",
+      renderOrder: 7
+    });
+
+    for (const side of [-1, 1]) {
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 20), material.glassLight);
+      lamp.scale.set(0.04, 0.135, 0.38);
+      lamp.position.set(-4.35, 1.43, side * 0.88);
+      lamp.rotation.z = side * 0.09;
+      addMesh(car, lamp, side > 0 ? "front left teardrop headlight lens" : "front right teardrop headlight lens");
+
+      const eyebrow = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.012, 8, 64), material.chrome);
+      eyebrow.position.set(-4.365, 1.43, side * 0.88);
+      eyebrow.scale.set(0.34, 0.12, 1);
+      eyebrow.rotation.y = Math.PI / 2;
+      car.add(eyebrow);
+
+      for (let i = 0; i < 4; i += 1) {
+        const led = new THREE.Mesh(new THREE.SphereGeometry(0.034, 18, 10), material.whiteLed);
+        led.position.set(-4.395, 1.485 + (i % 2) * -0.072, side * (0.73 + Math.floor(i / 2) * 0.17));
+        addMesh(car, led, `front ${side} four-point LED ${i}`);
+      }
+      addBox(car, `front ${side} amber side marker`, [0.04, 0.075, 0.22], [-4.35, 1.08, side * 1.44], material.amber);
+    }
+
+    addBox(car, "rear hatch gloss black panel", [0.052, 0.68, 2.48], [4.31, 1.28, 0], material.paintSoft);
+    addBox(car, "rear license plate recess", [0.056, 0.26, 1.12], [4.36, 0.93, 0], material.innerBlack);
+    textPlane(car, "rear PORSCHE lettering", "P O R S C H E", 1.34, 0.16, [4.37, 1.51, 0], [0, Math.PI / 2, 0], {
+      width: 1024,
+      height: 192,
+      size: 62,
+      weight: 800,
+      color: "#d7dada",
+      renderOrder: 7
+    });
+    textPlane(car, "rear Cayenne S e-hybrid badge", "Cayenne S  e-hybrid", 1.16, 0.13, [4.38, 1.34, 0], [0, Math.PI / 2, 0], {
+      width: 1024,
+      height: 192,
+      size: 60,
+      weight: 780,
+      color: "#a6ff00",
+      renderOrder: 7
+    });
+
+    for (const side of [-1, 1]) {
+      const tail = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 16), material.redLens);
+      tail.scale.set(0.04, 0.115, 0.4);
+      tail.position.set(4.36, 1.34, side * 1.06);
+      tail.rotation.z = -side * 0.04;
+      addMesh(car, tail, side > 0 ? "rear left LED tail lamp" : "rear right LED tail lamp");
+
+      addBox(car, `rear ${side} lower reflector`, [0.047, 0.08, 0.52], [4.37, 0.66, side * 1.08], material.redLens);
+      addBox(car, `rear ${side} bumper dark insert`, [0.06, 0.36, 0.9], [4.34, 0.55, side * 0.98], material.innerBlack);
+      for (const offset of [-0.12, 0.12]) {
+        cylinderBetween(car, `rear ${side} chrome oval exhaust ${offset}`, [4.35, 0.42, side * (1.08 + offset)], [4.72, 0.42, side * (1.08 + offset)], 0.095, material.chrome, 28);
+        cylinderBetween(car, `rear ${side} black exhaust bore ${offset}`, [4.39, 0.42, side * (1.08 + offset)], [4.735, 0.42, side * (1.08 + offset)], 0.066, material.innerBlack, 28);
+      }
+    }
+  }
+
+  function buildWheel(x, z, name, isFront) {
+    const side = Math.sign(z);
+    const group = new THREE.Group();
+    group.name = name;
+    group.position.set(x, 0.58, z);
+
+    const tire = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.145, 28, 96), material.rubber);
+    tire.name = `${name} tire`;
+    tire.castShadow = true;
+    tire.receiveShadow = true;
+    group.add(tire);
+
+    const sidewall = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.12, 64), material.rubber);
+    sidewall.rotation.x = Math.PI / 2;
+    sidewall.position.z = side * 0.02;
+    sidewall.castShadow = true;
+    group.add(sidewall);
+
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.09, 64), material.brakeDisc);
+    disc.rotation.x = Math.PI / 2;
+    disc.position.z = side * 0.08;
+    disc.castShadow = true;
+    group.add(disc);
+
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 40), material.chrome);
+    hub.rotation.x = Math.PI / 2;
+    hub.position.z = side * 0.15;
+    group.add(hub);
+
+    for (let i = 0; i < 10; i += 1) {
+      const a = (i / 10) * TAU;
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.43, 0.052), i % 2 ? material.satin : material.chrome);
+      spoke.position.set(Math.cos(a) * 0.2, Math.sin(a) * 0.2, side * 0.16);
+      spoke.rotation.z = -a + Math.PI / 2;
+      spoke.castShadow = true;
+      group.add(spoke);
+
+      const twin = spoke.clone();
+      twin.rotation.z += 0.065;
+      twin.position.x = Math.cos(a + 0.045) * 0.2;
+      twin.position.y = Math.sin(a + 0.045) * 0.2;
+      group.add(twin);
+    }
+
+    const caliper = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.28, 0.062), material.acid);
+    caliper.position.set(isFront ? -0.35 : 0.35, 0.14, side * 0.06);
+    caliper.rotation.z = isFront ? -0.25 : 0.25;
+    caliper.castShadow = true;
+    group.add(caliper);
+
+    const crest = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.22, 0.22),
+      new THREE.MeshBasicMaterial({ map: makeCrestTexture(), transparent: true, side: THREE.DoubleSide, depthWrite: false })
+    );
+    crest.position.z = side * 0.225;
+    crest.renderOrder = 8;
+    group.add(crest);
+
+    car.add(group);
+
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.044, 12, 82, Math.PI), material.paintSoft);
+    arch.name = `${name} body-color wheel arch flare`;
+    arch.position.set(x, 0.58, z + side * 0.01);
+    arch.rotation.z = 0;
+    arch.castShadow = true;
+    car.add(arch);
+
+    const liner = new THREE.Mesh(new THREE.CircleGeometry(0.72, 48, 0, Math.PI), material.innerBlack);
+    liner.name = `${name} black wheel well liner`;
+    liner.position.set(x, 0.58, z - side * 0.015);
+    liner.rotation.z = 0;
+    liner.renderOrder = 1;
+    car.add(liner);
+  }
+
+  function buildWheels() {
+    buildWheel(CAR.frontAxle, CAR.wheelTrackFront * 0.5 + 0.12, "front left 21-inch-style wheel", true);
+    buildWheel(CAR.frontAxle, -CAR.wheelTrackFront * 0.5 - 0.12, "front right 21-inch-style wheel", true);
+    buildWheel(CAR.rearAxle, CAR.wheelTrackRear * 0.5 + 0.12, "rear left 21-inch-style wheel", false);
+    buildWheel(CAR.rearAxle, -CAR.wheelTrackRear * 0.5 - 0.12, "rear right 21-inch-style wheel", false);
+  }
+
+  function buildInterior() {
+    addBox(car, "dashboard", [0.48, 0.28, 2.08], [-1.16, 1.38, 0], material.interior, [0, 0, -0.05]);
+    addBox(car, "center console", [1.4, 0.24, 0.34], [0.18, 0.92, 0], material.interior);
+    addCylinder(car, "steering wheel", 0.22, 0.22, 0.035, [-0.82, 1.34, -0.66], material.darkChrome, [Math.PI / 2, 0, 0], 36);
+    addCylinder(car, "acid green instrument ring", 0.09, 0.09, 0.012, [-0.95, 1.35, -0.29], material.acid, [Math.PI / 2, 0, 0], 28);
+    addCylinder(car, "acid green power gauge ring", 0.09, 0.09, 0.012, [-0.95, 1.35, -0.06], material.acid, [Math.PI / 2, 0, 0], 28);
+
+    const seats = [
+      [-0.1, 0.9, -0.64, "front driver"],
+      [-0.1, 0.9, 0.64, "front passenger"],
+      [1.46, 0.88, -0.64, "rear left"],
+      [1.46, 0.88, 0.64, "rear right"]
+    ];
+    for (const [x, y, z, label] of seats) {
+      addBox(car, `${label} seat cushion`, [0.54, 0.16, 0.5], [x, y, z], material.interior);
+      addBox(car, `${label} burgundy seat insert`, [0.42, 0.035, 0.38], [x - 0.02, y + 0.085, z], material.burgundy);
+      addBox(car, `${label} seat back`, [0.18, 0.78, 0.53], [x + 0.22, y + 0.42, z], material.interior, [0, 0, -0.18]);
+      addBox(car, `${label} headrest`, [0.18, 0.18, 0.32], [x + 0.3, y + 0.93, z], material.interior, [0, 0, -0.12]);
+    }
+  }
+
+  function buildHybridDetails() {
+    addBox(hybridDetails, "underfloor lithium-ion battery enclosure", [2.72, 0.16, 1.24], [0.92, 0.34, 0], material.battery);
+    addBox(hybridDetails, "battery acid green service stripe", [2.52, 0.025, 0.06], [0.92, 0.435, 0], material.acid);
+    addCylinder(hybridDetails, "front electric machine ring", 0.32, 0.32, 0.2, [-1.36, 0.58, 0], material.satin, [Math.PI / 2, 0, 0], 40);
+    addBox(hybridDetails, "power electronics casing", [0.58, 0.28, 0.62], [-0.72, 0.62, 0.42], material.battery);
+    cylinderBetween(hybridDetails, "orange HV cable left run", [-0.56, 0.54, 0.34], [0.92, 0.52, 0.62], 0.035, material.cable, 14);
+    cylinderBetween(hybridDetails, "orange HV cable right run", [-0.56, 0.54, -0.34], [0.92, 0.52, -0.62], 0.035, material.cable, 14);
+    cylinderBetween(hybridDetails, "charge port orange cable", [2.78, 1.22, 1.62], [1.48, 0.56, 0.58], 0.026, material.cable, 12);
+    cylinderBetween(hybridDetails, "front subframe brace", [-2.95, 0.34, -1.08], [-2.1, 0.34, 1.08], 0.036, material.darkChrome, 10);
+    cylinderBetween(hybridDetails, "rear subframe brace", [2.05, 0.34, -1.08], [2.94, 0.34, 1.08], 0.036, material.darkChrome, 10);
+    car.add(hybridDetails);
+  }
+
+  function buildLightingAccents() {
+    const headGlow = new THREE.PointLight(0xe9fbff, 0.8, 5, 2);
+    headGlow.position.set(-4.6, 1.35, 0);
+    car.add(headGlow);
+
+    const rearGlow = new THREE.PointLight(0xff1e28, 0.7, 4, 2);
+    rearGlow.position.set(4.55, 1.2, 0);
+    car.add(rearGlow);
+  }
+
+  function resize() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const narrow = width < 700;
+    camera.fov = narrow ? 58 : 40;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
+    if (!controls.userData.touched) {
+      if (narrow) {
+        camera.position.set(-15.2, 4.25, 13.6);
+      } else {
+        camera.position.set(-8.2, 3.15, 6.9);
+      }
+      controls.target.set(0.12, 1.22, 0);
+      controls.update();
+    }
+  }
+
+  function resetView() {
+    controls.userData.touched = false;
+    const narrow = window.innerWidth < 700;
+    camera.fov = narrow ? 58 : 40;
+    camera.position.set(narrow ? -15.2 : -8.2, narrow ? 4.25 : 3.15, narrow ? 13.6 : 6.9);
+    controls.target.set(0.12, 1.22, 0);
+    camera.updateProjectionMatrix();
+    controls.update();
+    car.rotation.y = 0;
+  }
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.04);
+    if (state.rotating) {
+      car.rotation.y += dt * 0.11;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
+  function boot() {
+    buildEnvironment();
+    buildBody();
+    buildFrontRear();
+    buildWheels();
+    buildInterior();
+    buildHybridDetails();
+    buildLightingAccents();
+
+    car.position.y = 0;
+    car.userData.references = references;
+    hybridDetails.visible = state.hybridVisible;
+    rotateButton.setAttribute("aria-pressed", String(state.rotating));
+    hybridButton.setAttribute("aria-pressed", String(state.hybridVisible));
+
+    rotateButton.addEventListener("click", () => {
+      state.rotating = !state.rotating;
+      rotateButton.setAttribute("aria-pressed", String(state.rotating));
+    });
+
+    hybridButton.addEventListener("click", () => {
+      state.hybridVisible = !state.hybridVisible;
+      hybridDetails.visible = state.hybridVisible;
+      hybridButton.setAttribute("aria-pressed", String(state.hybridVisible));
+    });
+
+    resetButton.addEventListener("click", resetView);
+    window.addEventListener("resize", resize);
+    resize();
+    status.hidden = true;
+    animate();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03151b">
+  <meta name="description" content="A living, interactive 3D aquarium with swimming fish that chase and eat food.">
+  <title>Pelagic — Living 3D Aquarium</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #eaffff;
+      --muted: #9cc8cc;
+      --line: rgba(190, 246, 244, 0.18);
+      --glass: rgba(3, 24, 29, 0.62);
+      --mint: #74f5d2;
+      --gold: #ffd486;
+      --deep: #031217;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--deep);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        linear-gradient(180deg, rgba(120, 247, 232, 0.035), transparent 18%, transparent 76%, rgba(0, 7, 9, 0.2)),
+        radial-gradient(circle at 50% 8%, transparent 22%, rgba(0, 7, 10, 0.18) 74%);
+      box-shadow: inset 0 0 12vw rgba(0, 4, 6, 0.52);
+    }
+
+    button { font: inherit; }
+
+    #gl,
+    #soft {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+      outline: none;
+    }
+
+    #soft { display: none; }
+
+    #gl.dragging,
+    #soft.dragging { cursor: grabbing; }
+
+    #gl:focus-visible,
+    #soft:focus-visible {
+      outline: 2px solid rgba(116, 245, 210, 0.9);
+      outline-offset: -5px;
+    }
+
+    .ui {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      color: var(--ink);
+    }
+
+    .masthead {
+      position: absolute;
+      top: max(18px, env(safe-area-inset-top));
+      left: max(20px, env(safe-area-inset-left));
+      right: max(20px, env(safe-area-inset-right));
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .mark {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(172, 255, 242, 0.34);
+      border-radius: 50%;
+      background: rgba(7, 37, 42, 0.58);
+      box-shadow: inset 0 0 18px rgba(61, 244, 208, 0.08), 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .mark::before,
+    .mark::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .mark::before {
+      width: 15px;
+      height: 8px;
+      left: 8px;
+      top: 13px;
+      border: 1px solid var(--mint);
+      transform: rotate(-8deg);
+    }
+
+    .mark::after {
+      width: 4px;
+      height: 4px;
+      left: 20px;
+      top: 15px;
+      background: var(--mint);
+      box-shadow: -14px 2px 0 -1px rgba(116, 245, 210, 0.75);
+    }
+
+    .eyebrow,
+    .status-label,
+    .stat-label,
+    .depth-label {
+      text-transform: uppercase;
+      letter-spacing: 0.19em;
+      font-size: 9px;
+      font-weight: 760;
+      color: var(--muted);
+    }
+
+    .title {
+      margin: 2px 0 0;
+      font-size: clamp(16px, 2.1vw, 22px);
+      line-height: 1;
+      font-weight: 630;
+      letter-spacing: -0.025em;
+    }
+
+    .system-status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 36px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: rgba(4, 26, 31, 0.48);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    .pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 4px rgba(116, 245, 210, 0.08), 0 0 16px rgba(116, 245, 210, 0.72);
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .telemetry {
+      position: absolute;
+      left: max(20px, env(safe-area-inset-left));
+      bottom: max(22px, calc(env(safe-area-inset-bottom) + 10px));
+      display: grid;
+      grid-template-columns: repeat(3, minmax(62px, auto));
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--glass);
+      backdrop-filter: blur(16px) saturate(1.2);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.23);
+    }
+
+    .stat {
+      min-width: 76px;
+      padding: 11px 14px 10px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child { border-right: 0; }
+
+    .stat-value {
+      display: block;
+      margin-top: 3px;
+      font-size: 17px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+    }
+
+    .dock-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: max(22px, calc(env(safe-area-inset-bottom) + 10px));
+      display: grid;
+      justify-items: center;
+      gap: 9px;
+      transform: translateX(-50%);
+    }
+
+    .dock {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px;
+      pointer-events: auto;
+      border: 1px solid rgba(190, 246, 244, 0.2);
+      border-radius: 17px;
+      background: rgba(3, 22, 27, 0.72);
+      backdrop-filter: blur(18px) saturate(1.35);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3);
+    }
+
+    .control {
+      min-width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 12px;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+
+    .control:hover { background: rgba(255, 255, 255, 0.08); }
+    .control:active { transform: scale(0.97); }
+    .control:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    .control svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+    .control.primary {
+      min-width: 148px;
+      color: #04241f;
+      font-size: 12px;
+      font-weight: 780;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #a4ffe7, #57e8c7);
+      box-shadow: 0 8px 24px rgba(62, 225, 190, 0.19), inset 0 1px rgba(255, 255, 255, 0.52);
+    }
+
+    .control.primary:hover { background: linear-gradient(135deg, #c0ffed, #70f3d3); }
+    .control[aria-pressed="true"] { color: var(--gold); background: rgba(255, 212, 134, 0.1); }
+
+    .hint {
+      color: rgba(211, 242, 242, 0.65);
+      font-size: 9px;
+      font-weight: 630;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .depth {
+      position: absolute;
+      right: max(22px, env(safe-area-inset-right));
+      top: 50%;
+      width: 46px;
+      height: 168px;
+      transform: translateY(-50%);
+      opacity: 0.62;
+    }
+
+    .depth::before {
+      content: "";
+      position: absolute;
+      right: 3px;
+      inset-block: 0;
+      width: 1px;
+      background: linear-gradient(transparent, rgba(193, 242, 239, 0.46) 10%, rgba(193, 242, 239, 0.46) 90%, transparent);
+    }
+
+    .tick {
+      position: absolute;
+      right: 3px;
+      width: 8px;
+      height: 1px;
+      background: rgba(193, 242, 239, 0.62);
+    }
+
+    .tick:nth-child(1) { top: 12%; }
+    .tick:nth-child(2) { top: 36%; }
+    .tick:nth-child(3) { top: 62%; }
+    .tick:nth-child(4) { top: 87%; }
+
+    .depth-label {
+      position: absolute;
+      right: 15px;
+      white-space: nowrap;
+      transform: rotate(-90deg) translateX(-100%);
+      transform-origin: right top;
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      top: 14%;
+      max-width: min(420px, calc(100vw - 32px));
+      padding: 8px 13px;
+      border: 1px solid rgba(185, 244, 236, 0.15);
+      border-radius: 99px;
+      color: #d9fbf7;
+      background: rgba(2, 22, 27, 0.66);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(12px);
+      font-size: 10px;
+      font-weight: 720;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -8px);
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      place-items: center;
+      padding: 30px;
+      color: var(--ink);
+      background: radial-gradient(circle at 50% 25%, #0b3740, #031217 72%);
+      text-align: center;
+    }
+
+    .fallback div { max-width: 420px; }
+    .fallback h1 { margin: 0 0 10px; font-size: 24px; }
+    .fallback p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    @media (max-width: 760px) {
+      .masthead { top: max(12px, env(safe-area-inset-top)); left: 14px; right: 14px; }
+      .mark { width: 32px; height: 32px; }
+      .mark::before { left: 6px; top: 11px; }
+      .mark::after { left: 18px; top: 13px; }
+      .eyebrow { display: none; }
+      .title { font-size: 15px; }
+      .system-status { min-height: 32px; padding: 0 11px; }
+      .depth { display: none; }
+      .telemetry {
+        left: 12px;
+        right: 12px;
+        bottom: max(83px, calc(env(safe-area-inset-bottom) + 71px));
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .stat { min-width: 0; padding: 8px 10px; text-align: center; }
+      .stat-value { font-size: 15px; }
+      .dock-wrap { bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100% - 24px); }
+      .dock { width: 100%; }
+      .control { flex: 1; padding: 0 9px; }
+      .control.primary { flex: 2.4; min-width: 0; }
+      .hint { display: none; }
+      .toast { top: 10%; }
+    }
+
+    @media (max-width: 390px) {
+      .control.primary span { font-size: 10px; }
+      .control:not(.primary) span { display: none; }
+      .stat-label { letter-spacing: 0.12em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { animation: none; }
+      .control, .toast { transition-duration: 0.01ms; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl" tabindex="0" aria-label="Interactive 3D aquarium. Drag to orbit, scroll to zoom, and click the water to feed the fish."></canvas>
+  <canvas id="soft" tabindex="0" aria-label="Interactive software-rendered 3D aquarium. Drag to orbit, scroll to zoom, and click the water to feed the fish."></canvas>
+
+  <div class="ui">
+    <header class="masthead">
+      <div class="identity">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <div class="eyebrow">Living habitat / study 07</div>
+          <h1 class="title">Pelagic Aquarium</h1>
+        </div>
+      </div>
+      <div class="system-status" aria-label="Habitat status stable">
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="status-label">Habitat stable</span>
+      </div>
+    </header>
+
+    <aside class="telemetry" aria-label="Aquarium statistics">
+      <div class="stat">
+        <span class="stat-label">Fish</span>
+        <span class="stat-value" id="fishCount">14</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Food</span>
+        <span class="stat-value" id="foodCount">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Eaten</span>
+        <span class="stat-value" id="eatenCount">0</span>
+      </div>
+    </aside>
+
+    <div class="dock-wrap">
+      <nav class="dock" aria-label="Aquarium controls">
+        <button class="control primary" id="feed" type="button" aria-label="Feed the fish">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v6M9 7h6"/><path d="M7.5 13.2c1.9-2.1 7.1-2.1 9 0 1.7 1.9.3 5.5-4.5 7.8-4.8-2.3-6.2-5.9-4.5-7.8Z"/><circle cx="12" cy="15" r=".8"/></svg>
+          <span>Feed the shoal</span>
+        </button>
+        <button class="control" id="addFish" type="button" aria-label="Add a fish" title="Add a fish">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c2-3.1 5.1-4.7 8.3-4.7 3 0 5.8 1.6 7.7 4.7-1.9 3.1-4.7 4.7-7.7 4.7C9.1 16.7 6 15.1 4 12Z"/><path d="m4 12-2.2-2.4M1.8 14.4 4 12M16.6 12h.1"/><path d="M12 4v3M10.5 5.5h3"/></svg>
+          <span>Add</span>
+        </button>
+        <button class="control" id="pause" type="button" aria-label="Pause aquarium" title="Pause" aria-pressed="false">
+          <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+          <span>Pause</span>
+        </button>
+        <button class="control" id="sound" type="button" aria-label="Mute sound" title="Mute sound" aria-pressed="false">
+          <svg id="soundIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3V7l-4 3H5Z"/><path d="M15 9.2c1.8 1.5 1.8 4.1 0 5.6M17.5 6.8c3.2 2.8 3.2 7.6 0 10.4"/></svg>
+        </button>
+      </nav>
+      <div class="hint">Drag to orbit · scroll to zoom · tap water to feed</div>
+    </div>
+
+    <div class="depth" aria-hidden="true">
+      <i class="tick"></i><i class="tick"></i><i class="tick"></i><i class="tick"></i>
+      <span class="depth-label">Depth / 4.8 m</span>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="fallback" id="fallback">
+    <div>
+      <h1>Unable to start the aquarium</h1>
+      <p>This browser could not create either graphics renderer. Try reloading the page or enabling browser graphics acceleration.</p>
+    </div>
+  </div>
+
+  <script id="vertex-shader" type="x-shader/x-vertex">
+    #version 300 es
+    layout(location = 0) in vec3 aPosition;
+    layout(location = 1) in vec3 aNormal;
+
+    uniform mat4 uModel;
+    uniform mat4 uViewProjection;
+    uniform mat3 uNormalMatrix;
+
+    out vec3 vWorld;
+    out vec3 vNormal;
+    out vec3 vLocal;
+
+    void main() {
+      vec4 world = uModel * vec4(aPosition, 1.0);
+      vWorld = world.xyz;
+      vNormal = normalize(uNormalMatrix * aNormal);
+      vLocal = aPosition;
+      gl_Position = uViewProjection * world;
+    }
+  </script>
+
+  <script id="fragment-shader" type="x-shader/x-fragment">
+    #version 300 es
+    precision highp float;
+
+    in vec3 vWorld;
+    in vec3 vNormal;
+    in vec3 vLocal;
+
+    uniform vec4 uColor;
+    uniform vec3 uAccent;
+    uniform vec3 uCamera;
+    uniform float uPattern;
+    uniform float uRoughness;
+    uniform float uGlow;
+    uniform float uTime;
+
+    out vec4 outColor;
+
+    float hash21(vec2 p) {
+      p = fract(p * vec2(123.34, 345.45));
+      p += dot(p, p + 34.345);
+      return fract(p.x * p.y);
+    }
+
+    void main() {
+      vec3 n = normalize(vNormal);
+      vec3 viewDir = normalize(uCamera - vWorld);
+      vec3 base = uColor.rgb;
+
+      if (uPattern > 0.5 && uPattern < 1.5) {
+        float bands = smoothstep(-0.12, 0.38, sin((vLocal.x + 0.82) * 12.0));
+        base = mix(uAccent, base, bands);
+      } else if (uPattern > 1.5 && uPattern < 2.5) {
+        float spots = sin(vLocal.x * 13.0 + vLocal.y * 8.0) * sin(vLocal.z * 17.0 - vLocal.x * 4.0);
+        base = mix(base, uAccent, smoothstep(0.38, 0.72, spots));
+      } else if (uPattern > 2.5 && uPattern < 3.5) {
+        float fade = smoothstep(-0.55, 0.7, vLocal.x) * 0.58;
+        base = mix(base, uAccent, fade);
+      } else if (uPattern > 3.5 && uPattern < 4.5) {
+        float grain = hash21(floor(vWorld.xz * 7.5));
+        base *= 0.78 + grain * 0.28;
+      } else if (uPattern > 4.5) {
+        float depthTone = smoothstep(-4.2, 4.7, vWorld.y);
+        base = mix(base, uAccent, depthTone * 0.68);
+      }
+
+      vec3 keyDir = normalize(vec3(-0.38, 0.88, 0.26));
+      vec3 fillDir = normalize(vec3(0.7, 0.18, -0.62));
+      float diffuse = max(dot(n, keyDir), 0.0);
+      float fill = max(dot(n, fillDir), 0.0);
+      vec3 halfDir = normalize(keyDir + viewDir);
+      float specPower = mix(92.0, 17.0, clamp(uRoughness, 0.0, 1.0));
+      float specular = pow(max(dot(n, halfDir), 0.0), specPower);
+      float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 3.0);
+
+      float c1 = sin(vWorld.x * 1.45 + uTime * 0.72 + sin(vWorld.z * 1.9));
+      float c2 = sin(vWorld.z * 1.72 - uTime * 0.55 + sin(vWorld.x * 1.25));
+      float caustic = pow(max(0.0, c1 * c2), 4.0) * smoothstep(-3.7, 4.8, vWorld.y);
+
+      vec3 lit = base * (0.24 + diffuse * 0.66 + fill * 0.18 + caustic * 0.12);
+      lit += vec3(0.74, 1.0, 0.96) * specular * (0.18 + (1.0 - uRoughness) * 0.38);
+      lit += uAccent * rim * 0.13;
+      lit += base * uGlow;
+
+      float distanceFog = smoothstep(12.0, 31.0, length(uCamera - vWorld));
+      float backFog = (1.0 - smoothstep(-4.8, -1.0, vWorld.z)) * 0.2;
+      vec3 fogColor = vec3(0.018, 0.145, 0.17);
+      lit = mix(lit, fogColor, clamp(distanceFog * 0.52 + backFog, 0.0, 0.72));
+
+      float alpha = uColor.a;
+      if (alpha < 0.3) alpha *= 0.28 + rim * 1.72;
+      outColor = vec4(lit, alpha);
+    }
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function startSoftwareAquarium(reason) {
+        var webglCanvas = document.getElementById("gl");
+        var softCanvas = document.getElementById("soft");
+        var fallbackPanel = document.getElementById("fallback");
+        webglCanvas.style.display = "none";
+        softCanvas.style.display = "block";
+        fallbackPanel.style.display = "none";
+
+        var context = null;
+        try {
+          context = softCanvas.getContext("2d", { alpha: false }) || softCanvas.getContext("2d");
+        } catch (softwareError) {
+          console.error("Aquarium software renderer initialization failed", softwareError);
+        }
+        if (!context) {
+          softCanvas.style.display = "none";
+          fallbackPanel.style.display = "grid";
+          return false;
+        }
+
+        console.info("Pelagic Aquarium: using software 3D renderer", reason || "WebGL startup unavailable");
+        document.documentElement.setAttribute("data-aquarium-renderer", "software-3d");
+
+        var TWO_PI = Math.PI * 2;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var width = 1;
+        var height = 1;
+        var pixelRatio = 1;
+        var simTime = 0;
+        var previousTime = performance.now();
+        var pausedSoft = false;
+        var soundSoft = true;
+        var eatenSoft = 0;
+        var fishSerial = 1;
+        var foodSerial = 1;
+        var toastHandle = 0;
+        var audioSoft = null;
+        var lastEatSound = 0;
+        var softFish = [];
+        var softFood = [];
+        var softPlants = [];
+        var softRocks = [];
+        var softBubbles = [];
+        var softParticles = [];
+        var softRipples = [];
+        var softStats = { fish: -1, food: -1, eaten: -1 };
+        var cameraSoft = { yaw: .14, pitch: .1, distance: 20.5, lastInput: 0 };
+        var softSizeDirty = true;
+
+        var fishCountSoft = document.getElementById("fishCount");
+        var foodCountSoft = document.getElementById("foodCount");
+        var eatenCountSoft = document.getElementById("eatenCount");
+        var feedSoft = document.getElementById("feed");
+        var addSoft = document.getElementById("addFish");
+        var pauseSoft = document.getElementById("pause");
+        var soundButtonSoft = document.getElementById("sound");
+        var toastSoft = document.getElementById("toast");
+
+        var softPalettes = [
+          { body: "#ff745d", accent: "#ffd477", deep: "#8f2d43", pattern: 1 },
+          { body: "#45dbc7", accent: "#b1fff0", deep: "#10384a", pattern: 1 },
+          { body: "#f5bd50", accent: "#ffe6a0", deep: "#74294a", pattern: 2 },
+          { body: "#718fff", accent: "#c9efff", deep: "#293c83", pattern: 3 },
+          { body: "#e96daa", accent: "#ffb0d4", deep: "#672857", pattern: 2 },
+          { body: "#91d65c", accent: "#d9f486", deep: "#18433a", pattern: 1 },
+          { body: "#e9e3c7", accent: "#ffffff", deep: "#293541", pattern: 1 }
+        ];
+
+        function point(x, y, z) { return { x: x || 0, y: y || 0, z: z || 0 }; }
+        function plus(a, b) { return point(a.x + b.x, a.y + b.y, a.z + b.z); }
+        function minus(a, b) { return point(a.x - b.x, a.y - b.y, a.z - b.z); }
+        function times(a, amount) { return point(a.x * amount, a.y * amount, a.z * amount); }
+        function magnitude(a) { return Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z); }
+        function scalar(a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+        function unit(a) { var m = magnitude(a) || 1; return times(a, 1 / m); }
+        function separation(a, b) { return magnitude(minus(a, b)); }
+        function limit(value, low, high) { return Math.max(low, Math.min(high, value)); }
+        function blend(a, b, amount) { return a + (b - a) * amount; }
+        function randomBetween(low, high) { return low + Math.random() * (high - low); }
+
+        function project(world) {
+          var sy = Math.sin(cameraSoft.yaw);
+          var cy = Math.cos(cameraSoft.yaw);
+          var sp = Math.sin(cameraSoft.pitch);
+          var cp = Math.cos(cameraSoft.pitch);
+          var localY = world.y - .15;
+          var rotatedZ = sy * world.x + cy * world.z;
+          var cameraX = cy * world.x - sy * world.z;
+          var cameraY = cp * localY - sp * rotatedZ;
+          var depth = cameraSoft.distance - (cp * rotatedZ + sp * localY);
+          var focal = Math.min(width, height) * 1.12;
+          var perspectiveScale = focal / Math.max(2, depth);
+          return {
+            x: width * .5 + cameraX * perspectiveScale,
+            y: height * .47 - cameraY * perspectiveScale,
+            scale: perspectiveScale,
+            depth: depth
+          };
+        }
+
+        function polygon3(points, fillStyle, strokeStyle, lineWidth) {
+          if (!points.length) return;
+          var first = project(points[0]);
+          context.beginPath();
+          context.moveTo(first.x, first.y);
+          for (var i = 1; i < points.length; i++) {
+            var p = project(points[i]);
+            context.lineTo(p.x, p.y);
+          }
+          context.closePath();
+          if (fillStyle) { context.fillStyle = fillStyle; context.fill(); }
+          if (strokeStyle) {
+            context.strokeStyle = strokeStyle;
+            context.lineWidth = lineWidth || 1;
+            context.stroke();
+          }
+        }
+
+        function line3(a, b, color, lineWidth) {
+          var pa = project(a);
+          var pb = project(b);
+          context.beginPath();
+          context.moveTo(pa.x, pa.y);
+          context.lineTo(pb.x, pb.y);
+          context.strokeStyle = color;
+          context.lineWidth = lineWidth;
+          context.stroke();
+        }
+
+        function resizeSoft() {
+          if (!softSizeDirty) return;
+          var rect = softCanvas.getBoundingClientRect();
+          width = Math.max(1, rect.width);
+          height = Math.max(1, rect.height);
+          pixelRatio = Math.min(window.devicePixelRatio || 1, width < 700 ? 1.25 : 1.5);
+          var nextWidth = Math.max(1, Math.round(width * pixelRatio));
+          var nextHeight = Math.max(1, Math.round(height * pixelRatio));
+          if (softCanvas.width !== nextWidth || softCanvas.height !== nextHeight) {
+            softCanvas.width = nextWidth;
+            softCanvas.height = nextHeight;
+          }
+          context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+          context.imageSmoothingEnabled = true;
+          softSizeDirty = false;
+        }
+
+        function initSoftEnvironment() {
+          for (var i = 0; i < 58; i++) {
+            softRocks.push({
+              pos: point(randomBetween(-8.5, 8.5), -3.96, randomBetween(-4.05, 4.05)),
+              rx: randomBetween(.07, .24),
+              ry: randomBetween(.045, .14),
+              light: Math.random() > .62
+            });
+          }
+          [-7.35, -6.65, -5.85, 5.75, 6.55, 7.35, -1.95, 2.7].forEach(function (x, index) {
+            softPlants.push({
+              pos: point(x, -3.95, randomBetween(-3.45, -2.2)),
+              height: randomBetween(1.5, 2.75),
+              phase: randomBetween(0, TWO_PI),
+              gold: index === 2 || index === 6
+            });
+          });
+          for (var b = 0; b < 40; b++) {
+            softBubbles.push({
+              pos: point((b % 2 ? -1 : 1) * randomBetween(6.25, 7.4), randomBetween(-3.7, 4.7), randomBetween(-3.15, 1.35)),
+              size: randomBetween(.025, .085),
+              speed: randomBetween(.3, .68),
+              phase: randomBetween(0, TWO_PI)
+            });
+          }
+        }
+
+        function addSoftFish(quiet) {
+          if (softFish.length >= 22) {
+            showSoftToast("Habitat capacity reached");
+            return;
+          }
+          var palette = softPalettes[(fishSerial - 1) % softPalettes.length];
+          var direction = unit(point(Math.random() > .5 ? 1 : -1, randomBetween(-.1, .1), randomBetween(-.25, .25)));
+          var size = randomBetween(.68, 1.02);
+          softFish.push({
+            id: fishSerial++,
+            pos: point(randomBetween(-6.8, 6.8), randomBetween(-2.7, 3.45), randomBetween(-3.15, 3.1)),
+            vel: times(direction, randomBetween(.65, 1)),
+            size: size,
+            speed: randomBetween(.72, 1.08),
+            phase: randomBetween(0, TWO_PI),
+            wander: randomBetween(0, TWO_PI),
+            band: randomBetween(-3.05, 3.45),
+            target: null,
+            palette: palette,
+            flash: 0,
+            tail: randomBetween(0, TWO_PI)
+          });
+          updateSoftStats();
+          if (!quiet) {
+            showSoftToast("New fish introduced · habitat " + softFish.length + "/22");
+            softTone("add");
+          }
+        }
+
+        function spawnSoftFood(x, z, amount) {
+          amount = amount || 7;
+          if (softFood.length > 44) {
+            showSoftToast("Let the shoal finish eating");
+            return;
+          }
+          x = limit(x, -7.5, 7.5);
+          z = limit(z, -3.45, 3.45);
+          for (var i = 0; i < amount; i++) {
+            softFood.push({
+              id: foodSerial++,
+              pos: point(x + randomBetween(-.48, .48), 4.56 + randomBetween(-.06, .2), z + randomBetween(-.32, .32)),
+              vel: point(randomBetween(-.05, .05), randomBetween(-.39, -.24), randomBetween(-.04, .04)),
+              age: 0,
+              phase: randomBetween(0, TWO_PI),
+              claimed: null,
+              eaten: false
+            });
+          }
+          softRipples.push({ pos: point(x, 4.72, z), age: 0 });
+          if (softRipples.length > 8) softRipples.shift();
+          updateSoftStats();
+          showSoftToast("Feeding window open · " + amount + " pellets");
+          softTone("feed");
+        }
+
+        function findSoftFood(swimmer) {
+          var nearest = null;
+          var nearestScore = Infinity;
+          for (var i = 0; i < softFood.length; i++) {
+            var food = softFood[i];
+            if (food.eaten || (food.claimed && food.claimed !== swimmer.id)) continue;
+            var score = separation(swimmer.pos, food.pos);
+            if (score < nearestScore) { nearestScore = score; nearest = food; }
+          }
+          return nearest;
+        }
+
+        function consumeSoftFood(swimmer, food) {
+          if (!food || food.eaten) return;
+          food.eaten = true;
+          swimmer.target = null;
+          swimmer.flash = 1;
+          eatenSoft++;
+          for (var i = 0; i < 9; i++) {
+            var direction = unit(point(randomBetween(-1, 1), randomBetween(-.4, 1), randomBetween(-1, 1)));
+            softParticles.push({
+              pos: point(food.pos.x, food.pos.y, food.pos.z),
+              vel: times(direction, randomBetween(.25, .8)),
+              age: 0,
+              life: randomBetween(.45, .82),
+              size: randomBetween(.025, .06)
+            });
+          }
+          if (performance.now() - lastEatSound > 125) {
+            softTone("eat");
+            lastEatSound = performance.now();
+          }
+          updateSoftStats();
+        }
+
+        function updateSoftFish(dt) {
+          softFish.forEach(function (swimmer) {
+            swimmer.flash = Math.max(0, swimmer.flash - dt * 2.5);
+            swimmer.wander += dt * (.4 + swimmer.speed * .18);
+            if (!swimmer.target || swimmer.target.eaten || softFood.indexOf(swimmer.target) < 0 || (swimmer.target.claimed && swimmer.target.claimed !== swimmer.id)) {
+              swimmer.target = findSoftFood(swimmer);
+              if (swimmer.target && !swimmer.target.claimed) swimmer.target.claimed = swimmer.id;
+            }
+
+            var chasing = swimmer.target && !swimmer.target.eaten;
+            var desired;
+            if (chasing) {
+              var towardFood = minus(swimmer.target.pos, swimmer.pos);
+              var foodDistance = magnitude(towardFood);
+              desired = times(unit(towardFood), swimmer.speed * (foodDistance < 1.5 ? 1.45 : 1.95));
+              if (foodDistance < .34 + swimmer.size * .36) consumeSoftFood(swimmer, swimmer.target);
+            } else {
+              desired = times(unit(point(
+                Math.cos(swimmer.wander + swimmer.phase),
+                Math.sin(swimmer.wander * .74 + swimmer.phase) * .2 + (swimmer.band - swimmer.pos.y) * .075,
+                Math.sin(swimmer.wander * .82 + swimmer.phase) * .6
+              )), swimmer.speed);
+              var repel = point(0, 0, 0);
+              softFish.forEach(function (other) {
+                if (other === swimmer) return;
+                var away = minus(swimmer.pos, other.pos);
+                var d = magnitude(away);
+                if (d > .001 && d < 1.12) repel = plus(repel, times(unit(away), (1.12 - d) / 1.12));
+              });
+              desired = plus(desired, times(repel, .72));
+            }
+
+            if (swimmer.pos.x > 6.9) desired.x -= (swimmer.pos.x - 6.9) * 2.1;
+            if (swimmer.pos.x < -6.9) desired.x += (-6.9 - swimmer.pos.x) * 2.1;
+            if (swimmer.pos.y > 3.35) desired.y -= (swimmer.pos.y - 3.35) * 2.2;
+            if (swimmer.pos.y < -2.7) desired.y += (-2.7 - swimmer.pos.y) * 2.3;
+            if (swimmer.pos.z > 3.05) desired.z -= (swimmer.pos.z - 3.05) * 2.2;
+            if (swimmer.pos.z < -3.05) desired.z += (-3.05 - swimmer.pos.z) * 2.2;
+
+            var turn = 1 - Math.exp(-dt * (chasing ? 3.5 : 1.9));
+            swimmer.vel.x = blend(swimmer.vel.x, desired.x, turn);
+            swimmer.vel.y = blend(swimmer.vel.y, desired.y, turn);
+            swimmer.vel.z = blend(swimmer.vel.z, desired.z, turn);
+            var topSpeed = swimmer.speed * (chasing ? 2.2 : 1.25);
+            var speedNow = magnitude(swimmer.vel);
+            if (speedNow > topSpeed) swimmer.vel = times(swimmer.vel, topSpeed / speedNow);
+            swimmer.pos = plus(swimmer.pos, times(swimmer.vel, dt));
+            swimmer.pos.x = limit(swimmer.pos.x, -7.9, 7.9);
+            swimmer.pos.y = limit(swimmer.pos.y, -3.35, 4.05);
+            swimmer.pos.z = limit(swimmer.pos.z, -3.7, 3.7);
+            swimmer.tail += dt * (chasing ? 11 : 6.5 + speedNow * 2.5);
+          });
+        }
+
+        function updateSoftWorld(dt) {
+          updateSoftFish(dt);
+          softFood.forEach(function (food) {
+            if (food.eaten) return;
+            food.age += dt;
+            food.vel.y -= dt * .022;
+            food.vel.x += Math.sin(simTime * 1.8 + food.phase) * dt * .018;
+            food.vel.z += Math.cos(simTime * 1.35 + food.phase) * dt * .014;
+            food.pos = plus(food.pos, times(food.vel, dt));
+            if (food.pos.y < -3.77) {
+              food.pos.y = -3.77;
+              food.vel.y = 0;
+              food.vel.x *= .96;
+              food.vel.z *= .96;
+            }
+            if (food.age >= 48) food.eaten = true;
+          });
+          softFood = softFood.filter(function (food) { return !food.eaten; });
+
+          softBubbles.forEach(function (bubble) {
+            bubble.pos.y += dt * bubble.speed * (reduced ? .55 : 1);
+            bubble.phase += dt * 1.4;
+            if (bubble.pos.y > 4.75) {
+              bubble.pos.y = -3.8;
+              bubble.pos.x = (Math.random() > .5 ? -1 : 1) * randomBetween(6.25, 7.4);
+              bubble.pos.z = randomBetween(-3.15, 1.35);
+            }
+          });
+
+          softParticles.forEach(function (particle) {
+            particle.age += dt;
+            particle.vel.y += dt * .06;
+            particle.pos = plus(particle.pos, times(particle.vel, dt));
+            particle.vel = times(particle.vel, Math.pow(.3, dt));
+          });
+          softParticles = softParticles.filter(function (particle) { return particle.age < particle.life; });
+          softRipples.forEach(function (ripple) { ripple.age += dt; });
+          softRipples = softRipples.filter(function (ripple) { return ripple.age < 2.1; });
+          updateSoftStats();
+        }
+
+        function drawSoftBackground() {
+          var background = context.createLinearGradient(0, 0, 0, height);
+          background.addColorStop(0, "#092f38");
+          background.addColorStop(.48, "#05303a");
+          background.addColorStop(1, "#02161c");
+          context.fillStyle = background;
+          context.fillRect(0, 0, width, height);
+
+          var glow = context.createRadialGradient(width * .5, height * .08, 0, width * .5, height * .1, Math.max(width, height) * .72);
+          glow.addColorStop(0, "rgba(113,255,230,.16)");
+          glow.addColorStop(.35, "rgba(33,153,151,.07)");
+          glow.addColorStop(1, "rgba(0,10,15,0)");
+          context.fillStyle = glow;
+          context.fillRect(0, 0, width, height);
+
+          var backGradient = context.createLinearGradient(0, height * .15, 0, height * .8);
+          backGradient.addColorStop(0, "rgba(16,103,110,.72)");
+          backGradient.addColorStop(.48, "rgba(5,62,72,.82)");
+          backGradient.addColorStop(1, "rgba(2,33,40,.96)");
+          polygon3([
+            point(-9, -4.1, -4.5), point(9, -4.1, -4.5), point(9, 4.9, -4.5), point(-9, 4.9, -4.5)
+          ], backGradient, "rgba(142,241,232,.12)", 1);
+
+          context.save();
+          context.globalCompositeOperation = "screen";
+          [-5.1, -.8, 3.65].forEach(function (x, index) {
+            polygon3([
+              point(x - .34, 4.85, -4.42), point(x + .34, 4.85, -4.42),
+              point(x + 1.15 + index * .12, -3.8, -4.1), point(x - .75, -3.8, -4.1)
+            ], "rgba(101,255,226,.026)");
+          });
+          context.restore();
+
+          var floorGradient = context.createLinearGradient(0, height * .58, 0, height);
+          floorGradient.addColorStop(0, "#8b805f");
+          floorGradient.addColorStop(1, "#4a4638");
+          polygon3([
+            point(-9, -4.08, -4.5), point(9, -4.08, -4.5), point(9, -4.08, 4.5), point(-9, -4.08, 4.5)
+          ], floorGradient, "rgba(229,218,169,.16)", 1);
+
+          context.save();
+          context.globalAlpha = .08;
+          context.strokeStyle = "#c7fff0";
+          context.lineWidth = 1;
+          for (var c = -8; c <= 8; c += 1.6) {
+            line3(point(c, 4.73, -4.35), point(c + Math.sin(simTime * .4 + c) * .35, 4.73, 4.35), "rgba(171,255,238,.11)", 1);
+          }
+          context.restore();
+        }
+
+        function drawSoftRock(rock) {
+          var p = project(rock.pos);
+          var rx = Math.max(1, rock.rx * p.scale);
+          var ry = Math.max(1, rock.ry * p.scale);
+          context.beginPath();
+          context.ellipse(p.x, p.y, rx, ry, 0, 0, TWO_PI);
+          context.fillStyle = rock.light ? "rgba(134,133,102,.92)" : "rgba(54,67,60,.95)";
+          context.fill();
+          context.beginPath();
+          context.ellipse(p.x - rx * .22, p.y - ry * .25, rx * .48, ry * .28, -.2, 0, TWO_PI);
+          context.fillStyle = "rgba(214,225,192,.12)";
+          context.fill();
+        }
+
+        function drawSoftPlant(plant) {
+          var points = [];
+          for (var i = 0; i <= 8; i++) {
+            var fraction = i / 8;
+            var sway = Math.sin(simTime * .72 + plant.phase + fraction * 1.7) * .18 * fraction;
+            var swayZ = Math.cos(simTime * .58 + plant.phase * 1.2 + fraction) * .1 * fraction;
+            points.push(project(point(plant.pos.x + sway, plant.pos.y + plant.height * fraction, plant.pos.z + swayZ)));
+          }
+          context.beginPath();
+          context.moveTo(points[0].x, points[0].y);
+          for (var p = 1; p < points.length; p++) context.lineTo(points[p].x, points[p].y);
+          context.strokeStyle = plant.gold ? "rgba(117,137,53,.9)" : "rgba(24,126,79,.92)";
+          context.lineWidth = Math.max(1.2, points[0].scale * .055);
+          context.lineCap = "round";
+          context.lineJoin = "round";
+          context.stroke();
+
+          [3, 5, 7].forEach(function (index) {
+            var leaf = points[index];
+            var size = Math.max(4, leaf.scale * .24);
+            var side = index % 2 ? 1 : -1;
+            context.save();
+            context.translate(leaf.x, leaf.y);
+            context.rotate(side * .72 + Math.sin(simTime * .5 + plant.phase) * .08);
+            context.beginPath();
+            context.ellipse(side * size * .5, 0, size, size * .27, 0, 0, TWO_PI);
+            context.fillStyle = plant.gold ? "rgba(142,159,56,.88)" : "rgba(43,158,93,.9)";
+            context.fill();
+            context.restore();
+          });
+        }
+
+        function drawSoftBubble(bubble) {
+          var wobblePos = point(
+            bubble.pos.x + Math.sin(bubble.phase) * .08,
+            bubble.pos.y,
+            bubble.pos.z + Math.cos(bubble.phase * .8) * .05
+          );
+          var p = project(wobblePos);
+          var radius = Math.max(1.3, bubble.size * p.scale);
+          context.beginPath();
+          context.arc(p.x, p.y, radius, 0, TWO_PI);
+          context.strokeStyle = "rgba(205,255,251,.48)";
+          context.lineWidth = Math.max(.7, radius * .18);
+          context.stroke();
+          context.beginPath();
+          context.arc(p.x - radius * .28, p.y - radius * .3, Math.max(.45, radius * .18), 0, TWO_PI);
+          context.fillStyle = "rgba(255,255,255,.55)";
+          context.fill();
+        }
+
+        function drawSoftFood(food) {
+          var p = project(food.pos);
+          var radius = Math.max(2.2, p.scale * .068);
+          var pulse = 1 + Math.sin(simTime * 5 + food.phase) * .15;
+          var halo = context.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius * 3.2 * pulse);
+          halo.addColorStop(0, "rgba(255,198,75,.5)");
+          halo.addColorStop(1, "rgba(255,166,39,0)");
+          context.fillStyle = halo;
+          context.fillRect(p.x - radius * 4, p.y - radius * 4, radius * 8, radius * 8);
+          context.beginPath();
+          context.ellipse(p.x, p.y, radius, radius * .78, .3, 0, TWO_PI);
+          context.fillStyle = "#f6a93f";
+          context.fill();
+          context.strokeStyle = "rgba(255,237,157,.75)";
+          context.lineWidth = 1;
+          context.stroke();
+        }
+
+        function drawSoftParticle(particle) {
+          var p = project(particle.pos);
+          var fade = 1 - particle.age / particle.life;
+          context.beginPath();
+          context.arc(p.x, p.y, Math.max(1, particle.size * p.scale), 0, TWO_PI);
+          context.fillStyle = "rgba(255,199,83," + (fade * .75) + ")";
+          context.fill();
+        }
+
+        function drawSoftFish(swimmer) {
+          var center = project(swimmer.pos);
+          var forward3 = unit(swimmer.vel);
+          var ahead = project(plus(swimmer.pos, times(forward3, .9)));
+          var angle = Math.atan2(ahead.y - center.y, ahead.x - center.x);
+          var size = Math.max(8, center.scale * swimmer.size);
+          var fog = limit(1 - (center.depth - 18) / 18, .52, 1);
+          var tailY = Math.sin(swimmer.tail + swimmer.phase) * .2;
+
+          context.save();
+          context.translate(center.x, center.y);
+          context.rotate(angle);
+          context.scale(size, size);
+          context.globalAlpha = fog;
+
+          context.beginPath();
+          context.moveTo(-.82, -.08);
+          context.lineTo(-1.42, -.62 + tailY);
+          context.lineTo(-1.22, tailY);
+          context.lineTo(-1.42, .62 + tailY);
+          context.lineTo(-.82, .1);
+          context.closePath();
+          context.fillStyle = swimmer.palette.accent;
+          context.globalAlpha = fog * .83;
+          context.fill();
+
+          context.beginPath();
+          context.moveTo(-.18, -.33);
+          context.lineTo(.05, -.74);
+          context.lineTo(.36, -.31);
+          context.closePath();
+          context.fillStyle = swimmer.palette.accent;
+          context.globalAlpha = fog * .7;
+          context.fill();
+
+          context.globalAlpha = fog;
+          var bodyGradient = context.createLinearGradient(-1, -.4, .75, .45);
+          bodyGradient.addColorStop(0, swimmer.palette.deep);
+          bodyGradient.addColorStop(.38, swimmer.palette.body);
+          bodyGradient.addColorStop(.78, swimmer.palette.body);
+          bodyGradient.addColorStop(1, swimmer.flash > 0 ? "#fff6cf" : swimmer.palette.accent);
+          context.beginPath();
+          context.ellipse(0, 0, 1.03, .43, 0, 0, TWO_PI);
+          context.fillStyle = bodyGradient;
+          context.fill();
+          context.save();
+          context.clip();
+          if (swimmer.palette.pattern === 1) {
+            context.fillStyle = swimmer.palette.deep;
+            context.globalAlpha = fog * .46;
+            [-.52, -.08, .36].forEach(function (x) {
+              context.save();
+              context.translate(x, 0);
+              context.rotate(-.18);
+              context.fillRect(-.065, -.55, .13, 1.1);
+              context.restore();
+            });
+          } else if (swimmer.palette.pattern === 2) {
+            context.fillStyle = swimmer.palette.accent;
+            context.globalAlpha = fog * .48;
+            [[-.5, -.12], [-.18, .18], [.15, -.2], [.45, .12]].forEach(function (spot) {
+              context.beginPath();
+              context.arc(spot[0], spot[1], .085, 0, TWO_PI);
+              context.fill();
+            });
+          } else {
+            context.fillStyle = swimmer.palette.accent;
+            context.globalAlpha = fog * .24;
+            context.fillRect(.12, -.5, .75, 1);
+          }
+          context.restore();
+
+          context.globalAlpha = fog * .34;
+          context.beginPath();
+          context.ellipse(.14, -.15, .65, .16, -.12, Math.PI, TWO_PI);
+          context.strokeStyle = "#ffffff";
+          context.lineWidth = .04;
+          context.stroke();
+
+          context.globalAlpha = fog;
+          context.beginPath();
+          context.arc(.68, -.11, .112, 0, TWO_PI);
+          context.fillStyle = "#eafff9";
+          context.fill();
+          context.beginPath();
+          context.arc(.72, -.11, .055, 0, TWO_PI);
+          context.fillStyle = "#06191d";
+          context.fill();
+          context.beginPath();
+          context.arc(.74, -.13, .018, 0, TWO_PI);
+          context.fillStyle = "#ffffff";
+          context.fill();
+
+          context.beginPath();
+          context.arc(1.0, .07, swimmer.target ? .052 + Math.sin(simTime * 18 + swimmer.phase) * .012 : .032, 0, TWO_PI);
+          context.fillStyle = "#071b20";
+          context.fill();
+          context.restore();
+        }
+
+        function drawSoftRipple(ripple) {
+          var p = project(ripple.pos);
+          var fade = 1 - ripple.age / 2.1;
+          var radius = (.18 + ripple.age * .82) * p.scale;
+          context.beginPath();
+          context.ellipse(p.x, p.y, radius, radius * .28, 0, 0, TWO_PI);
+          context.strokeStyle = "rgba(164,255,237," + (fade * .42) + ")";
+          context.lineWidth = Math.max(1, p.scale * .025);
+          context.stroke();
+        }
+
+        function drawSoftFrame() {
+          var corners = {
+            blb: point(-9, -4.1, -4.5), brb: point(9, -4.1, -4.5), tlb: point(-9, 4.9, -4.5), trb: point(9, 4.9, -4.5),
+            blf: point(-9, -4.1, 4.5), brf: point(9, -4.1, 4.5), tlf: point(-9, 4.9, 4.5), trf: point(9, 4.9, 4.5)
+          };
+          polygon3([corners.blf, corners.brf, corners.trf, corners.tlf], "rgba(72,225,216,.025)");
+          polygon3([corners.tlb, corners.trb, corners.trf, corners.tlf], "rgba(91,245,226,.07)", "rgba(182,255,242,.18)", 1);
+          polygon3([corners.blb, corners.blf, corners.tlf, corners.tlb], "rgba(68,210,204,.035)");
+          polygon3([corners.brb, corners.trb, corners.trf, corners.brf], "rgba(68,210,204,.035)");
+
+          var edges = [
+            [corners.blb, corners.brb], [corners.tlb, corners.trb], [corners.blf, corners.brf], [corners.tlf, corners.trf],
+            [corners.blb, corners.tlb], [corners.brb, corners.trb], [corners.blf, corners.tlf], [corners.brf, corners.trf],
+            [corners.blb, corners.blf], [corners.brb, corners.brf], [corners.tlb, corners.tlf], [corners.trb, corners.trf]
+          ];
+          edges.forEach(function (edge) { line3(edge[0], edge[1], "rgba(2,22,27,.88)", 5); });
+          edges.forEach(function (edge) { line3(edge[0], edge[1], "rgba(119,221,213,.48)", 1.4); });
+
+          var shineA = project(point(-8.82, -3.7, 4.5));
+          var shineB = project(point(-8.82, 4.5, 4.5));
+          var glassShine = context.createLinearGradient(shineA.x, shineA.y, shineB.x, shineB.y);
+          glassShine.addColorStop(0, "rgba(255,255,255,0)");
+          glassShine.addColorStop(.5, "rgba(203,255,246,.34)");
+          glassShine.addColorStop(1, "rgba(255,255,255,0)");
+          line3(point(-8.82, -3.7, 4.5), point(-8.82, 4.5, 4.5), glassShine, 2);
+        }
+
+        function drawSoftScene() {
+          context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+          context.globalAlpha = 1;
+          context.globalCompositeOperation = "source-over";
+          context.lineCap = "round";
+          drawSoftBackground();
+
+          softFish.forEach(function (swimmer) {
+            var shadow = project(point(swimmer.pos.x, -3.91, swimmer.pos.z));
+            var center = project(swimmer.pos);
+            var fade = limit(1 - (swimmer.pos.y + 3.35) / 8, .12, .68);
+            context.beginPath();
+            context.ellipse(shadow.x, shadow.y, center.scale * swimmer.size * 1.2, Math.max(1, center.scale * swimmer.size * .13), 0, 0, TWO_PI);
+            context.fillStyle = "rgba(0,11,13," + (fade * .28) + ")";
+            context.fill();
+          });
+
+          var actors = [];
+          softRocks.forEach(function (item) { actors.push({ type: "rock", item: item, depth: project(item.pos).depth }); });
+          softPlants.forEach(function (item) { actors.push({ type: "plant", item: item, depth: project(item.pos).depth }); });
+          softBubbles.forEach(function (item) { actors.push({ type: "bubble", item: item, depth: project(item.pos).depth }); });
+          softFood.forEach(function (item) { actors.push({ type: "food", item: item, depth: project(item.pos).depth }); });
+          softParticles.forEach(function (item) { actors.push({ type: "particle", item: item, depth: project(item.pos).depth }); });
+          softFish.forEach(function (item) { actors.push({ type: "fish", item: item, depth: project(item.pos).depth }); });
+          actors.sort(function (a, b) { return b.depth - a.depth; });
+          actors.forEach(function (actor) {
+            if (actor.type === "rock") drawSoftRock(actor.item);
+            else if (actor.type === "plant") drawSoftPlant(actor.item);
+            else if (actor.type === "bubble") drawSoftBubble(actor.item);
+            else if (actor.type === "food") drawSoftFood(actor.item);
+            else if (actor.type === "particle") drawSoftParticle(actor.item);
+            else drawSoftFish(actor.item);
+          });
+          softRipples.forEach(drawSoftRipple);
+          drawSoftFrame();
+
+          var vignette = context.createRadialGradient(width * .5, height * .46, Math.min(width, height) * .2, width * .5, height * .48, Math.max(width, height) * .72);
+          vignette.addColorStop(0, "rgba(0,0,0,0)");
+          vignette.addColorStop(1, "rgba(0,8,11,.46)");
+          context.fillStyle = vignette;
+          context.fillRect(0, 0, width, height);
+        }
+
+        function updateSoftStats() {
+          var activeFood = 0;
+          for (var i = 0; i < softFood.length; i++) if (!softFood[i].eaten) activeFood++;
+          if (softStats.fish !== softFish.length) { fishCountSoft.textContent = String(softFish.length); softStats.fish = softFish.length; }
+          if (softStats.food !== activeFood) { foodCountSoft.textContent = String(activeFood); softStats.food = activeFood; }
+          if (softStats.eaten !== eatenSoft) { eatenCountSoft.textContent = String(eatenSoft); softStats.eaten = eatenSoft; }
+        }
+
+        function showSoftToast(message) {
+          toastSoft.textContent = message;
+          toastSoft.classList.add("show");
+          clearTimeout(toastHandle);
+          toastHandle = setTimeout(function () { toastSoft.classList.remove("show"); }, 2200);
+        }
+
+        function ensureSoftAudio() {
+          if (!soundSoft) return null;
+          if (!audioSoft) {
+            var AudioType = window.AudioContext || window.webkitAudioContext;
+            if (!AudioType) return null;
+            audioSoft = new AudioType();
+          }
+          if (audioSoft.state === "suspended") audioSoft.resume();
+          return audioSoft;
+        }
+
+        function softTone(kind) {
+          var audio = ensureSoftAudio();
+          if (!audio) return;
+          var oscillator = audio.createOscillator();
+          var gain = audio.createGain();
+          var now = audio.currentTime;
+          oscillator.connect(gain);
+          gain.connect(audio.destination);
+          oscillator.type = kind === "add" ? "triangle" : "sine";
+          oscillator.frequency.setValueAtTime(kind === "feed" ? 330 : kind === "eat" ? 620 : 220, now);
+          oscillator.frequency.exponentialRampToValueAtTime(kind === "feed" ? 145 : kind === "eat" ? 880 : 440, now + .12);
+          gain.gain.setValueAtTime(.0001, now);
+          gain.gain.exponentialRampToValueAtTime(kind === "eat" ? .018 : .035, now + .015);
+          gain.gain.exponentialRampToValueAtTime(.0001, now + .2);
+          oscillator.start(now);
+          oscillator.stop(now + .22);
+        }
+
+        function feedSoftFromScreen(clientX, clientY) {
+          var rect = softCanvas.getBoundingClientRect();
+          var screenX = clientX - rect.left;
+          var screenY = clientY - rect.top;
+          var focal = Math.min(width, height) * 1.12;
+          var rayX = (screenX - width * .5) / focal;
+          var rayY = (height * .47 - screenY) / focal;
+          var sy = Math.sin(cameraSoft.yaw);
+          var cy = Math.cos(cameraSoft.yaw);
+          var sp = Math.sin(cameraSoft.pitch);
+          var cp = Math.cos(cameraSoft.pitch);
+          var right = point(cy, 0, -sy);
+          var up = point(-sy * sp, cp, -cy * sp);
+          var forward = point(-sy * cp, -sp, -cy * cp);
+          var eye = point(sy * cp * cameraSoft.distance, .15 + sp * cameraSoft.distance, cy * cp * cameraSoft.distance);
+          var ray = unit(plus(forward, plus(times(right, rayX), times(up, rayY))));
+          var rayDistance = cameraSoft.distance / Math.max(.05, scalar(ray, forward));
+          var hit = plus(eye, times(ray, rayDistance));
+          spawnSoftFood(hit.x, hit.z, 7);
+        }
+
+        var pointerSoft = { down: false, moved: false, id: 0, x: 0, y: 0, startX: 0, startY: 0 };
+        softCanvas.addEventListener("pointerdown", function (event) {
+          pointerSoft.down = true;
+          pointerSoft.moved = false;
+          pointerSoft.id = event.pointerId;
+          pointerSoft.x = pointerSoft.startX = event.clientX;
+          pointerSoft.y = pointerSoft.startY = event.clientY;
+          softCanvas.setPointerCapture(event.pointerId);
+          softCanvas.classList.add("dragging");
+          cameraSoft.lastInput = performance.now();
+        });
+        softCanvas.addEventListener("pointermove", function (event) {
+          if (!pointerSoft.down || event.pointerId !== pointerSoft.id) return;
+          var dx = event.clientX - pointerSoft.x;
+          var dy = event.clientY - pointerSoft.y;
+          pointerSoft.x = event.clientX;
+          pointerSoft.y = event.clientY;
+          if (Math.hypot(event.clientX - pointerSoft.startX, event.clientY - pointerSoft.startY) > 7) pointerSoft.moved = true;
+          if (pointerSoft.moved) {
+            cameraSoft.yaw = limit(cameraSoft.yaw - dx * .006, -.62, .62);
+            cameraSoft.pitch = limit(cameraSoft.pitch + dy * .0045, -.08, .38);
+            cameraSoft.lastInput = performance.now();
+          }
+        });
+        softCanvas.addEventListener("pointerup", function (event) {
+          if (!pointerSoft.down || event.pointerId !== pointerSoft.id) return;
+          pointerSoft.down = false;
+          softCanvas.classList.remove("dragging");
+          if (!pointerSoft.moved) feedSoftFromScreen(event.clientX, event.clientY);
+        });
+        softCanvas.addEventListener("pointercancel", function () {
+          pointerSoft.down = false;
+          softCanvas.classList.remove("dragging");
+        });
+        softCanvas.addEventListener("wheel", function (event) {
+          event.preventDefault();
+          cameraSoft.distance = limit(cameraSoft.distance + event.deltaY * .012, 15.5, 27);
+          cameraSoft.lastInput = performance.now();
+        }, { passive: false });
+        window.addEventListener("resize", function () { softSizeDirty = true; });
+
+        feedSoft.addEventListener("click", function () { spawnSoftFood(randomBetween(-1.2, 1.2), randomBetween(-.7, .7), 8); });
+        addSoft.addEventListener("click", function () { addSoftFish(false); });
+        pauseSoft.addEventListener("click", function () {
+          pausedSoft = !pausedSoft;
+          pauseSoft.setAttribute("aria-pressed", String(pausedSoft));
+          pauseSoft.setAttribute("aria-label", pausedSoft ? "Resume aquarium" : "Pause aquarium");
+          pauseSoft.title = pausedSoft ? "Resume" : "Pause";
+          pauseSoft.querySelector("span").textContent = pausedSoft ? "Resume" : "Pause";
+          document.getElementById("pauseIcon").innerHTML = pausedSoft ? '<path d="m9 6 9 6-9 6V6Z"/>' : '<path d="M9 6v12M15 6v12"/>';
+          showSoftToast(pausedSoft ? "Habitat observation paused" : "Habitat observation resumed");
+        });
+        soundButtonSoft.addEventListener("click", function () {
+          soundSoft = !soundSoft;
+          soundButtonSoft.setAttribute("aria-pressed", String(!soundSoft));
+          soundButtonSoft.setAttribute("aria-label", soundSoft ? "Mute sound" : "Enable sound");
+          soundButtonSoft.title = soundSoft ? "Mute sound" : "Enable sound";
+          document.getElementById("soundIcon").innerHTML = soundSoft
+            ? '<path d="M5 10v4h3l4 3V7l-4 3H5Z"/><path d="M15 9.2c1.8 1.5 1.8 4.1 0 5.6M17.5 6.8c3.2 2.8 3.2 7.6 0 10.4"/>'
+            : '<path d="M5 10v4h3l4 3V7l-4 3H5Z"/><path d="m16 10 4 4m0-4-4 4"/>';
+          if (soundSoft) softTone("add");
+        });
+
+        window.addEventListener("keydown", function (event) {
+          if (event.repeat) return;
+          var target = event.target;
+          if (target && typeof target.matches === "function" && (target.matches("button, input, select, textarea") || target.isContentEditable)) return;
+          if (event.key === " " || event.key.toLowerCase() === "f") {
+            event.preventDefault();
+            spawnSoftFood(randomBetween(-1, 1), randomBetween(-.6, .6), 8);
+          } else if (event.key.toLowerCase() === "p") {
+            pauseSoft.click();
+          } else if (event.key === "+" || event.key === "=") {
+            addSoftFish(false);
+          }
+        });
+
+        function softFrame(now) {
+          var dt = Math.min(.035, Math.max(.001, (now - previousTime) / 1000));
+          previousTime = now;
+          try {
+            resizeSoft();
+            if (!pausedSoft) {
+              simTime += dt;
+              updateSoftWorld(dt * (reduced ? .82 : 1));
+            }
+            drawSoftScene();
+          } catch (runtimeError) {
+            console.error("Aquarium software renderer stopped", runtimeError);
+            softCanvas.style.display = "none";
+            fallbackPanel.style.display = "grid";
+            return;
+          }
+          requestAnimationFrame(softFrame);
+        }
+
+        initSoftEnvironment();
+        for (var fishIndex = 0; fishIndex < 14; fishIndex++) addSoftFish(true);
+        updateSoftStats();
+        requestAnimationFrame(softFrame);
+        return true;
+      }
+
+      var canvas = document.getElementById("gl");
+      var gl = null;
+      try {
+        gl = canvas.getContext("webgl2", {
+          antialias: true,
+          alpha: false,
+          depth: true,
+          powerPreference: "high-performance"
+        });
+      } catch (contextError) {
+        console.warn("Aquarium WebGL context creation failed", contextError);
+      }
+
+      if (!gl) {
+        try {
+          gl = canvas.getContext("webgl2", {
+            antialias: false,
+            alpha: false,
+            depth: true,
+            powerPreference: "default"
+          });
+        } catch (compatibilityContextError) {
+          console.warn("Aquarium compatibility WebGL context creation failed", compatibilityContextError);
+        }
+      }
+
+      if (!gl) {
+        startSoftwareAquarium("WebGL 2 context unavailable");
+        return;
+      }
+
+      var TAU = Math.PI * 2;
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var paused = false;
+      var soundOn = true;
+      var eatenTotal = 0;
+      var lastTime = performance.now();
+      var time = 0;
+      var toastTimer = 0;
+      var nextFoodId = 1;
+      var nextFishId = 1;
+      var audioContext = null;
+      var lastEatTone = 0;
+
+      var fishCountEl = document.getElementById("fishCount");
+      var foodCountEl = document.getElementById("foodCount");
+      var eatenCountEl = document.getElementById("eatenCount");
+      var toastEl = document.getElementById("toast");
+      var feedButton = document.getElementById("feed");
+      var addFishButton = document.getElementById("addFish");
+      var pauseButton = document.getElementById("pause");
+      var soundButton = document.getElementById("sound");
+
+      function vec(x, y, z) { return { x: x || 0, y: y || 0, z: z || 0 }; }
+      function add(a, b) { return vec(a.x + b.x, a.y + b.y, a.z + b.z); }
+      function sub(a, b) { return vec(a.x - b.x, a.y - b.y, a.z - b.z); }
+      function scale(a, s) { return vec(a.x * s, a.y * s, a.z * s); }
+      function dot(a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+      function cross(a, b) { return vec(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }
+      function length(a) { return Math.sqrt(dot(a, a)); }
+      function normalize(a) { var l = length(a) || 1; return scale(a, 1 / l); }
+      function distance(a, b) { return length(sub(a, b)); }
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+      function mix(a, b, t) { return a + (b - a) * t; }
+      function rand(a, b) { return a + Math.random() * (b - a); }
+      function hex(value) {
+        return [((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
+      }
+
+      function basisForward(direction) {
+        var f = normalize(direction);
+        var r = normalize(cross(f, vec(0, 1, 0)));
+        if (length(r) < 0.1) r = vec(0, 0, 1);
+        var u = normalize(cross(r, f));
+        return { f: f, u: u, r: r };
+      }
+
+      function basisY(direction) {
+        var u = normalize(direction);
+        var helper = Math.abs(u.y) > 0.9 ? vec(1, 0, 0) : vec(0, 1, 0);
+        var r = normalize(cross(helper, u));
+        var f = normalize(cross(u, r));
+        return { f: f, u: u, r: r };
+      }
+
+      var identityBasis = { f: vec(1, 0, 0), u: vec(0, 1, 0), r: vec(0, 0, 1) };
+
+      function localPoint(position, basis, x, y, z) {
+        return vec(
+          position.x + basis.f.x * x + basis.u.x * y + basis.r.x * z,
+          position.y + basis.f.y * x + basis.u.y * y + basis.r.y * z,
+          position.z + basis.f.z * x + basis.u.z * y + basis.r.z * z
+        );
+      }
+
+      function perspective(fovy, aspect, near, far) {
+        var out = new Float32Array(16);
+        var f = 1 / Math.tan(fovy / 2);
+        out[0] = f / aspect;
+        out[5] = f;
+        out[10] = (far + near) / (near - far);
+        out[11] = -1;
+        out[14] = (2 * far * near) / (near - far);
+        return out;
+      }
+
+      function lookAt(eye, center, up) {
+        var z = normalize(sub(eye, center));
+        var x = normalize(cross(up, z));
+        var y = cross(z, x);
+        var out = new Float32Array(16);
+        out[0] = x.x; out[1] = y.x; out[2] = z.x; out[3] = 0;
+        out[4] = x.y; out[5] = y.y; out[6] = z.y; out[7] = 0;
+        out[8] = x.z; out[9] = y.z; out[10] = z.z; out[11] = 0;
+        out[12] = -dot(x, eye); out[13] = -dot(y, eye); out[14] = -dot(z, eye); out[15] = 1;
+        return out;
+      }
+
+      function multiply4(a, b) {
+        var out = new Float32Array(16);
+        for (var c = 0; c < 4; c++) {
+          for (var r = 0; r < 4; r++) {
+            out[c * 4 + r] =
+              a[r] * b[c * 4] +
+              a[4 + r] * b[c * 4 + 1] +
+              a[8 + r] * b[c * 4 + 2] +
+              a[12 + r] * b[c * 4 + 3];
+          }
+        }
+        return out;
+      }
+
+      function compile(type, source) {
+        var shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(shader));
+        }
+        return shader;
+      }
+
+      var program;
+      try {
+        program = gl.createProgram();
+        gl.attachShader(program, compile(gl.VERTEX_SHADER, document.getElementById("vertex-shader").textContent));
+        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, document.getElementById("fragment-shader").textContent));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+      } catch (error) {
+        console.error("Aquarium graphics initialization failed", error);
+        startSoftwareAquarium("WebGL shader or program startup failed");
+        return;
+      }
+      gl.useProgram(program);
+
+      var uniforms = {};
+      ["uModel", "uViewProjection", "uNormalMatrix", "uColor", "uAccent", "uCamera", "uPattern", "uRoughness", "uGlow", "uTime"].forEach(function (name) {
+        uniforms[name] = gl.getUniformLocation(program, name);
+      });
+
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+      function createMesh(data) {
+        var vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+
+        var vertices = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, vertices);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data.vertices), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+        gl.enableVertexAttribArray(1);
+        gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+
+        var indices = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indices);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(data.indices), gl.STATIC_DRAW);
+        gl.bindVertexArray(null);
+        return { vao: vao, count: data.indices.length };
+      }
+
+      function sphereData(rows, columns) {
+        var vertices = [];
+        var indices = [];
+        for (var y = 0; y <= rows; y++) {
+          var v = y / rows;
+          var phi = v * Math.PI;
+          for (var x = 0; x <= columns; x++) {
+            var u = x / columns;
+            var theta = u * TAU;
+            var nx = Math.sin(phi) * Math.cos(theta);
+            var ny = Math.cos(phi);
+            var nz = Math.sin(phi) * Math.sin(theta);
+            vertices.push(nx, ny, nz, nx, ny, nz);
+          }
+        }
+        for (var j = 0; j < rows; j++) {
+          for (var i = 0; i < columns; i++) {
+            var a = j * (columns + 1) + i;
+            var b = a + columns + 1;
+            indices.push(a, b, a + 1, b, b + 1, a + 1);
+          }
+        }
+        return { vertices: vertices, indices: indices };
+      }
+
+      function boxData() {
+        var v = [];
+        var i = [];
+        var faces = [
+          [[1, 0, 0], [[.5, -.5, -.5], [.5, .5, -.5], [.5, .5, .5], [.5, -.5, .5]]],
+          [[-1, 0, 0], [[-.5, -.5, .5], [-.5, .5, .5], [-.5, .5, -.5], [-.5, -.5, -.5]]],
+          [[0, 1, 0], [[-.5, .5, -.5], [-.5, .5, .5], [.5, .5, .5], [.5, .5, -.5]]],
+          [[0, -1, 0], [[-.5, -.5, .5], [-.5, -.5, -.5], [.5, -.5, -.5], [.5, -.5, .5]]],
+          [[0, 0, 1], [[.5, -.5, .5], [.5, .5, .5], [-.5, .5, .5], [-.5, -.5, .5]]],
+          [[0, 0, -1], [[-.5, -.5, -.5], [-.5, .5, -.5], [.5, .5, -.5], [.5, -.5, -.5]]]
+        ];
+        faces.forEach(function (face) {
+          var base = v.length / 6;
+          face[1].forEach(function (p) { v.push(p[0], p[1], p[2], face[0][0], face[0][1], face[0][2]); });
+          i.push(base, base + 1, base + 2, base, base + 2, base + 3);
+        });
+        return { vertices: v, indices: i };
+      }
+
+      function cylinderData(segments) {
+        var v = [];
+        var i = [];
+        for (var s = 0; s <= segments; s++) {
+          var a = s / segments * TAU;
+          var x = Math.cos(a);
+          var z = Math.sin(a);
+          v.push(x, -.5, z, x, 0, z, x, .5, z, x, 0, z);
+        }
+        for (var q = 0; q < segments; q++) {
+          var n = q * 2;
+          i.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
+        }
+        var bottom = v.length / 6;
+        v.push(0, -.5, 0, 0, -1, 0);
+        var top = v.length / 6;
+        v.push(0, .5, 0, 0, 1, 0);
+        for (var c = 0; c < segments; c++) {
+          var a0 = c / segments * TAU;
+          var a1 = (c + 1) / segments * TAU;
+          var b0 = v.length / 6;
+          v.push(Math.cos(a0), -.5, Math.sin(a0), 0, -1, 0, Math.cos(a1), -.5, Math.sin(a1), 0, -1, 0);
+          i.push(bottom, b0 + 1, b0);
+          var t0 = v.length / 6;
+          v.push(Math.cos(a0), .5, Math.sin(a0), 0, 1, 0, Math.cos(a1), .5, Math.sin(a1), 0, 1, 0);
+          i.push(top, t0, t0 + 1);
+        }
+        return { vertices: v, indices: i };
+      }
+
+      function tailData() {
+        var vertices = [];
+        var indices = [];
+        var points = [[0, -.28, -.12], [0, .28, -.12], [-1, .9, -.08], [-.72, 0, -.1], [-1, -.9, -.08]];
+        [0.1, -0.1].forEach(function (zSign, layer) {
+          points.forEach(function (p) {
+            var normal = zSign > 0 ? 1 : -1;
+            vertices.push(p[0], p[1], zSign, 0, 0, normal);
+          });
+          var b = layer * 5;
+          if (layer === 0) indices.push(b, b + 1, b + 2, b, b + 2, b + 3, b, b + 3, b + 4);
+          else indices.push(b, b + 2, b + 1, b, b + 3, b + 2, b, b + 4, b + 3);
+        });
+        for (var e = 0; e < 5; e++) {
+          var ne = (e + 1) % 5;
+          indices.push(e, ne, ne + 5, e, ne + 5, e + 5);
+        }
+        return { vertices: vertices, indices: indices };
+      }
+
+      function finData() {
+        var vertices = [
+          -.55, 0, -.06, 0, 0, -1,
+           .55, 0, -.06, 0, 0, -1,
+           .05, 1, -.03, 0, 0, -1,
+          -.55, 0, .06, 0, 0, 1,
+           .55, 0, .06, 0, 0, 1,
+           .05, 1, .03, 0, 0, 1
+        ];
+        return { vertices: vertices, indices: [0, 2, 1, 3, 4, 5, 0, 1, 4, 0, 4, 3, 1, 2, 5, 1, 5, 4, 2, 0, 3, 2, 3, 5] };
+      }
+
+      function torusData(majorSegments, minorSegments) {
+        var v = [];
+        var i = [];
+        for (var a = 0; a <= majorSegments; a++) {
+          var u = a / majorSegments * TAU;
+          for (var b = 0; b <= minorSegments; b++) {
+            var w = b / minorSegments * TAU;
+            var nx = Math.cos(u) * Math.cos(w);
+            var ny = Math.sin(w);
+            var nz = Math.sin(u) * Math.cos(w);
+            var radius = 1 + .055 * Math.cos(w);
+            v.push(radius * Math.cos(u), .055 * Math.sin(w), radius * Math.sin(u), nx, ny, nz);
+          }
+        }
+        for (var x = 0; x < majorSegments; x++) {
+          for (var y = 0; y < minorSegments; y++) {
+            var p = x * (minorSegments + 1) + y;
+            var p2 = p + minorSegments + 1;
+            i.push(p, p2, p + 1, p2, p2 + 1, p + 1);
+          }
+        }
+        return { vertices: v, indices: i };
+      }
+
+      var meshes = {
+        sphere: createMesh(sphereData(12, 20)),
+        lowSphere: createMesh(sphereData(7, 10)),
+        box: createMesh(boxData()),
+        cylinder: createMesh(cylinderData(12)),
+        tail: createMesh(tailData()),
+        fin: createMesh(finData()),
+        torus: createMesh(torusData(32, 5))
+      };
+
+      function material(color, accent, pattern, roughness, glow) {
+        return {
+          color: color,
+          accent: accent || color.slice(0, 3),
+          pattern: pattern || 0,
+          roughness: roughness === undefined ? .55 : roughness,
+          glow: glow || 0
+        };
+      }
+
+      var materials = {
+        sand: material([.57, .48, .34, 1], [.77, .68, .48], 4, .92),
+        backdrop: material([.018, .14, .16, 1], [.055, .35, .33], 5, .9),
+        frame: material([.12, .27, .28, 1], [.56, .95, .88], 0, .24),
+        rockDark: material([.18, .22, .19, 1], [.25, .32, .28], 0, .9),
+        rockLight: material([.34, .36, .29, 1], [.48, .45, .34], 0, .92),
+        stem: material([.035, .29, .19, 1], [.12, .55, .34], 0, .7),
+        leaf: material([.06, .43, .25, 1], [.3, .75, .43], 0, .55),
+        leafGold: material([.32, .39, .14, 1], [.68, .72, .28], 0, .7),
+        coral: material([.55, .18, .16, 1], [.95, .42, .28], 0, .65),
+        wood: material([.18, .105, .055, 1], [.36, .22, .1], 0, .94),
+        glass: material([.21, .84, .86, .085], [.72, 1, .97], 0, .05),
+        water: material([.12, .76, .75, .14], [.76, 1, .94], 0, .08),
+        bubble: material([.62, .95, 1, .3], [.9, 1, 1], 0, .03, .12),
+        food: material([.94, .55, .18, 1], [1, .86, .35], 2, .65, .24),
+        foodHalo: material([1, .68, .25, .13], [1, .86, .5], 0, .08, .5),
+        eye: material([.82, 1, .96, 1], [1, 1, 1], 0, .15, .08),
+        pupil: material([.005, .018, .02, 1], [.12, .38, .35], 0, .12),
+        shadow: material([.002, .018, .018, .16], [.01, .05, .05], 0, 1),
+        ray: material([.48, 1, .91, .025], [.74, 1, .94], 0, .2, .1)
+      };
+
+      var camera = {
+        azimuth: .15,
+        elevation: .105,
+        distance: 20.5,
+        target: vec(0, .15, 0),
+        eye: vec(0, 0, 20),
+        lastInput: 0
+      };
+      var viewProjection = new Float32Array(16);
+      var modelScratch = new Float32Array(16);
+      var normalScratch = new Float32Array(9);
+
+      function draw(mesh, position, basis, objectScale, mat) {
+        basis = basis || identityBasis;
+        var sx = Math.max(.0001, objectScale.x);
+        var sy = Math.max(.0001, objectScale.y);
+        var sz = Math.max(.0001, objectScale.z);
+        modelScratch[0] = basis.f.x * sx; modelScratch[1] = basis.f.y * sx; modelScratch[2] = basis.f.z * sx; modelScratch[3] = 0;
+        modelScratch[4] = basis.u.x * sy; modelScratch[5] = basis.u.y * sy; modelScratch[6] = basis.u.z * sy; modelScratch[7] = 0;
+        modelScratch[8] = basis.r.x * sz; modelScratch[9] = basis.r.y * sz; modelScratch[10] = basis.r.z * sz; modelScratch[11] = 0;
+        modelScratch[12] = position.x; modelScratch[13] = position.y; modelScratch[14] = position.z; modelScratch[15] = 1;
+        normalScratch[0] = basis.f.x / sx; normalScratch[1] = basis.f.y / sx; normalScratch[2] = basis.f.z / sx;
+        normalScratch[3] = basis.u.x / sy; normalScratch[4] = basis.u.y / sy; normalScratch[5] = basis.u.z / sy;
+        normalScratch[6] = basis.r.x / sz; normalScratch[7] = basis.r.y / sz; normalScratch[8] = basis.r.z / sz;
+        gl.uniformMatrix4fv(uniforms.uModel, false, modelScratch);
+        gl.uniformMatrix3fv(uniforms.uNormalMatrix, false, normalScratch);
+        gl.uniform4fv(uniforms.uColor, mat.color);
+        gl.uniform3fv(uniforms.uAccent, mat.accent);
+        gl.uniform1f(uniforms.uPattern, mat.pattern);
+        gl.uniform1f(uniforms.uRoughness, mat.roughness);
+        gl.uniform1f(uniforms.uGlow, mat.glow);
+        gl.bindVertexArray(mesh.vao);
+        gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
+      function drawBetween(a, b, radius, mat) {
+        var delta = sub(b, a);
+        draw(meshes.cylinder, scale(add(a, b), .5), basisY(delta), vec(radius, length(delta), radius), mat);
+      }
+
+      var rocks = [];
+      var plants = [];
+      var bubbles = [];
+      var fish = [];
+      var foods = [];
+      var particles = [];
+      var ripples = [];
+      var lastStats = { fish: -1, food: -1, eaten: -1 };
+
+      var palettes = [
+        { body: hex(0xff6d55), accent: hex(0xffd26f), fin: hex(0xffa257), pattern: 1 },
+        { body: hex(0x42d8c6), accent: hex(0x102f45), fin: hex(0x89ffe6), pattern: 1 },
+        { body: hex(0xf6b84a), accent: hex(0x6c2541), fin: hex(0xffe39a), pattern: 2 },
+        { body: hex(0x6b8cff), accent: hex(0xc7efff), fin: hex(0x9bc5ff), pattern: 3 },
+        { body: hex(0xe766a9), accent: hex(0x5d245b), fin: hex(0xffa7cf), pattern: 2 },
+        { body: hex(0x8fd35a), accent: hex(0x163d35), fin: hex(0xd0ef7a), pattern: 1 },
+        { body: hex(0xe7e2c2), accent: hex(0x202c38), fin: hex(0xffffff), pattern: 1 }
+      ];
+
+      function initEnvironment() {
+        for (var i = 0; i < 74; i++) {
+          var z = rand(-4.1, 4.1);
+          rocks.push({
+            pos: vec(rand(-8.55, 8.55), -3.98 + rand(-.03, .08), z),
+            scale: vec(rand(.08, .27), rand(.05, .16), rand(.08, .25)),
+            yaw: rand(0, TAU),
+            light: Math.random() > .62
+          });
+        }
+        var plantXs = [-7.4, -6.7, -5.9, 5.7, 6.5, 7.45, -1.9, 2.6];
+        plantXs.forEach(function (x, index) {
+          plants.push({ x: x, z: rand(-3.45, -2.25), height: rand(1.45, 2.8), phase: rand(0, TAU), gold: index === 2 || index === 6 });
+        });
+        for (var b = 0; b < 46; b++) {
+          bubbles.push({
+            x: (b % 2 ? -1 : 1) * rand(6.2, 7.4),
+            y: rand(-3.7, 4.7),
+            z: rand(-3.2, 1.4),
+            size: rand(.025, .09),
+            speed: rand(.28, .7),
+            wobble: rand(0, TAU)
+          });
+        }
+      }
+
+      function addFish(quiet) {
+        if (fish.length >= 22) {
+          showToast("Habitat capacity reached");
+          return;
+        }
+        var p = palettes[(nextFishId - 1) % palettes.length];
+        var direction = normalize(vec(Math.random() > .5 ? 1 : -1, rand(-.1, .1), rand(-.25, .25)));
+        var size = rand(.66, 1.02);
+        fish.push({
+          id: nextFishId++,
+          pos: vec(rand(-6.8, 6.8), rand(-2.7, 3.45), rand(-3.2, 3.1)),
+          vel: scale(direction, rand(.65, 1.0)),
+          size: size,
+          speed: rand(.72, 1.08),
+          phase: rand(0, TAU),
+          wander: rand(0, TAU),
+          depthBand: rand(-3.1, 3.5),
+          hunger: rand(.28, .82),
+          target: null,
+          palette: p,
+          flash: 0,
+          tail: 0
+        });
+        updateStats();
+        if (!quiet) {
+          showToast("New fish introduced · habitat " + fish.length + "/22");
+          playTone("add");
+        }
+      }
+
+      function spawnFoodAt(x, z, amount) {
+        amount = amount || 7;
+        if (foods.length > 44) {
+          showToast("Let the shoal finish eating");
+          return;
+        }
+        var centerX = clamp(x, -7.5, 7.5);
+        var centerZ = clamp(z, -3.5, 3.5);
+        for (var i = 0; i < amount; i++) {
+          foods.push({
+            id: nextFoodId++,
+            pos: vec(centerX + rand(-.48, .48), 4.56 + rand(-.08, .22), centerZ + rand(-.34, .34)),
+            vel: vec(rand(-.06, .06), rand(-.38, -.22), rand(-.045, .045)),
+            age: 0,
+            phase: rand(0, TAU),
+            claimedBy: null,
+            eaten: false
+          });
+        }
+        ripples.push({ pos: vec(centerX, 4.72, centerZ), age: 0 });
+        if (ripples.length > 8) ripples.shift();
+        updateStats();
+        showToast("Feeding window open · " + amount + " pellets");
+        playTone("feed");
+      }
+
+      function nearestFood(swimmer) {
+        var best = null;
+        var bestScore = Infinity;
+        for (var i = 0; i < foods.length; i++) {
+          var food = foods[i];
+          if (food.eaten) continue;
+          var d = distance(swimmer.pos, food.pos);
+          var claimedPenalty = food.claimedBy && food.claimedBy !== swimmer.id ? 2.1 : 0;
+          var score = d + claimedPenalty;
+          if (score < bestScore) { bestScore = score; best = food; }
+        }
+        return best;
+      }
+
+      function eatFood(swimmer, food) {
+        if (!food || food.eaten) return;
+        food.eaten = true;
+        swimmer.target = null;
+        swimmer.hunger = 0;
+        swimmer.flash = 1;
+        eatenTotal++;
+        for (var i = 0; i < 9; i++) {
+          var d = normalize(vec(rand(-1, 1), rand(-.4, 1), rand(-1, 1)));
+          particles.push({ pos: vec(food.pos.x, food.pos.y, food.pos.z), vel: scale(d, rand(.25, .85)), age: 0, life: rand(.45, .82), size: rand(.025, .065) });
+        }
+        if (particles.length > 120) particles.splice(0, particles.length - 120);
+        if (performance.now() - lastEatTone > 120) {
+          playTone("eat");
+          lastEatTone = performance.now();
+        }
+        updateStats();
+      }
+
+      function updateFish(dt) {
+        var insetX = 7.9;
+        var minY = -3.35;
+        var maxY = 4.05;
+        var insetZ = 3.72;
+
+        fish.forEach(function (swimmer) {
+          swimmer.hunger = Math.min(1, swimmer.hunger + dt * .028);
+          swimmer.flash = Math.max(0, swimmer.flash - dt * 2.5);
+          swimmer.wander += dt * (.38 + swimmer.speed * .18);
+
+          if (!swimmer.target || swimmer.target.eaten || (swimmer.target.claimedBy && swimmer.target.claimedBy !== swimmer.id)) {
+            swimmer.target = nearestFood(swimmer);
+            if (swimmer.target && !swimmer.target.claimedBy) swimmer.target.claimedBy = swimmer.id;
+          }
+
+          var desired = vec(0, 0, 0);
+          var chase = swimmer.target && !swimmer.target.eaten;
+          if (chase) {
+            var toFood = sub(swimmer.target.pos, swimmer.pos);
+            var dFood = length(toFood);
+            desired = scale(normalize(toFood), swimmer.speed * (dFood < 1.5 ? 1.45 : 1.95));
+            if (dFood < .34 + swimmer.size * .36) eatFood(swimmer, swimmer.target);
+          } else {
+            var wanderDir = normalize(vec(
+              Math.cos(swimmer.wander + swimmer.phase),
+              Math.sin(swimmer.wander * .74 + swimmer.phase) * .2 + (swimmer.depthBand - swimmer.pos.y) * .075,
+              Math.sin(swimmer.wander * .82 + swimmer.phase) * .6
+            ));
+            desired = scale(wanderDir, swimmer.speed);
+
+            var cohesion = vec(0, 0, 0);
+            var alignment = vec(0, 0, 0);
+            var separation = vec(0, 0, 0);
+            var neighbors = 0;
+            fish.forEach(function (other) {
+              if (other === swimmer) return;
+              var delta = sub(swimmer.pos, other.pos);
+              var d = length(delta);
+              if (d < 3.3) {
+                cohesion = add(cohesion, other.pos);
+                alignment = add(alignment, other.vel);
+                neighbors++;
+              }
+              if (d > .001 && d < 1.15) separation = add(separation, scale(normalize(delta), (1.15 - d) / 1.15));
+            });
+            if (neighbors) {
+              cohesion = scale(sub(scale(cohesion, 1 / neighbors), swimmer.pos), .055);
+              alignment = scale(scale(alignment, 1 / neighbors), .09);
+              desired = add(desired, add(cohesion, alignment));
+            }
+            desired = add(desired, scale(separation, .72));
+          }
+
+          var avoid = vec(0, 0, 0);
+          if (swimmer.pos.x > insetX - 1.15) avoid.x -= Math.pow(swimmer.pos.x - (insetX - 1.15), 2) * 1.8;
+          if (swimmer.pos.x < -insetX + 1.15) avoid.x += Math.pow((-insetX + 1.15) - swimmer.pos.x, 2) * 1.8;
+          if (swimmer.pos.y > maxY - .8) avoid.y -= Math.pow(swimmer.pos.y - (maxY - .8), 2) * 1.8;
+          if (swimmer.pos.y < minY + .8) avoid.y += Math.pow((minY + .8) - swimmer.pos.y, 2) * 2.2;
+          if (swimmer.pos.z > insetZ - .7) avoid.z -= Math.pow(swimmer.pos.z - (insetZ - .7), 2) * 2.1;
+          if (swimmer.pos.z < -insetZ + .7) avoid.z += Math.pow((-insetZ + .7) - swimmer.pos.z, 2) * 2.1;
+          desired = add(desired, avoid);
+
+          var turn = 1 - Math.exp(-dt * (chase ? 3.5 : 1.85));
+          swimmer.vel.x = mix(swimmer.vel.x, desired.x, turn);
+          swimmer.vel.y = mix(swimmer.vel.y, desired.y, turn);
+          swimmer.vel.z = mix(swimmer.vel.z, desired.z, turn);
+          var maxSpeed = swimmer.speed * (chase ? 2.2 : 1.25);
+          var currentSpeed = length(swimmer.vel);
+          if (currentSpeed > maxSpeed) swimmer.vel = scale(swimmer.vel, maxSpeed / currentSpeed);
+          swimmer.pos = add(swimmer.pos, scale(swimmer.vel, dt));
+          swimmer.pos.x = clamp(swimmer.pos.x, -insetX, insetX);
+          swimmer.pos.y = clamp(swimmer.pos.y, minY, maxY);
+          swimmer.pos.z = clamp(swimmer.pos.z, -insetZ, insetZ);
+          swimmer.tail += dt * (chase ? 11 : 6.5 + currentSpeed * 2.5);
+        });
+      }
+
+      function updateWorld(dt) {
+        updateFish(dt);
+
+        foods.forEach(function (food) {
+          if (food.eaten) return;
+          food.age += dt;
+          food.vel.y -= dt * .022;
+          food.vel.x += Math.sin(time * 1.8 + food.phase) * dt * .018;
+          food.vel.z += Math.cos(time * 1.35 + food.phase) * dt * .014;
+          food.pos = add(food.pos, scale(food.vel, dt));
+          if (food.pos.y < -3.77) {
+            food.pos.y = -3.77;
+            food.vel.y = 0;
+            food.vel.x *= .96;
+            food.vel.z *= .96;
+          }
+        });
+        foods = foods.filter(function (food) {
+          if (food.age >= 48) food.eaten = true;
+          return !food.eaten;
+        });
+
+        bubbles.forEach(function (bubble) {
+          bubble.y += dt * bubble.speed * (reducedMotion ? .55 : 1);
+          bubble.wobble += dt * 1.4;
+          if (bubble.y > 4.75) {
+            bubble.y = -3.8;
+            bubble.x = (Math.random() > .5 ? -1 : 1) * rand(6.25, 7.4);
+            bubble.z = rand(-3.2, 1.4);
+          }
+        });
+
+        particles.forEach(function (particle) {
+          particle.age += dt;
+          particle.vel.y += dt * .06;
+          particle.pos = add(particle.pos, scale(particle.vel, dt));
+          particle.vel = scale(particle.vel, Math.pow(.3, dt));
+        });
+        particles = particles.filter(function (particle) { return particle.age < particle.life; });
+
+        ripples.forEach(function (ripple) { ripple.age += dt; });
+        ripples = ripples.filter(function (ripple) { return ripple.age < 2.1; });
+        updateStats();
+      }
+
+      function drawEnvironment() {
+        draw(meshes.box, vec(0, .15, -4.64), identityBasis, vec(18.05, 9.05, .18), materials.backdrop);
+        draw(meshes.box, vec(0, -4.12, 0), identityBasis, vec(18.05, .34, 9.05), materials.sand);
+
+        rocks.forEach(function (rock) {
+          var basis = basisForward(vec(Math.cos(rock.yaw), 0, Math.sin(rock.yaw)));
+          draw(meshes.lowSphere, rock.pos, basis, rock.scale, rock.light ? materials.rockLight : materials.rockDark);
+        });
+
+        plants.forEach(function (plant, index) {
+          var segments = 4;
+          var previous = vec(plant.x, -3.95, plant.z);
+          for (var s = 1; s <= segments; s++) {
+            var f = s / segments;
+            var sway = Math.sin(time * .72 + plant.phase + f * 1.7) * .17 * f;
+            var swayZ = Math.cos(time * .58 + plant.phase * 1.2 + f) * .1 * f;
+            var current = vec(plant.x + sway, -3.95 + plant.height * f, plant.z + swayZ);
+            drawBetween(previous, current, .035 + (1 - f) * .018, materials.stem);
+            if (s > 1) {
+              var leafDir = normalize(vec((s % 2 ? 1 : -1) * .7, .45, (index % 2 ? 1 : -1) * .25));
+              var leafBasis = basisY(leafDir);
+              var leafPos = add(current, scale(leafDir, .18));
+              draw(meshes.sphere, leafPos, leafBasis, vec(.12, .44 - f * .08, .035), plant.gold ? materials.leafGold : materials.leaf);
+            }
+            previous = current;
+          }
+        });
+
+        var woodMat = materials.wood;
+        drawBetween(vec(-7.2, -3.7, -2.0), vec(-4.4, -2.9, -.7), .18, woodMat);
+        drawBetween(vec(-5.8, -3.2, -1.35), vec(-5.1, -2.25, -1.6), .1, woodMat);
+        drawBetween(vec(-5.25, -3.05, -1.1), vec(-4.45, -2.4, -.85), .075, woodMat);
+
+        var coralBase = vec(6.45, -3.87, -1.35);
+        drawBetween(coralBase, vec(6.45, -2.55, -1.35), .1, materials.coral);
+        drawBetween(vec(6.45, -3.1, -1.35), vec(5.9, -2.5, -1.28), .075, materials.coral);
+        drawBetween(vec(6.45, -2.92, -1.35), vec(6.95, -2.24, -1.46), .068, materials.coral);
+        drawBetween(vec(6.45, -2.68, -1.35), vec(6.18, -2.05, -1.27), .055, materials.coral);
+
+        var framePositions = [
+          [vec(0, -4.13, -4.56), vec(18.25, .12, .12)], [vec(0, -4.13, 4.56), vec(18.25, .12, .12)],
+          [vec(0, 4.91, -4.56), vec(18.25, .12, .12)], [vec(0, 4.91, 4.56), vec(18.25, .12, .12)],
+          [vec(-9.07, -4.13, 0), vec(.12, .12, 9.2)], [vec(9.07, -4.13, 0), vec(.12, .12, 9.2)],
+          [vec(-9.07, 4.91, 0), vec(.12, .12, 9.2)], [vec(9.07, 4.91, 0), vec(.12, .12, 9.2)],
+          [vec(-9.07, .39, -4.56), vec(.12, 9.15, .12)], [vec(9.07, .39, -4.56), vec(.12, 9.15, .12)],
+          [vec(-9.07, .39, 4.56), vec(.12, 9.15, .12)], [vec(9.07, .39, 4.56), vec(.12, 9.15, .12)]
+        ];
+        framePositions.forEach(function (entry) { draw(meshes.box, entry[0], identityBasis, entry[1], materials.frame); });
+      }
+
+      function fishMaterial(swimmer, alpha) {
+        return material(
+          [swimmer.palette.body[0], swimmer.palette.body[1], swimmer.palette.body[2], alpha === undefined ? 1 : alpha],
+          swimmer.palette.accent,
+          swimmer.palette.pattern,
+          .32,
+          swimmer.flash * .55
+        );
+      }
+
+      function drawFish(swimmer) {
+        var forward = normalize(swimmer.vel);
+        var basis = basisForward(forward);
+        var size = swimmer.size;
+        var bodyMat = fishMaterial(swimmer);
+        var finMat = material([swimmer.palette.fin[0], swimmer.palette.fin[1], swimmer.palette.fin[2], 1], swimmer.palette.accent, 0, .4, swimmer.flash * .28);
+
+        draw(meshes.sphere, swimmer.pos, basis, vec(size * 1.03, size * .43, size * .35), bodyMat);
+
+        var tailAngle = Math.sin(swimmer.tail + swimmer.phase) * .28;
+        var tf = normalize(add(scale(basis.f, Math.cos(tailAngle)), scale(basis.r, Math.sin(tailAngle))));
+        var tr = normalize(sub(scale(basis.r, Math.cos(tailAngle)), scale(basis.f, Math.sin(tailAngle))));
+        var tailBasis = { f: tf, u: basis.u, r: tr };
+        var tailPos = localPoint(swimmer.pos, basis, -.88 * size, 0, 0);
+        draw(meshes.tail, tailPos, tailBasis, vec(size * .63, size * .46, size * .38), finMat);
+
+        var dorsalPos = localPoint(swimmer.pos, basis, -.04 * size, .34 * size, 0);
+        draw(meshes.fin, dorsalPos, basis, vec(size * .58, size * .34, size * .35), finMat);
+
+        [-1, 1].forEach(function (side) {
+          var eyePos = localPoint(swimmer.pos, basis, .73 * size, .13 * size, side * .295 * size);
+          var pupilPos = localPoint(swimmer.pos, basis, .79 * size, .135 * size, side * .325 * size);
+          draw(meshes.sphere, eyePos, basis, vec(size * .105, size * .105, size * .065), materials.eye);
+          draw(meshes.sphere, pupilPos, basis, vec(size * .052, size * .052, size * .035), materials.pupil);
+        });
+
+        var mouthPos = localPoint(swimmer.pos, basis, 1.0 * size, -.075 * size, 0);
+        var mouthOpen = swimmer.target ? .075 + Math.sin(time * 18 + swimmer.phase) * .018 : .045;
+        draw(meshes.sphere, mouthPos, basis, vec(size * .035, size * mouthOpen, size * .08), materials.pupil);
+      }
+
+      function drawOpaque() {
+        drawEnvironment();
+        fish.forEach(drawFish);
+        foods.forEach(function (food) {
+          draw(meshes.lowSphere, food.pos, identityBasis, vec(.075, .055, .075), materials.food);
+        });
+      }
+
+      function drawTransparent() {
+        gl.depthMask(false);
+
+        fish.forEach(function (swimmer) {
+          var shadowPos = vec(swimmer.pos.x, -3.91, swimmer.pos.z);
+          var heightFade = clamp(1 - (swimmer.pos.y + 3.35) / 8, .16, .78);
+          var shadowMat = material([.002, .018, .018, .16 * heightFade], [.01, .05, .05], 0, 1);
+          draw(meshes.sphere, shadowPos, identityBasis, vec(swimmer.size * 1.25, .018, swimmer.size * .5), shadowMat);
+        });
+
+        bubbles.slice().sort(function (a, b) {
+          var da = (a.x - camera.eye.x) * (a.x - camera.eye.x) + (a.y - camera.eye.y) * (a.y - camera.eye.y) + (a.z - camera.eye.z) * (a.z - camera.eye.z);
+          var db = (b.x - camera.eye.x) * (b.x - camera.eye.x) + (b.y - camera.eye.y) * (b.y - camera.eye.y) + (b.z - camera.eye.z) * (b.z - camera.eye.z);
+          return db - da;
+        }).forEach(function (bubble) {
+          var p = vec(bubble.x + Math.sin(bubble.wobble) * .08, bubble.y, bubble.z + Math.cos(bubble.wobble * .8) * .05);
+          draw(meshes.lowSphere, p, identityBasis, vec(bubble.size, bubble.size * 1.2, bubble.size), materials.bubble);
+        });
+
+        foods.forEach(function (food) {
+          var pulse = 1 + Math.sin(time * 5 + food.phase) * .16;
+          draw(meshes.lowSphere, food.pos, identityBasis, vec(.16 * pulse, .12 * pulse, .16 * pulse), materials.foodHalo);
+        });
+
+        particles.forEach(function (particle) {
+          var fade = 1 - particle.age / particle.life;
+          var pm = material([1, .72, .28, fade * .68], [1, .94, .64], 0, .16, .5);
+          draw(meshes.lowSphere, particle.pos, identityBasis, vec(particle.size, particle.size, particle.size), pm);
+        });
+
+        ripples.forEach(function (ripple) {
+          var fade = 1 - ripple.age / 2.1;
+          var radius = .18 + ripple.age * .82;
+          var rm = material([.56, 1, .91, fade * .22], [.85, 1, .95], 0, .08, .12);
+          draw(meshes.torus, ripple.pos, identityBasis, vec(radius, 1, radius), rm);
+        });
+
+        var rayPositions = [-5.2, -.8, 3.7];
+        rayPositions.forEach(function (x, i) {
+          var drift = Math.sin(time * .14 + i * 2) * .25;
+          draw(meshes.cylinder, vec(x + drift, .9, -3.8 + i * .35), identityBasis, vec(.6 + i * .12, 7.5, .3), materials.ray);
+        });
+
+        draw(meshes.box, vec(-9.02, .39, 0), identityBasis, vec(.035, 8.95, 8.95), materials.glass);
+        draw(meshes.box, vec(9.02, .39, 0), identityBasis, vec(.035, 8.95, 8.95), materials.glass);
+        draw(meshes.box, vec(0, .39, 4.5), identityBasis, vec(17.95, 8.95, .035), materials.glass);
+        draw(meshes.box, vec(0, 4.84, 0), identityBasis, vec(17.95, .035, 8.95), materials.water);
+
+        gl.depthMask(true);
+      }
+
+      function updateCamera() {
+        var idle = reducedMotion ? 0 : Math.sin(time * .055) * .018;
+        var az = camera.azimuth + (performance.now() - camera.lastInput > 4200 ? idle : 0);
+        var horizontal = camera.distance * Math.cos(camera.elevation);
+        camera.eye = vec(
+          camera.target.x + Math.sin(az) * horizontal,
+          camera.target.y + Math.sin(camera.elevation) * camera.distance,
+          camera.target.z + Math.cos(az) * horizontal
+        );
+        var aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+        var proj = perspective(Math.PI / 4.25, aspect, .1, 70);
+        var view = lookAt(camera.eye, camera.target, vec(0, 1, 0));
+        viewProjection = multiply4(proj, view);
+        gl.uniformMatrix4fv(uniforms.uViewProjection, false, viewProjection);
+        gl.uniform3f(uniforms.uCamera, camera.eye.x, camera.eye.y, camera.eye.z);
+      }
+
+      function resize() {
+        var dprCap = window.innerWidth < 700 ? 1.45 : 1.85;
+        var dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+        var width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+        var height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+          gl.viewport(0, 0, width, height);
+        }
+      }
+
+      function render(now) {
+        var dt = Math.min(.035, Math.max(.001, (now - lastTime) / 1000));
+        lastTime = now;
+        if (!paused) {
+          time += dt;
+          updateWorld(dt * (reducedMotion ? .82 : 1));
+        }
+        resize();
+        updateCamera();
+        gl.clearColor(.008, .055, .068, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniform1f(uniforms.uTime, time);
+        drawOpaque();
+        drawTransparent();
+        requestAnimationFrame(render);
+      }
+
+      function updateStats() {
+        var activeFood = 0;
+        for (var i = 0; i < foods.length; i++) if (!foods[i].eaten) activeFood++;
+        if (lastStats.fish !== fish.length) {
+          fishCountEl.textContent = String(fish.length);
+          lastStats.fish = fish.length;
+        }
+        if (lastStats.food !== activeFood) {
+          foodCountEl.textContent = String(activeFood);
+          lastStats.food = activeFood;
+        }
+        if (lastStats.eaten !== eatenTotal) {
+          eatenCountEl.textContent = String(eatenTotal);
+          lastStats.eaten = eatenTotal;
+        }
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+      }
+
+      function ensureAudio() {
+        if (!soundOn) return null;
+        if (!audioContext) {
+          var AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return null;
+          audioContext = new AudioCtor();
+        }
+        if (audioContext.state === "suspended") audioContext.resume();
+        return audioContext;
+      }
+
+      function playTone(kind) {
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        var now = ctx.currentTime;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (kind === "feed") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(330, now);
+          osc.frequency.exponentialRampToValueAtTime(145, now + .16);
+          gain.gain.setValueAtTime(.0001, now);
+          gain.gain.exponentialRampToValueAtTime(.045, now + .018);
+          gain.gain.exponentialRampToValueAtTime(.0001, now + .22);
+        } else if (kind === "eat") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + .08);
+          gain.gain.setValueAtTime(.0001, now);
+          gain.gain.exponentialRampToValueAtTime(.018, now + .012);
+          gain.gain.exponentialRampToValueAtTime(.0001, now + .14);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(440, now + .12);
+          gain.gain.setValueAtTime(.0001, now);
+          gain.gain.exponentialRampToValueAtTime(.025, now + .02);
+          gain.gain.exponentialRampToValueAtTime(.0001, now + .18);
+        }
+        osc.start(now);
+        osc.stop(now + .24);
+      }
+
+      function feedFromScreen(clientX, clientY) {
+        var rect = canvas.getBoundingClientRect();
+        var nx = clamp(((clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+        var ny = clamp(1 - ((clientY - rect.top) / rect.height) * 2, -1, 1);
+        var forward = normalize(sub(camera.target, camera.eye));
+        var right = normalize(cross(forward, vec(0, 1, 0)));
+        var flatForward = normalize(vec(forward.x, 0, forward.z));
+        var point = add(scale(right, nx * 7.2), scale(flatForward, ny * 2.4));
+        spawnFoodAt(point.x, point.z, 7);
+      }
+
+      var pointer = { down: false, moved: false, id: 0, x: 0, y: 0, startX: 0, startY: 0 };
+      canvas.addEventListener("pointerdown", function (event) {
+        pointer.down = true;
+        pointer.moved = false;
+        pointer.id = event.pointerId;
+        pointer.x = pointer.startX = event.clientX;
+        pointer.y = pointer.startY = event.clientY;
+        canvas.setPointerCapture(event.pointerId);
+        canvas.classList.add("dragging");
+        camera.lastInput = performance.now();
+      });
+
+      canvas.addEventListener("pointermove", function (event) {
+        if (!pointer.down || event.pointerId !== pointer.id) return;
+        var dx = event.clientX - pointer.x;
+        var dy = event.clientY - pointer.y;
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        if (Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) > 7) pointer.moved = true;
+        if (pointer.moved) {
+          camera.azimuth = clamp(camera.azimuth - dx * .006, -.62, .62);
+          camera.elevation = clamp(camera.elevation + dy * .0045, -.08, .38);
+          camera.lastInput = performance.now();
+        }
+      });
+
+      canvas.addEventListener("pointerup", function (event) {
+        if (!pointer.down || event.pointerId !== pointer.id) return;
+        pointer.down = false;
+        canvas.classList.remove("dragging");
+        if (!pointer.moved) feedFromScreen(event.clientX, event.clientY);
+      });
+
+      canvas.addEventListener("pointercancel", function () {
+        pointer.down = false;
+        canvas.classList.remove("dragging");
+      });
+
+      canvas.addEventListener("wheel", function (event) {
+        event.preventDefault();
+        camera.distance = clamp(camera.distance + event.deltaY * .012, 15.5, 27);
+        camera.lastInput = performance.now();
+      }, { passive: false });
+
+      feedButton.addEventListener("click", function () { spawnFoodAt(rand(-1.2, 1.2), rand(-.7, .7), 8); });
+      addFishButton.addEventListener("click", function () { addFish(false); });
+      pauseButton.addEventListener("click", function () {
+        paused = !paused;
+        pauseButton.setAttribute("aria-pressed", String(paused));
+        pauseButton.setAttribute("aria-label", paused ? "Resume aquarium" : "Pause aquarium");
+        pauseButton.title = paused ? "Resume" : "Pause";
+        pauseButton.querySelector("span").textContent = paused ? "Resume" : "Pause";
+        document.getElementById("pauseIcon").innerHTML = paused ? '<path d="m9 6 9 6-9 6V6Z"/>' : '<path d="M9 6v12M15 6v12"/>';
+        showToast(paused ? "Habitat observation paused" : "Habitat observation resumed");
+      });
+
+      soundButton.addEventListener("click", function () {
+        soundOn = !soundOn;
+        soundButton.setAttribute("aria-pressed", String(!soundOn));
+        soundButton.setAttribute("aria-label", soundOn ? "Mute sound" : "Enable sound");
+        soundButton.title = soundOn ? "Mute sound" : "Enable sound";
+        document.getElementById("soundIcon").innerHTML = soundOn
+          ? '<path d="M5 10v4h3l4 3V7l-4 3H5Z"/><path d="M15 9.2c1.8 1.5 1.8 4.1 0 5.6M17.5 6.8c3.2 2.8 3.2 7.6 0 10.4"/>'
+          : '<path d="M5 10v4h3l4 3V7l-4 3H5Z"/><path d="m16 10 4 4m0-4-4 4"/>';
+        if (soundOn) playTone("add");
+      });
+
+      window.addEventListener("keydown", function (event) {
+        if (event.repeat) return;
+        var target = event.target;
+        if (target && typeof target.matches === "function" && (target.matches("button, input, select, textarea") || target.isContentEditable)) return;
+        if (event.key === " " || event.key.toLowerCase() === "f") {
+          event.preventDefault();
+          spawnFoodAt(rand(-1, 1), rand(-.6, .6), 8);
+        } else if (event.key.toLowerCase() === "p") {
+          pauseButton.click();
+        } else if (event.key === "+" || event.key === "=") {
+          addFish(false);
+        }
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        lastTime = performance.now();
+      });
+
+      initEnvironment();
+      for (var f = 0; f < 14; f++) addFish(true);
+      updateStats();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

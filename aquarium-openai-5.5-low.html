@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Living 3D Aquarium</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3fbff;
+      --soft: rgba(226, 246, 255, 0.72);
+      --panel: rgba(5, 22, 33, 0.48);
+      --line: rgba(190, 235, 255, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(26, 79, 110, 0.6), transparent 42%),
+        radial-gradient(circle at 50% 112%, #133645 0, #07141b 58%, #03080d 100%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    .meter {
+      position: fixed;
+      left: 18px;
+      top: 18px;
+      width: min(310px, calc(100vw - 36px));
+      color: var(--ink);
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+    }
+
+    .meter h1 {
+      margin: 0 0 5px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .meter p {
+      margin: 0;
+      color: var(--soft);
+      font: 12px/1.45 ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .feed {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 50%;
+      background: rgba(255, 248, 224, 0.16);
+      color: white;
+      font: 700 21px/1 ui-sans-serif, system-ui, sans-serif;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.34), inset 0 0 28px rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .feed:active {
+      transform: translateY(1px) scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="meter">
+    <h1>Aquarium</h1>
+    <p>Fish roam the tank, notice falling food, swim toward it, and eat before drifting back into their little routes.</p>
+  </div>
+  <button class="feed" type="button" aria-label="Drop food">+</button>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/controls/OrbitControls.js";
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x06131b, 0.045);
+
+    const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 80);
+    camera.position.set(0, 3.6, 12.8);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    document.body.prepend(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.enablePan = false;
+    controls.minDistance = 8.2;
+    controls.maxDistance = 17;
+    controls.target.set(0, 0, 0);
+
+    const tank = new THREE.Group();
+    scene.add(tank);
+
+    scene.add(new THREE.HemisphereLight(0xbeeaff, 0x0b1a18, 2.3));
+
+    const sun = new THREE.DirectionalLight(0xfff4d0, 2.5);
+    sun.position.set(-5, 7, 6);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    scene.add(sun);
+
+    const blueGlow = new THREE.PointLight(0x3cb8ff, 2.2, 22);
+    blueGlow.position.set(3, 1.5, 3);
+    scene.add(blueGlow);
+
+    const glass = new THREE.Mesh(
+      new THREE.BoxGeometry(11, 6.1, 7.2),
+      new THREE.MeshPhysicalMaterial({
+        color: 0xd7fbff,
+        transparent: true,
+        opacity: 0.18,
+        transmission: 1,
+        roughness: 0.01,
+        thickness: 0.28,
+        ior: 1.45,
+        clearcoat: 1
+      })
+    );
+    tank.add(glass);
+
+    const water = new THREE.Mesh(
+      new THREE.BoxGeometry(10.55, 5.65, 6.85),
+      new THREE.MeshPhysicalMaterial({
+        color: 0x1b6d82,
+        transparent: true,
+        opacity: 0.68,
+        transmission: 0.72,
+        roughness: 0.08,
+        thickness: 0.7,
+        ior: 1.31
+      })
+    );
+    water.position.y = 0.05;
+    tank.add(water);
+
+    const sand = new THREE.Mesh(
+      new THREE.BoxGeometry(10.5, 0.34, 6.8),
+      new THREE.MeshStandardMaterial({ color: 0x8b7a57, roughness: 0.96 })
+    );
+    sand.position.y = -2.82;
+    sand.receiveShadow = true;
+    tank.add(sand);
+
+    const pebbleMesh = new THREE.InstancedMesh(
+      new THREE.DodecahedronGeometry(0.08, 0),
+      new THREE.MeshStandardMaterial({ color: 0xc8b38a, roughness: 1 }),
+      260
+    );
+    const marker = new THREE.Object3D();
+    for (let i = 0; i < pebbleMesh.count; i++) {
+      marker.position.set(THREE.MathUtils.randFloatSpread(9.7), -2.58 + Math.random() * 0.06, THREE.MathUtils.randFloatSpread(6.05));
+      marker.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+      marker.scale.setScalar(0.55 + Math.random() * 1.35);
+      marker.updateMatrix();
+      pebbleMesh.setMatrixAt(i, marker.matrix);
+    }
+    tank.add(pebbleMesh);
+
+    function plant(x, z, height, color) {
+      const group = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, roughness: 0.8 });
+      for (let i = 0; i < 9; i++) {
+        const blade = new THREE.Mesh(new THREE.PlaneGeometry(0.14, height * THREE.MathUtils.randFloat(0.72, 1.08), 1, 7), mat);
+        blade.position.set(Math.sin(i) * 0.28, -2.5 + height * 0.37, Math.cos(i * 1.7) * 0.24);
+        blade.rotation.y = i * 0.7;
+        blade.rotation.z = THREE.MathUtils.randFloat(-0.35, 0.35);
+        blade.userData.sway = Math.random() * Math.PI * 2;
+        group.add(blade);
+      }
+      group.position.set(x, 0, z);
+      tank.add(group);
+      return group;
+    }
+
+    const plants = [
+      plant(-4.2, -2.35, 2.15, 0x2c8f68),
+      plant(-3.45, 2.35, 1.55, 0x5aa85f),
+      plant(3.75, -2.55, 2.4, 0x337b55),
+      plant(4.15, 2.15, 1.7, 0x7cae45)
+    ];
+
+    const food = [];
+    const biteBursts = [];
+    const foodGeometry = new THREE.SphereGeometry(0.075, 9, 9);
+    const foodMaterial = new THREE.MeshStandardMaterial({ color: 0xe6a646, roughness: 0.78 });
+    const burstMaterial = new THREE.MeshBasicMaterial({ color: 0xffe6a4, transparent: true, opacity: 0.85 });
+
+    function addFood(count = 5) {
+      for (let i = 0; i < count; i++) {
+        const pellet = new THREE.Mesh(foodGeometry, foodMaterial);
+        pellet.position.set(THREE.MathUtils.randFloat(-2.7, 2.7), 2.85 + i * 0.06, THREE.MathUtils.randFloat(-2.05, 2.05));
+        pellet.userData.velocity = new THREE.Vector3(THREE.MathUtils.randFloat(-0.012, 0.012), THREE.MathUtils.randFloat(-0.024, -0.014), THREE.MathUtils.randFloat(-0.012, 0.012));
+        pellet.castShadow = true;
+        tank.add(pellet);
+        food.push(pellet);
+      }
+    }
+
+    function burstAt(position) {
+      for (let i = 0; i < 8; i++) {
+        const speck = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), burstMaterial.clone());
+        speck.position.copy(position);
+        speck.userData.velocity = new THREE.Vector3(THREE.MathUtils.randFloatSpread(0.06), THREE.MathUtils.randFloatSpread(0.06), THREE.MathUtils.randFloatSpread(0.06));
+        speck.userData.life = 1;
+        tank.add(speck);
+        biteBursts.push(speck);
+      }
+    }
+
+    function fish(color, accent, scale, speed, start) {
+      const group = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0.03 });
+      const finMat = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.55, side: THREE.DoubleSide });
+
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.48, 18, 14), bodyMat);
+      body.scale.set(1.45, 0.74, 0.64);
+      body.castShadow = true;
+      group.add(body);
+
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.23, 12, 10), bodyMat);
+      nose.position.x = 0.67;
+      nose.scale.set(1.1, 0.72, 0.72);
+      group.add(nose);
+
+      const tail = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.72, 3), finMat);
+      tail.position.x = -0.83;
+      tail.rotation.z = -Math.PI / 2;
+      group.add(tail);
+
+      const topFin = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.48, 4), finMat);
+      topFin.position.y = 0.43;
+      topFin.rotation.z = Math.PI;
+      group.add(topFin);
+
+      const sideFinA = new THREE.Mesh(new THREE.CircleGeometry(0.17, 12, 0, Math.PI), finMat);
+      sideFinA.position.set(0.15, -0.05, 0.35);
+      sideFinA.rotation.set(0.6, 1.25, -0.3);
+      group.add(sideFinA);
+
+      const sideFinB = sideFinA.clone();
+      sideFinB.position.z = -0.35;
+      sideFinB.rotation.y = -1.25;
+      group.add(sideFinB);
+
+      const eyeMat = new THREE.MeshStandardMaterial({ color: 0x070a0b, roughness: 0.3 });
+      const eyeA = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeMat);
+      eyeA.position.set(0.48, 0.12, 0.23);
+      group.add(eyeA);
+      const eyeB = eyeA.clone();
+      eyeB.position.z = -0.23;
+      group.add(eyeB);
+
+      group.scale.setScalar(scale);
+      group.position.copy(start);
+      group.userData = {
+        velocity: new THREE.Vector3(THREE.MathUtils.randFloat(-0.02, 0.02), THREE.MathUtils.randFloat(-0.01, 0.01), THREE.MathUtils.randFloat(-0.018, 0.018)),
+        route: new THREE.Vector3(THREE.MathUtils.randFloatSpread(7), THREE.MathUtils.randFloat(-1.7, 1.8), THREE.MathUtils.randFloatSpread(4.8)),
+        speed,
+        pulse: Math.random() * Math.PI * 2,
+        fed: Math.random() * 0.45
+      };
+      tank.add(group);
+      return group;
+    }
+
+    const fishSchool = [
+      fish(0xff6f3c, 0xffb44a, 1.04, 0.036, new THREE.Vector3(-2.9, 0.6, -0.8)),
+      fish(0x29b6d6, 0x90f0ff, 0.82, 0.044, new THREE.Vector3(2.5, -0.4, 1.4)),
+      fish(0xf2d24d, 0xffffff, 0.73, 0.049, new THREE.Vector3(0.6, 1.1, -1.9)),
+      fish(0x7fc96b, 0xc7e98d, 0.96, 0.034, new THREE.Vector3(3.7, 0.3, -0.3)),
+      fish(0xe34b83, 0xff93b7, 0.68, 0.052, new THREE.Vector3(-3.7, -0.85, 1.8))
+    ];
+
+    const bubbles = [];
+    const bubbleMat = new THREE.MeshPhysicalMaterial({ color: 0xd8fbff, transparent: true, opacity: 0.45, roughness: 0.02, transmission: 0.5 });
+    for (let i = 0; i < 42; i++) {
+      const bubble = new THREE.Mesh(new THREE.SphereGeometry(THREE.MathUtils.randFloat(0.035, 0.105), 10, 10), bubbleMat);
+      bubble.position.set(THREE.MathUtils.randFloat(-5, 5), THREE.MathUtils.randFloat(-2.55, 2.65), THREE.MathUtils.randFloat(-3.15, 3.15));
+      bubble.userData.speed = THREE.MathUtils.randFloat(0.012, 0.035);
+      bubble.userData.phase = Math.random() * Math.PI * 2;
+      tank.add(bubble);
+      bubbles.push(bubble);
+    }
+
+    const bounds = {
+      x: 4.85,
+      yTop: 2.55,
+      yBottom: -2.35,
+      z: 3
+    };
+
+    function nearestFood(position) {
+      let chosen = null;
+      let score = Infinity;
+      for (const pellet of food) {
+        const dist = position.distanceToSquared(pellet.position);
+        if (dist < score) {
+          score = dist;
+          chosen = pellet;
+        }
+      }
+      return score < 13 ? chosen : null;
+    }
+
+    function swim(f, dt, t) {
+      const data = f.userData;
+      data.fed = Math.max(0, data.fed - dt * 0.08);
+
+      const snack = data.fed < 0.7 ? nearestFood(f.position) : null;
+      const target = snack ? snack.position : data.route;
+      const desired = new THREE.Vector3().subVectors(target, f.position);
+
+      if (!snack && desired.length() < 0.45) {
+        data.route.set(THREE.MathUtils.randFloatSpread(8.2), THREE.MathUtils.randFloat(-1.65, 1.9), THREE.MathUtils.randFloatSpread(5.2));
+      }
+
+      desired.normalize().multiplyScalar(data.speed * (snack ? 1.55 : 1));
+      desired.y += Math.sin(t * 1.25 + data.pulse) * 0.004;
+      data.velocity.lerp(desired, 0.045);
+      f.position.addScaledVector(data.velocity, dt * 60);
+
+      if (Math.abs(f.position.x) > bounds.x) data.velocity.x *= -0.85;
+      if (f.position.y > bounds.yTop || f.position.y < bounds.yBottom) data.velocity.y *= -0.9;
+      if (Math.abs(f.position.z) > bounds.z) data.velocity.z *= -0.85;
+      f.position.x = THREE.MathUtils.clamp(f.position.x, -bounds.x, bounds.x);
+      f.position.y = THREE.MathUtils.clamp(f.position.y, bounds.yBottom, bounds.yTop);
+      f.position.z = THREE.MathUtils.clamp(f.position.z, -bounds.z, bounds.z);
+
+      const heading = f.position.clone().add(data.velocity);
+      f.lookAt(heading);
+      f.rotateY(Math.PI / 2);
+
+      f.children[2].rotation.y = Math.sin(t * 18 + data.pulse) * 0.32;
+      f.children[4].rotation.z = -0.25 + Math.sin(t * 13 + data.pulse) * 0.18;
+      f.children[5].rotation.z = 0.25 - Math.sin(t * 13 + data.pulse) * 0.18;
+
+      if (snack && f.position.distanceTo(snack.position) < 0.33) {
+        burstAt(snack.position);
+        tank.remove(snack);
+        food.splice(food.indexOf(snack), 1);
+        data.fed = 1;
+        data.route.set(THREE.MathUtils.randFloatSpread(8), THREE.MathUtils.randFloat(-1.6, 1.8), THREE.MathUtils.randFloatSpread(5));
+      }
+    }
+
+    function animateFood(dt, t) {
+      for (let i = food.length - 1; i >= 0; i--) {
+        const pellet = food[i];
+        pellet.userData.velocity.y -= dt * 0.004;
+        pellet.position.addScaledVector(pellet.userData.velocity, dt * 60);
+        pellet.position.x += Math.sin(t * 2 + i) * 0.0015;
+        pellet.rotation.x += dt * 2.5;
+        if (pellet.position.y < -2.38) {
+          tank.remove(pellet);
+          food.splice(i, 1);
+        }
+      }
+    }
+
+    function animateBursts(dt) {
+      for (let i = biteBursts.length - 1; i >= 0; i--) {
+        const speck = biteBursts[i];
+        speck.userData.life -= dt * 1.7;
+        speck.position.addScaledVector(speck.userData.velocity, dt * 60);
+        speck.material.opacity = Math.max(0, speck.userData.life);
+        if (speck.userData.life <= 0) {
+          tank.remove(speck);
+          speck.material.dispose();
+          biteBursts.splice(i, 1);
+        }
+      }
+    }
+
+    function animateBubbles(dt, t) {
+      for (const bubble of bubbles) {
+        bubble.position.y += bubble.userData.speed * dt * 60;
+        bubble.position.x += Math.sin(t * 2 + bubble.userData.phase) * 0.003;
+        if (bubble.position.y > 2.75) {
+          bubble.position.y = -2.62;
+          bubble.position.x = THREE.MathUtils.randFloat(-5, 5);
+          bubble.position.z = THREE.MathUtils.randFloat(-3.15, 3.15);
+        }
+      }
+    }
+
+    function animatePlants(t) {
+      for (const clump of plants) {
+        for (const blade of clump.children) {
+          blade.rotation.x = Math.sin(t * 1.3 + blade.userData.sway) * 0.11;
+        }
+      }
+    }
+
+    const clock = new THREE.Clock();
+    let feedTimer = 0.7;
+
+    function render() {
+      const dt = Math.min(clock.getDelta(), 0.035);
+      const t = clock.elapsedTime;
+      feedTimer -= dt;
+      if (feedTimer <= 0) {
+        feedTimer = 3.1;
+        if (food.length < 14) addFood(3);
+      }
+
+      for (const f of fishSchool) swim(f, dt, t);
+      animateFood(dt, t);
+      animateBursts(dt);
+      animateBubbles(dt, t);
+      animatePlants(t);
+
+      water.scale.y = 1 + Math.sin(t * 1.7) * 0.006;
+      tank.rotation.y = Math.sin(t * 0.12) * 0.035;
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(render);
+    }
+
+    addFood(4);
+    render();
+
+    document.querySelector(".feed").addEventListener("click", () => addFood(7));
+
+    addEventListener("resize", () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    });
+  </script>
+</body>
+</html>

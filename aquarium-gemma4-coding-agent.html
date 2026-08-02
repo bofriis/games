@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pseudo-3D Aquarium</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #2c3e50; /* Dark background for contrast */
+            perspective: 1200px; /* Establishes the view depth for all children */
+        }
+
+        /* The main aquarium container - gives the illusion of a box */
+        .aquarium {
+            width: 400px;
+            height: 300px;
+            background-color: rgba(0, 150, 255, 0.3); /* Semi-transparent blue water look */
+            border: 10px solid #3498db;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            /* Applying perspective to the aquarium itself enhances the effect */
+            transform-style: preserve-3d;
+        }
+
+        /* --- Fish Styling and Animation --- */
+
+        .fish {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background: linear-gradient(90deg, #ff6b6b, #ee5252); /* Simple gradient body */
+            border-radius: 50% / 100%; /* Makes it look somewhat fish-like */
+            opacity: 0.9;
+            filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Fish 1: Swimming left to right (across the view) */
+        .fish.f1 {
+            top: 50px;
+            left: -100px; /* Start off-screen left */
+            animation: swimLeftToRight 20s linear infinite;
+            transform: translateZ(0); /* Keeps it on the front plane for simplicity */
+        }
+
+        /* Fish 2: Swimming diagonally deeper into the scene */
+        .fish.f2 {
+            top: 150px;
+            left: -80px;
+            animation: swimDiagonal 25s linear infinite;
+            transform: translateZ(-100px); /* Pushed slightly back in the pseudo-3D space */
+        }
+
+        /* Fish 3: Loitering near the center/right */
+        .fish.f3 {
+            top: 80px;
+            left: 250px;
+            animation: gentleFloat 15s ease-in-out infinite alternate;
+            transform: translateZ(50px); /* Pushed slightly forward */
+        }
+
+
+        /* ============================== */
+        /* KEYFRAME ANIMATIONS (THE "SWIMMING") */
+        /* ============================== */
+
+        /* Animation for Fish 1: Simple horizontal sweep across the view plane */
+        @keyframes swimLeftToRight {
+            0% { left: -100px; }
+            100% { left: 500px; }
+        }
+
+        /* Animation for Fish 2: Moves while also moving deeper (Z-axis) and across (X-axis) */
+        @keyframes swimDiagonal {
+            0% { transform: translate(-100px, 0px) translateZ(-150px); }
+            100% { transform: translate(600px, 0px) translateZ(100px); }
+        }
+
+        /* Animation for Fish 3: Gentle floating motion */
+        @keyframes gentleFloat {
+            from { top: 70px; left: 250px; transform: translateZ(50px) translateY(0); }
+            to { top: 110px; left: 300px; transform: translateZ(60px) translateY(-30px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="aquarium">
+        <!-- Fish Elements -->
+        <div class="fish f1"></div>
+        <div class="fish f2"></div>
+        <div class="fish f3"></div>
+    </div>
+
+</body>
+</html>

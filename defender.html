@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Defender JS (Homage)</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: black;
+        color: white;
+        font-family: monospace;
+    }
+    #hud {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        font-size: 12px;
+        padding: 4px;
+        z-index: 10;
+        pointer-events: none;
+        text-shadow: 0 0 4px black;
+    }
+    #gameCanvas {
+        display: block;
+    }
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<canvas id="gameCanvas"></canvas>
+<script>
+(function() {
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const hud = document.getElementById('hud');
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // World settings
+    const WORLD_WIDTH = 8000;   // length of the looped world
+    const GROUND_BASE = 0.75;   // fraction of height where ground average sits
+    const NUM_HUMANOIDS = 12;
+    const NUM_LANDERS = 10;
+
+    // Player
+    const player = {
+        x: 1000,
+        y: 200,
+        vx: 0,
+        vy: 0,
+        maxSpeed: 6,
+        accel: 0.5,
+        drag: 0.90,
+        width: 24,
+        height: 8,
+        facing: 1,  // 1 right, -1 left
+        fireCooldown: 0,
+        bombCount: 3,
+        lives: 3,
+        score: 0,
+        alive: true,
+        respawnTimer: 0
+    };
+
+    // Keyboard
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+        keys[e.key.toLowerCase()] = true;
+        // prevent arrow-key scroll
+        if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key)) {
+            e.preventDefault();
+        }
+    });
+    window.addEventListener('keyup', (e) => {
+        keys[e.key.toLowerCase()] = false;
+    });
+
+    // Terrain generation (simple deterministic sine-based heightfield)
+    function groundHeightAt(x) {
+        const w = canvas.height;
+        const base = GROUND_BASE * w;
+        const n = x / 400;
+        const h = Math.sin(n * 1.7) * 40 +
+                  Math.sin(n * 0.33) * 80 +
+                  Math.sin(n * 2.9) * 25;
+        return base + h;
+    }
+
+    // Humanoids
+    const humanoids = [];
+    function spawnHumanoids() {
+        humanoids.length = 0;
+        for (let i = 0; i < NUM_HUMANOIDS; i++) {
+            const x = (WORLD_WIDTH / NUM_HUMANOIDS) * i + 200;
+            const gx = wrapX(x);
+            const gy = groundHeightAt(gx) - 4;
+            humanoids.push({
+                x: gx,
+                y: gy,
+                alive: true,
+                carried: false,
+                falling: false,
+                vy: 0
+            });
+        }
+    }
+
+    // Landers
+    const landers = [];
+    function spawnLanders() {
+        landers.length = 0;
+        for (let i = 0; i < NUM_LANDERS; i++) {
+            const x = (WORLD_WIDTH / NUM_LANDERS) * i + 300;
+            landers.push({
+                x: wrapX(x),
+                y: 200 + Math.random() * (canvas.height * 0.4),
+                vx: (Math.random() < 0.5 ? -1 : 1) * (1 + Math.random()),
+                vy: 0,
+                speed: 1.5 + Math.random()*0.8,
+                alive: true,
+                targetHumanoid: null,
+                pickingUp: false,
+                carryOffsetY: 12
+            });
+        }
+    }
+
+    // Lasers
+    const shots = [];
+
+    // Explosions (simple circles)
+    const explosions = [];
+
+    function addExplosion(x, y, radius = 20) {
+        explosions.push({
+            x, y,
+            radius,
+            life: 0.3
+        });
+    }
+
+    function wrapX(x) {
+        while (x < 0) x += WORLD_WIDTH;
+        while (x >= WORLD_WIDTH) x -= WORLD_WIDTH;
+        return x;
+    }
+
+    function distanceWrap(a, b) {
+        let dx = a - b;
+        if (dx > WORLD_WIDTH/2) dx -= WORLD_WIDTH;
+        if (dx < -WORLD_WIDTH/2) dx += WORLD_WIDTH;
+        return dx;
+    }
+
+    function resetGame() {
+        player.x = 1000;
+        player.y = canvas.height * 0.35;
+        player.vx = 0;
+        player.vy = 0;
+        player.lives = 3;
+        player.score = 0;
+        player.bombCount = 3;
+        player.alive = true;
+        player.respawnTimer = 0;
+        shots.length = 0;
+        explosions.length = 0;
+        spawnHumanoids();
+        spawnLanders();
+    }
+
+    resetGame();
+
+    // Game loop
+    let lastTime = performance.now();
+    function loop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000); // clamp dt
+        lastTime = now;
+
+        update(dt);
+        draw();
+
+        requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    function update(dt) {
+        if (!player.alive) {
+            player.respawnTimer -= dt;
+            if (player.respawnTimer <= 0 && player.lives > 0) {
+                // respawn
+                player.alive = true;
+                player.x = wrapX(player.x);
+                player.y = canvas.height * 0.35;
+                player.vx = 0;
+                player.vy = 0;
+                shots.length = 0;
+            }
+        }
+
+        handlePlayerInput(dt);
+        updateShots(dt);
+        updateLanders(dt);
+        updateHumanoids(dt);
+        updateExplosions(dt);
+        updateHUD();
+    }
+
+    function handlePlayerInput(dt) {
+        if (!player.alive) return;
+
+        // Horizontal movement
+        if (keys['arrowright'] || keys['d']) {
+            player.vx += player.accel;
+            player.facing = 1;
+        } else if (keys['arrowleft'] || keys['a']) {
+            player.vx -= player.accel;
+            player.facing = -1;
+        } else {
+            player.vx *= player.drag;
+        }
+
+        // Vertical movement
+        if (keys['arrowup'] || keys['w']) {
+            player.vy -= player.accel;
+        } else if (keys['arrowdown'] || keys['s']) {
+            player.vy += player.accel;
+        } else {
+            player.vy *= player.drag;
+        }
+
+        // Clamp speeds
+        const spd = Math.hypot(player.vx, player.vy);
+        if (spd > player.maxSpeed) {
+            player.vx = (player.vx / spd) * player.maxSpeed;
+            player.vy = (player.vy / spd) * player.maxSpeed;
+        }
+
+        player.x = wrapX(player.x + player.vx);
+        player.y += player.vy;
+
+        // Keep above ground & within top
+        const gh = groundHeightAt(player.x);
+        const minY = 40;
+        if (player.y > gh - 10) player.y = gh - 10;
+        if (player.y < minY) player.y = minY;
+
+        // Fire
+        player.fireCooldown -= dt;
+        const fireKey = keys['z'] || keys[' '];
+        if (fireKey && player.fireCooldown <= 0) {
+            fireShot();
+            player.fireCooldown = 0.12; // fire rate
+        }
+
+        // Smart bomb
+        if ((keys['x'] || keys['b']) && player.bombCount > 0) {
+            useBomb();
+            // basic debouncing:
+            keys['x'] = false;
+            keys['b'] = false;
+        }
+    }
+
+    function fireShot() {
+        const speed = 12;
+        const dir = player.facing;
+        shots.push({
+            x: player.x + dir * 18,
+            y: player.y,
+            vx: dir * speed,
+            life: 0.8
+        });
+    }
+
+    function useBomb() {
+        player.bombCount--;
+        addExplosion(player.x, player.y, 80);
+        for (const l of landers) {
+            if (!l.alive) continue;
+            // kill everything on screen horizontally
+            const dx = distanceWrap(l.x, player.x);
+            if (Math.abs(dx) < canvas.width * 0.6) {
+                l.alive = false;
+                player.score += 150;
+                addExplosion(l.x, l.y, 30);
+            }
+        }
+    }
+
+    function updateShots(dt) {
+        for (let i = shots.length - 1; i >= 0; i--) {
+            const s = shots[i];
+            s.x = wrapX(s.x + s.vx);
+            s.life -= dt;
+            if (s.life <= 0) {
+                shots.splice(i, 1);
+                continue;
+            }
+
+            // Check collision with landers
+            for (const l of landers) {
+                if (!l.alive) continue;
+                const dx = distanceWrap(s.x, l.x);
+                const dy = s.y - l.y;
+                if (Math.abs(dx) < 16 && Math.abs(dy) < 16) {
+                    l.alive = false;
+                    player.score += 150;
+                    addExplosion(l.x, l.y, 30);
+                    shots.splice(i, 1);
+                    break;
+                }
+            }
+        }
+    }
+
+    function updateLanders(dt) {
+        // Simple AI: wander, home towards nearest humanoid
+        for (const l of landers) {
+            if (!l.alive) continue;
+
+            // pick target humanoid if none or target lost
+            if (!l.targetHumanoid || !l.targetHumanoid.alive || l.targetHumanoid.carried) {
+                l.targetHumanoid = findNearestHumanoid(l.x);
+            }
+
+            // move horizontally
+            if (l.targetHumanoid) {
+                const dx = distanceWrap(l.targetHumanoid.x, l.x);
+                l.vx = Math.sign(dx) * l.speed;
+            } else {
+                // wander
+                l.vx *= 0.99;
+            }
+
+            // vertical movement: try to hover above humanoid
+            if (l.targetHumanoid) {
+                const desiredY = l.targetHumanoid.y - 40;
+                const dy = desiredY - l.y;
+                l.vy += dy * 0.02;
+            } else {
+                l.vy += (Math.random() - 0.5) * 0.05;
+            }
+
+            // clamp vertical speed
+            if (l.vy > 2) l.vy = 2;
+            if (l.vy < -2) l.vy = -2;
+
+            l.x = wrapX(l.x + l.vx);
+            l.y += l.vy;
+
+            // collision with player
+            if (player.alive) {
+                const dxp = distanceWrap(l.x, player.x);
+                const dyp = l.y - player.y;
+                if (Math.abs(dxp) < 18 && Math.abs(dyp) < 10) {
+                    killPlayer();
+                }
+            }
+
+            // pick up humanoid if very close
+            if (l.targetHumanoid && l.targetHumanoid.alive && !l.targetHumanoid.carried && !l.targetHumanoid.falling) {
+                const dxh = distanceWrap(l.targetHumanoid.x, l.x);
+                const dyh = (l.targetHumanoid.y - l.targetHumanoid.vy) - l.y;
+                if (Math.abs(dxh) < 10 && Math.abs(dyh) < 20) {
+                    l.targetHumanoid.carried = true;
+                    l.pickingUp = true;
+                }
+            }
+
+            // if carrying, lift humanoid
+            if (l.targetHumanoid && l.targetHumanoid.carried) {
+                l.targetHumanoid.x = l.x;
+                l.targetHumanoid.y = l.y + l.carryOffsetY;
+            }
+        }
+
+        // If all humanoids die, you could add "planet destroyed" logic here.
+    }
+
+    function findNearestHumanoid(x) {
+        let best = null;
+        let bestDist = Infinity;
+        for (const h of humanoids) {
+            if (!h.alive || h.carried) continue;
+            const dx = Math.abs(distanceWrap(h.x, x));
+            if (dx < bestDist) {
+                bestDist = dx;
+                best = h;
+            }
+        }
+        return best;
+    }
+
+    function updateHumanoids(dt) {
+        for (const h of humanoids) {
+            if (!h.alive) continue;
+            // falling?
+            if (h.falling) {
+                h.vy += 40 * dt;
+                h.y += h.vy * dt;
+                const gh = groundHeightAt(h.x);
+                if (h.y >= gh - 4) {
+                    h.y = gh - 4;
+                    h.falling = false;
+                    h.vy = 0;
+                }
+            }
+        }
+    }
+
+    function killPlayer() {
+        if (!player.alive) return;
+        addExplosion(player.x, player.y, 40);
+        player.alive = false;
+        player.lives--;
+        player.respawnTimer = 1.5;
+        if (player.lives < 0) {
+            // game over – restart after brief pause
+            setTimeout(resetGame, 1500);
+        }
+    }
+
+    function updateExplosions(dt) {
+        for (let i = explosions.length - 1; i >= 0; i--) {
+            const e = explosions[i];
+            e.life -= dt;
+            if (e.life <= 0) {
+                explosions.splice(i, 1);
+            }
+        }
+    }
+
+    function updateHUD() {
+        hud.textContent =
+            `SCORE ${player.score.toString().padStart(6, '0')}  ` +
+            `LIVES ${Math.max(player.lives,0)}  ` +
+            `BOMBS ${player.bombCount}`;
+    }
+
+    function draw() {
+        const w = canvas.width;
+        const h = canvas.height;
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        // Camera centered on player
+        const camX = player.x;
+        const camY = h * 0.5;
+
+        // Background (simple stars)
+        drawStars(camX, camY, w, h);
+
+        // Terrain
+        drawTerrain(camX, w, h);
+
+        // Radar
+        drawRadar(camX, w, h);
+
+        // Translate for world
+        ctx.save();
+        const offsetX = w * 0.5 - camX;
+        const offsetY = 0; // we keep vertical aligned
+        ctx.translate(offsetX, offsetY);
+
+        // Wrap: draw world twice (left/right) to handle wrapping
+        drawWorldLayer(camX - WORLD_WIDTH, h);
+        drawWorldLayer(camX, h);
+        drawWorldLayer(camX + WORLD_WIDTH, h);
+
+        ctx.restore();
+
+        // Player
+        drawPlayer(w, h);
+
+        // Screen overlay if dead
+        if (!player.alive && player.lives >= 0) {
+            ctx.fillStyle = 'rgba(255,0,0,0.2)';
+            ctx.fillRect(0, 0, w, h);
+        }
+    }
+
+    function drawStars(camX, camY, w, h) {
+        ctx.fillStyle = 'black';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'white';
+        const starCount = 200;
+        for (let i = 0; i < starCount; i++) {
+            const sx = ((i * 137 + Math.floor(camX * 0.2)) % w);
+            const sy = (i * 211) % h;
+            ctx.fillRect(sx, sy, 1, 1);
+        }
+    }
+
+    function drawTerrain(camX, w, h) {
+        ctx.save();
+        ctx.translate(0, 0);
+        ctx.strokeStyle = '#0f0';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+
+        const step = 8;
+        for (let sx = 0; sx <= w; sx += step) {
+            const worldX = wrapX(camX + sx - w*0.5);
+            const gy = groundHeightAt(worldX);
+            const sy = gy;
+            if (sx === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+        }
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawRadar(camX, w, h) {
+        const radarHeight = 8;
+        const radarY = 14;
+        const radarMargin = 80;
+        const radarWidth = w - radarMargin * 2;
+        ctx.save();
+        ctx.strokeStyle = '#0f0';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(radarMargin, radarY, radarWidth, radarHeight);
+
+        function worldToRadar(x) {
+            const dx = distanceWrap(x, camX);
+            const normalized = dx / (WORLD_WIDTH / 2); // -1..1
+            return radarMargin + radarWidth * (0.5 + normalized * 0.5);
+        }
+
+        // Humanoids
+        for (const hmn of humanoids) {
+            if (!hmn.alive) continue;
+            const rx = worldToRadar(hmn.x);
+            ctx.fillStyle = '#ff0';
+            ctx.fillRect(rx - 1, radarY + 2, 2, radarHeight - 4);
+        }
+
+        // Landers
+        for (const l of landers) {
+            if (!l.alive) continue;
+            const rx = worldToRadar(l.x);
+            ctx.fillStyle = '#f00';
+            ctx.fillRect(rx - 1, radarY + 1, 2, radarHeight - 2);
+        }
+
+        // Player
+        const prx = worldToRadar(player.x);
+        ctx.fillStyle = '#0ff';
+        ctx.fillRect(prx - 1, radarY, 2, radarHeight);
+        ctx.restore();
+    }
+
+    function drawWorldLayer(offsetWorldX, h) {
+        // Shots
+        ctx.fillStyle = '#0ff';
+        for (const s of shots) {
+            const x = s.x + offsetWorldX;
+            ctx.fillRect(x - 3, s.y - 1, 6, 2);
+        }
+
+        // Humanoids
+        for (const hmn of humanoids) {
+            if (!hmn.alive) continue;
+            const x = hmn.x + offsetWorldX;
+            ctx.fillStyle = '#ff0';
+            ctx.fillRect(x - 2, hmn.y - 6, 4, 6);
+        }
+
+        // Landers
+        for (const l of landers) {
+            if (!l.alive) continue;
+            const x = l.x + offsetWorldX;
+            drawLander(x, l.y);
+        }
+
+        // Explosions
+        for (const e of explosions) {
+            const x = e.x + offsetWorldX;
+            const alpha = Math.max(0, e.life / 0.3);
+            ctx.strokeStyle = `rgba(255,128,0,${alpha})`;
+            ctx.beginPath();
+            ctx.arc(x, e.y, e.radius * (1 - alpha * 0.5), 0, Math.PI * 2);
+            ctx.stroke();
+        }
+    }
+
+    function drawLander(x, y) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = '#f00';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-10, 0);
+        ctx.lineTo(0, -10);
+        ctx.lineTo(10, 0);
+        ctx.lineTo(5, 10);
+        ctx.lineTo(-5, 10);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawPlayer(w, h) {
+        if (!player.alive) return;
+        const screenX = w * 0.5;
+        const screenY = player.y;
+
+        ctx.save();
+        ctx.translate(screenX, screenY);
+        ctx.scale(player.facing, 1);
+
+        // Ship outline
+        ctx.strokeStyle = '#0ff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-12, 0);
+        ctx.lineTo(8, -4);
+        ctx.lineTo(12, 0);
+        ctx.lineTo(8, 4);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Engine thrust effect
+        if (Math.abs(player.vx) > 0.5 && Math.sign(player.vx) === player.facing) {
+            ctx.strokeStyle = '#ff0';
+            ctx.beginPath();
+            ctx.moveTo(-14, 0);
+            ctx.lineTo(-20 - Math.random()*5, 0);
+            ctx.stroke();
+        }
+
+        ctx.restore();
+    }
+})();
+</script>
+</body>
+</html>

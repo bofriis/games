@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Aquarium with Fish</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a1a2f;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+        #aquarium {
+            width: 800px;
+            height: 500px;
+            background: linear-gradient(to bottom, #001a33, #003366);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(20deg) rotateY(0deg);
+            box-shadow: 0 0 50px rgba(0, 100, 255, 0.5);
+        }
+        .water-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 20%),
+                radial-gradient(circle at 70% 70%, rgba(255,255,255,0.05) 0%, transparent 20%);
+            animation: waterFlow 8s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes waterFlow {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-10px); }
+        }
+        .fish, .food {
+            position: absolute;
+            width: 60px;
+            height: 30px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><path fill="%23ff6b6b" d="M0,25 Q20,0 40,25 T80,25 Q90,30 80,40 T40,40 Q20,30 0,25 Z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .food {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffeb3b;
+            box-shadow: 0 0 8px rgba(255, 235, 59, 0.7);
+        }
+        .bubble {
+            position: absolute;
+            bottom: -20px;
+            width: 8px;
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: bubbleUp 3s ease-out infinite;
+        }
+        @keyframes bubbleUp {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            30% { opacity: 0.8; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div id="aquarium">
+        <div class="water-effect"></div>
+    </div>
+
+    <script>
+        const aquarium = document.getElementById('aquarium');
+        const fishCount = 8;
+        const foodCount = 15;
+        const maxSpeed = 2.5;
+        const turnSpeed = 0.03;
+        const eatDistance = 25;
+
+        // Create fish
+        for (let i = 0; i < fishCount; i++) {
+            createFish();
+        }
+
+        // Create food
+        for (let i = 0; i < foodCount; i++) {
+            createFood();
+        }
+
+        // Create bubbles
+        setInterval(createBubble, 400);
+
+        function createFish() {
+            const fish = document.createElement('div');
+            fish.className = 'fish';
+            fish.style.left = Math.random() * 800 + 'px';
+            fish.style.top = Math.random() * 400 + 'px';
+            fish.dataset.vx = (Math.random() - 0.5) * maxSpeed;
+            fish.dataset.vy = (Math.random() - 0.5) * maxSpeed;
+            fish.dataset.angle = Math.random() * Math.PI * 2;
+            fish.dataset.size = 0.8 + Math.random() * 0.4; // Scale variation
+            aquarium.appendChild(fish);
+            return fish;
+        }
+
+        function createFood() {
+            const food = document.createElement('div');
+            food.className = 'food';
+            food.style.left = Math.random() * 800 + 'px';
+            food.style.top = Math.random() * 400 + 'px';
+            aquarium.appendChild(food);
+            return food;
+        }
+
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.style.left = Math.random() * 800 + 'px';
+            aquarium.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 3000);
+        }
+
+        function update() {
+            const fishs = aquarium.querySelectorAll('.fish');
+            const foods = aquarium.querySelectorAll('.food');
+
+            fishs.forEach(fish => {
+                let vx = parseFloat(fish.dataset.vx);
+                let vy = parseFloat(fish.dataset.vy);
+                let angle = parseFloat(fish.dataset.angle);
+                const size = parseFloat(fish.dataset.size);
+
+                // Find nearest food
+                let closestFood = null;
+                let minDist = Infinity;
+                foods.forEach(food => {
+                    const dx = food.offsetLeft - fish.offsetLeft;
+                    const dy = food.offsetTop - fish.offsetTop;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist < minDist) {
+                        minDist = dist;
+                        closestFood = food;
+                    }
+                });
+
+                // Seek food or wander
+                if (closestFood && minDist < 150) {
+                    const targetAngle = Math.atan2(
+                        closestFood.offsetTop - fish.offsetTop,
+                        closestFood.offsetLeft - fish.offsetLeft
+                    );
+                    angle = angle + (targetAngle - angle) * turnSpeed;
+                } else {
+                    // Random wander
+                    angle += (Math.random() - 0.5) * turnSpeed * 0.5;
+                }
+
+                // Apply movement
+                vx = Math.cos(angle) * maxSpeed * size;
+                vy = Math.sin(angle) * maxSpeed * size;
+
+                // Wall collision (soft bounce)
+                const rect = aquarium.getBoundingClientRect();
+                const fishRect = fish.getBoundingClientRect();
+                if (fishRect.left < rect.left + 20 || fishRect.right > rect.right - 20) {
+                    vx = -vx * 0.8;
+                    angle = Math.PI - angle;
+                }
+                if (fishRect.top < rect.top + 20 || fishRect.bottom > rect.bottom - 20) {
+                    vy = -vy * 0.8;
+                    angle = -angle;
+                }
+
+                // Eat food if close
+                if (closestFood && minDist < eatDistance) {
+                    closestFood.remove();
+                    createFood(); // Respawn food
+                }
+
+                // Update fish
+                fish.dataset.vx = vx;
+                fish.dataset.vy = vy;
+                fish.dataset.angle = angle;
+                fish.style.left = (fish.offsetLeft + vx) + 'px';
+                fish.style.top = (fish.offsetTop + vy) + 'px';
+                fish.style.transform = `
+                    translate3d(${fish.offsetLeft}px, ${fish.offsetTop}px, 0)
+                    rotateY(${angle > 0 ? 0 : 180}deg)
+                    scale(${size})
+                `;
+                
+                // Simple swim animation (tail wiggle via background position)
+                fish.style.backgroundPosition = `${Date.now() % 1000 < 500 ? '0px' : '-50px'} 0`;
+            });
+
+            requestAnimationFrame(update);
+        }
+
+        // Start animation
+        requestAnimationFrame(update);
+        
+        // Make aquarium slightly interactive
+        aquarium.addEventListener('mousemove', (e) => {
+            const rect = aquarium.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            aquarium.style.transform = `
+                rotateX(${(y - rect.height/2) * 0.05}deg)
+                rotateY(${(x - rect.width/2) * -0.05}deg)
+            `;
+        });
+    </script>
+</body>
+</html>

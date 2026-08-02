@@ -1,0 +1,637 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Rally-X JS</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: #001030;
+    }
+  </style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<script>
+"use strict";
+
+const canvas = document.getElementById("game");
+const ctx    = canvas.getContext("2d");
+
+// ===== Resize to full window =====
+function resizeCanvas() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+// ===== World / tiles =====
+const TILE = 16;
+const MAP_W = 60;      // world in tiles (bigger than view)
+const MAP_H = 60;
+const WORLD_W = MAP_W * TILE;
+const WORLD_H = MAP_H * TILE;
+
+// 0 = road, 1 = wall, 2 = rock (obstacle)
+const map = (() => {
+  const m = [];
+  for (let y = 0; y < MAP_H; y++) {
+    const row = [];
+    for (let x = 0; x < MAP_W; x++) {
+      if (x === 0 || y === 0 || x === MAP_W - 1 || y === MAP_H - 1) {
+        row.push(1);
+      } else {
+        row.push(0);
+      }
+    }
+    m.push(row);
+  }
+
+  // Build a Rally-X-ish maze: long corridors and side streets
+  function verticalWall(tx, y0, y1, gapEvery = 6) {
+    for (let y = y0; y <= y1; y++) {
+      if (y % gapEvery === 0) continue;
+      m[y][tx] = 1;
+    }
+  }
+  function horizontalWall(ty, x0, x1, gapEvery = 6) {
+    for (let x = x0; x <= x1; x++) {
+      if (x % gapEvery === 0) continue;
+      m[ty][x] = 1;
+    }
+  }
+
+  for (let x = 6; x < MAP_W - 6; x += 6) {
+    verticalWall(x, 2, MAP_H - 3);
+  }
+  for (let y = 6; y < MAP_H - 6; y += 6) {
+    horizontalWall(y, 2, MAP_W - 3);
+  }
+
+  // Some rocks (deadly like original boulders)
+  for (let i = 0; i < 40; i++) {
+    const rx = 3 + Math.floor(Math.random() * (MAP_W - 6));
+    const ry = 3 + Math.floor(Math.random() * (MAP_H - 6));
+    if (m[ry][rx] === 0) m[ry][rx] = 2;
+  }
+
+  return m;
+})();
+
+// ===== Game state =====
+let keys = {};
+let lastTime = 0;
+
+let player;
+let enemies = [];
+let flags   = [];
+let smokes  = [];
+
+let score = 0;
+let fuel  = 1.0; // 0..1
+let lives = 3;
+let gameOver = false;
+let gameWon  = false;
+
+// Player directions (R, D, L, U)
+const DIRS = {
+  RIGHT: 0,
+  DOWN: 1,
+  LEFT: 2,
+  UP: 3
+};
+
+window.addEventListener("keydown", e => {
+  keys[e.code] = true;
+  if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code)) {
+    e.preventDefault();
+  }
+});
+window.addEventListener("keyup", e => {
+  keys[e.code] = false;
+});
+
+// ===== Helpers =====
+function clamp(v, lo, hi) {
+  return v < lo ? lo : (v > hi ? hi : v);
+}
+function dist(x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1;
+  return Math.sqrt(dx*dx + dy*dy);
+}
+function tileAt(px, py) {
+  const tx = Math.floor(px / TILE);
+  const ty = Math.floor(py / TILE);
+  if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return 1;
+  return map[ty][tx];
+}
+function isRoadTile(tx, ty) {
+  if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return false;
+  return map[ty][tx] === 0;
+}
+function isSolidTile(tx, ty) {
+  if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return true;
+  return map[ty][tx] === 1 || map[ty][tx] === 2;
+}
+
+// ===== Init =====
+function resetGame() {
+  score = 0;
+  fuel  = 1.0;
+  lives = 3;
+  gameOver = false;
+  gameWon  = false;
+  initStage();
+}
+
+function initStage() {
+  player = {
+    x: TILE * 4 + TILE/2,
+    y: TILE * 4 + TILE/2,
+    dir: DIRS.RIGHT,
+    speed: 90, // px/s constant
+  };
+
+  enemies = [];
+  // Spawn enemy cars in top-right, bottom-right, bottom-left
+  const startPositions = [
+    { x: WORLD_W - TILE * 4, y: TILE * 4 },
+    { x: WORLD_W - TILE * 4, y: WORLD_H - TILE * 4 },
+    { x: TILE * 4,           y: WORLD_H - TILE * 4 }
+  ];
+  for (let p of startPositions) {
+    enemies.push({
+      x: p.x,
+      y: p.y,
+      speed: 85,
+      spinning: false,
+      spinTimer: 0,
+      spinAngle: 0
+    });
+  }
+
+  flags = [];
+  // 10 flags on road tiles, away from start
+  let placed = 0;
+  while (placed < 10) {
+    const tx = 3 + Math.floor(Math.random() * (MAP_W - 6));
+    const ty = 3 + Math.floor(Math.random() * (MAP_H - 6));
+    if (map[ty][tx] === 0) {
+      const fx = tx * TILE + TILE/2;
+      const fy = ty * TILE + TILE/2;
+      if (dist(fx, fy, player.x, player.y) > 80) {
+        flags.push({ x: fx, y: fy, collected: false });
+        placed++;
+      }
+    }
+  }
+
+  smokes = [];
+}
+
+// ===== Smoke =====
+function spawnSmoke() {
+  if (fuel <= 0) return;
+  // drain extra fuel for smoke
+  fuel -= 0.03;
+  if (fuel < 0) fuel = 0;
+
+  if (smokes.length > 12) {
+    smokes.shift();
+  }
+
+  const backVec = dirVector(player.dir);
+  const sx = player.x - backVec.x * 12;
+  const sy = player.y - backVec.y * 12;
+  smokes.push({
+    x: sx,
+    y: sy,
+    radius: 18,
+    life: 1.4   // seconds
+  });
+}
+
+function dirVector(dir) {
+  switch (dir) {
+    case DIRS.RIGHT: return { x:  1, y:  0 };
+    case DIRS.LEFT:  return { x: -1, y:  0 };
+    case DIRS.UP:    return { x:  0, y: -1 };
+    case DIRS.DOWN:  return { x:  0, y:  1 };
+  }
+  return { x: 1, y: 0 };
+}
+
+// ===== Main loop =====
+function loop(ts) {
+  if (!lastTime) lastTime = ts;
+  const dt = (ts - lastTime) / 1000; // seconds
+  lastTime = ts;
+
+  update(dt);
+  draw();
+
+  requestAnimationFrame(loop);
+}
+
+// ===== Update =====
+function update(dt) {
+  if (gameOver || gameWon) {
+    if (keys["KeyR"]) resetGame();
+    return;
+  }
+
+  // fuel drain over time
+  fuel -= 0.01 * dt;
+  if (fuel <= 0) {
+    fuel = 0;
+    killPlayer();
+  }
+
+  // player direction change at tile center
+  handlePlayerInputTurn();
+
+  // move player
+  const pv = dirVector(player.dir);
+  let newX = player.x + pv.x * player.speed * dt;
+  let newY = player.y + pv.y * player.speed * dt;
+
+  // collision vs walls/rocks (solid tiles)
+  const halfSize = 6;
+  function collide(px, py) {
+    const corners = [
+      { x: px - halfSize, y: py - halfSize },
+      { x: px + halfSize, y: py - halfSize },
+      { x: px - halfSize, y: py + halfSize },
+      { x: px + halfSize, y: py + halfSize }
+    ];
+    for (let c of corners) {
+      const tx = Math.floor(c.x / TILE);
+      const ty = Math.floor(c.y / TILE);
+      if (isSolidTile(tx, ty)) return true;
+    }
+    return false;
+  }
+
+  // try move on X, then Y
+  let tempX = newX;
+  let tempY = player.y;
+  if (!collide(tempX, tempY)) {
+    player.x = tempX;
+  }
+  tempX = player.x;
+  tempY = newY;
+  if (!collide(tempX, tempY)) {
+    player.y = tempY;
+  }
+
+  player.x = clamp(player.x, TILE + 4, WORLD_W - TILE - 4);
+  player.y = clamp(player.y, TILE + 4, WORLD_H - TILE - 4);
+
+  // Smoke (SPACE)
+  if (keys["Space"]) {
+    spawnSmoke();
+    keys["Space"] = false; // one puff per press
+  }
+
+  // update smokes
+  for (let s of smokes) {
+    s.life -= dt;
+  }
+  smokes = smokes.filter(s => s.life > 0);
+
+  // collect flags
+  for (let f of flags) {
+    if (!f.collected && dist(player.x, player.y, f.x, f.y) < 10) {
+      f.collected = true;
+      score += 100;
+    }
+  }
+  if (flags.every(f => f.collected)) {
+    gameWon = true;
+  }
+
+  // enemies
+  for (let e of enemies) {
+    // check smoke hit
+    for (let s of smokes) {
+      if (!e.spinning && dist(e.x, e.y, s.x, s.y) < s.radius) {
+        e.spinning = true;
+        e.spinTimer = 2.0; // seconds
+        break;
+      }
+    }
+
+    if (e.spinning) {
+      e.spinTimer -= dt;
+      e.spinAngle += 12 * dt;
+      if (e.spinTimer <= 0) {
+        e.spinning = false;
+      }
+      // spinning = stalled in place (no movement)
+    } else {
+      // simple chase AI along cardinal directions
+      const targetX = player.x;
+      const targetY = player.y;
+
+      const dirs = [
+        { dx:  1, dy:  0 },
+        { dx: -1, dy:  0 },
+        { dx:  0, dy:  1 },
+        { dx:  0, dy: -1 }
+      ];
+
+      // pick direction that reduces distance and is not blocked
+      let bestDX = 0, bestDY = 0, bestD = Infinity;
+      for (let d of dirs) {
+        const step = e.speed * dt;
+        const cx = e.x + d.dx * step;
+        const cy = e.y + d.dy * step;
+        // approximate collision
+        const tx = Math.floor(cx / TILE);
+        const ty = Math.floor(cy / TILE);
+        if (isSolidTile(tx, ty)) continue;
+        const d2 = dist(cx, cy, targetX, targetY);
+        if (d2 < bestD) {
+          bestD = d2;
+          bestDX = d.dx;
+          bestDY = d.dy;
+        }
+      }
+
+      e.x += bestDX * e.speed * dt;
+      e.y += bestDY * e.speed * dt;
+    }
+
+    // collision with player
+    if (dist(e.x, e.y, player.x, player.y) < 10) {
+      killPlayer();
+      break;
+    }
+  }
+}
+
+function handlePlayerInputTurn() {
+  // Only at intersections (close to tile center)
+  const tx = Math.floor(player.x / TILE);
+  const ty = Math.floor(player.y / TILE);
+  const centerX = tx * TILE + TILE/2;
+  const centerY = ty * TILE + TILE/2;
+  const offX = player.x - centerX;
+  const offY = player.y - centerY;
+  const threshold = 4;
+
+  if (Math.abs(offX) > threshold || Math.abs(offY) > threshold) {
+    return; // not at center
+  }
+
+  let desiredDir = null;
+  if (keys["ArrowRight"]) desiredDir = DIRS.RIGHT;
+  else if (keys["ArrowLeft"]) desiredDir = DIRS.LEFT;
+  else if (keys["ArrowUp"]) desiredDir = DIRS.UP;
+  else if (keys["ArrowDown"]) desiredDir = DIRS.DOWN;
+
+  if (desiredDir === null) return;
+  if (desiredDir === player.dir) return;
+
+  const vec = dirVector(desiredDir);
+  const nx = tx + vec.x;
+  const ny = ty + vec.y;
+  if (isRoadTile(nx, ny)) {
+    player.dir = desiredDir;
+    // snap to center to keep movement clean
+    player.x = centerX;
+    player.y = centerY;
+  }
+}
+
+function killPlayer() {
+  if (gameOver) return;
+  lives--;
+  if (lives <= 0) {
+    gameOver = true;
+  } else {
+    initStage(); // restart stage, keep score and remaining fuel
+  }
+}
+
+// ===== Draw =====
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // camera centered on player
+  const camX = clamp(player.x - canvas.width  / 2, 0, WORLD_W - canvas.width);
+  const camY = clamp(player.y - canvas.height / 2, 0, WORLD_H - canvas.height);
+
+  ctx.save();
+  ctx.translate(-camX, -camY);
+
+  drawMap();
+  drawFlags();
+  drawSmokes();
+  drawEnemies();
+  drawPlayer();
+
+  ctx.restore();
+
+  drawHUD();
+  drawRadar();
+
+  if (gameOver)  drawOverlay("GAME OVER - R to restart");
+  if (gameWon)   drawOverlay("STAGE CLEAR - R to restart");
+}
+
+function drawMap() {
+  for (let y = 0; y < MAP_H; y++) {
+    for (let x = 0; x < MAP_W; x++) {
+      const t = map[y][x];
+      const px = x * TILE;
+      const py = y * TILE;
+
+      if (t === 1) {
+        // walls: dark blue blocks
+        ctx.fillStyle = "#001848";
+        ctx.fillRect(px, py, TILE, TILE);
+        ctx.fillStyle = "#003060";
+        ctx.fillRect(px+2, py+2, TILE-4, TILE-4);
+      } else if (t === 2) {
+        // rock / boulder
+        ctx.fillStyle = "#553300";
+        ctx.fillRect(px, py, TILE, TILE);
+        ctx.fillStyle = "#aa7733";
+        ctx.beginPath();
+        ctx.arc(px + TILE/2, py + TILE/2, TILE/2 - 2, 0, Math.PI*2);
+        ctx.fill();
+      } else {
+        // road
+        ctx.fillStyle = "#202020";
+        ctx.fillRect(px, py, TILE, TILE);
+        ctx.fillStyle = "#303030";
+        ctx.fillRect(px+1, py+1, TILE-2, TILE-2);
+      }
+    }
+  }
+}
+
+function drawPlayer() {
+  const p = player;
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(player.dir * (Math.PI/2)); // 0=right,1=down,...
+
+  // body (blue)
+  ctx.fillStyle = "#00a0ff";
+  ctx.fillRect(-6, -8, 12, 16);
+
+  // nose (front)
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(2, -6, 4, 12);
+
+  // wheels
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(-7, -8, 2, 6);
+  ctx.fillRect(-7,  2, 2, 6);
+  ctx.fillRect( 5, -8, 2, 6);
+  ctx.fillRect( 5,  2, 2, 6);
+
+  ctx.restore();
+}
+
+function drawEnemies() {
+  for (let e of enemies) {
+    ctx.save();
+    ctx.translate(e.x, e.y);
+    if (e.spinning) {
+      ctx.rotate(e.spinAngle);
+    }
+    ctx.fillStyle = "#ff0000";
+    ctx.fillRect(-6, -8, 12, 16);
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(-7, -8, 2, 6);
+    ctx.fillRect(-7,  2, 2, 6);
+    ctx.fillRect( 5, -8, 2, 6);
+    ctx.fillRect( 5,  2, 2, 6);
+    ctx.restore();
+  }
+}
+
+function drawFlags() {
+  for (let f of flags) {
+    if (f.collected) continue;
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.fillStyle = "#ffff00";
+    ctx.fillRect(-2, -8, 2, 10);   // pole
+    ctx.fillStyle = "#ffcc00";
+    ctx.fillRect(0, -8, 8, 6);     // flag
+    ctx.restore();
+  }
+}
+
+function drawSmokes() {
+  for (let s of smokes) {
+    const alpha = clamp(s.life / 1.4, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = 0.4 * alpha;
+    ctx.fillStyle = "#cccccc";
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.radius, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawHUD() {
+  const w = canvas.width;
+
+  // top HUD bar
+  ctx.save();
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, w, 32);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "14px monospace";
+  ctx.textBaseline = "middle";
+
+  ctx.fillText("SCORE " + score.toString().padStart(6, "0"), 10, 16);
+
+  // fuel bar
+  ctx.fillText("FUEL", 170, 16);
+  ctx.strokeStyle = "#ffffff";
+  ctx.strokeRect(220, 10, 120, 12);
+  ctx.fillStyle = fuel > 0.3 ? "#00ff00" : "#ff0000";
+  ctx.fillRect(221, 11, Math.max(0, fuel) * 118, 10);
+
+  // lives
+  ctx.fillStyle = "#00a0ff";
+  for (let i = 0; i < lives; i++) {
+    const x = 360 + i * 20;
+    ctx.fillRect(x, 10, 14, 12);
+  }
+
+  ctx.restore();
+}
+
+function drawRadar() {
+  const rw = 120;
+  const rh = 120;
+  const rx = canvas.width  - rw - 10;
+  const ry = canvas.height - rh - 10;
+
+  ctx.save();
+  ctx.fillStyle = "#001010";
+  ctx.fillRect(rx, ry, rw, rh);
+  ctx.strokeStyle = "#00ff00";
+  ctx.strokeRect(rx, ry, rw, rh);
+
+  const sx = rw / WORLD_W;
+  const sy = rh / WORLD_H;
+
+  // player
+  ctx.fillStyle = "#00a0ff";
+  ctx.fillRect(rx + player.x * sx - 2, ry + player.y * sy - 2, 4, 4);
+
+  // enemies
+  ctx.fillStyle = "#ff0000";
+  for (let e of enemies) {
+    ctx.fillRect(rx + e.x * sx - 2, ry + e.y * sy - 2, 4, 4);
+  }
+
+  // flags
+  ctx.fillStyle = "#ffff00";
+  for (let f of flags) {
+    if (f.collected) continue;
+    ctx.fillRect(rx + f.x * sx - 2, ry + f.y * sy - 2, 4, 4);
+  }
+
+  ctx.restore();
+}
+
+function drawOverlay(text) {
+  ctx.save();
+  ctx.fillStyle = "rgba(0,0,0,0.6)";
+  ctx.fillRect(0, canvas.height/2 - 40, canvas.width, 80);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "24px monospace";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, canvas.width/2, canvas.height/2);
+  ctx.restore();
+}
+
+// ===== Start =====
+resetGame();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

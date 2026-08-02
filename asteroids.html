@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Asteroids Retro</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: black;
+        color: white;
+        overflow: hidden;
+        font-family: monospace;
+    }
+    #gameCanvas {
+        display: block;
+        margin: 0 auto;
+        background: black;
+    }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="900" height="700"></canvas>
+
+<script>
+// ===== CONFIG =====
+const WIDTH = 900;
+const HEIGHT = 700;
+
+const FPS = 60;
+const FRICTION = 0.99;        // ship friction
+const SHIP_THRUST = 0.12;
+const SHIP_TURN_SPEED = 0.09; // radians/frame
+const SHIP_RADIUS = 18;
+const SHIP_MAX_SPEED = 10;
+
+const BULLET_SPEED = 11;
+const BULLET_LIFETIME = 50; // frames
+const BULLET_COOLDOWN = 8;  // frames
+
+const ASTEROID_NUM_START = 5;
+const ASTEROID_RADIUS_LARGE = 60;
+const ASTEROID_RADIUS_MED = 40;
+const ASTEROID_RADIUS_SMALL = 22;
+const ASTEROID_SPEED_MIN = 0.5;
+const ASTEROID_SPEED_MAX = 2.2;
+const ASTEROID_VERTICES = 10;
+const ASTEROID_JAGGEDNESS = 0.4;
+
+const SCORE_LARGE = 20;
+const SCORE_MED = 50;
+const SCORE_SMALL = 100;
+
+const PARTICLE_COUNT_HIT = 20;
+const PARTICLE_COUNT_SHIP = 40;
+const PARTICLE_FRICTION = 0.97;
+
+const LIVES_START = 3;
+const INVINCIBLE_TIME = FPS * 2; // frames
+const BLINK_TIME = 10;
+
+// ===== GLOBALS =====
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let keys = {};
+let ship;
+let bullets = [];
+let asteroids = [];
+let particles = [];
+let score = 0;
+let lives = LIVES_START;
+let gameOver = false;
+let gameStarted = false;
+let bulletCooldown = 0;
+let shipInvincible = 0;
+let blinkTimer = BLINK_TIME;
+
+// ===== UTILITIES =====
+function randRange(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+function wrapPosition(obj) {
+    if (obj.x < 0) obj.x += WIDTH;
+    else if (obj.x > WIDTH) obj.x -= WIDTH;
+    if (obj.y < 0) obj.y += HEIGHT;
+    else if (obj.y > HEIGHT) obj.y -= HEIGHT;
+}
+
+function dist(x1, y1, x2, y2) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    return Math.sqrt(dx*dx + dy*dy);
+}
+
+function randomAsteroid(x, y, radius) {
+    const velAngle = Math.random() * Math.PI * 2;
+    const speed = randRange(ASTEROID_SPEED_MIN, ASTEROID_SPEED_MAX);
+    const vertices = ASTEROID_VERTICES + Math.floor(Math.random() * 4) - 2;
+    const offsets = [];
+    for (let i = 0; i < vertices; i++) {
+        offsets.push(1 + (Math.random() * 2 - 1) * ASTEROID_JAGGEDNESS);
+    }
+    return {
+        x: x,
+        y: y,
+        vx: Math.cos(velAngle) * speed,
+        vy: Math.sin(velAngle) * speed,
+        radius: radius,
+        vertices: vertices,
+        offsets: offsets,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.02
+    };
+}
+
+function createAsteroidField() {
+    asteroids = [];
+    for (let i = 0; i < ASTEROID_NUM_START; i++) {
+        let x, y;
+        do {
+            x = Math.random() * WIDTH;
+            y = Math.random() * HEIGHT;
+        } while (dist(x, y, ship.x, ship.y) < 200);
+        asteroids.push(randomAsteroid(x, y, ASTEROID_RADIUS_LARGE));
+    }
+}
+
+function resetShip() {
+    ship = {
+        x: WIDTH / 2,
+        y: HEIGHT / 2,
+        vx: 0,
+        vy: 0,
+        angle: -Math.PI / 2, // facing up
+        thrusting: false
+    };
+    shipInvincible = INVINCIBLE_TIME;
+    blinkTimer = BLINK_TIME;
+}
+
+function spawnParticles(x, y, color, count, speedMin, speedMax, sizeMin, sizeMax, lifeMin, lifeMax) {
+    for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = randRange(speedMin, speedMax);
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: randRange(lifeMin, lifeMax),
+            size: randRange(sizeMin, sizeMax),
+            color: color
+        });
+    }
+}
+
+// ===== INPUT =====
+window.addEventListener("keydown", e => {
+    keys[e.code] = true;
+    if (e.code === "Enter" && !gameStarted) {
+        startGame();
+    }
+    if (e.code === "Space") {
+        e.preventDefault();
+    }
+});
+window.addEventListener("keyup", e => {
+    keys[e.code] = false;
+});
+
+function handleInput() {
+    if (keys["ArrowLeft"]) {
+        ship.angle -= SHIP_TURN_SPEED;
+    }
+    if (keys["ArrowRight"]) {
+        ship.angle += SHIP_TURN_SPEED;
+    }
+    if (keys["ArrowUp"]) {
+        ship.thrusting = true;
+        ship.vx += Math.cos(ship.angle) * SHIP_THRUST;
+        ship.vy += Math.sin(ship.angle) * SHIP_THRUST;
+        const speed = Math.sqrt(ship.vx*ship.vx + ship.vy*ship.vy);
+        if (speed > SHIP_MAX_SPEED) {
+            ship.vx *= SHIP_MAX_SPEED / speed;
+            ship.vy *= SHIP_MAX_SPEED / speed;
+        }
+
+        // exhaust particles
+        const exhaustAngle = ship.angle + Math.PI + randRange(-0.4, 0.4);
+        const exhaustSpeed = randRange(1, 3);
+        particles.push({
+            x: ship.x - Math.cos(ship.angle) * SHIP_RADIUS,
+            y: ship.y - Math.sin(ship.angle) * SHIP_RADIUS,
+            vx: Math.cos(exhaustAngle) * exhaustSpeed,
+            vy: Math.sin(exhaustAngle) * exhaustSpeed,
+            life: randRange(15, 30),
+            size: randRange(2, 4),
+            color: "orange"
+        });
+
+    } else {
+        ship.thrusting = false;
+    }
+
+    // shooting
+    if (keys["Space"]) {
+        if (bulletCooldown <= 0 && !gameOver && gameStarted) {
+            fireBullet();
+        }
+    }
+}
+
+function fireBullet() {
+    bullets.push({
+        x: ship.x + Math.cos(ship.angle) * SHIP_RADIUS,
+        y: ship.y + Math.sin(ship.angle) * SHIP_RADIUS,
+        vx: Math.cos(ship.angle) * BULLET_SPEED + ship.vx * 0.3,
+        vy: Math.sin(ship.angle) * BULLET_SPEED + ship.vy * 0.3,
+        life: BULLET_LIFETIME
+    });
+    bulletCooldown = BULLET_COOLDOWN;
+}
+
+// ===== GAME CONTROL =====
+function startGame() {
+    score = 0;
+    lives = LIVES_START;
+    bullets = [];
+    particles = [];
+    gameOver = false;
+    gameStarted = true;
+    resetShip();
+    createAsteroidField();
+}
+
+// ===== UPDATE =====
+function updateShip() {
+    ship.vx *= FRICTION;
+    ship.vy *= FRICTION;
+    ship.x += ship.vx;
+    ship.y += ship.vy;
+    wrapPosition(ship);
+
+    if (shipInvincible > 0) {
+        shipInvincible--;
+        blinkTimer--;
+        if (blinkTimer <= 0) {
+            blinkTimer = BLINK_TIME;
+        }
+    }
+}
+
+function updateBullets() {
+    for (let i = bullets.length - 1; i >= 0; i--) {
+        const b = bullets[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.life--;
+        wrapPosition(b);
+        if (b.life <= 0) {
+            bullets.splice(i, 1);
+        }
+    }
+    if (bulletCooldown > 0) bulletCooldown--;
+}
+
+function updateAsteroids() {
+    for (let a of asteroids) {
+        a.x += a.vx;
+        a.y += a.vy;
+        a.rot += a.rotSpeed;
+        wrapPosition(a);
+    }
+}
+
+function updateParticles() {
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= PARTICLE_FRICTION;
+        p.vy *= PARTICLE_FRICTION;
+        p.life--;
+        if (p.life <= 0) {
+            particles.splice(i, 1);
+        }
+    }
+}
+
+function splitAsteroid(index) {
+    const a = asteroids[index];
+    const r = a.radius;
+
+    let scoreGain = 0;
+    if (r === ASTEROID_RADIUS_LARGE) {
+        scoreGain = SCORE_LARGE;
+        asteroids.push(randomAsteroid(a.x, a.y, ASTEROID_RADIUS_MED));
+        asteroids.push(randomAsteroid(a.x, a.y, ASTEROID_RADIUS_MED));
+    } else if (r === ASTEROID_RADIUS_MED) {
+        scoreGain = SCORE_MED;
+        asteroids.push(randomAsteroid(a.x, a.y, ASTEROID_RADIUS_SMALL));
+        asteroids.push(randomAsteroid(a.x, a.y, ASTEROID_RADIUS_SMALL));
+    } else {
+        scoreGain = SCORE_SMALL;
+    }
+    score += scoreGain;
+
+    spawnParticles(a.x, a.y, "gray", PARTICLE_COUNT_HIT, 1, 4, 2, 4, 15, 40);
+
+    asteroids.splice(index, 1);
+
+    // New wave if all destroyed
+    if (asteroids.length === 0) {
+        createAsteroidField();
+    }
+}
+
+function checkCollisions() {
+    // bullets vs asteroids
+    for (let i = asteroids.length - 1; i >= 0; i--) {
+        const a = asteroids[i];
+        for (let j = bullets.length - 1; j >= 0; j--) {
+            const b = bullets[j];
+            if (dist(a.x, a.y, b.x, b.y) < a.radius) {
+                bullets.splice(j, 1);
+                splitAsteroid(i);
+                break;
+            }
+        }
+    }
+
+    // ship vs asteroids
+    if (shipInvincible <= 0 && !gameOver) {
+        for (let a of asteroids) {
+            if (dist(ship.x, ship.y, a.x, a.y) < a.radius + SHIP_RADIUS * 0.7) {
+                destroyShip();
+                break;
+            }
+        }
+    }
+}
+
+function destroyShip() {
+    lives--;
+    spawnParticles(ship.x, ship.y, "yellow", PARTICLE_COUNT_SHIP, 1, 5, 3, 6, 30, 60);
+    if (lives <= 0) {
+        gameOver = true;
+    } else {
+        resetShip();
+    }
+}
+
+// ===== DRAW =====
+function drawShip() {
+    // blink if invincible
+    const drawVisible = shipInvincible <= 0 || blinkTimer < BLINK_TIME / 2;
+    if (!drawVisible) return;
+
+    ctx.save();
+    ctx.translate(ship.x, ship.y);
+    ctx.rotate(ship.angle);
+
+    // ship shape
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(SHIP_RADIUS, 0);
+    ctx.lineTo(-SHIP_RADIUS * 0.7, SHIP_RADIUS * 0.7);
+    ctx.lineTo(-SHIP_RADIUS * 0.4, 0);
+    ctx.lineTo(-SHIP_RADIUS * 0.7, -SHIP_RADIUS * 0.7);
+    ctx.closePath();
+    ctx.stroke();
+
+    // thrust flame
+    if (ship.thrusting && !gameOver) {
+        ctx.beginPath();
+        ctx.moveTo(-SHIP_RADIUS * 0.7, 0);
+        ctx.lineTo(-SHIP_RADIUS * 1.6, 6);
+        ctx.lineTo(-SHIP_RADIUS * 1.6, -6);
+        ctx.closePath();
+        ctx.strokeStyle = "orange";
+        ctx.stroke();
+    }
+
+    ctx.restore();
+}
+
+function drawAsteroids() {
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "white";
+    for (let a of asteroids) {
+        ctx.save();
+        ctx.translate(a.x, a.y);
+        ctx.rotate(a.rot);
+        ctx.beginPath();
+        for (let i = 0; i < a.vertices; i++) {
+            const angle = (Math.PI * 2 * i) / a.vertices;
+            const r = a.radius * a.offsets[i % a.offsets.length];
+            const x = Math.cos(angle) * r;
+            const y = Math.sin(angle) * r;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+    }
+}
+
+function drawBullets() {
+    ctx.fillStyle = "white";
+    for (let b of bullets) {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function drawParticles() {
+    for (let p of particles) {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function drawHUD() {
+    ctx.fillStyle = "white";
+    ctx.font = "18px monospace";
+    ctx.textAlign = "left";
+    ctx.fillText("SCORE: " + score, 20, 30);
+
+    // lives
+    for (let i = 0; i < lives; i++) {
+        const x = WIDTH - 30 - i * 25;
+        const y = 20;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(-Math.PI / 2);
+        ctx.beginPath();
+        ctx.moveTo(10, 0);
+        ctx.lineTo(-7, 7);
+        ctx.lineTo(-7, -7);
+        ctx.closePath();
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    if (!gameStarted) {
+        ctx.textAlign = "center";
+        ctx.font = "28px monospace";
+        ctx.fillText("ASTEROIDS", WIDTH / 2, HEIGHT / 2 - 40);
+        ctx.font = "18px monospace";
+        ctx.fillText("ENTER to start", WIDTH / 2, HEIGHT / 2);
+        ctx.fillText("Arrows to steer, UP for thrust, SPACE to fire", WIDTH / 2, HEIGHT / 2 + 30);
+        return;
+    }
+
+    if (gameOver) {
+        ctx.textAlign = "center";
+        ctx.font = "32px monospace";
+        ctx.fillText("GAME OVER", WIDTH / 2, HEIGHT / 2);
+        ctx.font = "20px monospace";
+        ctx.fillText("Final score: " + score, WIDTH / 2, HEIGHT / 2 + 40);
+        ctx.fillText("Press ENTER to restart", WIDTH / 2, HEIGHT / 2 + 80);
+    }
+}
+
+// ===== MAIN LOOP =====
+function update() {
+    ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+    if (gameStarted && !gameOver) {
+        handleInput();
+        updateShip();
+        updateBullets();
+        updateAsteroids();
+        updateParticles();
+        checkCollisions();
+    } else {
+        // still handle ENTER / UI; thrust/rotation ignored
+        handleInput();
+    }
+
+    drawShip();
+    drawAsteroids();
+    drawBullets();
+    drawParticles();
+    drawHUD();
+
+    requestAnimationFrame(update);
+}
+
+// init
+resetShip();
+createAsteroidField();
+requestAnimationFrame(update);
+</script>
+</body>
+</html>

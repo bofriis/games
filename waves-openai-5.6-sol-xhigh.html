@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06141d">
+  <title>Pelagic — Living Ocean Simulation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f2f7f8;
+      --muted: #9fb2b8;
+      --line: rgba(218, 238, 242, .15);
+      --panel: rgba(5, 19, 27, .68);
+      --panel-strong: rgba(5, 18, 25, .88);
+      --accent: #f1b86b;
+      --cyan: #72d5db;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #06141d;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+    }
+
+    button, input { font: inherit; }
+
+    button {
+      color: inherit;
+      border: 0;
+    }
+
+    #ocean {
+      position: fixed;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      background: linear-gradient(#617d8b, #a9bdc0 48%, #0a3543 49%);
+    }
+
+    #ocean.dragging { cursor: grabbing; }
+
+    .vignette,
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .vignette {
+      background:
+        linear-gradient(180deg, rgba(2, 10, 15, .15), transparent 22%, transparent 70%, rgba(2, 9, 13, .33)),
+        radial-gradient(ellipse at center, transparent 53%, rgba(0, 8, 12, .24) 110%);
+    }
+
+    .grain {
+      opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .chrome {
+      position: fixed;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .brand {
+      top: max(24px, env(safe-area-inset-top));
+      left: max(26px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      letter-spacing: .03em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(237, 248, 249, .32);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(5, 20, 27, .3);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+
+    .brand-mark svg { width: 24px; height: 24px; }
+
+    .brand h1 {
+      margin: 0;
+      font: 600 17px/1.05 Georgia, "Times New Roman", serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 18px rgba(0,0,0,.32);
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      color: rgba(237, 246, 247, .64);
+      font-size: 9px;
+      font-weight: 650;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+
+    .compass {
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(239, 247, 248, .68);
+      font-size: 9px;
+      font-weight: 650;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 8px rgba(0,0,0,.4);
+    }
+
+    .compass-line {
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(239,247,248,.45));
+      position: relative;
+    }
+
+    .compass-line:last-child { transform: scaleX(-1); }
+
+    .compass-line::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -3px;
+      width: 1px;
+      height: 7px;
+      background: rgba(239,247,248,.6);
+    }
+
+    .status {
+      top: max(24px, env(safe-area-inset-top));
+      right: max(26px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border: 1px solid rgba(229, 245, 247, .16);
+      border-radius: 999px;
+      background: rgba(5, 19, 26, .38);
+      backdrop-filter: blur(14px);
+      color: rgba(239,247,248,.76);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7cddd0;
+      box-shadow: 0 0 0 4px rgba(124,221,208,.11), 0 0 12px rgba(124,221,208,.65);
+    }
+
+    .status.paused .live-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(241,184,107,.1);
+    }
+
+    .readout {
+      top: 50%;
+      right: max(28px, env(safe-area-inset-right));
+      transform: translateY(-50%);
+      display: grid;
+      gap: 18px;
+      width: 94px;
+      text-align: right;
+    }
+
+    .metric {
+      position: relative;
+      padding-right: 13px;
+    }
+
+    .metric::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 0;
+      width: 1px;
+      height: calc(100% - 4px);
+      background: rgba(235,247,248,.27);
+    }
+
+    .metric-value {
+      display: block;
+      font: 400 22px/1 Georgia, "Times New Roman", serif;
+      letter-spacing: -.02em;
+      text-shadow: 0 2px 12px rgba(0,0,0,.34);
+    }
+
+    .metric-label {
+      display: block;
+      margin-top: 6px;
+      color: rgba(235,247,248,.55);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .panel {
+      left: max(26px, env(safe-area-inset-left));
+      bottom: max(26px, env(safe-area-inset-bottom));
+      width: 304px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(9, 28, 36, .8), rgba(5, 17, 24, .62));
+      box-shadow: 0 24px 70px rgba(0, 7, 10, .28), inset 0 1px 0 rgba(255,255,255,.05);
+      backdrop-filter: blur(22px) saturate(1.18);
+      pointer-events: auto;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    body.ui-hidden .panel {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      color: var(--cyan);
+      font-size: 8px;
+      font-weight: 750;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .panel-title {
+      margin: 0;
+      font: 400 20px/1.1 Georgia, "Times New Roman", serif;
+    }
+
+    .icon-button {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(232,247,248,.17);
+      background: rgba(235,247,248,.06);
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .icon-button:hover { background: rgba(235,247,248,.12); }
+    .icon-button:active { transform: scale(.94); }
+    .icon-button svg { width: 14px; height: 14px; fill: currentColor; }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 4px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: rgba(0, 7, 11, .24);
+      border: 1px solid rgba(235,247,248,.07);
+    }
+
+    .preset {
+      min-height: 31px;
+      padding: 0 5px;
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(235,247,248,.53);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: color .2s, background .2s, box-shadow .2s;
+    }
+
+    .preset:hover { color: rgba(235,247,248,.86); }
+
+    .preset.active {
+      color: var(--ink);
+      background: rgba(224,240,242,.1);
+      box-shadow: inset 0 0 0 1px rgba(235,247,248,.08), 0 4px 14px rgba(0,0,0,.1);
+    }
+
+    .controls { display: grid; gap: 13px; }
+
+    .control-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .control-label {
+      color: rgba(238,247,248,.67);
+      font-size: 9px;
+      font-weight: 650;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .control-value {
+      font: 400 13px/1 Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      --fill: 50%;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent) var(--fill), rgba(231,244,246,.17) var(--fill));
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      margin-top: -5px;
+      border: 2px solid #fff7ea;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(241,184,107,.1), 0 2px 6px rgba(0,0,0,.25);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 2px;
+      background: rgba(231,244,246,.17);
+    }
+
+    input[type="range"]::-moz-range-progress {
+      height: 2px;
+      background: var(--accent);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 9px;
+      height: 9px;
+      border: 2px solid #fff7ea;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .panel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 13px;
+      margin-top: 14px;
+      border-top: 1px solid rgba(235,247,248,.09);
+    }
+
+    .sea-state {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .state-bars {
+      display: flex;
+      align-items: end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .state-bars i {
+      display: block;
+      width: 2px;
+      background: rgba(114,213,219,.22);
+      border-radius: 2px;
+    }
+
+    .state-bars i:nth-child(1) { height: 4px; }
+    .state-bars i:nth-child(2) { height: 7px; }
+    .state-bars i:nth-child(3) { height: 10px; }
+    .state-bars i:nth-child(4) { height: 14px; }
+    .state-bars i.on { background: var(--cyan); box-shadow: 0 0 6px rgba(114,213,219,.35); }
+
+    .state-copy small,
+    .state-copy strong { display: block; white-space: nowrap; }
+
+    .state-copy small {
+      color: rgba(235,247,248,.45);
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .state-copy strong {
+      margin-top: 3px;
+      max-width: 145px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font: 400 12px/1 Georgia, "Times New Roman", serif;
+    }
+
+    .timecode {
+      color: rgba(235,247,248,.55);
+      font-size: 9px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .08em;
+    }
+
+    .hint {
+      bottom: max(29px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(235,247,248,.54);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0,0,0,.48);
+      transition: opacity .4s;
+    }
+
+    .hint svg { width: 15px; height: 15px; opacity: .8; }
+    .hint.fade { opacity: 0; }
+
+    .error {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      place-items: center;
+      padding: 28px;
+      background: radial-gradient(circle at 50% 35%, #163b48, #07151c 70%);
+      text-align: center;
+    }
+
+    .error.visible { display: grid; }
+    .error div { max-width: 440px; }
+    .error h2 { font: 400 34px/1.1 Georgia, serif; margin: 0 0 12px; }
+    .error p { color: var(--muted); line-height: 1.6; }
+
+    .boot {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      background: #071820;
+      transition: opacity .8s ease, visibility .8s;
+      pointer-events: none;
+    }
+
+    .boot.done { opacity: 0; visibility: hidden; }
+
+    .boot-ring {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(227,244,246,.14);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin 1.2s linear infinite;
+      position: relative;
+    }
+
+    .boot-ring::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(227,244,246,.09);
+      border-bottom-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .85s linear reverse infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 760px) {
+      .brand { top: 16px; left: 16px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand h1 { font-size: 14px; }
+      .brand p { display: none; }
+      .status { top: 17px; right: 16px; }
+      .compass, .readout { display: none; }
+      .panel {
+        left: 12px;
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        width: auto;
+        padding: 13px;
+      }
+      .panel-head { margin-bottom: 10px; }
+      .panel-title { font-size: 17px; }
+      .presets { margin-bottom: 11px; }
+      .controls { grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+      .panel-foot { margin-top: 10px; padding-top: 10px; }
+      .hint { display: none; }
+    }
+
+    @media (max-height: 620px) and (min-width: 761px) {
+      .panel { bottom: 14px; padding: 13px; }
+      .controls { grid-template-columns: 1fr 1fr; gap: 9px 15px; }
+      .presets { margin-bottom: 10px; }
+      .panel-foot { padding-top: 9px; margin-top: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .boot-ring, .boot-ring::after { animation-duration: 4s; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ocean" aria-label="Interactive 3D simulation of wind-driven ocean waves"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="brand chrome" aria-label="Pelagic ocean simulation">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M4 12.6c3.4 0 3.4-3.1 6.8-3.1s3.4 3.1 6.8 3.1 3.4-3.1 6.4-3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M4 17.1c3.4 0 3.4-3.1 6.8-3.1s3.4 3.1 6.8 3.1 3.4-3.1 6.4-3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Pelagic</h1>
+      <p>Living ocean study · 48° 12′ N</p>
+    </div>
+  </header>
+
+  <div class="compass chrome" aria-hidden="true">
+    <span class="compass-line"></span>
+    <span id="heading">N · 000°</span>
+    <span class="compass-line"></span>
+  </div>
+
+  <div class="status chrome" id="status" role="status">
+    <span class="live-dot"></span>
+    <span id="statusText">Live simulation</span>
+    <span aria-hidden="true">·</span>
+    <span id="fps">60 fps</span>
+  </div>
+
+  <aside class="readout chrome" aria-label="Sea conditions">
+    <div class="metric">
+      <span class="metric-value" id="readWave">1.8 m</span>
+      <span class="metric-label">Significant<br>wave height</span>
+    </div>
+    <div class="metric">
+      <span class="metric-value" id="readPeriod">7.4 s</span>
+      <span class="metric-label">Dominant<br>period</span>
+    </div>
+    <div class="metric">
+      <span class="metric-value" id="readWind">18 kn</span>
+      <span class="metric-label">Wind<br>northwest</span>
+    </div>
+  </aside>
+
+  <section class="panel chrome" id="panel" aria-label="Ocean controls">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Sea state controls</p>
+        <h2 class="panel-title">Shape the water</h2>
+      </div>
+      <button class="icon-button" id="pause" type="button" aria-label="Pause simulation" title="Pause (Space)">
+        <svg id="pauseIcon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.7v11H4zm5.3 0H12v11H9.3z"/></svg>
+      </button>
+    </div>
+
+    <div class="presets" role="group" aria-label="Sea condition presets">
+      <button class="preset" type="button" data-preset="calm">Calm</button>
+      <button class="preset active" type="button" data-preset="open">Open sea</button>
+      <button class="preset" type="button" data-preset="gale">Gale</button>
+    </div>
+
+    <div class="controls">
+      <label class="control">
+        <span class="control-head"><span class="control-label">Wind speed</span><output class="control-value" id="windOut">18 kn</output></span>
+        <input id="wind" type="range" min="3" max="42" step="1" value="18" aria-label="Wind speed in knots">
+      </label>
+      <label class="control">
+        <span class="control-head"><span class="control-label">Wave height</span><output class="control-value" id="waveOut">1.8 m</output></span>
+        <input id="wave" type="range" min="0.3" max="4.8" step="0.1" value="1.8" aria-label="Significant wave height in metres">
+      </label>
+      <label class="control">
+        <span class="control-head"><span class="control-label">Surface chop</span><output class="control-value" id="chopOut">58%</output></span>
+        <input id="chop" type="range" min="0" max="100" step="1" value="58" aria-label="Surface choppiness">
+      </label>
+      <label class="control">
+        <span class="control-head"><span class="control-label">Time scale</span><output class="control-value" id="timeOut">1.0×</output></span>
+        <input id="timeScale" type="range" min="0.25" max="2" step="0.05" value="1" aria-label="Simulation time scale">
+      </label>
+    </div>
+
+    <div class="panel-foot">
+      <div class="sea-state">
+        <span class="state-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+        <span class="state-copy"><small>Douglas scale</small><strong id="stateName">Moderate sea</strong></span>
+      </div>
+      <span class="timecode" id="timecode">T+ 00:00</span>
+    </div>
+  </section>
+
+  <div class="hint chrome" id="hint" aria-hidden="true">
+    <svg viewBox="0 0 18 18" fill="none"><path d="M9 2.2v13.6M2.2 9h13.6M6.7 4.5 9 2.2l2.3 2.3M6.7 13.5 9 15.8l2.3-2.3M4.5 6.7 2.2 9l2.3 2.3M13.5 6.7 15.8 9l-2.3 2.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Drag to look · scroll to zoom · tap water for a ripple · H hides controls
+  </div>
+
+  <div class="error" id="error" role="alert">
+    <div><h2>The sea could not be rendered.</h2><p id="errorText">This experience needs a browser with WebGL 2 enabled.</p></div>
+  </div>
+  <div class="boot" id="boot"><div class="boot-ring" aria-label="Preparing ocean"></div></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const canvas = document.getElementById("ocean");
+    const gl = canvas.getContext("webgl2", {
+      antialias: true,
+      alpha: false,
+      depth: true,
+      powerPreference: "high-performance"
+    });
+
+    const showError = (message) => {
+      document.getElementById("errorText").textContent = message;
+      document.getElementById("error").classList.add("visible");
+      document.getElementById("boot").classList.add("done");
+    };
+
+    if (!gl) {
+      showError("This experience needs WebGL 2. Try enabling hardware acceleration or opening it in a current browser.");
+      return;
+    }
+
+    const skyVS = `#version 300 es
+      precision highp float;
+      layout(location=0) in vec2 aPosition;
+      out vec2 vNdc;
+      void main() {
+        vNdc = aPosition;
+        gl_Position = vec4(aPosition, 1.0, 1.0);
+      }
+    `;
+
+    const sharedSky = `
+      const float PI = 3.14159265359;
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      float noise2(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash21(i), hash21(i + vec2(1,0)), f.x),
+                   mix(hash21(i + vec2(0,1)), hash21(i + 1.0), f.x), f.y);
+      }
+
+      float cloudNoise(vec2 p) {
+        float n = 0.0;
+        n += noise2(p) * .55;
+        p = p * 2.07 + 19.1;
+        n += noise2(p) * .28;
+        p = p * 2.13 - 7.4;
+        n += noise2(p) * .12;
+        return n;
+      }
+
+      vec3 atmosphere(vec3 rd, vec3 sunDir, float storm, float time) {
+        float h = clamp(rd.y, 0.0, 1.0);
+        vec3 horizon = mix(vec3(.55, .69, .72), vec3(.34, .40, .43), storm);
+        vec3 zenith = mix(vec3(.035, .16, .25), vec3(.055, .075, .09), storm);
+        vec3 col = mix(horizon, zenith, pow(h, .44));
+
+        float sunDot = max(dot(rd, sunDir), 0.0);
+        float haze = pow(sunDot, 7.0) * (1.0 - h) * (1.0 - storm * .65);
+        col += vec3(1.0, .53, .22) * haze * .42;
+
+        if (rd.y > .025) {
+          vec2 cloudUv = rd.xz / (rd.y + .22);
+          cloudUv = cloudUv * .36 + vec2(time * .008, time * .003);
+          float n = cloudNoise(cloudUv);
+          float cover = mix(.67, .40, storm);
+          float clouds = smoothstep(cover, cover + .18, n) * smoothstep(.02, .24, rd.y);
+          vec3 cloudLight = mix(vec3(.76, .78, .76), vec3(.20, .23, .25), storm);
+          float silver = pow(max(dot(normalize(vec3(rd.x, .18, rd.z)), sunDir), 0.0), 10.0);
+          cloudLight += vec3(1.0, .66, .34) * silver * .22 * (1.0 - storm);
+          col = mix(col, cloudLight, clouds * mix(.45, .83, storm));
+        }
+
+        float disk = smoothstep(.99925, .99978, sunDot);
+        col += vec3(1.0, .76, .48) * disk * (2.1 - storm * 1.3);
+        return col;
+      }
+
+      vec3 toneMap(vec3 color) {
+        color = color / (color + vec3(.78));
+        return pow(color, vec3(1.0 / 2.2));
+      }
+    `;
+
+    const skyFS = `#version 300 es
+      precision highp float;
+      in vec2 vNdc;
+      uniform mat4 uInvViewProj;
+      uniform vec3 uCamera;
+      uniform vec3 uSunDir;
+      uniform float uTime;
+      uniform float uStorm;
+      out vec4 fragColor;
+      ${sharedSky}
+      void main() {
+        vec4 farPoint = uInvViewProj * vec4(vNdc, 1.0, 1.0);
+        vec3 rd = normalize(farPoint.xyz / farPoint.w - uCamera);
+        vec3 col = atmosphere(rd, uSunDir, uStorm, uTime);
+        float horizonGlow = exp(-abs(rd.y) * 36.0) * (1.0 - uStorm * .5);
+        col += vec3(.31, .40, .40) * horizonGlow * .16;
+        fragColor = vec4(toneMap(col), 1.0);
+      }
+    `;
+
+    const oceanVS = `#version 300 es
+      precision highp float;
+      layout(location=0) in vec2 aPosition;
+      uniform mat4 uViewProj;
+      uniform float uTime;
+      uniform float uWaveHeight;
+      uniform float uChop;
+      uniform float uWindAngle;
+      uniform vec4 uRipple;
+      out vec3 vWorld;
+      out vec3 vNormal;
+      out float vCrest;
+      out float vSlope;
+
+      const float PI = 3.14159265359;
+
+      void addWave(in vec2 base, in vec2 direction, in float amplitude, in float length,
+                   in float speedFactor, in float offset, in float steepness,
+                   inout vec3 p, inout vec2 gradient, inout float crest) {
+        float k = 2.0 * PI / length;
+        float omega = sqrt(9.81 * k) * speedFactor;
+        float phase = k * dot(direction, base) - omega * uTime + offset;
+        float s = sin(phase);
+        float c = cos(phase);
+        p.y += amplitude * s;
+        p.xz += direction * (amplitude * steepness * c);
+        gradient += direction * (amplitude * k * c);
+        crest += smoothstep(.58, .98, s) * amplitude;
+      }
+
+      void main() {
+        vec2 base = aPosition;
+        vec3 p = vec3(base.x, 0.0, base.y);
+        vec2 gradient = vec2(0.0);
+        float crest = 0.0;
+        float ca = cos(uWindAngle), sa = sin(uWindAngle);
+        mat2 wind = mat2(ca, sa, -sa, ca);
+        float h = uWaveHeight;
+        float steep = mix(.12, .72, uChop);
+
+        addWave(base, wind * normalize(vec2(1.0, .10)), h*.29, 38.0, .93, .0, steep*.48, p, gradient, crest);
+        addWave(base, wind * normalize(vec2(.84, .54)), h*.21, 23.0, 1.02, 1.7, steep*.62, p, gradient, crest);
+        addWave(base, wind * normalize(vec2(.96,-.29)), h*.15, 13.0, 1.07, 3.6, steep*.72, p, gradient, crest);
+        addWave(base, wind * normalize(vec2(.62,-.78)), h*.095, 7.2, 1.14, 2.2, steep*.62, p, gradient, crest);
+        addWave(base, wind * normalize(vec2(.28, .96)), h*.050, 3.6, 1.20, 4.8, steep*.48, p, gradient, crest);
+        addWave(base, wind * normalize(vec2(.90, .44)), h*.026, 1.7, 1.28, 5.7, steep*.34, p, gradient, crest);
+
+        float age = uTime - uRipple.z;
+        if (age > 0.0 && age < 9.0) {
+          vec2 delta = base - uRipple.xy;
+          float d = length(delta);
+          float envelope = exp(-d * .075) * (1.0 - smoothstep(6.0, 9.0, age)) * uRipple.w;
+          float phase = d * 1.65 - age * 5.1;
+          p.y += sin(phase) * envelope * .18;
+          if (d > .05) gradient += normalize(delta) * cos(phase) * envelope * .28;
+        }
+
+        vWorld = p;
+        vSlope = length(gradient);
+        vNormal = normalize(vec3(-gradient.x, 1.0, -gradient.y));
+        vCrest = crest / max(h, .01);
+        gl_Position = uViewProj * vec4(p, 1.0);
+      }
+    `;
+
+    const oceanFS = `#version 300 es
+      precision highp float;
+      in vec3 vWorld;
+      in vec3 vNormal;
+      in float vCrest;
+      in float vSlope;
+      uniform vec3 uCamera;
+      uniform vec3 uSunDir;
+      uniform float uTime;
+      uniform float uStorm;
+      uniform float uChop;
+      uniform float uWaveHeight;
+      out vec4 fragColor;
+      ${sharedSky}
+
+      void main() {
+        vec3 viewDir = normalize(uCamera - vWorld);
+        vec3 n = normalize(vNormal);
+
+        vec2 micro = vec2(
+          sin(vWorld.x * 1.91 + vWorld.z * .62 - uTime * 1.8) + sin(vWorld.x * 4.2 - vWorld.z * 1.3 + uTime * 2.7),
+          cos(vWorld.z * 2.17 - vWorld.x * .53 - uTime * 1.5) + cos(vWorld.z * 4.7 + vWorld.x * 1.1 + uTime * 2.4)
+        );
+        n = normalize(n + vec3(micro.x, 0.0, micro.y) * (.012 + uChop * .027));
+
+        float facing = clamp(dot(n, viewDir), 0.0, 1.0);
+        float fresnel = .025 + .975 * pow(1.0 - facing, 5.0);
+        vec3 reflected = atmosphere(reflect(-viewDir, n), uSunDir, uStorm, uTime);
+
+        float depthTint = clamp(.45 + vWorld.y * .09, 0.0, 1.0);
+        vec3 deep = mix(vec3(.008, .095, .125), vec3(.015, .22, .255), depthTint);
+        deep = mix(deep, vec3(.018, .09, .105), uStorm * .58);
+        float subsurface = pow(max(dot(viewDir, -uSunDir), 0.0), 4.0) * max(vWorld.y, 0.0);
+        deep += vec3(.04, .20, .18) * subsurface * .18;
+
+        vec3 halfVec = normalize(uSunDir + viewDir);
+        float specular = pow(max(dot(n, halfVec), 0.0), mix(420.0, 190.0, uChop));
+        specular *= (1.0 + uChop * 2.0) * (1.0 - uStorm * .38);
+
+        vec3 color = mix(deep, reflected, clamp(fresnel * .86 + .10, 0.0, 1.0));
+        color += vec3(1.0, .76, .48) * specular * 2.4;
+
+        float foamNoise = noise2(vWorld.xz * .31 + vec2(uTime * .04, -uTime * .03));
+        float foam = smoothstep(.34, .84, vCrest + vSlope * .17 + foamNoise * .12 - .08);
+        foam *= smoothstep(.7, 1.35, uWaveHeight) * (.2 + uChop * .8);
+        vec3 foamColor = mix(vec3(.63, .73, .72), vec3(.86, .90, .86), 1.0 - uStorm);
+        color = mix(color, foamColor, foam * .64);
+
+        float dist = length(uCamera - vWorld);
+        float fog = 1.0 - exp(-dist * mix(.0015, .0025, uStorm));
+        vec3 horizon = mix(vec3(.47, .58, .59), vec3(.26, .31, .33), uStorm);
+        color = mix(color, horizon, fog * .72);
+
+        fragColor = vec4(toneMap(color), 1.0);
+      }
+    `;
+
+    const buoyVS = `#version 300 es
+      precision highp float;
+      layout(location=0) in vec3 aPosition;
+      layout(location=1) in vec3 aColor;
+      uniform mat4 uViewProj;
+      uniform float uPixelRatio;
+      out vec3 vColor;
+      void main() {
+        vec4 clip = uViewProj * vec4(aPosition, 1.0);
+        gl_Position = clip;
+        gl_PointSize = clamp(460.0 * uPixelRatio / max(clip.w, .1), 4.0, 25.0 * uPixelRatio);
+        vColor = aColor;
+      }
+    `;
+
+    const buoyFS = `#version 300 es
+      precision highp float;
+      in vec3 vColor;
+      out vec4 fragColor;
+      void main() {
+        vec2 p = gl_PointCoord * 2.0 - 1.0;
+        float d = dot(p,p);
+        if (d > 1.0) discard;
+        float edge = 1.0 - smoothstep(.72, 1.0, d);
+        float cap = 1.0 - smoothstep(-.45, .15, p.y);
+        vec3 color = mix(vec3(.92), vColor, cap);
+        color += (1.0 - smoothstep(-.55, .45, p.x + p.y)) * .13;
+        float alpha = edge;
+        fragColor = vec4(pow(color, vec3(1.0/2.2)), alpha);
+      }
+    `;
+
+    function makeShader(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        const error = gl.getShaderInfoLog(shader);
+        gl.deleteShader(shader);
+        throw new Error(error || "Shader compilation failed");
+      }
+      return shader;
+    }
+
+    function makeProgram(vs, fs) {
+      const program = gl.createProgram();
+      gl.attachShader(program, makeShader(gl.VERTEX_SHADER, vs));
+      gl.attachShader(program, makeShader(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        const error = gl.getProgramInfoLog(program);
+        gl.deleteProgram(program);
+        throw new Error(error || "Program link failed");
+      }
+      return program;
+    }
+
+    let skyProgram, oceanProgram, buoyProgram;
+    try {
+      skyProgram = makeProgram(skyVS, skyFS);
+      oceanProgram = makeProgram(oceanVS, oceanFS);
+      buoyProgram = makeProgram(buoyVS, buoyFS);
+    } catch (error) {
+      console.error(error);
+      showError("Your graphics driver could not prepare the ocean shaders. Updating the browser or graphics driver may help.");
+      return;
+    }
+
+    const uniformMap = (program, names) => Object.fromEntries(names.map(name => [name, gl.getUniformLocation(program, name)]));
+    const skyU = uniformMap(skyProgram, ["uInvViewProj", "uCamera", "uSunDir", "uTime", "uStorm"]);
+    const oceanU = uniformMap(oceanProgram, ["uViewProj", "uCamera", "uSunDir", "uTime", "uStorm", "uWaveHeight", "uChop", "uWindAngle", "uRipple"]);
+    const buoyU = uniformMap(buoyProgram, ["uViewProj", "uPixelRatio"]);
+
+    const skyVao = gl.createVertexArray();
+    gl.bindVertexArray(skyVao);
+    const skyBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, skyBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+    const SEGMENTS = 192;
+    const SIZE = 1200;
+    const vertices = new Float32Array((SEGMENTS + 1) * (SEGMENTS + 1) * 2);
+    let vp = 0;
+    for (let z = 0; z <= SEGMENTS; z++) {
+      for (let x = 0; x <= SEGMENTS; x++) {
+        const nx = x / SEGMENTS * 2 - 1;
+        const nz = z / SEGMENTS * 2 - 1;
+        vertices[vp++] = Math.sign(nx) * Math.pow(Math.abs(nx), 1.6) * SIZE * .5;
+        vertices[vp++] = Math.sign(nz) * Math.pow(Math.abs(nz), 1.6) * SIZE * .5;
+      }
+    }
+    const indices = new Uint32Array(SEGMENTS * SEGMENTS * 6);
+    let ip = 0;
+    for (let z = 0; z < SEGMENTS; z++) {
+      for (let x = 0; x < SEGMENTS; x++) {
+        const a = z * (SEGMENTS + 1) + x;
+        const b = a + 1;
+        const c = a + SEGMENTS + 1;
+        const d = c + 1;
+        indices[ip++] = a; indices[ip++] = c; indices[ip++] = b;
+        indices[ip++] = b; indices[ip++] = c; indices[ip++] = d;
+      }
+    }
+
+    const oceanVao = gl.createVertexArray();
+    gl.bindVertexArray(oceanVao);
+    const oceanVertexBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, oceanVertexBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const oceanIndexBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, oceanIndexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+
+    const buoySeeds = [
+      { x: 4, z: -18, color: [.96, .24, .08] },
+      { x: -23, z: -52, color: [.96, .38, .08] },
+      { x: 34, z: -74, color: [.91, .18, .06] },
+      { x: -48, z: -108, color: [.96, .45, .10] }
+    ];
+    const buoyData = new Float32Array(buoySeeds.length * 6);
+    const buoyVao = gl.createVertexArray();
+    gl.bindVertexArray(buoyVao);
+    const buoyBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buoyBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, buoyData.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.bindVertexArray(null);
+
+    const mat4 = () => new Float32Array(16);
+
+    function perspective(out, fovy, aspect, near, far) {
+      const f = 1 / Math.tan(fovy / 2);
+      out.fill(0);
+      out[0] = f / aspect;
+      out[5] = f;
+      out[10] = (far + near) / (near - far);
+      out[11] = -1;
+      out[14] = (2 * far * near) / (near - far);
+      return out;
+    }
+
+    function lookAt(out, eye, center, up) {
+      let zx = eye[0]-center[0], zy = eye[1]-center[1], zz = eye[2]-center[2];
+      let len = Math.hypot(zx,zy,zz) || 1; zx/=len; zy/=len; zz/=len;
+      let xx = up[1]*zz-up[2]*zy, xy = up[2]*zx-up[0]*zz, xz = up[0]*zy-up[1]*zx;
+      len = Math.hypot(xx,xy,xz) || 1; xx/=len; xy/=len; xz/=len;
+      const yx = zy*xz-zz*xy, yy = zz*xx-zx*xz, yz = zx*xy-zy*xx;
+      out[0]=xx; out[1]=yx; out[2]=zx; out[3]=0;
+      out[4]=xy; out[5]=yy; out[6]=zy; out[7]=0;
+      out[8]=xz; out[9]=yz; out[10]=zz; out[11]=0;
+      out[12]=-(xx*eye[0]+xy*eye[1]+xz*eye[2]);
+      out[13]=-(yx*eye[0]+yy*eye[1]+yz*eye[2]);
+      out[14]=-(zx*eye[0]+zy*eye[1]+zz*eye[2]); out[15]=1;
+      return out;
+    }
+
+    function multiply(out, a, b) {
+      const result = new Float32Array(16);
+      for (let col = 0; col < 4; col++) {
+        for (let row = 0; row < 4; row++) {
+          result[col*4+row] =
+            a[row] * b[col*4] + a[4+row] * b[col*4+1] +
+            a[8+row] * b[col*4+2] + a[12+row] * b[col*4+3];
+        }
+      }
+      out.set(result);
+      return out;
+    }
+
+    function invert(out, a) {
+      const a00=a[0], a01=a[1], a02=a[2], a03=a[3], a10=a[4], a11=a[5], a12=a[6], a13=a[7];
+      const a20=a[8], a21=a[9], a22=a[10], a23=a[11], a30=a[12], a31=a[13], a32=a[14], a33=a[15];
+      const b00=a00*a11-a01*a10, b01=a00*a12-a02*a10, b02=a00*a13-a03*a10;
+      const b03=a01*a12-a02*a11, b04=a01*a13-a03*a11, b05=a02*a13-a03*a12;
+      const b06=a20*a31-a21*a30, b07=a20*a32-a22*a30, b08=a20*a33-a23*a30;
+      const b09=a21*a32-a22*a31, b10=a21*a33-a23*a31, b11=a22*a33-a23*a32;
+      let det=b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06;
+      if (!det) return null;
+      det=1/det;
+      out[0]=(a11*b11-a12*b10+a13*b09)*det; out[1]=(a02*b10-a01*b11-a03*b09)*det;
+      out[2]=(a31*b05-a32*b04+a33*b03)*det; out[3]=(a22*b04-a21*b05-a23*b03)*det;
+      out[4]=(a12*b08-a10*b11-a13*b07)*det; out[5]=(a00*b11-a02*b08+a03*b07)*det;
+      out[6]=(a32*b02-a30*b05-a33*b01)*det; out[7]=(a20*b05-a22*b02+a23*b01)*det;
+      out[8]=(a10*b10-a11*b08+a13*b06)*det; out[9]=(a01*b08-a00*b10-a03*b06)*det;
+      out[10]=(a30*b04-a31*b02+a33*b00)*det; out[11]=(a21*b02-a20*b04-a23*b00)*det;
+      out[12]=(a11*b07-a10*b09-a12*b06)*det; out[13]=(a00*b09-a01*b07+a02*b06)*det;
+      out[14]=(a31*b01-a30*b03-a32*b00)*det; out[15]=(a20*b03-a21*b01+a22*b00)*det;
+      return out;
+    }
+
+    function transformPoint(m, x, y, z, w=1) {
+      const ox=m[0]*x+m[4]*y+m[8]*z+m[12]*w;
+      const oy=m[1]*x+m[5]*y+m[9]*z+m[13]*w;
+      const oz=m[2]*x+m[6]*y+m[10]*z+m[14]*w;
+      const ow=m[3]*x+m[7]*y+m[11]*z+m[15]*w;
+      return [ox/ow, oy/ow, oz/ow];
+    }
+
+    const projection = mat4(), view = mat4(), viewProj = mat4(), invViewProj = mat4();
+    const camera = { yaw: .34, pitch: .275, distance: 31, target: [0, -.15, -4] };
+    const cameraPos = new Float32Array(3);
+    const sunDir = new Float32Array([-0.43, .49, -.76]);
+    let pixelRatio = 1;
+
+    const settings = {
+      wind: 18,
+      wave: 1.8,
+      chop: .58,
+      timeScale: 1,
+      storm: .16,
+      windAngle: -0.54
+    };
+
+    const presets = {
+      calm: { wind: 6, wave: .55, chop: .18, timeScale: .8, storm: .02 },
+      open: { wind: 18, wave: 1.8, chop: .58, timeScale: 1, storm: .16 },
+      gale: { wind: 37, wave: 4.1, chop: .9, timeScale: 1.18, storm: .78 }
+    };
+
+    let simTime = 0;
+    let paused = false;
+    let ripple = [0, 0, -99, 0];
+    let lastFrame = performance.now();
+    let fpsSmoothed = 60;
+    let firstFrame = true;
+    let uiDirty = true;
+
+    function resize() {
+      const pixelBudget = Math.sqrt(4200000 / Math.max(1, innerWidth * innerHeight));
+      pixelRatio = Math.max(.5, Math.min(window.devicePixelRatio || 1, 1.8, pixelBudget));
+      const width = Math.max(1, Math.round(innerWidth * pixelRatio));
+      const height = Math.max(1, Math.round(innerHeight * pixelRatio));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+        gl.viewport(0, 0, width, height);
+      }
+      perspective(projection, 51 * Math.PI/180, width/height, .15, 900);
+    }
+
+    function updateCamera() {
+      const cp = Math.cos(camera.pitch), sp = Math.sin(camera.pitch);
+      cameraPos[0] = camera.target[0] + Math.sin(camera.yaw) * cp * camera.distance;
+      cameraPos[1] = camera.target[1] + sp * camera.distance;
+      cameraPos[2] = camera.target[2] + Math.cos(camera.yaw) * cp * camera.distance;
+      lookAt(view, cameraPos, camera.target, [0,1,0]);
+      multiply(viewProj, projection, view);
+      invert(invViewProj, viewProj);
+
+      let deg = ((camera.yaw * 180 / Math.PI + 180) % 360 + 360) % 360;
+      const names = ["N","NE","E","SE","S","SW","W","NW"];
+      const cardinal = names[Math.round(deg/45)%8];
+      document.getElementById("heading").textContent = `${cardinal} · ${String(Math.round(deg)).padStart(3,"0")}°`;
+    }
+
+    function cpuWaveHeight(x, z, t) {
+      const ca=Math.cos(settings.windAngle), sa=Math.sin(settings.windAngle);
+      const waves = [
+        [1,.10,.29,38,.93,0], [.84,.54,.21,23,1.02,1.7], [.96,-.29,.15,13,1.07,3.6],
+        [.62,-.78,.095,7.2,1.14,2.2], [.28,.96,.05,3.6,1.2,4.8], [.9,.44,.026,1.7,1.28,5.7]
+      ];
+      let y=0;
+      for (const wave of waves) {
+        let dx=wave[0], dz=wave[1];
+        const dl=Math.hypot(dx,dz); dx/=dl; dz/=dl;
+        const wx=ca*dx-sa*dz, wz=sa*dx+ca*dz;
+        const k=2*Math.PI/wave[3], omega=Math.sqrt(9.81*k)*wave[4];
+        y += settings.wave*wave[2]*Math.sin(k*(wx*x+wz*z)-omega*t+wave[5]);
+      }
+      return y;
+    }
+
+    function updateBuoys() {
+      for (let i=0; i<buoySeeds.length; i++) {
+        const b=buoySeeds[i], o=i*6;
+        buoyData[o]=b.x; buoyData[o+1]=cpuWaveHeight(b.x,b.z,simTime)+.34; buoyData[o+2]=b.z;
+        buoyData[o+3]=b.color[0]; buoyData[o+4]=b.color[1]; buoyData[o+5]=b.color[2];
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, buoyBuffer);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, buoyData);
+    }
+
+    function render(now) {
+      const dt = Math.min((now-lastFrame)/1000, .05);
+      lastFrame=now;
+      if (!paused) simTime += dt*settings.timeScale;
+      if (dt > 0) fpsSmoothed += (1/dt-fpsSmoothed)*.06;
+      resize();
+      updateCamera();
+
+      gl.clearDepth(1);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+
+      gl.disable(gl.DEPTH_TEST);
+      gl.disable(gl.BLEND);
+      gl.useProgram(skyProgram);
+      gl.bindVertexArray(skyVao);
+      gl.uniformMatrix4fv(skyU.uInvViewProj,false,invViewProj);
+      gl.uniform3fv(skyU.uCamera,cameraPos);
+      gl.uniform3fv(skyU.uSunDir,sunDir);
+      gl.uniform1f(skyU.uTime,simTime);
+      gl.uniform1f(skyU.uStorm,settings.storm);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.useProgram(oceanProgram);
+      gl.bindVertexArray(oceanVao);
+      gl.uniformMatrix4fv(oceanU.uViewProj,false,viewProj);
+      gl.uniform3fv(oceanU.uCamera,cameraPos);
+      gl.uniform3fv(oceanU.uSunDir,sunDir);
+      gl.uniform1f(oceanU.uTime,simTime);
+      gl.uniform1f(oceanU.uStorm,settings.storm);
+      gl.uniform1f(oceanU.uWaveHeight,settings.wave);
+      gl.uniform1f(oceanU.uChop,settings.chop);
+      gl.uniform1f(oceanU.uWindAngle,settings.windAngle);
+      gl.uniform4fv(oceanU.uRipple,ripple);
+      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_INT,0);
+
+      updateBuoys();
+      gl.useProgram(buoyProgram);
+      gl.bindVertexArray(buoyVao);
+      gl.uniformMatrix4fv(buoyU.uViewProj,false,viewProj);
+      gl.uniform1f(buoyU.uPixelRatio,pixelRatio);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+      gl.drawArrays(gl.POINTS,0,buoySeeds.length);
+      gl.disable(gl.BLEND);
+
+      if (uiDirty || Math.floor(now/250)!==Math.floor((now-dt*1000)/250)) updateUI();
+      if (firstFrame) {
+        firstFrame=false;
+        requestAnimationFrame(() => document.getElementById("boot").classList.add("done"));
+      }
+      requestAnimationFrame(render);
+    }
+
+    const ids = id => document.getElementById(id);
+    const inputs = { wind:ids("wind"), wave:ids("wave"), chop:ids("chop"), timeScale:ids("timeScale") };
+
+    function fillRange(input) {
+      const pct=(Number(input.value)-Number(input.min))/(Number(input.max)-Number(input.min))*100;
+      input.style.setProperty("--fill",`${pct}%`);
+    }
+
+    function seaState(height) {
+      if (height < .5) return ["Slight sea",1];
+      if (height < 1.25) return ["Moderate sea",2];
+      if (height < 2.5) return ["Rough sea",3];
+      if (height < 4) return ["Very rough sea",4];
+      return ["High sea",4];
+    }
+
+    function updateUI() {
+      uiDirty=false;
+      ids("windOut").textContent=`${Math.round(settings.wind)} kn`;
+      ids("waveOut").textContent=`${settings.wave.toFixed(1)} m`;
+      ids("chopOut").textContent=`${Math.round(settings.chop*100)}%`;
+      ids("timeOut").textContent=`${settings.timeScale.toFixed(1)}×`;
+      ids("readWave").textContent=`${settings.wave.toFixed(1)} m`;
+      ids("readWind").textContent=`${Math.round(settings.wind)} kn`;
+      ids("readPeriod").textContent=`${(4.1+Math.sqrt(settings.wave)*2.45).toFixed(1)} s`;
+      ids("fps").textContent=`${Math.min(99,Math.max(1,Math.round(fpsSmoothed)))} fps`;
+      const minutes=Math.floor(simTime/60), seconds=Math.floor(simTime%60);
+      ids("timecode").textContent=`T+ ${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+      const state=seaState(settings.wave);
+      ids("stateName").textContent=state[0];
+      document.querySelectorAll(".state-bars i").forEach((bar,i)=>bar.classList.toggle("on",i<state[1]));
+      Object.values(inputs).forEach(fillRange);
+    }
+
+    function markCustom() {
+      document.querySelectorAll(".preset").forEach(button=>button.classList.remove("active"));
+    }
+
+    function syncSettings() {
+      settings.wind=Number(inputs.wind.value);
+      settings.wave=Number(inputs.wave.value);
+      settings.chop=Number(inputs.chop.value)/100;
+      settings.timeScale=Number(inputs.timeScale.value);
+      settings.storm=Math.max(.01, Math.min(.82,(settings.wind-12)/35*.68 + settings.wave/4.8*.18));
+      uiDirty=true;
+      markCustom();
+    }
+
+    Object.values(inputs).forEach(input=>input.addEventListener("input",syncSettings));
+
+    function setPreset(name) {
+      const p=presets[name];
+      Object.assign(settings,p);
+      inputs.wind.value=p.wind;
+      inputs.wave.value=p.wave;
+      inputs.chop.value=Math.round(p.chop*100);
+      inputs.timeScale.value=p.timeScale;
+      document.querySelectorAll(".preset").forEach(button=>button.classList.toggle("active",button.dataset.preset===name));
+      uiDirty=true;
+    }
+
+    document.querySelectorAll(".preset").forEach(button=>button.addEventListener("click",()=>setPreset(button.dataset.preset)));
+
+    function togglePause() {
+      paused=!paused;
+      ids("status").classList.toggle("paused",paused);
+      ids("statusText").textContent=paused?"Simulation paused":"Live simulation";
+      ids("pause").setAttribute("aria-label",paused?"Resume simulation":"Pause simulation");
+      ids("pause").title=paused?"Resume (Space)":"Pause (Space)";
+      ids("pauseIcon").innerHTML=paused?'<path d="M4.5 2.3 13 8l-8.5 5.7z"/>':'<path d="M4 2.5h2.7v11H4zm5.3 0H12v11H9.3z"/>';
+      uiDirty=true;
+    }
+
+    ids("pause").addEventListener("click",togglePause);
+
+    function resetCamera() {
+      camera.yaw=.34; camera.pitch=.275; camera.distance=31; camera.target[0]=0; camera.target[1]=-.15; camera.target[2]=-4;
+    }
+
+    const activePointers=new Map();
+    let dragStart=null, lastPinch=0, moved=false;
+
+    canvas.addEventListener("pointerdown",event=>{
+      activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+      canvas.setPointerCapture(event.pointerId);
+      dragStart={x:event.clientX,y:event.clientY,yaw:camera.yaw,pitch:camera.pitch};
+      moved=false;
+      canvas.classList.add("dragging");
+      if (activePointers.size===2) {
+        const p=[...activePointers.values()];
+        lastPinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+      }
+      ids("hint").classList.add("fade");
+    });
+
+    canvas.addEventListener("pointermove",event=>{
+      if (!activePointers.has(event.pointerId)) return;
+      activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+      if (activePointers.size===2) {
+        const p=[...activePointers.values()];
+        const pinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+        if (lastPinch>0) camera.distance=Math.max(14,Math.min(80,camera.distance*lastPinch/pinch));
+        lastPinch=pinch; moved=true; return;
+      }
+      if (!dragStart) return;
+      const dx=event.clientX-dragStart.x, dy=event.clientY-dragStart.y;
+      if (Math.hypot(dx,dy)>4) moved=true;
+      camera.yaw=dragStart.yaw-dx*.005;
+      camera.pitch=Math.max(.055,Math.min(.68,dragStart.pitch+dy*.0038));
+    });
+
+    function dropRipple(clientX,clientY) {
+      const x=clientX/innerWidth*2-1;
+      const y=1-clientY/innerHeight*2;
+      const near=transformPoint(invViewProj,x,y,-1);
+      const far=transformPoint(invViewProj,x,y,1);
+      const dir=[far[0]-near[0],far[1]-near[1],far[2]-near[2]];
+      const t=-near[1]/dir[1];
+      if (t>0 && Number.isFinite(t)) {
+        const wx=near[0]+dir[0]*t, wz=near[2]+dir[2]*t;
+        if (Math.abs(wx)<SIZE*.48 && Math.abs(wz)<SIZE*.48) ripple=[wx,wz,simTime,Math.min(2.2,.8+settings.wave*.28)];
+      }
+    }
+
+    function endPointer(event) {
+      const wasSingle=activePointers.size===1;
+      activePointers.delete(event.pointerId);
+      if (!moved && wasSingle) dropRipple(event.clientX,event.clientY);
+      dragStart=null; lastPinch=0;
+      canvas.classList.remove("dragging");
+    }
+    canvas.addEventListener("pointerup",endPointer);
+    canvas.addEventListener("pointercancel",endPointer);
+    canvas.addEventListener("wheel",event=>{
+      event.preventDefault();
+      camera.distance=Math.max(14,Math.min(80,camera.distance*Math.exp(event.deltaY*.001)));
+      ids("hint").classList.add("fade");
+    },{passive:false});
+    canvas.addEventListener("dblclick",resetCamera);
+
+    addEventListener("keydown",event=>{
+      if (event.target instanceof HTMLInputElement) return;
+      if (event.code==="Space") { event.preventDefault(); togglePause(); }
+      if (event.key.toLowerCase()==="h") document.body.classList.toggle("ui-hidden");
+      if (event.key.toLowerCase()==="r") resetCamera();
+      if (event.key==="1") setPreset("calm");
+      if (event.key==="2") setPreset("open");
+      if (event.key==="3") setPreset("gale");
+    });
+
+    addEventListener("resize",resize);
+    document.addEventListener("visibilitychange",()=>{ lastFrame=performance.now(); });
+    updateUI();
+    resize();
+    requestAnimationFrame(render);
+  })();
+  </script>
+</body>
+</html>

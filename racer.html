@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Retro Racing JS</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            overflow: hidden;
+            font-family: system-ui, sans-serif;
+        }
+        #gameContainer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        canvas {
+            border: 2px solid #555;
+            background: #204020;
+            image-rendering: pixelated;
+        }
+        #hudOverlay {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            text-shadow: 1px 1px 2px #000;
+            font-size: 14px;
+            pointer-events: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div id="gameContainer">
+    <canvas id="game" width="800" height="600"></canvas>
+</div>
+<div id="hudOverlay"></div>
+
+<script>
+(() => {
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const hud = document.getElementById('hudOverlay');
+
+    const WIDTH = canvas.width;
+    const HEIGHT = canvas.height;
+
+    // Road geometry
+    const ROAD_WIDTH = WIDTH * 0.55;
+    const ROAD_MARGIN = (WIDTH - ROAD_WIDTH) / 2;
+    const LANE_COUNT = 3;
+    const LANE_WIDTH = ROAD_WIDTH / LANE_COUNT;
+
+    // Player car properties (simple but "realistic" enough)
+    const player = {
+        x: WIDTH / 2,
+        y: HEIGHT * 0.75,
+        width: 40,
+        height: 70,
+        speed: 0,          // units per second (we map to km/h)
+        accel: 260,
+        brake: 480,
+        friction: 190,
+        maxSpeed: 420,
+        color: '#ff3333'
+    };
+
+    let distanceTravelled = 0;    // meters (approx)
+    let bestDistance = 0;
+    let lastTime = 0;
+    let paused = false;
+    let gameOver = false;
+    let roadStripeOffset = 0;
+
+    const keys = {};
+    window.addEventListener('keydown', e => {
+        keys[e.key.toLowerCase()] = true;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' ||
+            e.key === 'ArrowUp'   || e.key === 'ArrowDown') {
+            keys[e.key] = true;
+        }
+        // Restart
+        if (e.key.toLowerCase() === 'r' && gameOver) {
+            resetGame();
+        }
+    });
+    window.addEventListener('keyup', e => {
+        keys[e.key.toLowerCase()] = false;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' ||
+            e.key === 'ArrowUp'   || e.key === 'ArrowDown') {
+            keys[e.key] = false;
+        }
+    });
+
+    // AI cars
+    const traffic = [];
+    const TRAFFIC_MAX = 8;
+    let trafficSpawnAccumulator = 0;
+
+    function createTrafficCar() {
+        const laneIndex = Math.floor(Math.random() * LANE_COUNT); // 0..LANE_COUNT-1
+        const laneCenter = ROAD_MARGIN + LANE_WIDTH * (laneIndex + 0.5);
+
+        const w = 40;
+        const h = 70;
+
+        const baseSpeed = 180 + Math.random() * 120; // their "world" speed
+
+        return {
+            x: laneCenter,
+            y: -h - Math.random() * 200, // start above screen
+            width: w,
+            height: h,
+            baseSpeed: baseSpeed,
+            color: Math.random() < 0.5 ? '#00c0ff' : '#ffff00'
+        };
+    }
+
+    function resetGame() {
+        player.x = WIDTH / 2;
+        player.y = HEIGHT * 0.75;
+        player.speed = 0;
+        distanceTravelled = 0;
+        traffic.length = 0;
+        roadStripeOffset = 0;
+        gameOver = false;
+    }
+
+    function update(dt) {
+        if (paused || gameOver) return;
+
+        // ACCEL / BRAKE
+        const up = keys['arrowup'] || keys['w'];
+        const down = keys['arrowdown'] || keys['s'];
+
+        if (up) {
+            player.speed += player.accel * dt;
+        } else if (!down) {
+            // natural friction
+            if (player.speed > 0) {
+                player.speed -= player.friction * dt;
+            }
+        }
+        if (down) {
+            player.speed -= player.brake * dt;
+        }
+
+        // Clamp speed
+        if (player.speed < 0) player.speed = 0;
+        if (player.speed > player.maxSpeed) player.speed = player.maxSpeed;
+
+        // STEERING
+        const left = keys['arrowleft'] || keys['a'];
+        const right = keys['arrowright'] || keys['d'];
+
+        // Steering sensitivity scales with speed for a more "real" feel
+        const steerFactor = 0.4 + 0.6 * (player.speed / player.maxSpeed);
+        const steerSpeed = 260 * steerFactor;
+
+        if (left && !right) {
+            player.x -= steerSpeed * dt;
+        } else if (right && !left) {
+            player.x += steerSpeed * dt;
+        }
+
+        // Keep car on road, but allow slight off-road
+        const minX = ROAD_MARGIN + player.width * 0.5 - 15;
+        const maxX = ROAD_MARGIN + ROAD_WIDTH - player.width * 0.5 + 15;
+        if (player.x < minX) {
+            player.x = minX;
+            // hit edge: small speed penalty
+            player.speed *= 0.95;
+        } else if (player.x > maxX) {
+            player.x = maxX;
+            player.speed *= 0.95;
+        }
+
+        // Off-road penalty if fully outside asphalt
+        if (player.x < ROAD_MARGIN + player.width * 0.5 ||
+            player.x > ROAD_MARGIN + ROAD_WIDTH - player.width * 0.5) {
+            player.speed *= (1 - 0.8 * dt); // strong drag off-road
+        }
+
+        // Distance (approx) in meters
+        // 1 "speed" unit ~ 0.4 m/s
+        distanceTravelled += player.speed * 0.4 * dt;
+
+        // Road stripes scroll
+        const stripeScrollSpeed = 220 + player.speed * 0.4;
+        roadStripeOffset += stripeScrollSpeed * dt;
+        if (roadStripeOffset > 40) {
+            roadStripeOffset -= 40;
+        }
+
+        // Spawn traffic proportional to speed
+        const spawnRate = 0.2 + 0.7 * (player.speed / player.maxSpeed); // cars/sec
+        trafficSpawnAccumulator += spawnRate * dt;
+        while (traffic.length < TRAFFIC_MAX && trafficSpawnAccumulator > 1.0) {
+            trafficSpawnAccumulator -= 1.0;
+            traffic.push(createTrafficCar());
+        }
+
+        // Update traffic
+        const roadScroll = 130 + player.speed * 0.6; // px/s
+        for (let car of traffic) {
+            // AI cars effectively move down relative to player
+            const relativeSpeed = roadScroll - (car.baseSpeed * 0.4);
+            car.y += relativeSpeed * dt; // screen space
+
+            // Small lane "wander" to make it feel alive
+            car.x += (Math.sin((car.y + car.baseSpeed) * 0.01) * 14) * dt;
+        }
+
+        // Remove cars that went off screen
+        for (let i = traffic.length - 1; i >= 0; i--) {
+            if (traffic[i].y > HEIGHT + 100) traffic.splice(i, 1);
+        }
+
+        // Collision detection
+        for (let car of traffic) {
+            if (rectsOverlap(player, car)) {
+                gameOver = true;
+                bestDistance = Math.max(bestDistance, distanceTravelled);
+                break;
+            }
+        }
+    }
+
+    function rectsOverlap(a, b) {
+        return !(a.x + a.width / 2 < b.x - b.width / 2 ||
+                 a.x - a.width / 2 > b.x + b.width / 2 ||
+                 a.y + a.height / 2 < b.y - b.height / 2 ||
+                 a.y - a.height / 2 > b.y + b.height / 2);
+    }
+
+    function drawRoad() {
+        // Grass
+        ctx.fillStyle = '#204020';
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+        // Road
+        ctx.fillStyle = '#444444';
+        ctx.fillRect(ROAD_MARGIN, 0, ROAD_WIDTH, HEIGHT);
+
+        // Road shoulders
+        ctx.fillStyle = '#888888';
+        ctx.fillRect(ROAD_MARGIN - 6, 0, 6, HEIGHT);
+        ctx.fillRect(ROAD_MARGIN + ROAD_WIDTH, 0, 6, HEIGHT);
+
+        // Center lanes
+        ctx.save();
+        ctx.strokeStyle = '#fefefe';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([20, 20]);
+        ctx.lineDashOffset = roadStripeOffset;
+
+        for (let i = 1; i < LANE_COUNT; i++) {
+            const x = ROAD_MARGIN + LANE_WIDTH * i;
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, HEIGHT);
+            ctx.stroke();
+        }
+        ctx.restore();
+
+        // "Perspective" roadside markers
+        for (let i = -1; i < 25; i++) {
+            const y = (i * 60 + roadStripeOffset * 1.2) % (HEIGHT + 60) - 60;
+            const offset = (HEIGHT - y) * 0.03;
+
+            // Left post
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(ROAD_MARGIN - 18 - offset, y, 6, 24);
+            // Right post
+            ctx.fillRect(ROAD_MARGIN + ROAD_WIDTH + 12 + offset, y, 6, 24);
+        }
+    }
+
+    function drawCar(car, isPlayer) {
+        const { x, y, width, height, color } = car;
+        ctx.save();
+        ctx.translate(x, y);
+
+        // Car body
+        ctx.fillStyle = color;
+        ctx.fillRect(-width / 2, -height / 2, width, height);
+
+        // Windows
+        ctx.fillStyle = isPlayer ? '#2222ff' : '#222222';
+        ctx.fillRect(-width / 2 + 6, -height / 2 + 10, width - 12, 20);
+
+        // Lights
+        if (isPlayer) {
+            ctx.fillStyle = '#ffffaa';
+            ctx.fillRect(-width / 2 + 4, height / 2 - 8, 8, 6);
+            ctx.fillRect(width / 2 - 12, height / 2 - 8, 8, 6);
+        }
+
+        // Wheels
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(-width / 2 - 4, -height / 2 + 14, 6, 20);
+        ctx.fillRect(-width / 2 - 4, height / 2 - 34, 6, 20);
+        ctx.fillRect(width / 2 - 2, -height / 2 + 14, 6, 20);
+        ctx.fillRect(width / 2 - 2, height / 2 - 34, 6, 20);
+
+        ctx.restore();
+    }
+
+    function drawHUD() {
+        const speedKmh = player.speed * 1.2; // scale to look like km/h
+        const distKm = distanceTravelled / 1000;
+        const bestKm = bestDistance / 1000;
+
+        hud.innerHTML =
+            `FART: ${speedKmh.toFixed(0)} km/t&nbsp;&nbsp;` +
+            `DIST: ${distKm.toFixed(2)} km&nbsp;&nbsp;` +
+            `REKORD: ${bestKm.toFixed(2)} km` +
+            (gameOver ? `<div style="margin-top:6px;">CRASH – tryk <b>R</b> for at starte igen</div>` : '');
+    }
+
+    function render() {
+        drawRoad();
+
+        // Traffic
+        for (let car of traffic) {
+            drawCar(car, false);
+        }
+
+        // Player
+        drawCar(player, true);
+    }
+
+    function loop(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const dt = (timestamp - lastTime) / 1000;
+        lastTime = timestamp;
+
+        update(dt);
+        render();
+        drawHUD();
+
+        requestAnimationFrame(loop);
+    }
+
+    resetGame();
+    requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
