@@ -107,6 +107,7 @@
 
     .masthead {
       position: absolute;
+      z-index: 3;
       top: max(20px, env(safe-area-inset-top));
       left: max(22px, env(safe-area-inset-left));
       right: max(22px, env(safe-area-inset-right));
@@ -247,6 +248,7 @@
 
     .body-rail {
       position: absolute;
+      z-index: 3;
       top: 94px;
       left: max(22px, env(safe-area-inset-left));
       display: grid;
@@ -293,6 +295,7 @@
 
     .detail-panel {
       position: absolute;
+      z-index: 3;
       top: 82px;
       right: max(22px, env(safe-area-inset-right));
       width: min(318px, calc(100vw - 44px));
@@ -412,11 +415,14 @@
     }
 
     .small-button.primary { border-color: rgba(129,216,232,.36); background: rgba(46, 104, 119, .23); }
+    .small-button.danger { border-color: rgba(255,130,111,.40); background: rgba(111,42,37,.24); }
     .small-button[aria-pressed="true"] { border-color: rgba(247,206,123,.44); background: rgba(247,206,123,.11); }
     .small-button:hover { border-color: var(--line-strong); background: rgba(255,255,255,.085); }
+    .small-button:disabled { cursor: default; opacity: .42; }
 
     .observer-bar {
       position: absolute;
+      z-index: 3;
       left: 50%;
       bottom: 149px;
       display: none;
@@ -478,6 +484,191 @@
     .observer-button:hover { border-color: var(--line-strong); color: var(--ink); }
     .observer-button[aria-pressed="true"] { border-color: rgba(129,216,232,.42); background: rgba(46,104,119,.24); color: var(--ink); }
 
+    .encounter-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .encounter-section .section-heading span { color: var(--gold); }
+
+    .encounter-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 11px;
+    }
+
+    .encounter-control {
+      display: grid;
+      min-width: 0;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .encounter-control.visitor { grid-column: 1 / -1; }
+    .encounter-control .object-select { min-width: 0; min-height: 35px; font-size: 11px; }
+
+    .encounter-profile {
+      min-height: 49px;
+      margin: 11px 0 0;
+      padding-left: 10px;
+      border-left: 2px solid rgba(247,206,123,.42);
+      color: #c4cad4;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .encounter-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 11px;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .encounter-metric {
+      min-width: 0;
+      min-height: 53px;
+      padding: 9px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .encounter-metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .encounter-metric strong {
+      display: block;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .encounter-actions {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .gravity-response {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .gravity-response-head {
+      display: grid;
+      grid-template-columns: 1fr 104px;
+      align-items: end;
+      gap: 10px;
+    }
+
+    .gravity-response-head h4 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .gravity-response-head .encounter-control { gap: 4px; }
+    .gravity-response-head .object-select { min-height: 31px; padding-left: 8px; font-size: 10px; }
+
+    .gravity-summary {
+      min-height: 28px;
+      margin: 8px 0 0;
+      color: #c4cad4;
+      font-size: 9px;
+      line-height: 1.45;
+    }
+
+    .gravity-table {
+      margin-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .gravity-row {
+      display: grid;
+      grid-template-columns: .82fr .82fr 1fr 1.08fr;
+      min-width: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gravity-row > span {
+      min-width: 0;
+      padding: 7px 4px;
+      overflow-wrap: anywhere;
+      color: #c4cad4;
+      font-size: 8px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .gravity-row > span:first-child { padding-left: 0; color: var(--ink); font-weight: 700; }
+    .gravity-row > span:last-child { padding-right: 0; }
+    .gravity-row.header > span {
+      padding-top: 6px;
+      padding-bottom: 5px;
+      color: var(--muted);
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .gravity-row[data-status="collision"] > span:last-child,
+    .gravity-row[data-status="ejected"] > span:last-child,
+    .gravity-row[data-status="invalid"] > span:last-child { color: #ff9b88; }
+
+    .encounter-progress {
+      width: 100%;
+      height: 4px;
+      display: block;
+      margin-top: 10px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 2px;
+      background: rgba(255,255,255,.08);
+      accent-color: var(--cyan);
+    }
+
+    .encounter-progress::-webkit-progress-bar { background: rgba(255,255,255,.08); }
+    .encounter-progress::-webkit-progress-value { background: var(--cyan); }
+    .encounter-progress::-moz-progress-bar { background: var(--cyan); }
+    .encounter-section[data-passage="impact"] .encounter-progress { accent-color: var(--danger); }
+    .encounter-section[data-passage="impact"] .encounter-progress::-webkit-progress-value { background: var(--danger); }
+    .encounter-section[data-passage="impact"] .encounter-progress::-moz-progress-bar { background: var(--danger); }
+
+    .encounter-status {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 8px;
+      line-height: 1.35;
+    }
+
+    .encounter-status strong { color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .encounter-disclosure { margin: 9px 0 0; color: var(--faint); font-size: 9px; line-height: 1.45; }
+
     .landing-section {
       display: none;
       margin-top: 16px;
@@ -530,6 +721,7 @@
 
     .timeline {
       position: absolute;
+      z-index: 3;
       left: 50%;
       bottom: max(20px, env(safe-area-inset-bottom));
       width: min(760px, calc(100vw - 390px));
@@ -604,6 +796,7 @@
 
     .labels-layer {
       position: absolute;
+      z-index: 1;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
@@ -745,7 +938,7 @@
         top: auto;
         left: 10px;
         right: 10px;
-        bottom: 142px;
+        bottom: 154px;
         width: auto;
         max-height: min(54vh, 460px);
         transform: translateY(calc(100% + 165px));
@@ -778,7 +971,11 @@
       .speed-group { display: flex; }
       .transport-button { width: 32px; height: 32px; }
       .range-labels { display: none; }
-      .detail-panel { bottom: 142px; }
+      .detail-panel { bottom: 154px; }
+      .encounter-controls { grid-template-columns: 1fr; }
+      .encounter-control.visitor { grid-column: auto; }
+      .gravity-response-head { grid-template-columns: 1fr 96px; }
+      .gravity-row { grid-template-columns: .72fr .78fr 1fr 1.1fr; }
       .hint { display: none; }
       .observer-bar { width: min(370px, calc(100vw - 20px)); align-items: stretch; flex-wrap: wrap; }
       .observer-copy { width: 100%; }
@@ -809,6 +1006,9 @@
         <span class="status-pill meta"><span class="status-dot"></span>JPL secular planets · nominal satellites</span>
         <span class="status-pill meta"><span class="status-dot gold"></span>Natural radii proportional</span>
         <button class="status-pill scale" id="scaleToggle" type="button" aria-pressed="false" aria-label="Switch between readable compressed distances and true distance scale">Explore distances</button>
+        <button class="icon-button" id="encounterToggle" type="button" aria-expanded="false" aria-controls="encounterSection" aria-label="Open Encounter Lab" title="Encounter Lab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        </button>
         <button class="icon-button" id="labelsToggle" type="button" aria-pressed="true" aria-label="Toggle object labels">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h10M4 17.5h7"/></svg>
         </button>
@@ -852,6 +1052,52 @@
           <button class="small-button primary" id="observeButton" type="button" aria-pressed="false">Sky from Earth</button>
           <button class="small-button" id="overviewButton" type="button">Overview</button>
         </div>
+        <section class="encounter-section" id="encounterSection" aria-labelledby="encounterHeading" data-passage="near">
+          <div class="section-heading">
+            <h3 id="encounterHeading">Encounter Lab</h3>
+            <span>Hypothetical</span>
+          </div>
+          <div class="encounter-controls">
+            <label class="encounter-control visitor" for="encounterVisitor">Visitor
+              <select class="object-select" id="encounterVisitor"></select>
+            </label>
+            <label class="encounter-control" for="encounterPassage">Passage
+              <select class="object-select" id="encounterPassage">
+                <option value="near">Near · 3 target radii</option>
+                <option value="medium">Medium · 25 radii</option>
+                <option value="far">Far · 100 radii</option>
+                <option value="impact">Hit target</option>
+              </select>
+            </label>
+            <label class="encounter-control" for="encounterTarget">Target
+              <select class="object-select" id="encounterTarget"></select>
+            </label>
+          </div>
+          <p class="encounter-profile" id="encounterProfile"></p>
+          <div class="encounter-readout" id="encounterReadout" aria-live="polite"></div>
+          <div class="gravity-response">
+            <div class="gravity-response-head">
+              <h4>Planet gravity response</h4>
+              <label class="encounter-control" for="encounterHorizon">Projection
+                <select class="object-select" id="encounterHorizon">
+                  <option value="30">30 days</option>
+                  <option value="365.256" selected>1 year</option>
+                  <option value="3652.56">10 years</option>
+                </select>
+              </label>
+            </div>
+            <p class="gravity-summary" id="gravitySummary"></p>
+            <div class="gravity-table" id="gravityTable" role="table" aria-label="Projected planetary gravity response"></div>
+          </div>
+          <div class="encounter-actions">
+            <button class="small-button primary" id="encounterRun" type="button">Run encounter</button>
+            <button class="small-button" id="encounterSystemView" type="button">System view</button>
+            <button class="small-button" id="encounterClear" type="button" aria-label="Clear encounter" title="Clear encounter">Clear</button>
+          </div>
+          <progress class="encounter-progress" id="encounterProgress" max="1" value="0" aria-label="Encounter progress"></progress>
+          <div class="encounter-status"><strong id="encounterState">Ready</strong><span id="encounterClock">Awaiting launch</span></div>
+          <p class="encounter-disclosure">Single-epoch straight-line impulse thought experiment. Planet projections subtract the Sun's recoil, then propagate independent two-body orbits; markers and vectors are enhanced. Base ephemerides remain unchanged.</p>
+        </section>
         <section class="landing-section" id="landingSection" aria-labelledby="landingHeading">
           <div class="section-heading">
             <h3 id="landingHeading">Lunar landing sites</h3>
@@ -1061,6 +1307,47 @@
       { id:"lro", name:"Lunar Reconnaissance Orbiter", type:"Lunar orbiter", parent:"moon", altitudeKm:50, periodDays:113/1440, iDeg:90, phase:1.4, launched:"2009", note:"A schematic polar lunar orbit. The marker is visibility-enhanced and not navigation-grade ephemeris." }
     ];
 
+    const SOLAR_MASS_KG = 1.98847e30;
+    const JUPITER_MASS_KG = 1.89813e27;
+    const GRAVITATIONAL_CONSTANT = 6.67430e-11;
+    const LIGHT_SPEED_M_S = 299792458;
+    const SOLAR_GM_M3_S2 = 1.3271244004127942e20;
+    const PLANETARY_GM_KM3_S2 = {
+      mercury:22031.868551,
+      venus:324858.592,
+      earth:398600.435507,
+      mars:42828.375816,
+      jupiter:126712764.1,
+      saturn:37940584.8418,
+      uranus:5794556.4,
+      neptune:6836527.10058
+    };
+    const ENCOUNTER_VISITORS = [
+      { id:"halley", name:"1P/Halley", group:"Famous comets", type:"Periodic comet", radiusKm:5.5, massKg:2.2e14, speedKmS:54.6, seed:.17, markerColor:color("#f7ce7b"), style:style(5,"#68635a","#c6bda8","#34312e"), note:"NASA profile: an approximately 11 km nucleus moving 54.6 km/s at its 1986 perihelion." },
+      { id:"hale-bopp", name:"C/1995 O1 Hale-Bopp", group:"Famous comets", type:"Long-period comet", radiusKm:30, massKg:6.8e16, speedKmS:44, seed:.31, markerColor:color("#f0dba9"), style:style(5,"#77766d","#d8d2bd","#403f3b"), note:"NASA profile: an unusually large nucleus about 60 km across; scenario mass is an order-of-magnitude estimate." },
+      { id:"shoemaker-levy-9", name:"Shoemaker-Levy 9 fragment", group:"Famous comets", type:"Comet fragment", radiusKm:.5, massKg:3.1e11, speedKmS:60, seed:.46, markerColor:color("#ffb778"), style:style(5,"#6e655d","#bda88f","#403934"), note:"A one-kilometre-class fragment at the observed 60 km/s Jupiter impact speed in July 1994." },
+      { id:"apophis", name:"99942 Apophis", group:"Famous asteroids", type:"Near-Earth asteroid", radiusKm:.17, massKg:6.1e10, speedKmS:5.9, seed:.58, markerColor:color("#e6a46e"), style:style(5,"#655143","#a98266","#302720"), note:"A roughly 340 m asteroid. Its real 2029 Earth flyby is safe; lab scenarios are not forecasts." },
+      { id:"bennu-visitor", name:"101955 Bennu", group:"Famous asteroids", type:"Near-Earth asteroid", radiusKm:.246, massKg:7.33e10, speedKmS:12.7, seed:.67, markerColor:color("#c79774"), style:style(5,"#424445","#747778","#222425"), note:"A roughly 492 m carbon-rich asteroid sampled by OSIRIS-REx; this uses a representative encounter speed." },
+      { id:"chicxulub", name:"Chicxulub-class impactor", group:"Famous asteroids", type:"Asteroid analogue", radiusKm:5.5, massKg:1e15, speedKmS:20, seed:.74, markerColor:color("#ff826f"), style:style(5,"#6b493e","#b9785f","#34231f"), note:"Representative 11 km rocky impactor. Size, mass, and speed are scenario values rather than a surviving measured object." },
+      { id:"oumuamua", name:"1I/ʻOumuamua", group:"Interstellar visitors", type:"Interstellar object", radiusKm:.2, massKg:1e9, speedKmS:26.4, seed:.83, markerColor:color("#81d8e8"), style:style(5,"#654a43","#a87565","#302321"), note:"The first confirmed interstellar visitor, up to about 400 m long. The spherical radius and mass here are illustrative equivalents." },
+      { id:"3i-atlas", name:"3I/ATLAS", group:"Interstellar visitors", type:"Interstellar comet", radiusKm:1.4, massKg:1.4e13, speedKmS:68.3, seed:.91, markerColor:color("#70d1bf"), style:style(5,"#61706a","#a9c3b8","#303936"), note:"The third confirmed interstellar object. A nominal 2.8 km diameter is used within NASA's observed range; it posed no Earth threat." },
+      { id:"rogue-jupiter", name:"Rogue Jupiter", group:"Extreme-mass objects", type:"Free-floating gas giant", radiusKm:69911, massKg:JUPITER_MASS_KG, speedKmS:25, seed:1.08, markerColor:color("#efb96f"), style:style(3,"#9b7453","#dec7a5","#704535",.05), note:"Hypothetical Jupiter-mass planet moving through the system without a host star." },
+      { id:"white-dwarf", name:"White dwarf", group:"Extreme-mass objects", type:"Stellar remnant", radiusKm:7000, massKg:.6 * SOLAR_MASS_KG, speedKmS:70, seed:1.19, markerColor:color("#dcecff"), style:style(0,"#bdd9f2","#ffffff","#91bde5",.08), note:"Hypothetical 0.6-solar-mass white dwarf compressed into an approximately Earth-sized body." },
+      { id:"pulsar", name:"Fast pulsar", group:"Extreme-mass objects", type:"Neutron star / pulsar", radiusKm:10, massKg:1.4 * SOLAR_MASS_KG, speedKmS:200, seed:1.31, markerColor:color("#8fe5ff"), style:style(0,"#72bfe8","#eefaff","#4d8ec5",.12), note:"Hypothetical 1.4-solar-mass pulsar, about 20 km across. Beaming and radiation are not modelled." },
+      { id:"magnetar", name:"Rogue magnetar", group:"Extreme-mass objects", type:"Magnetised neutron star", radiusKm:10, massKg:1.4 * SOLAR_MASS_KG, speedKmS:300, seed:1.43, markerColor:color("#d8a3ff"), style:style(0,"#9e78ca","#f2e9ff","#6b4f98",.14), note:"Hypothetical neutron star with an extreme magnetic field. The lab models gravity only, not radiation or magnetism." },
+      { id:"stellar-black-hole", name:"10-solar-mass black hole", group:"Extreme-mass objects", type:"Stellar-mass black hole", radiusKm:29.5, massKg:10 * SOLAR_MASS_KG, speedKmS:100, seed:1.57, markerColor:color("#ff6f91"), style:style(5,"#090b12","#1f2534","#020307"), note:"Hypothetical black hole; 29.5 km is its event-horizon radius. Lensing and relativistic dynamics are not modelled." },
+      { id:"rogue-star", name:"Rogue Sun-like star", group:"Extreme-mass objects", type:"Sun-like star", radiusKm:695700, massKg:SOLAR_MASS_KG, speedKmS:40, seed:1.68, markerColor:color("#ffb55f"), style:style(0,"#ffb14e","#ff6b22","#fff2aa",.12), note:"Hypothetical solar-mass star on an unbound transit through the Solar System." }
+    ];
+
+    const ENCOUNTER_PASSAGES = {
+      near:{ id:"near", label:"Near flyby", radiusMultiplier:3 },
+      medium:{ id:"medium", label:"Medium flyby", radiusMultiplier:25 },
+      far:{ id:"far", label:"Far flyby", radiusMultiplier:100 },
+      impact:{ id:"impact", label:"Direct impact", radiusMultiplier:0 }
+    };
+    const SYSTEM_RESPONSE_PLANETS = PRIMARY_BODIES.slice(1, 9);
+    const encounterVisitorById = new Map(ENCOUNTER_VISITORS.map(visitor => [visitor.id, visitor]));
+
     const LANDING_SITES = [
       { id:"apollo-11", name:"Apollo 11", place:"Mare Tranquillitatis", date:"20 Jul 1969", year:1969, lat:.67408, lon:23.47297, kind:"human" },
       { id:"apollo-12", name:"Apollo 12", place:"Oceanus Procellarum", date:"19 Nov 1969", year:1969, lat:-3.01239, lon:-23.42157, kind:"human" },
@@ -1088,6 +1375,10 @@
       if (body.parent && bodyById.has(body.parent)) bodyById.get(body.parent).children.push(body.id);
     }
     for (const craft of SPACECRAFT) craft.physicalPositionKm = [0,0,0];
+    for (const visitor of ENCOUNTER_VISITORS) {
+      visitor.renderRadius = visitor.radiusKm * BODY_UNITS_PER_KM;
+      visitor.model = new Float64Array(16);
+    }
 
     function identity4(out) {
       out.fill(0);
@@ -1188,11 +1479,19 @@
     const mix = (a, b, amount) => a + (b - a) * amount;
     const copy3 = vector => [vector[0], vector[1], vector[2]];
     const subtract3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+    const scale3 = (vector, amount) => [vector[0] * amount, vector[1] * amount, vector[2] * amount];
+    const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
     const length3 = vector => Math.hypot(vector[0], vector[1], vector[2]);
     const normalize3 = vector => {
       const length = length3(vector) || 1;
       return [vector[0] / length, vector[1] / length, vector[2] / length];
     };
+    const cross3 = (a, b) => [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0]
+    ];
 
     const bodyVS = `#version 300 es
       precision highp float;
@@ -1601,6 +1900,11 @@
     const craftPoints = createPointResource(craftData, gl.DYNAMIC_DRAW);
     const landingData = new Float32Array(LANDING_SITES.length * 7);
     const landingPoints = createPointResource(landingData, gl.DYNAMIC_DRAW);
+    const encounterData = new Float32Array(2 * 7);
+    const encounterPoints = createPointResource(encounterData, gl.DYNAMIC_DRAW);
+    const gravityResponseData = new Float32Array(SYSTEM_RESPONSE_PLANETS.length * 2 * 7);
+    const gravityResponsePoints = createPointResource(gravityResponseData, gl.DYNAMIC_DRAW);
+    const gravityResponseLine = new Float32Array(6);
 
     const state = {
       simDay:clamp((Date.now() - EPOCH_MS) / DAY_MS, START_DAY, END_DAY),
@@ -1617,6 +1921,32 @@
       activeLanding:null,
       siteFilter:"all",
       panOffset:[0,0,0]
+    };
+
+    const encounter = {
+      visitorId:"halley",
+      passageId:"near",
+      targetId:"earth",
+      phase:"idle",
+      progress:0,
+      durationSeconds:14,
+      visible:false,
+      position:[0,0,0],
+      physicalPositionKm:[0,0,0],
+      model:new Float64Array(16),
+      path:new Float32Array(96 * 3),
+      direction:[1,0,0],
+      missDirection:[0,0,1],
+      closestDistanceKm:0,
+      halfLengthKm:0,
+      physicalDurationSeconds:0,
+      impactAnnounced:false,
+      horizonDays:365.256,
+      responseKey:"",
+      responses:[],
+      sunImpulseMS:[0,0,0],
+      sunEncounter:null,
+      responseEpochDay:null
     };
 
     const camera = {
@@ -1914,6 +2244,290 @@
       updateLandingPositions();
       outerOrbitRadius = solarDistance(39.482) * 1.12;
       lastSimulatedDay = state.simDay;
+      if (!encounter.responses.length) encounter.responseKey = "";
+    }
+
+    function encounterVisitor() {
+      return encounterVisitorById.get(encounter.visitorId) || ENCOUNTER_VISITORS[0];
+    }
+
+    function encounterTarget() {
+      return bodyById.get(encounter.targetId) || bodyById.get("earth");
+    }
+
+    function encounterPassage() {
+      return ENCOUNTER_PASSAGES[encounter.passageId] || ENCOUNTER_PASSAGES.near;
+    }
+
+    function encounterSeed(text) {
+      let hash = 2166136261;
+      for (let index = 0; index < text.length; index++) {
+        hash ^= text.charCodeAt(index);
+        hash = Math.imul(hash, 16777619);
+      }
+      return (hash >>> 0) / 4294967296;
+    }
+
+    function configureEncounterGeometry() {
+      const visitor = encounterVisitor();
+      const target = encounterTarget();
+      const passage = encounterPassage();
+      const seed = (encounterSeed(`${visitor.id}:${target.id}`) + visitor.seed) % 1;
+      const azimuth = seed * TAU;
+      const vertical = Math.sin(seed * 19.7) * .24;
+      const horizontal = Math.sqrt(1 - vertical * vertical);
+      encounter.direction = normalize3([Math.cos(azimuth) * horizontal, vertical, Math.sin(azimuth) * horizontal]);
+      const reference = Math.abs(encounter.direction[1]) < .92 ? [0,1,0] : [1,0,0];
+      encounter.missDirection = normalize3(cross3(encounter.direction, reference));
+      encounter.closestDistanceKm = target.radiusKm * passage.radiusMultiplier;
+      encounter.halfLengthKm = Math.max(target.radiusKm * 18, encounter.closestDistanceKm * 1.15, 10000);
+      const pathEnd = passage.id === "impact" ? 0 : 1;
+      for (let index = 0; index < encounter.path.length / 3; index++) {
+        const t = -1 + (pathEnd + 1) * index / (encounter.path.length / 3 - 1);
+        const pointer = index * 3;
+        for (let axis = 0; axis < 3; axis++) {
+          encounter.path[pointer + axis] = (
+            encounter.direction[axis] * encounter.halfLengthKm * t +
+            encounter.missDirection[axis] * encounter.closestDistanceKm
+          ) * BODY_UNITS_PER_KM;
+        }
+      }
+      const pathDistanceKm = encounter.halfLengthKm * (passage.id === "impact" ? 1 : 2);
+      encounter.physicalDurationSeconds = pathDistanceKm / Math.max(.001, visitor.speedKmS);
+      encounter.responseKey = "";
+      updateEncounterPosition();
+    }
+
+    function primaryPhysicalPositionAtDay(body, day) {
+      if (body.id === "sun") return [0,0,0];
+      const position = orbitalPoint(body, day, null, true);
+      if (body.id === "earth") {
+        const moon = moonPhysicalPoint(day);
+        for (let axis = 0; axis < 3; axis++) position[axis] -= moon[axis] * EARTH_MOON_MASS_RATIO;
+      }
+      return position;
+    }
+
+    function primaryVelocityMS(body, day) {
+      const sampleDays = .02;
+      const before = primaryPhysicalPositionAtDay(body, day - sampleDays);
+      const after = primaryPhysicalPositionAtDay(body, day + sampleDays);
+      const scale = 1000 / (sampleDays * 2 * 86400);
+      return scale3(subtract3(after, before), scale);
+    }
+
+    function encounterLineOriginKm() {
+      const target = encounterTarget();
+      return add3(target.physicalPositionKm, scale3(encounter.missDirection, encounter.closestDistanceKm));
+    }
+
+    function encounterImpulseAt(body) {
+      const visitor = encounterVisitor();
+      const originKm = encounterLineOriginKm();
+      const fromOriginKm = subtract3(body.physicalPositionKm, originKm);
+      const alongKm = dot3(fromOriginKm, encounter.direction);
+      const closestPointKm = add3(originKm, scale3(encounter.direction, alongKm));
+      const towardLineKm = subtract3(closestPointKm, body.physicalPositionKm);
+      const closestDistanceKm = length3(towardLineKm);
+      const contactDistanceKm = body.radiusKm + visitor.radiusKm;
+      const collision = closestDistanceKm <= contactDistanceKm;
+      if (collision) {
+        return { collision:true, closestDistanceKm, contactDistanceKm, impulseMS:null };
+      }
+      const impulseMagnitudeMS = 2 * GRAVITATIONAL_CONSTANT * visitor.massKg /
+        (Math.max(1, closestDistanceKm * 1000) * Math.max(1, visitor.speedKmS * 1000));
+      return {
+        collision:false,
+        closestDistanceKm,
+        contactDistanceKm,
+        impulseMS:scale3(normalize3(towardLineKm), impulseMagnitudeMS)
+      };
+    }
+
+    function centralAcceleration(positionM, gravitationalParameter) {
+      const radiusSquared = Math.max(1, dot3(positionM, positionM));
+      const radius = Math.sqrt(radiusSquared);
+      return scale3(positionM, -gravitationalParameter / (radiusSquared * radius));
+    }
+
+    function propagateCentralOrbit(positionM, velocityMS, gravitationalParameter, horizonDays, minimumRadiusM) {
+      let position = copy3(positionM);
+      let velocity = copy3(velocityMS);
+      const steps = Math.max(60, Math.ceil(horizonDays * 2));
+      const stepSeconds = horizonDays * 86400 / steps;
+      let acceleration = centralAcceleration(position, gravitationalParameter);
+      for (let step = 0; step < steps; step++) {
+        const nextPosition = [
+          position[0] + velocity[0] * stepSeconds + .5 * acceleration[0] * stepSeconds ** 2,
+          position[1] + velocity[1] * stepSeconds + .5 * acceleration[1] * stepSeconds ** 2,
+          position[2] + velocity[2] * stepSeconds + .5 * acceleration[2] * stepSeconds ** 2
+        ];
+        if (!nextPosition.every(Number.isFinite)) return { valid:false, collision:false, positionM:position };
+        if (length3(nextPosition) <= minimumRadiusM) return { valid:true, collision:true, positionM:nextPosition };
+        const nextAcceleration = centralAcceleration(nextPosition, gravitationalParameter);
+        velocity = [
+          velocity[0] + .5 * (acceleration[0] + nextAcceleration[0]) * stepSeconds,
+          velocity[1] + .5 * (acceleration[1] + nextAcceleration[1]) * stepSeconds,
+          velocity[2] + .5 * (acceleration[2] + nextAcceleration[2]) * stepSeconds
+        ];
+        position = nextPosition;
+        acceleration = nextAcceleration;
+      }
+      return { valid:velocity.every(Number.isFinite), collision:false, positionM:position, velocityMS:velocity };
+    }
+
+    function describeOsculatingOrbit(body, positionM, velocityMS, gravitationalParameter, baselineSemiMajorM) {
+      const radiusM = length3(positionM);
+      const speedSquared = dot3(velocityMS, velocityMS);
+      const angularMomentum = cross3(positionM, velocityMS);
+      const eccentricityVector = subtract3(
+        scale3(cross3(velocityMS, angularMomentum), 1 / gravitationalParameter),
+        scale3(positionM, 1 / Math.max(1, radiusM))
+      );
+      const eccentricity = length3(eccentricityVector);
+      const energy = speedSquared / 2 - gravitationalParameter / Math.max(1, radiusM);
+      if (![radiusM, speedSquared, eccentricity, energy].every(Number.isFinite)) {
+        return { status:"invalid", label:"Model invalid", semiMajorM:null, eccentricity };
+      }
+      if (energy >= 0 || eccentricity >= 1) {
+        return { status:"ejected", label:"Ejected", semiMajorM:null, eccentricity };
+      }
+      const semiMajorM = -gravitationalParameter / (2 * energy);
+      const periapsisM = semiMajorM * (1 - eccentricity);
+      if (periapsisM <= (bodyById.get("sun").radiusKm + body.radiusKm) * 1000) {
+        return { status:"collision", label:"Sun impact", semiMajorM, eccentricity };
+      }
+      const changePercent = (semiMajorM - baselineSemiMajorM) / baselineSemiMajorM * 100;
+      const formattedChange = Math.abs(changePercent) < .01
+        ? "<0.01% a"
+        : `${changePercent >= 0 ? "+" : ""}${changePercent.toLocaleString("en-GB", { maximumFractionDigits:2 })}% a`;
+      return { status:"bound", label:`Bound · ${formattedChange}`, semiMajorM, eccentricity, changePercent };
+    }
+
+    function gravityResponseKey() {
+      return `${encounter.visitorId}:${encounter.passageId}:${encounter.targetId}:${encounter.horizonDays}`;
+    }
+
+    function calculateGravityResponses() {
+      const key = gravityResponseKey();
+      if (lastSimulatedDay !== state.simDay) return encounter.responses;
+      const visitor = encounterVisitor();
+      const sun = bodyById.get("sun");
+      const sunEncounter = encounterImpulseAt(sun);
+      const sunImpulseMS = sunEncounter.impulseMS || [0,0,0];
+      const responses = [];
+
+      for (const body of SYSTEM_RESPONSE_PLANETS) {
+        const bodyEncounter = encounterImpulseAt(body);
+        const basePositionM = scale3(primaryPhysicalPositionAtDay(body, state.simDay), 1000);
+        const baseVelocityMS = primaryVelocityMS(body, state.simDay);
+        const gravitationalParameter = SOLAR_GM_M3_S2 + (PLANETARY_GM_KM3_S2[body.id] || 0) * 1e9;
+        const baseEnergy = dot3(baseVelocityMS, baseVelocityMS) / 2 - gravitationalParameter / length3(basePositionM);
+        const baselineSemiMajorM = -gravitationalParameter / (2 * baseEnergy);
+        const baseProjection = propagateCentralOrbit(
+          basePositionM,
+          baseVelocityMS,
+          gravitationalParameter,
+          encounter.horizonDays,
+          (sun.radiusKm + body.radiusKm) * 1000
+        );
+
+        if (sunEncounter.collision) {
+          responses.push({ body, status:"invalid", orbitLabel:"Sun collision", deltaVMS:null, shiftKm:null, bodyEncounter });
+          continue;
+        }
+        if (bodyEncounter.collision) {
+          responses.push({ body, status:"collision", orbitLabel:"Visitor collision", deltaVMS:null, shiftKm:null, bodyEncounter });
+          continue;
+        }
+
+        const relativeImpulseMS = subtract3(bodyEncounter.impulseMS, sunImpulseMS);
+        const deltaVMS = length3(relativeImpulseMS);
+        const perturbedVelocityMS = add3(baseVelocityMS, relativeImpulseMS);
+        if (!Number.isFinite(deltaVMS) || deltaVMS >= LIGHT_SPEED_M_S || length3(perturbedVelocityMS) >= LIGHT_SPEED_M_S) {
+          responses.push({ body, status:"invalid", orbitLabel:"Relativistic limit", deltaVMS, shiftKm:null, bodyEncounter });
+          continue;
+        }
+
+        const orbit = describeOsculatingOrbit(body, basePositionM, perturbedVelocityMS, gravitationalParameter, baselineSemiMajorM);
+        const perturbedProjection = propagateCentralOrbit(
+          basePositionM,
+          perturbedVelocityMS,
+          gravitationalParameter,
+          encounter.horizonDays,
+          (sun.radiusKm + body.radiusKm) * 1000
+        );
+        if (!baseProjection.valid || !perturbedProjection.valid) {
+          responses.push({ body, status:"invalid", orbitLabel:"Integration failed", deltaVMS, shiftKm:null, bodyEncounter });
+          continue;
+        }
+
+        const baselinePositionKm = scale3(baseProjection.positionM, .001);
+        const perturbedPositionKm = scale3(perturbedProjection.positionM, .001);
+        const shiftKm = length3(subtract3(perturbedPositionKm, baselinePositionKm));
+        const status = perturbedProjection.collision ? "collision" : orbit.status;
+        const orbitLabel = perturbedProjection.collision ? "Sun impact" : orbit.label;
+        responses.push({
+          body,
+          status,
+          orbitLabel,
+          deltaVMS,
+          shiftKm,
+          baselinePositionKm,
+          perturbedPositionKm,
+          relativeImpulseMS,
+          limited:deltaVMS >= LIGHT_SPEED_M_S * .01 || deltaVMS >= visitor.speedKmS * 1000,
+          bodyEncounter,
+          orbit
+        });
+      }
+
+      encounter.responseKey = key;
+      encounter.responseEpochDay = state.simDay;
+      encounter.responses = responses;
+      encounter.sunImpulseMS = sunImpulseMS;
+      encounter.sunEncounter = sunEncounter;
+      return responses;
+    }
+
+    function ensureGravityResponses() {
+      if (encounter.responseKey !== gravityResponseKey()) return calculateGravityResponses();
+      return encounter.responses;
+    }
+
+    function encounterTrajectoryT() {
+      if (encounterPassage().id === "impact") return -1 + Math.min(encounter.progress * 2, 1);
+      return -1 + encounter.progress * 2;
+    }
+
+    function updateEncounterPosition() {
+      const visitor = encounterVisitor();
+      const target = encounterTarget();
+      const t = encounterTrajectoryT();
+      for (let axis = 0; axis < 3; axis++) {
+        const localKm = encounter.direction[axis] * encounter.halfLengthKm * t + encounter.missDirection[axis] * encounter.closestDistanceKm;
+        encounter.position[axis] = target.position[axis] + localKm * BODY_UNITS_PER_KM;
+        encounter.physicalPositionKm[axis] = target.physicalPositionKm[axis] + localKm;
+      }
+      composeModel(encounter.model, encounter.position, visitor.renderRadius, visitor.seed * TAU, encounter.progress * TAU * 3);
+    }
+
+    function encounterObjectVisible() {
+      return encounter.visible && (encounterPassage().id !== "impact" || encounter.progress < .5);
+    }
+
+    function updateEncounter(delta) {
+      if (!encounter.visible) return;
+      if (encounter.phase === "running") {
+        const previousProgress = encounter.progress;
+        encounter.progress = Math.min(1, encounter.progress + delta / encounter.durationSeconds);
+        if (encounterPassage().id === "impact" && previousProgress < .5 && encounter.progress >= .5 && !encounter.impactAnnounced) {
+          encounter.impactAnnounced = true;
+          announce(`${encounterVisitor().name} impacts ${encounterTarget().name}. The visual effect is hypothetical; atlas ephemerides remain unchanged.`);
+        }
+        if (encounter.progress >= 1) encounter.phase = "complete";
+      }
+      updateEncounterPosition();
     }
 
     function latLonVector(latitudeDegrees, longitudeDegrees) {
@@ -2133,7 +2747,7 @@
       orbitResources.clear();
     }
 
-    function drawLine(pointsOrResource, offset, rgba) {
+    function drawLine(pointsOrResource, offset, rgba, mode = gl.LINE_LOOP) {
       gl.bindVertexArray(lineVao);
       const dynamic = pointsOrResource instanceof Float32Array;
       const resource = dynamic ? { buffer:lineBuffer, count:pointsOrResource.length / 3 } : pointsOrResource;
@@ -2142,7 +2756,7 @@
       gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
       gl.uniform3fv(lineU.uOffset, relativeToRenderOrigin(offset));
       gl.uniform4fv(lineU.uColor, rgba);
-      gl.drawArrays(gl.LINE_LOOP, 0, resource.count);
+      gl.drawArrays(mode, 0, resource.count);
     }
 
     function drawOrbits() {
@@ -2182,6 +2796,57 @@
           const active = state.focusId === craft.id || state.selectedId === craft.id;
           drawLine(cachedOrbit(`craft:${craft.id}`, () => buildCraftOrbit(craft)), root.position, active ? [.48,.84,.91,.76] : [.46,.82,.86,.22]);
         }
+      }
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+    }
+
+    function drawEncounterPath() {
+      if (!encounter.visible) return;
+      const visitor = encounterVisitor();
+      const target = encounterTarget();
+      const impact = encounterPassage().id === "impact";
+      gl.useProgram(lineProgram);
+      gl.uniformMatrix4fv(lineU.uViewProj, false, viewProj);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false);
+      drawLine(
+        encounter.path,
+        target.position,
+        impact ? [1,.32,.25,.78] : [visitor.markerColor[0], visitor.markerColor[1], visitor.markerColor[2], .72],
+        gl.LINE_STRIP
+      );
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+    }
+
+    function renderPositionFromPhysicalKm(positionKm) {
+      const distanceKm = length3(positionKm);
+      if (!distanceKm) return [0,0,0];
+      const renderDistance = state.trueScale
+        ? distanceKm * BODY_UNITS_PER_KM
+        : solarDistance(distanceKm / AU_KM);
+      return scale3(positionKm, renderDistance / distanceKm);
+    }
+
+    function drawGravityResponseVectors() {
+      if (!encounter.visible) return;
+      const responses = ensureGravityResponses();
+      const reveal = .28 + .72 * clamp((encounter.progress - .35) / .15, 0, 1);
+      gl.useProgram(lineProgram);
+      gl.uniformMatrix4fv(lineU.uViewProj, false, viewProj);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false);
+      for (const response of responses) {
+        if (!response.baselinePositionKm || !response.perturbedPositionKm) continue;
+        const baseline = renderPositionFromPhysicalKm(response.baselinePositionKm);
+        const perturbed = renderPositionFromPhysicalKm(response.perturbedPositionKm);
+        gravityResponseLine.set(baseline, 0);
+        gravityResponseLine.set(perturbed, 3);
+        const responseColor = response.status === "bound" ? response.body.style.colors[0] : [1,.38,.28];
+        drawLine(gravityResponseLine, [0,0,0], [responseColor[0], responseColor[1], responseColor[2], .62 * reveal], gl.LINES);
       }
       gl.depthMask(true);
       gl.disable(gl.BLEND);
@@ -2244,6 +2909,76 @@
       landingPoints.visibleCount = count;
     }
 
+    function uploadEncounterPoints() {
+      let count = 0;
+      if (encounter.visible) {
+        const visitor = encounterVisitor();
+        const target = encounterTarget();
+        const impact = encounterPassage().id === "impact";
+        const impacted = impact && encounter.progress >= .5;
+        const pulse = impacted ? .5 + .5 * Math.sin(performance.now() * .012) : 0;
+        const markerPosition = impacted ? target.position : encounter.position;
+        let pointer = count * 7;
+        encounterData[pointer] = markerPosition[0] - renderOrigin[0];
+        encounterData[pointer + 1] = markerPosition[1] - renderOrigin[1];
+        encounterData[pointer + 2] = markerPosition[2] - renderOrigin[2];
+        const markerColor = impacted ? [1,.25,.18] : visitor.markerColor;
+        encounterData[pointer + 3] = markerColor[0];
+        encounterData[pointer + 4] = markerColor[1];
+        encounterData[pointer + 5] = markerColor[2];
+        encounterData[pointer + 6] = impacted ? 15 + pulse * 8 : 10;
+        count++;
+
+        pointer = count * 7;
+        for (let axis = 0; axis < 3; axis++) {
+          encounterData[pointer + axis] = target.position[axis] - renderOrigin[axis] + encounter.missDirection[axis] * encounter.closestDistanceKm * BODY_UNITS_PER_KM;
+        }
+        encounterData[pointer + 3] = impact ? 1 : visitor.markerColor[0] * .72;
+        encounterData[pointer + 4] = impact ? .35 : visitor.markerColor[1] * .72;
+        encounterData[pointer + 5] = impact ? .25 : visitor.markerColor[2] * .72;
+        encounterData[pointer + 6] = impact ? 6 : 4.5;
+        count++;
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, encounterPoints.buffer);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, encounterData.subarray(0, count * 7));
+      encounterPoints.visibleCount = count;
+    }
+
+    function uploadGravityResponsePoints() {
+      let count = 0;
+      if (encounter.visible) {
+        const reveal = .35 + .65 * clamp((encounter.progress - .35) / .15, 0, 1);
+        for (const response of ensureGravityResponses()) {
+          if (!response.baselinePositionKm || !response.perturbedPositionKm) continue;
+          const baseline = renderPositionFromPhysicalKm(response.baselinePositionKm);
+          const perturbed = renderPositionFromPhysicalKm(response.perturbedPositionKm);
+          let pointer = count * 7;
+          gravityResponseData[pointer] = baseline[0] - renderOrigin[0];
+          gravityResponseData[pointer + 1] = baseline[1] - renderOrigin[1];
+          gravityResponseData[pointer + 2] = baseline[2] - renderOrigin[2];
+          gravityResponseData[pointer + 3] = .48;
+          gravityResponseData[pointer + 4] = .55;
+          gravityResponseData[pointer + 5] = .66;
+          gravityResponseData[pointer + 6] = 3.4;
+          count++;
+
+          pointer = count * 7;
+          gravityResponseData[pointer] = perturbed[0] - renderOrigin[0];
+          gravityResponseData[pointer + 1] = perturbed[1] - renderOrigin[1];
+          gravityResponseData[pointer + 2] = perturbed[2] - renderOrigin[2];
+          const markerColor = response.status === "bound" ? response.body.style.colors[0] : [1,.36,.24];
+          gravityResponseData[pointer + 3] = markerColor[0] * reveal;
+          gravityResponseData[pointer + 4] = markerColor[1] * reveal;
+          gravityResponseData[pointer + 5] = markerColor[2] * reveal;
+          gravityResponseData[pointer + 6] = response.status === "bound" ? 6.8 : 8.5;
+          count++;
+        }
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, gravityResponsePoints.buffer);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, gravityResponseData.subarray(0, count * 7));
+      gravityResponsePoints.visibleCount = count;
+    }
+
     function drawPoints(resource, offset, alpha, shape, sizeScale = 1, positionsAreRelative = false) {
       const count = resource.visibleCount ?? resource.count;
       if (!count) return;
@@ -2286,6 +3021,10 @@
       drawPoints(craftPoints, [0,0,0], .92, 1, 1, true);
       uploadLandingPoints();
       drawPoints(landingPoints, [0,0,0], 1, 1, 1, true);
+      uploadEncounterPoints();
+      drawPoints(encounterPoints, [0,0,0], 1, 0, 1, true);
+      uploadGravityResponsePoints();
+      drawPoints(gravityResponsePoints, [0,0,0], .94, 0, 1, true);
       gl.depthMask(true);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.disable(gl.BLEND);
@@ -2309,6 +3048,17 @@
         gl.uniform1f(bodyU.uAtmosphere, body.style.atmosphere);
         gl.uniform1f(bodyU.uSelected, state.selectedId === body.id ? 1 : 0);
         gl.uniform1i(bodyU.uKind, body.style.kind);
+        gl.drawElements(gl.TRIANGLES, sphere.count, gl.UNSIGNED_SHORT, 0);
+      }
+      if (encounterObjectVisible()) {
+        const visitor = encounterVisitor();
+        gl.uniformMatrix4fv(bodyU.uModel, false, modelRelativeToRenderOrigin(encounter.model, encounter.position));
+        gl.uniform3fv(bodyU.uColorA, visitor.style.colors[0]);
+        gl.uniform3fv(bodyU.uColorB, visitor.style.colors[1]);
+        gl.uniform3fv(bodyU.uColorC, visitor.style.colors[2]);
+        gl.uniform1f(bodyU.uAtmosphere, visitor.style.atmosphere);
+        gl.uniform1f(bodyU.uSelected, .7);
+        gl.uniform1i(bodyU.uKind, visitor.style.kind);
         gl.drawElements(gl.TRIANGLES, sphere.count, gl.UNSIGNED_SHORT, 0);
       }
     }
@@ -2369,6 +3119,7 @@
       }
       resize();
       if (state.simDay !== lastSimulatedDay) updateSimulation();
+      updateEncounter(animationDelta);
       updateCamera(animationDelta);
       gl.clearColor(.008, .012, .028, 1);
       gl.clearDepth(1);
@@ -2377,6 +3128,8 @@
       gl.depthFunc(gl.LEQUAL);
       drawBackgroundPoints();
       drawOrbits();
+      drawEncounterPath();
+      drawGravityResponseVectors();
       drawBodies();
       drawRings();
       drawForegroundMarkers();
@@ -2386,6 +3139,7 @@
       }
       if (now - lastTimeUpdate > 90) {
         updateTimeUI();
+        updateEncounterUI();
         lastTimeUpdate = now;
       }
       if (firstFrame) {
@@ -2398,6 +3152,7 @@
     const ui = {
       detailPanel:$("detailPanel"),
       infoToggle:$("infoToggle"),
+      encounterToggle:$("encounterToggle"),
       objectOrb:$("objectOrb"),
       objectType:$("objectType"),
       objectName:$("objectName"),
@@ -2415,6 +3170,21 @@
       exitObserverButton:$("exitObserverButton"),
       landingSection:$("landingSection"),
       siteList:$("siteList"),
+      encounterSection:$("encounterSection"),
+      encounterVisitor:$("encounterVisitor"),
+      encounterPassage:$("encounterPassage"),
+      encounterTarget:$("encounterTarget"),
+      encounterProfile:$("encounterProfile"),
+      encounterReadout:$("encounterReadout"),
+      encounterHorizon:$("encounterHorizon"),
+      gravitySummary:$("gravitySummary"),
+      gravityTable:$("gravityTable"),
+      encounterRun:$("encounterRun"),
+      encounterSystemView:$("encounterSystemView"),
+      encounterClear:$("encounterClear"),
+      encounterProgress:$("encounterProgress"),
+      encounterState:$("encounterState"),
+      encounterClock:$("encounterClock"),
       labelsLayer:$("labelsLayer"),
       tooltip:$("tooltip"),
       scaleToggle:$("scaleToggle"),
@@ -2455,6 +3225,53 @@
       return `${Math.round(magnitude * 1440)} min`;
     }
 
+    function formatMass(kilograms) {
+      if (kilograms >= .01 * SOLAR_MASS_KG) return `${(kilograms / SOLAR_MASS_KG).toLocaleString("en-GB", { maximumFractionDigits:2 })} solar masses`;
+      if (kilograms >= .01 * JUPITER_MASS_KG) return `${(kilograms / JUPITER_MASS_KG).toLocaleString("en-GB", { maximumFractionDigits:2 })} Jupiter masses`;
+      if (kilograms >= 1e15) return `${(kilograms / 1e15).toLocaleString("en-GB", { maximumFractionDigits:2 })} quadrillion kg`;
+      if (kilograms >= 1e12) return `${(kilograms / 1e12).toLocaleString("en-GB", { maximumFractionDigits:2 })} trillion kg`;
+      if (kilograms >= 1e9) return `${(kilograms / 1e9).toLocaleString("en-GB", { maximumFractionDigits:2 })} billion kg`;
+      return `${kilograms.toLocaleString("en-GB", { maximumFractionDigits:0 })} kg`;
+    }
+
+    function formatPhysicalTime(seconds) {
+      const magnitude = Math.max(0, seconds);
+      if (magnitude >= 86400) return formatDuration(magnitude / 86400);
+      if (magnitude >= 3600) return `${(magnitude / 3600).toLocaleString("en-GB", { maximumFractionDigits:1 })} h`;
+      if (magnitude >= 60) return `${(magnitude / 60).toLocaleString("en-GB", { maximumFractionDigits:1 })} min`;
+      return `${magnitude.toLocaleString("en-GB", { maximumFractionDigits:1 })} s`;
+    }
+
+    function formatEnergy(joules) {
+      if (!Number.isFinite(joules) || joules <= 0) return "—";
+      const exponent = Math.floor(Math.log10(joules));
+      const coefficient = joules / 10 ** exponent;
+      return `${coefficient.toFixed(coefficient >= 10 ? 1 : 2)} × 10^${exponent} J`;
+    }
+
+    function formatTnt(joules) {
+      const megatons = joules / 4.184e15;
+      if (megatons < .001) return `${(megatons * 1000).toLocaleString("en-GB", { maximumFractionDigits:2 })} kt TNT`;
+      if (megatons < 1000) return `${megatons.toLocaleString("en-GB", { maximumFractionDigits:2 })} Mt TNT`;
+      if (megatons < 1e6) return `${(megatons / 1000).toLocaleString("en-GB", { maximumFractionDigits:2 })} Gt TNT`;
+      const exponent = Math.floor(Math.log10(megatons));
+      return `${(megatons / 10 ** exponent).toFixed(2)} × 10^${exponent} Mt TNT`;
+    }
+
+    function formatDeltaV(metresPerSecond) {
+      if (metresPerSecond >= 299792458) return "Approximation exceeds c";
+      if (metresPerSecond >= 1000) return `${(metresPerSecond / 1000).toLocaleString("en-GB", { maximumFractionDigits:2 })} km/s`;
+      if (metresPerSecond >= 1) return `${metresPerSecond.toLocaleString("en-GB", { maximumFractionDigits:2 })} m/s`;
+      if (metresPerSecond >= .001) return `${(metresPerSecond * 1000).toLocaleString("en-GB", { maximumFractionDigits:2 })} mm/s`;
+      return `${metresPerSecond.toExponential(2)} m/s`;
+    }
+
+    function formatAcceleration(value) {
+      if (value >= 1000) return `${value.toExponential(2)} m/s²`;
+      if (value >= .01) return `${value.toLocaleString("en-GB", { maximumFractionDigits:3 })} m/s²`;
+      return `${value.toExponential(2)} m/s²`;
+    }
+
     function addSelectGroup(select, label, records) {
       const group = document.createElement("optgroup");
       group.label = label;
@@ -2474,6 +3291,198 @@
       addSelectGroup(ui.objectSelect, "Major moons", MOONS);
       addSelectGroup(ui.objectSelect, "Artificial satellites · schematic", SPACECRAFT);
       ui.objectSelect.value = state.selectedId;
+    }
+
+    function populateEncounterControls() {
+      ui.encounterVisitor.textContent = "";
+      for (const groupName of ["Famous comets", "Famous asteroids", "Interstellar visitors", "Extreme-mass objects"]) {
+        addSelectGroup(ui.encounterVisitor, groupName, ENCOUNTER_VISITORS.filter(visitor => visitor.group === groupName));
+      }
+      ui.encounterTarget.textContent = "";
+      addSelectGroup(ui.encounterTarget, "Sun and planets", PRIMARY_BODIES.slice(0, 9));
+      addSelectGroup(ui.encounterTarget, "Dwarf worlds and asteroids", PRIMARY_BODIES.slice(9));
+      addSelectGroup(ui.encounterTarget, "Major moons", MOONS);
+      ui.encounterVisitor.value = encounter.visitorId;
+      ui.encounterPassage.value = encounter.passageId;
+      ui.encounterTarget.value = encounter.targetId;
+      ui.encounterHorizon.value = String(encounter.horizonDays);
+      configureEncounterGeometry();
+      updateEncounterUI(true);
+    }
+
+    function encounterPrediction() {
+      const visitor = encounterVisitor();
+      const target = encounterTarget();
+      const passage = encounterPassage();
+      const speedMS = visitor.speedKmS * 1000;
+      if (passage.id === "impact") {
+        const energy = .5 * visitor.massKg * speedMS * speedMS;
+        const assessment = energy >= 1e30
+          ? "Planet-scale destruction; this simple model omits relativistic and structural physics"
+          : energy >= 1e24
+            ? "Global-scale impact"
+            : energy >= 1e20
+              ? "Catastrophic regional or global impact"
+              : "Major local impact";
+        return {
+          assessment,
+          rows:[
+            ["Trajectory", `Centre hit on ${target.name}`],
+            ["Contact speed", `${visitor.speedKmS.toLocaleString("en-GB", { maximumFractionDigits:1 })} km/s`],
+            ["Kinetic energy", formatEnergy(energy)],
+            ["TNT equivalent", formatTnt(energy)]
+          ]
+        };
+      }
+
+      const centreDistanceM = Math.max(1, encounter.closestDistanceKm * 1000);
+      const targetRadiusM = target.radiusKm * 1000;
+      const deltaV = 2 * GRAVITATIONAL_CONSTANT * visitor.massKg / (centreDistanceM * speedMS);
+      const tidalSpan = 4 * GRAVITATIONAL_CONSTANT * visitor.massKg * targetRadiusM / centreDistanceM ** 3;
+      const clearanceKm = encounter.closestDistanceKm - target.radiusKm - visitor.radiusKm;
+      const overlaps = clearanceKm <= 0;
+      const assessment = overlaps
+        ? "Physical overlap; this flyby preset becomes a collision"
+        : deltaV >= LIGHT_SPEED_M_S
+          ? "Relativistic regime; the straight-line approximation is invalid"
+          : deltaV >= 1000
+            ? "System-destroying gravitational encounter"
+            : deltaV >= 10
+              ? "Orbit radically altered"
+              : deltaV >= .01
+                ? "Measurable orbital perturbation"
+                : "Minimal first-order perturbation";
+      return {
+        assessment,
+        rows:[
+          ["Centre miss", formatKm(encounter.closestDistanceKm)],
+          [overlaps ? "Surface overlap" : "Surface gap", `${formatKm(Math.abs(clearanceKm))}${overlaps ? " overlap" : ""}`],
+          ["Impulse estimate", formatDeltaV(deltaV)],
+          ["Tidal span", formatAcceleration(tidalSpan)]
+        ]
+      };
+    }
+
+    function updateGravityResponseUI(force = false) {
+      const responses = ensureGravityResponses();
+      const signature = `${encounter.responseKey}:${encounter.responseEpochDay ?? "pending"}`;
+      if (!force && ui.gravityTable.dataset.signature === signature) return;
+      ui.gravityTable.textContent = "";
+
+      const header = document.createElement("div");
+      header.className = "gravity-row header";
+      header.setAttribute("role", "row");
+      for (const label of ["Planet", "Relative Δv", "Shift", "Orbit"]) {
+        const cell = document.createElement("span");
+        cell.setAttribute("role", "columnheader");
+        cell.textContent = label;
+        header.append(cell);
+      }
+      ui.gravityTable.append(header);
+
+      for (const response of responses) {
+        const row = document.createElement("div");
+        row.className = "gravity-row";
+        row.dataset.status = response.status;
+        row.setAttribute("role", "row");
+        const values = [
+          response.body.name,
+          response.deltaVMS === null ? "—" : formatDeltaV(response.deltaVMS),
+          response.shiftKm === null ? "—" : formatKm(response.shiftKm),
+          response.orbitLabel
+        ];
+        for (const value of values) {
+          const cell = document.createElement("span");
+          cell.setAttribute("role", "cell");
+          cell.textContent = value;
+          row.append(cell);
+        }
+        ui.gravityTable.append(row);
+      }
+
+      if (!responses.length) {
+        ui.gravitySummary.textContent = "Preparing planetary states…";
+      } else if (encounter.sunEncounter?.collision) {
+        ui.gravitySummary.textContent = `${encounterVisitor().name} intersects the Sun; heliocentric orbit projections are unavailable.`;
+      } else {
+        const ranked = responses
+          .filter(response => Number.isFinite(response.deltaVMS))
+          .sort((a, b) => b.deltaVMS - a.deltaVMS);
+        const strongest = ranked[0];
+        const disruptive = responses.filter(response => response.status === "collision" || response.status === "ejected").length;
+        const limited = responses.some(response => response.limited);
+        const parts = [
+          strongest ? `Strongest: ${strongest.body.name} · ${formatDeltaV(strongest.deltaVMS)}` : "No valid planetary impulse",
+          `Sun recoil ${formatDeltaV(length3(encounter.sunImpulseMS))}`
+        ];
+        if (disruptive) parts.push(`${disruptive} disruptive ${disruptive === 1 ? "outcome" : "outcomes"}`);
+        if (limited) parts.push("Newtonian limit warning");
+        ui.gravitySummary.textContent = `${parts.join(" · ")}.`;
+      }
+      ui.gravityTable.dataset.signature = signature;
+    }
+
+    function updateEncounterUI(force = false) {
+      if (!ui.encounterSection) return;
+      const visitor = encounterVisitor();
+      const target = encounterTarget();
+      const passage = encounterPassage();
+      const prediction = encounterPrediction();
+      updateGravityResponseUI(force);
+      const signature = `${visitor.id}:${passage.id}:${target.id}`;
+      if (force || ui.encounterReadout.dataset.signature !== signature) {
+        ui.encounterReadout.textContent = "";
+        for (const [label, value] of prediction.rows) {
+          const metric = document.createElement("div");
+          metric.className = "encounter-metric";
+          const labelElement = document.createElement("span");
+          const valueElement = document.createElement("strong");
+          labelElement.textContent = label;
+          valueElement.textContent = value;
+          metric.append(labelElement, valueElement);
+          ui.encounterReadout.append(metric);
+        }
+        ui.encounterReadout.dataset.signature = signature;
+        ui.encounterProfile.textContent = `${visitor.note} Profile: ${formatKm(visitor.radiusKm * 2)} diameter · ${formatMass(visitor.massKg)} · ${visitor.speedKmS.toLocaleString("en-GB", { maximumFractionDigits:1 })} km/s. ${prediction.assessment}.`;
+      }
+
+      ui.encounterSection.dataset.passage = passage.id;
+      ui.encounterProgress.value = encounter.visible ? encounter.progress : 0;
+      ui.encounterRun.classList.toggle("danger", passage.id === "impact");
+      ui.encounterRun.classList.toggle("primary", passage.id !== "impact");
+      ui.encounterRun.setAttribute("aria-pressed", String(encounter.phase === "running"));
+      ui.encounterClear.disabled = !encounter.visible;
+      ui.encounterSystemView.disabled = !encounter.visible;
+
+      if (!encounter.visible || encounter.phase === "idle") {
+        ui.encounterState.textContent = "Ready";
+        ui.encounterClock.textContent = `${passage.label} · ${formatPhysicalTime(encounter.physicalDurationSeconds)} physical transit`;
+        ui.encounterRun.textContent = "Run encounter";
+        return;
+      }
+
+      const impact = passage.id === "impact";
+      const atOrAfterApproach = encounter.progress >= .5;
+      if (encounter.phase === "complete") {
+        ui.encounterState.textContent = impact ? "Impact complete" : "Transit complete";
+        ui.encounterClock.textContent = "Projected response shown · atlas unchanged";
+        ui.encounterRun.textContent = "Replay encounter";
+        return;
+      }
+
+      ui.encounterState.textContent = encounter.phase === "paused"
+        ? (atOrAfterApproach ? "Paused at event" : "Paused inbound")
+        : (impact && atOrAfterApproach ? "Impact" : atOrAfterApproach ? "Outbound" : "Inbound");
+      if (impact) {
+        ui.encounterClock.textContent = atOrAfterApproach
+          ? "Projected aftermath · atlas unchanged"
+          : `Impact in ${formatPhysicalTime((1 - encounter.progress * 2) * encounter.physicalDurationSeconds)}`;
+      } else {
+        ui.encounterClock.textContent = atOrAfterApproach
+          ? `${formatPhysicalTime((encounter.progress - .5) * encounter.physicalDurationSeconds)} after closest approach`
+          : `Closest approach in ${formatPhysicalTime((.5 - encounter.progress) * encounter.physicalDurationSeconds)}`;
+      }
+      ui.encounterRun.textContent = encounter.phase === "paused" ? "Resume encounter" : "Pause encounter";
     }
 
     function populateObserverTargetSelect(origin) {
@@ -2652,9 +3661,117 @@
       updateObserverUI();
     }
 
+    let announcementVersion = 0;
     function announce(message) {
+      const version = ++announcementVersion;
       ui.liveRegion.textContent = "";
-      requestAnimationFrame(() => { ui.liveRegion.textContent = message; });
+      queueMicrotask(() => {
+        if (version === announcementVersion) ui.liveRegion.textContent = message;
+      });
+    }
+
+    function changeEncounterConfiguration() {
+      encounter.visitorId = ui.encounterVisitor.value;
+      encounter.passageId = ui.encounterPassage.value;
+      encounter.targetId = ui.encounterTarget.value;
+      encounter.phase = "idle";
+      encounter.progress = 0;
+      encounter.visible = false;
+      encounter.impactAnnounced = false;
+      configureEncounterGeometry();
+      updateEncounterUI(true);
+      announce(`${encounterVisitor().name}, ${encounterPassage().label.toLowerCase()} at ${encounterTarget().name}, selected.`);
+    }
+
+    function changeEncounterHorizon() {
+      encounter.horizonDays = Number(ui.encounterHorizon.value) || 365.256;
+      encounter.responseKey = "";
+      ensureGravityResponses();
+      updateEncounterUI(true);
+      announce(`Planet response projected ${formatDuration(encounter.horizonDays)} after encounter.`);
+    }
+
+    function frameEncounterScene() {
+      const target = encounterTarget();
+      focusObject(target.id, false);
+      const extent = Math.max(encounter.halfLengthKm, encounter.closestDistanceKm) * BODY_UNITS_PER_KM;
+      camera.distanceGoal = Math.max(focusDistanceFor(target.id), extent * 2.65, 1.2);
+      const cameraRadial = normalize3([
+        encounter.missDirection[0] * .78,
+        .48 + encounter.missDirection[1] * .3,
+        encounter.missDirection[2] * .78
+      ]);
+      camera.yawGoal = Math.atan2(cameraRadial[0], cameraRadial[2]);
+      camera.pitchGoal = clamp(Math.asin(cameraRadial[1]), -1.25, 1.25);
+      camera.fovGoal = 43 * DEG;
+    }
+
+    function launchEncounter() {
+      encounter.visitorId = ui.encounterVisitor.value;
+      encounter.passageId = ui.encounterPassage.value;
+      encounter.targetId = ui.encounterTarget.value;
+      encounter.progress = prefersReducedMotion ? .5 : 0;
+      encounter.durationSeconds = encounterPassage().id === "impact" ? 10 : 14;
+      encounter.visible = true;
+      encounter.phase = prefersReducedMotion ? "paused" : "running";
+      encounter.impactAnnounced = prefersReducedMotion && encounterPassage().id === "impact";
+      state.playing = false;
+      state.activeLanding = null;
+      configureEncounterGeometry();
+      ensureGravityResponses();
+      updateEncounterPosition();
+      frameEncounterScene();
+      updatePlaybackUI();
+      updateEncounterUI(true);
+      ui.sceneDescription.textContent = `${encounterVisitor().name} on a hypothetical ${encounterPassage().label.toLowerCase()} trajectory at ${encounterTarget().name}. Sun-relative planetary orbit projections are shown without altering atlas ephemerides.`;
+      dismissHint();
+      if (innerWidth <= 760) setDetailsOpen(false);
+      announce(`${encounterVisitor().name} encounter at ${encounterTarget().name} ${prefersReducedMotion ? "placed at closest approach" : "started"}.`);
+    }
+
+    function frameEncounterSystemResponse() {
+      if (!encounter.visible) return;
+      const responses = ensureGravityResponses();
+      resetOverview(false);
+      let extent = outerOrbitRadius;
+      for (const response of responses) {
+        if (response.baselinePositionKm) extent = Math.max(extent, length3(renderPositionFromPhysicalKm(response.baselinePositionKm)));
+        if (response.perturbedPositionKm) extent = Math.max(extent, length3(renderPositionFromPhysicalKm(response.perturbedPositionKm)));
+      }
+      camera.distanceGoal = Math.max(outerOrbitRadius * 1.72, extent * 1.78);
+      if (innerWidth <= 760) setDetailsOpen(false);
+      announce(`Solar System response at the ${formatDuration(encounter.horizonDays)} projection horizon.`);
+    }
+
+    function toggleEncounterPlayback() {
+      if (!encounter.visible || encounter.phase === "idle" || encounter.phase === "complete") {
+        launchEncounter();
+        return;
+      }
+      encounter.phase = encounter.phase === "running" ? "paused" : "running";
+      updateEncounterUI();
+      announce(encounter.phase === "paused" ? "Encounter paused." : "Encounter resumed.");
+    }
+
+    function clearEncounter() {
+      if (!encounter.visible) return;
+      encounter.visible = false;
+      encounter.phase = "idle";
+      encounter.progress = 0;
+      encounter.impactAnnounced = false;
+      encounter.responseKey = "";
+      updateEncounterPosition();
+      updateEncounterUI();
+      updateDetail();
+      announce("Encounter and projected gravity response cleared. Atlas ephemerides were unchanged.");
+    }
+
+    function openEncounterLab() {
+      setDetailsOpen(true);
+      requestAnimationFrame(() => {
+        ui.detailPanel.scrollTo({ top:Math.max(0, ui.encounterSection.offsetTop - 12), behavior:prefersReducedMotion ? "auto" : "smooth" });
+        ui.encounterVisitor.focus({ preventScroll:true });
+      });
     }
 
     function setDetailsOpen(open) {
@@ -2666,6 +3783,8 @@
       ui.detailPanel.setAttribute("aria-hidden", String(!open));
       ui.infoToggle.setAttribute("aria-pressed", String(open));
       ui.infoToggle.setAttribute("aria-label", open ? "Hide selected object details" : "Show selected object details");
+      ui.encounterToggle.setAttribute("aria-expanded", String(open));
+      ui.encounterToggle.setAttribute("aria-label", open ? "Go to Encounter Lab" : "Open Encounter Lab");
     }
 
     function selectObject(id, openDetails = false, speak = true) {
@@ -3045,6 +4164,7 @@
 
     function pickAt(clientX, clientY) {
       const candidates = [];
+      if (encounter.visible) candidates.push({ id:encounter.visitorId, kind:"encounter", position:encounter.position, hit:15, priority:4 });
       if (state.focusId === "moon" && state.viewMode !== "observer") {
         const moon = bodyById.get("moon");
         for (const site of LANDING_SITES) {
@@ -3085,6 +4205,9 @@
         const site = siteById.get(pick.id);
         name = site.name;
         detail = `${site.place} · ${site.date}`;
+      } else if (pick.kind === "encounter") {
+        name = encounterVisitor().name;
+        detail = `${encounterPassage().label} · ${encounterTarget().name}`;
       } else {
         const record = bodyById.get(pick.id) || craftById.get(pick.id);
         name = record.name;
@@ -3104,6 +4227,11 @@
 
     function activatePick(pick, focus = false) {
       if (!pick) return;
+      if (pick.kind === "encounter") {
+        if (focus) frameEncounterScene();
+        openEncounterLab();
+        return;
+      }
       if (pick.kind === "site") {
         focusLanding(siteById.get(pick.id));
       } else if (focus) {
@@ -3238,6 +4366,14 @@
     $("speedSelect").addEventListener("change", event => setPlaybackPace(Number(event.target.value)));
 
     ui.objectSelect.addEventListener("change", () => selectObject(ui.objectSelect.value, innerWidth <= 760));
+    ui.encounterToggle.addEventListener("click", openEncounterLab);
+    ui.encounterVisitor.addEventListener("change", changeEncounterConfiguration);
+    ui.encounterPassage.addEventListener("change", changeEncounterConfiguration);
+    ui.encounterTarget.addEventListener("change", changeEncounterConfiguration);
+    ui.encounterHorizon.addEventListener("change", changeEncounterHorizon);
+    ui.encounterRun.addEventListener("click", toggleEncounterPlayback);
+    ui.encounterSystemView.addEventListener("click", frameEncounterSystemResponse);
+    ui.encounterClear.addEventListener("click", clearEncounter);
     ui.focusButton.addEventListener("click", () => focusObject(state.selectedId));
     ui.observeButton.addEventListener("click", () => observeObject(state.selectedId));
     ui.observerTargetSelect.addEventListener("change", () => {
@@ -3277,6 +4413,9 @@
     $("todayButton").addEventListener("click", () => {
       state.simDay = clamp((Date.now() - EPOCH_MS) / DAY_MS, START_DAY, END_DAY);
       updateSimulation();
+      encounter.responseKey = "";
+      ensureGravityResponses();
+      updateEncounterUI(true);
       snapCameraTarget();
       updateTimeUI();
       announce("Simulation set to today.");
@@ -3287,6 +4426,9 @@
       state.simDay = Number(ui.timeRange.value);
       state.playing = false;
       updateSimulation();
+      encounter.responseKey = "";
+      ensureGravityResponses();
+      updateEncounterUI(true);
       snapCameraTarget();
       updatePlaybackUI();
     });
@@ -3302,6 +4444,7 @@
     });
 
     populateObjectSelect();
+    populateEncounterControls();
     createLabels();
     renderSiteList();
     updateSimulation();
@@ -3322,7 +4465,38 @@
         spacecraft:Object.fromEntries(SPACECRAFT.map(craft => [craft.id, {
           position:[...craft.position],
           physicalPositionKm:[...craft.physicalPositionKm]
-        }]))
+        }])),
+        encounter:{
+          catalogCount:ENCOUNTER_VISITORS.length,
+          visitorId:encounter.visitorId,
+          passageId:encounter.passageId,
+          targetId:encounter.targetId,
+          phase:encounter.phase,
+          visible:encounter.visible,
+          progress:encounter.progress,
+          closestDistanceKm:encounter.closestDistanceKm,
+          halfLengthKm:encounter.halfLengthKm,
+          physicalDurationSeconds:encounter.physicalDurationSeconds,
+          horizonDays:encounter.horizonDays,
+          responseEpochDay:encounter.responseEpochDay,
+          position:[...encounter.position],
+          physicalPositionKm:[...encounter.physicalPositionKm],
+          prediction:encounterPrediction(),
+          sunEncounter:encounter.sunEncounter ? {
+            collision:encounter.sunEncounter.collision,
+            closestDistanceKm:encounter.sunEncounter.closestDistanceKm,
+            recoilMS:length3(encounter.sunImpulseMS)
+          } : null,
+          gravityResponses:encounter.responses.map(response => ({
+            bodyId:response.body.id,
+            status:response.status,
+            orbitLabel:response.orbitLabel,
+            deltaVMS:response.deltaVMS,
+            shiftKm:response.shiftKm,
+            closestDistanceKm:response.bodyEncounter.closestDistanceKm,
+            limited:Boolean(response.limited)
+          }))
+        }
       })
     });
     requestAnimationFrame(render);
