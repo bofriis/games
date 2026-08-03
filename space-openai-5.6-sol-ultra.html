@@ -336,6 +336,9 @@
       box-shadow: inset 0 0 18px rgba(129,216,232,.08);
     }
 
+    .object-orb.spacecraft.probe { background: rgba(247,206,123,.10); box-shadow: inset 0 0 18px rgba(247,206,123,.07); }
+    .object-orb.spacecraft.probe svg { stroke: var(--gold); }
+
     .object-orb svg { width: 23px; height: 23px; stroke: var(--cyan); fill: none; stroke-width: 1.4; }
 
     .detail-title { min-width: 0; }
@@ -392,6 +395,21 @@
       line-height: 1.5;
     }
 
+    .surface-source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 7px;
+      align-items: baseline;
+      margin: 8px 0 0;
+      color: #8f98a9;
+      font-size: 9px;
+      line-height: 1.4;
+    }
+
+    .surface-source[hidden], .surface-source a[hidden] { display: none; }
+    .surface-source a { color: var(--cyan); text-decoration: none; }
+    .surface-source a:hover, .surface-source a:focus-visible { text-decoration: underline; }
+
     .detail-actions {
       display: grid;
       grid-template-columns: 1fr 1fr auto;
@@ -400,6 +418,66 @@
     }
 
     .detail-actions .small-button { min-width: 0; padding-inline: 10px; }
+
+    .probe-section {
+      display: none;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .probe-section.visible { display: block; }
+    .probe-section .section-heading span { color: var(--gold); }
+
+    .probe-summary {
+      margin: 9px 0 0;
+      color: #c4cad4;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .probe-timeline {
+      margin-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .probe-event {
+      display: grid;
+      grid-template-columns: 64px 8px minmax(0, 1fr);
+      align-items: start;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    .probe-event time { font-variant-numeric: tabular-nums; }
+    .probe-event-marker {
+      width: 7px;
+      height: 7px;
+      margin-top: 3px;
+      border: 1px solid rgba(247,206,123,.5);
+      border-radius: 50%;
+      background: transparent;
+    }
+    .probe-event.complete { color: #cbd1dc; }
+    .probe-event.complete .probe-event-marker { background: var(--gold); }
+    .probe-event.current { color: var(--ink); }
+    .probe-event.current .probe-event-marker { box-shadow: 0 0 0 3px rgba(247,206,123,.12); }
+    .probe-event strong { display: block; overflow-wrap: anywhere; color: inherit; font-size: 10px; font-weight: 650; }
+    .probe-event small { display: block; margin-top: 2px; color: var(--muted); font-size: 8px; }
+
+    .probe-disclosure {
+      margin: 9px 0 0;
+      color: var(--faint);
+      font-size: 9px;
+      line-height: 1.45;
+    }
+
+    .probe-source { color: var(--cyan); text-decoration: none; }
+    .probe-source:hover { text-decoration: underline; }
 
     .small-button {
       min-height: 39px;
@@ -572,9 +650,9 @@
     }
 
     .gravity-response-head {
-      display: grid;
-      grid-template-columns: 1fr 104px;
-      align-items: end;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
@@ -587,8 +665,64 @@
       text-transform: uppercase;
     }
 
-    .gravity-response-head .encounter-control { gap: 4px; }
-    .gravity-response-head .object-select { min-height: 31px; padding-left: 8px; font-size: 10px; }
+    .reaction-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .reaction-controls .encounter-control { gap: 4px; }
+    .reaction-controls .object-select { min-height: 31px; padding-left: 8px; font-size: 10px; }
+
+    .reaction-live {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 9px;
+      padding: 7px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reaction-live span {
+      color: var(--cyan);
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .reaction-live strong {
+      min-width: 0;
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .reaction-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 12px;
+      margin-top: 7px;
+      color: var(--faint);
+      font-size: 8px;
+      line-height: 1.35;
+    }
+
+    .reaction-key { display: inline-flex; align-items: center; gap: 5px; }
+    .reaction-key::before {
+      width: 13px;
+      height: 2px;
+      flex: 0 0 auto;
+      background: #7c899e;
+      content: "";
+    }
+    .reaction-key.perturbed::before { background: var(--cyan); }
 
     .gravity-summary {
       min-height: 28px;
@@ -637,23 +771,40 @@
     .gravity-row[data-status="invalid"] > span:last-child { color: #ff9b88; }
 
     .encounter-progress {
+      --encounter-progress: 0%;
+      --encounter-progress-color: var(--cyan);
       width: 100%;
-      height: 4px;
+      height: 14px;
       display: block;
       margin-top: 10px;
-      overflow: hidden;
+      padding: 0;
       border: 0;
-      border-radius: 2px;
-      background: rgba(255,255,255,.08);
+      appearance: none;
+      background: transparent;
       accent-color: var(--cyan);
+      cursor: pointer;
     }
 
-    .encounter-progress::-webkit-progress-bar { background: rgba(255,255,255,.08); }
-    .encounter-progress::-webkit-progress-value { background: var(--cyan); }
-    .encounter-progress::-moz-progress-bar { background: var(--cyan); }
-    .encounter-section[data-passage="impact"] .encounter-progress { accent-color: var(--danger); }
-    .encounter-section[data-passage="impact"] .encounter-progress::-webkit-progress-value { background: var(--danger); }
-    .encounter-section[data-passage="impact"] .encounter-progress::-moz-progress-bar { background: var(--danger); }
+    .encounter-progress::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(to right, var(--encounter-progress-color) 0 var(--encounter-progress), rgba(255,255,255,.08) var(--encounter-progress) 100%);
+    }
+    .encounter-progress::-webkit-slider-thumb {
+      width: 12px;
+      height: 12px;
+      margin-top: -4px;
+      border: 2px solid #10151d;
+      border-radius: 50%;
+      appearance: none;
+      background: var(--encounter-progress-color);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.22);
+    }
+    .encounter-progress::-moz-range-track { height: 4px; border: 0; border-radius: 2px; background: rgba(255,255,255,.08); }
+    .encounter-progress::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--encounter-progress-color); }
+    .encounter-progress::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid #10151d; border-radius: 50%; background: var(--encounter-progress-color); }
+    .encounter-progress:disabled { cursor: default; opacity: .45; }
+    .encounter-section[data-passage="impact"] .encounter-progress { --encounter-progress-color: var(--danger); accent-color: var(--danger); }
 
     .encounter-status {
       display: flex;
@@ -974,7 +1125,6 @@
       .detail-panel { bottom: 154px; }
       .encounter-controls { grid-template-columns: 1fr; }
       .encounter-control.visitor { grid-column: auto; }
-      .gravity-response-head { grid-template-columns: 1fr 96px; }
       .gravity-row { grid-template-columns: .72fr .78fr 1fr 1.1fr; }
       .hint { display: none; }
       .observer-bar { width: min(370px, calc(100vw - 20px)); align-items: stretch; flex-wrap: wrap; }
@@ -1003,7 +1153,7 @@
         </div>
       </div>
       <div class="status-cluster">
-        <span class="status-pill meta"><span class="status-dot"></span>JPL secular planets · nominal satellites</span>
+        <span class="status-pill meta"><span class="status-dot"></span>JPL planets · mission keyframes</span>
         <span class="status-pill meta"><span class="status-dot gold"></span>Natural radii proportional</span>
         <button class="status-pill scale" id="scaleToggle" type="button" aria-pressed="false" aria-label="Switch between readable compressed distances and true distance scale">Explore distances</button>
         <button class="icon-button" id="encounterToggle" type="button" aria-expanded="false" aria-controls="encounterSection" aria-label="Open Encounter Lab" title="Encounter Lab">
@@ -1047,11 +1197,24 @@
         </label>
         <div class="fact-grid" id="factGrid"></div>
         <p class="object-note" id="objectNote"></p>
+        <p class="surface-source" id="surfaceSource">
+          <span id="surfaceSourceText"></span>
+          <a id="surfaceSourceLink" target="_blank" rel="noreferrer">Source</a>
+        </p>
         <div class="detail-actions">
           <button class="small-button" id="focusButton" type="button" aria-pressed="false">Focus Earth</button>
           <button class="small-button primary" id="observeButton" type="button" aria-pressed="false">Sky from Earth</button>
           <button class="small-button" id="overviewButton" type="button">Overview</button>
         </div>
+        <section class="probe-section" id="probeSection" aria-labelledby="probeHeading">
+          <div class="section-heading">
+            <h3 id="probeHeading">Mission route</h3>
+            <span id="probeStatus">Schematic</span>
+          </div>
+          <p class="probe-summary" id="probeSummary"></p>
+          <div class="probe-timeline" id="probeTimeline" role="list" aria-label="Mission milestones"></div>
+          <p class="probe-disclosure">Milestone dates are historical. Paths between them are smooth educational reconstructions, not live tracking or navigation-grade ephemerides. <a class="probe-source" id="probeSource" target="_blank" rel="noreferrer">NASA mission profile</a>.</p>
+        </section>
         <section class="encounter-section" id="encounterSection" aria-labelledby="encounterHeading" data-passage="near">
           <div class="section-heading">
             <h3 id="encounterHeading">Encounter Lab</h3>
@@ -1077,7 +1240,9 @@
           <div class="encounter-readout" id="encounterReadout" aria-live="polite"></div>
           <div class="gravity-response">
             <div class="gravity-response-head">
-              <h4>Planet gravity response</h4>
+              <h4>Solar System reaction</h4>
+            </div>
+            <div class="reaction-controls">
               <label class="encounter-control" for="encounterHorizon">Projection
                 <select class="object-select" id="encounterHorizon">
                   <option value="30">30 days</option>
@@ -1085,18 +1250,36 @@
                   <option value="3652.56">10 years</option>
                 </select>
               </label>
+              <label class="encounter-control" for="encounterVisualScale">Visual delta
+                <select class="object-select" id="encounterVisualScale">
+                  <option value="auto" selected>Auto visibility</option>
+                  <option value="1">Physical</option>
+                  <option value="10">10x</option>
+                  <option value="100">100x</option>
+                  <option value="1000">1,000x</option>
+                </select>
+              </label>
+            </div>
+            <div class="reaction-live" id="reactionLive">
+              <span id="reactionPhase">Preview</span>
+              <strong id="reactionMoment">Select an encounter to project the aftermath</strong>
+            </div>
+            <div class="reaction-legend" aria-label="Reaction path legend">
+              <span class="reaction-key">Baseline path</span>
+              <span class="reaction-key perturbed">Perturbed path</span>
+              <span id="reactionScaleNote">Physical displacement</span>
             </div>
             <p class="gravity-summary" id="gravitySummary"></p>
-            <div class="gravity-table" id="gravityTable" role="table" aria-label="Projected planetary gravity response"></div>
+            <div class="gravity-table" id="gravityTable" role="table" aria-label="Projected Solar System gravity response"></div>
           </div>
           <div class="encounter-actions">
             <button class="small-button primary" id="encounterRun" type="button">Run encounter</button>
-            <button class="small-button" id="encounterSystemView" type="button">System view</button>
+            <button class="small-button" id="encounterSystemView" type="button" aria-pressed="false">Reaction view</button>
             <button class="small-button" id="encounterClear" type="button" aria-label="Clear encounter" title="Clear encounter">Clear</button>
           </div>
-          <progress class="encounter-progress" id="encounterProgress" max="1" value="0" aria-label="Encounter progress"></progress>
+          <input class="encounter-progress" id="encounterProgress" type="range" min="0" max="1" step="0.001" value="0" aria-label="Encounter and aftermath timeline" disabled>
           <div class="encounter-status"><strong id="encounterState">Ready</strong><span id="encounterClock">Awaiting launch</span></div>
-          <p class="encounter-disclosure">Single-epoch straight-line impulse thought experiment. Planet projections subtract the Sun's recoil, then propagate independent two-body orbits; markers and vectors are enhanced. Base ephemerides remain unchanged.</p>
+          <p class="encounter-disclosure">Single-epoch straight-line impulse thought experiment. At closest approach, reaction view animates paired baseline and perturbed two-body paths after subtracting the Sun's recoil. Coloured displacement may be visually amplified; table values remain physical and base ephemerides remain unchanged.</p>
         </section>
         <section class="landing-section" id="landingSection" aria-labelledby="landingHeading">
           <div class="section-heading">
@@ -1187,6 +1370,9 @@
   </div>
 
   <script>
+    if (location.protocol === "file:") document.write('<script src="assets/sol-textures/surface-map-data.js"></scr' + 'ipt>');
+  </script>
+  <script>
   (() => {
     "use strict";
 
@@ -1253,7 +1439,7 @@
       { id:"sun", name:"Sun", type:"Star", parent:null, radiusKm:695700, rotationDays:25.38, tiltDeg:7.25, style:style(0,"#ffb14e","#ff6b22","#fff2aa",.12), note:"The system's star and light source. Its surface is procedural; the radius is proportional to every planet and moon in this atlas." },
       { id:"mercury", name:"Mercury", type:"Planet", parent:"sun", radiusKm:2439.4, aAU:.38709927, e:.20563593, iDeg:7.004979, nodeDeg:48.330766, argPeriDeg:29.12703, M0Deg:174.792527, periodDays:87.9691, rotationDays:58.6462, tiltDeg:.034, style:style(1,"#8d887e","#5e5b55","#c4b8a4"), note:"The smallest planet and the most eccentric orbit among the eight planets." },
       { id:"venus", name:"Venus", type:"Planet", parent:"sun", radiusKm:6051.8, aAU:.72333566, e:.00677672, iDeg:3.394676, nodeDeg:76.679843, argPeriDeg:54.922625, M0Deg:50.376632, periodDays:224.701, rotationDays:243.018, tiltDeg:177.36, style:style(6,"#c9904f","#f0c77e","#7d5f3d",.12), note:"A cloud-wrapped world with slow retrograde rotation and a nearly circular orbit." },
-      { id:"earth", name:"Earth", type:"Planet", parent:"sun", radiusKm:6371.0084, aAU:1.00000261, e:.01671123, iDeg:-.000015, nodeDeg:0, argPeriDeg:102.937682, M0Deg:357.52689, periodDays:365.256, rotationDays:.99727, tiltDeg:23.439, style:style(2,"#1767a8","#3c8b59","#dbe6e4",.42), note:"A water-rich rocky planet. Cloud, ocean, and land patterns are illustrative rather than a live weather map." },
+      { id:"earth", name:"Earth", type:"Planet", parent:"sun", radiusKm:6371.0084, aAU:1.00000261, e:.01671123, iDeg:-.000015, nodeDeg:0, argPeriDeg:102.937682, M0Deg:357.52689, periodDays:365.256, rotationDays:.99727, tiltDeg:23.439, style:style(2,"#1767a8","#3c8b59","#dbe6e4",.42), note:"A water-rich rocky planet. Its land and ocean base comes from a USGS/JPL topographic mosaic; clouds are not live weather." },
       { id:"mars", name:"Mars", type:"Planet", parent:"sun", radiusKm:3389.5, aAU:1.52371034, e:.0933941, iDeg:1.849691, nodeDeg:49.559539, argPeriDeg:286.496831, M0Deg:19.390198, periodDays:686.98, rotationDays:1.025957, tiltDeg:25.19, style:style(1,"#a84d2e","#d08350","#6a3429",.04), note:"An iron-rich desert world with two tiny, irregular moons." },
       { id:"jupiter", name:"Jupiter", type:"Planet", parent:"sun", radiusKm:69911, aAU:5.202887, e:.04838624, iDeg:1.304397, nodeDeg:100.473909, argPeriDeg:274.254571, M0Deg:19.667961, periodDays:4332.59, rotationDays:.41354, tiltDeg:3.13, style:style(3,"#c89d76","#eee0c3","#8f5b49",.06), note:"The largest planet. Focus it to reveal the four Galilean moons at compressed local distances." },
       { id:"saturn", name:"Saturn", type:"Planet", parent:"sun", radiusKm:58232, aAU:9.53667594, e:.05386179, iDeg:2.485992, nodeDeg:113.662424, argPeriDeg:338.936454, M0Deg:317.355366, periodDays:10759.22, rotationDays:.44401, tiltDeg:26.73, ring:[1.15,2.41], style:style(3,"#d5bd86","#f1dfb2","#9c865f",.04), note:"A low-density gas giant surrounded by an expansive ring system made of ice and rock." },
@@ -1299,13 +1485,155 @@
       note:`${m[9]} ${m[0] === "moon" ? "Its dated position uses a truncated analytical lunar model in the J2000 ecliptic frame." : "Its orbital phase is a simplified educational approximation."}`
     }));
 
-    const SPACECRAFT = [
+    const LOCAL_SPACECRAFT = [
       { id:"iss", name:"ISS", type:"Artificial satellite", parent:"earth", altitudeKm:400, periodDays:92.7/1440, iDeg:51.6, phase:0.8, launched:"1998", note:"Nominal educational orbit marker, not live tracking. The actual orbit changes through drag and reboosts." },
       { id:"hubble", name:"Hubble", type:"Space telescope", parent:"earth", altitudeKm:483, periodDays:95/1440, iDeg:28.5, phase:2.2, launched:"1990", note:"Nominal low-Earth-orbit marker. The icon and hit area are visibility-enhanced." },
       { id:"gps-demo", name:"GPS reference", type:"Artificial satellite", parent:"earth", altitudeKm:20200, periodDays:.4986, iDeg:55, phase:3.7, launched:"Nominal", note:"A representative GPS orbit, not a specific live spacecraft or TLE." },
       { id:"geo-demo", name:"GEO reference", type:"Artificial satellite", parent:"earth", altitudeKm:35786, periodDays:.99727, iDeg:0, phase:5.1, launched:"Nominal", note:"A representative geostationary orbit marker, not a live tracked satellite." },
       { id:"lro", name:"Lunar Reconnaissance Orbiter", type:"Lunar orbiter", parent:"moon", altitudeKm:50, periodDays:113/1440, iDeg:90, phase:1.4, launched:"2009", note:"A schematic polar lunar orbit. The marker is visibility-enhanced and not navigation-grade ephemeris." }
     ];
+
+    const FAMOUS_PROBES = [
+      {
+        id:"voyager-1", name:"Voyager 1", type:"Interstellar probe", parent:"sun", trajectoryKind:"mission",
+        launched:"5 Sep 1977", launchDate:"1977-09-05", mission:"Jupiter · Saturn · interstellar space", status:"Interstellar mission",
+        labelInOverview:true, markerColor:color("#f7ce7b"), source:"https://science.nasa.gov/mission/voyager/planetary-voyage/",
+        events:[
+          { date:"1977-09-05", target:"earth", label:"Launch from Earth" },
+          { date:"1979-03-05", target:"jupiter", label:"Jupiter flyby" },
+          { date:"1980-11-12", target:"saturn", label:"Saturn flyby" },
+          { date:"2012-08-25", label:"Entered interstellar space", trajectory:false }
+        ],
+        terminal:{ kind:"escape", speedKmS:17, tiltDeg:8, pathEndDate:"2050-01-01" },
+        note:"Voyager 1 used Jupiter and Saturn gravity assists before continuing into interstellar space. The route joins dated encounters with a schematic escape leg."
+      },
+      {
+        id:"voyager-2", name:"Voyager 2", type:"Interstellar probe", parent:"sun", trajectoryKind:"mission",
+        launched:"20 Aug 1977", launchDate:"1977-08-20", mission:"Four-giant-planet grand tour", status:"Interstellar mission",
+        labelInOverview:true, markerColor:color("#efbf6d"), source:"https://science.nasa.gov/mission/voyager/voyager-2/",
+        events:[
+          { date:"1977-08-20", target:"earth", label:"Launch from Earth" },
+          { date:"1979-07-09", target:"jupiter", label:"Jupiter flyby" },
+          { date:"1981-08-25", target:"saturn", label:"Saturn flyby" },
+          { date:"1986-01-24", target:"uranus", label:"Uranus flyby" },
+          { date:"1989-08-25", target:"neptune", label:"Neptune flyby" },
+          { date:"2018-11-05", label:"Entered interstellar space", trajectory:false }
+        ],
+        terminal:{ kind:"escape", speedKmS:15.4, tiltDeg:-12, pathEndDate:"2050-01-01" },
+        note:"Voyager 2 remains the only spacecraft to visit Uranus and Neptune. Its rendered path is an authored reconstruction through the four encounter dates."
+      },
+      {
+        id:"pioneer-10", name:"Pioneer 10", type:"Outer-system probe", parent:"sun", trajectoryKind:"mission",
+        launched:"2 Mar 1972", launchDate:"1972-03-02", mission:"First Jupiter flyby", status:"Contact lost · escape trajectory",
+        markerColor:color("#d9aa68"), source:"https://science.nasa.gov/mission/pioneer-10/",
+        events:[
+          { date:"1972-03-02", target:"earth", label:"Launch from Earth" },
+          { date:"1973-12-04", target:"jupiter", label:"Jupiter flyby" },
+          { date:"2003-01-23", label:"Last signal received", trajectory:false }
+        ],
+        terminal:{ kind:"escape", speedKmS:12, tiltDeg:5, pathEndDate:"2050-01-01" },
+        note:"Pioneer 10 was the first spacecraft to cross the asteroid belt and fly past Jupiter, then followed a Solar System escape trajectory."
+      },
+      {
+        id:"pioneer-11", name:"Pioneer 11", type:"Outer-system probe", parent:"sun", trajectoryKind:"mission",
+        launched:"6 Apr 1973", launchDate:"1973-04-06", mission:"Jupiter · first Saturn flyby", status:"Contact lost · escape trajectory",
+        markerColor:color("#c99d62"), source:"https://science.nasa.gov/mission/pioneer-11/",
+        events:[
+          { date:"1973-04-06", target:"earth", label:"Launch from Earth" },
+          { date:"1974-12-03", target:"jupiter", label:"Jupiter flyby" },
+          { date:"1979-09-01", target:"saturn", label:"First Saturn flyby" },
+          { date:"1995-11-24", label:"Last engineering data", trajectory:false }
+        ],
+        terminal:{ kind:"escape", speedKmS:11.2, tiltDeg:-7, pathEndDate:"2050-01-01" },
+        note:"Pioneer 11 used Jupiter to reach Saturn, becoming the first spacecraft to study Saturn up close before departing the planetary system."
+      },
+      {
+        id:"new-horizons", name:"New Horizons", type:"Kuiper Belt probe", parent:"sun", trajectoryKind:"mission",
+        launched:"19 Jan 2006", launchDate:"2006-01-19", mission:"Jupiter · Pluto · Kuiper Belt", status:"Kuiper Belt mission",
+        labelInOverview:true, markerColor:color("#81d8e8"), source:"https://science.nasa.gov/mission/new-horizons/",
+        events:[
+          { date:"2006-01-19", target:"earth", label:"Launch from Earth" },
+          { date:"2007-02-28", target:"jupiter", label:"Jupiter gravity assist" },
+          { date:"2015-07-14", target:"pluto", label:"Pluto system flyby" },
+          { date:"2019-01-01", label:"Arrokoth flyby", trajectory:false }
+        ],
+        terminal:{ kind:"escape", speedKmS:14, tiltDeg:4, pathEndDate:"2050-01-01" },
+        note:"New Horizons flew past Pluto and Arrokoth after a Jupiter gravity assist. Arrokoth is listed as a milestone but is not a plotted atlas body."
+      },
+      {
+        id:"galileo-probe", name:"Galileo", type:"Jupiter orbiter", parent:"sun", trajectoryKind:"mission",
+        launched:"18 Oct 1989", launchDate:"1989-10-18", endDate:"2003-09-21", mission:"Venus · Earth · Jupiter", terminalStatus:"Jupiter orbital mission", status:"Mission ended at Jupiter · 2003",
+        markerColor:color("#d7af88"), source:"https://science.nasa.gov/mission/galileo/",
+        events:[
+          { date:"1989-10-18", target:"earth", label:"Launch from Earth" },
+          { date:"1990-02-10", target:"venus", label:"Venus gravity assist" },
+          { date:"1990-12-08", target:"earth", label:"First Earth flyby" },
+          { date:"1992-12-08", target:"earth", label:"Second Earth flyby" },
+          { date:"1995-12-07", target:"jupiter", label:"Jupiter arrival" },
+          { date:"2003-09-21", target:"jupiter", label:"Atmospheric disposal", trajectory:false }
+        ],
+        terminal:{ kind:"body-orbit", parent:"jupiter", altitudeKm:215000, periodDays:12, iDeg:6, phase:1.1 },
+        note:"Galileo used one Venus and two Earth flybys to reach Jupiter, where it orbited for nearly eight years before a deliberate atmospheric disposal."
+      },
+      {
+        id:"cassini", name:"Cassini-Huygens", type:"Saturn mission", parent:"sun", trajectoryKind:"mission",
+        launched:"15 Oct 1997", launchDate:"1997-10-15", endDate:"2017-09-15", mission:"Venus · Earth · Jupiter · Saturn", terminalStatus:"Saturn system mission", status:"Mission ended at Saturn · 2017",
+        markerColor:color("#e4c57f"), source:"https://science.nasa.gov/mission/cassini/quick-facts/",
+        events:[
+          { date:"1997-10-15", target:"earth", label:"Launch from Earth" },
+          { date:"1998-04-26", target:"venus", label:"First Venus flyby" },
+          { date:"1999-06-24", target:"venus", label:"Second Venus flyby" },
+          { date:"1999-08-18", target:"earth", label:"Earth flyby" },
+          { date:"2000-12-30", target:"jupiter", label:"Jupiter flyby" },
+          { date:"2004-07-01", target:"saturn", label:"Saturn orbit insertion" },
+          { date:"2017-09-15", target:"saturn", label:"Grand Finale", trajectory:false }
+        ],
+        terminal:{ kind:"body-orbit", parent:"saturn", altitudeKm:250000, periodDays:16, iDeg:63, phase:2.4 },
+        note:"Cassini reached Saturn after four gravity assists and explored the system for 13 years. Huygens' separate Titan descent is not plotted."
+      },
+      {
+        id:"juno", name:"Juno", type:"Jupiter orbiter", parent:"sun", trajectoryKind:"mission",
+        launched:"5 Aug 2011", launchDate:"2011-08-05", mission:"Earth gravity assist · Jupiter", status:"Jupiter orbiter",
+        labelInOverview:true, markerColor:color("#7fd4df"), source:"https://science.nasa.gov/mission/juno/",
+        events:[
+          { date:"2011-08-05", target:"earth", label:"Launch from Earth" },
+          { date:"2013-10-09", target:"earth", label:"Earth gravity assist" },
+          { date:"2016-07-04", target:"jupiter", label:"Jupiter orbit insertion" }
+        ],
+        terminal:{ kind:"body-orbit", parent:"jupiter", altitudeKm:65000, periodDays:53, iDeg:90, phase:.3 },
+        note:"Juno used an Earth gravity assist before entering a highly elliptical polar orbit around Jupiter. Its local orbit marker is visibility-enhanced."
+      },
+      {
+        id:"parker", name:"Parker Solar Probe", type:"Solar probe", parent:"sun", trajectoryKind:"mission",
+        launched:"12 Aug 2018", launchDate:"2018-08-12", mission:"Venus assists · solar corona", status:"Solar-orbit mission",
+        labelInOverview:true, markerColor:color("#ff9a66"), source:"https://science.nasa.gov/mission/parker-solar-probe/",
+        events:[
+          { date:"2018-08-12", target:"earth", label:"Launch from Earth" },
+          { date:"2018-10-03", target:"venus", label:"First Venus flyby" },
+          { date:"2024-11-06", target:"venus", label:"Final Venus flyby" },
+          { date:"2024-12-24", label:"Record close solar pass", trajectory:false }
+        ],
+        terminal:{ kind:"solar-orbit", aAU:.388, e:.88, periodDays:88, iDeg:3.4 },
+        note:"Parker Solar Probe repeatedly used Venus to lower its perihelion and sample the Sun's outer corona. The terminal ellipse is representative, not a reconstructed flight solution."
+      },
+      {
+        id:"dawn", name:"Dawn", type:"Asteroid-belt orbiter", parent:"sun", trajectoryKind:"mission",
+        launched:"27 Sep 2007", launchDate:"2007-09-27", endDate:"2018-11-01", mission:"Mars · Vesta · Ceres", terminalStatus:"Ceres orbital mission", status:"Mission ended at Ceres · 2018",
+        markerColor:color("#aab8c8"), source:"https://science.nasa.gov/mission/dawn/",
+        events:[
+          { date:"2007-09-27", target:"earth", label:"Launch from Earth" },
+          { date:"2009-02-17", target:"mars", label:"Mars gravity assist" },
+          { date:"2011-07-16", target:"vesta", label:"Vesta arrival" },
+          { date:"2012-09-05", target:"vesta", label:"Vesta departure" },
+          { date:"2015-03-06", target:"ceres", label:"Ceres arrival" },
+          { date:"2018-11-01", target:"ceres", label:"Mission end", trajectory:false }
+        ],
+        terminal:{ kind:"body-orbit", parent:"ceres", altitudeKm:385, periodDays:.5, iDeg:90, phase:4.2 },
+        note:"Dawn used ion propulsion to become the first spacecraft to orbit two extraterrestrial destinations: Vesta and Ceres."
+      }
+    ];
+
+    const SPACECRAFT = [...LOCAL_SPACECRAFT, ...FAMOUS_PROBES];
 
     const SOLAR_MASS_KG = 1.98847e30;
     const JUPITER_MASS_KG = 1.89813e27;
@@ -1346,6 +1674,7 @@
       impact:{ id:"impact", label:"Direct impact", radiusMultiplier:0 }
     };
     const SYSTEM_RESPONSE_PLANETS = PRIMARY_BODIES.slice(1, 9);
+    const RESPONSE_PATH_SAMPLES = isCoarse ? 128 : 256;
     const encounterVisitorById = new Map(ENCOUNTER_VISITORS.map(visitor => [visitor.id, visitor]));
 
     const LANDING_SITES = [
@@ -1361,6 +1690,48 @@
       { id:"slim", name:"SLIM", place:"Shioli crater", date:"19 Jan 2024", year:2024, lat:-13.316, lon:25.251, kind:"robotic" }
     ];
 
+    const surfaceMap = (file, label, credit, source, options = {}) => ({
+      file:`assets/sol-textures/${file}`,
+      label,
+      credit,
+      source,
+      tint:options.tint || [1,1,1],
+      fillGaps:Boolean(options.fillGaps),
+      fallbackFile:options.fallbackFile ? `assets/sol-textures/${options.fallbackFile}` : null,
+      longitudeScale:options.longitudeScale ?? -1,
+      longitudeOffset:options.longitudeOffset ?? .5
+    });
+
+    const SURFACE_MAPS = {
+      mercury:surfaceMap("mercury-messenger.jpg", "MESSENGER MDIS colour mosaic", "NASA/JHUAPL/Carnegie/USGS", "https://astrogeology.usgs.gov/search/map/mercury_messenger_mdis_global_color_mosaic_665m", { fillGaps:true, fallbackFile:"mercury-mariner.jpg" }),
+      venus:surfaceMap("venus-magellan.jpg", "Magellan radar surface mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/venus.html"),
+      earth:surfaceMap("earth-usgs.jpg", "Land/ocean topographic mosaic", "Caltech/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/earth.html"),
+      mars:surfaceMap("mars-viking.jpg", "Viking global colour mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/mars.html"),
+      jupiter:surfaceMap("jupiter-cassini.jpg", "Cassini cylindrical atmosphere mosaic", "NASA/JPL-Caltech/SSI", "https://photojournal.jpl.nasa.gov/catalog/PIA07782", { fallbackFile:"jupiter-voyager.jpg" }),
+      pluto:surfaceMap("pluto-new-horizons.jpg", "New Horizons LORRI global mosaic", "NASA/JHUAPL/SwRI", "https://science.nasa.gov/photojournal/global-map-of-pluto/", { fillGaps:true, tint:[1.18,.94,.82] }),
+      ceres:surfaceMap("ceres-dawn.jpg", "Dawn colour mosaic", "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA", "https://science.nasa.gov/photojournal/colorized-map-of-ceres-mercator-projection/", { fillGaps:true }),
+      moon:surfaceMap("moon-lro.jpg", "LRO global colour mosaic", "NASA/GSFC/ASU", "https://svs.gsfc.nasa.gov/4720/"),
+      phobos:surfaceMap("phobos-viking.jpg", "Viking global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/mars.html"),
+      deimos:surfaceMap("deimos-viking.jpg", "Viking global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/mars.html"),
+      io:surfaceMap("io-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/jupiter.html"),
+      europa:surfaceMap("europa-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/jupiter.html"),
+      ganymede:surfaceMap("ganymede-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/jupiter.html"),
+      callisto:surfaceMap("callisto-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/jupiter.html"),
+      mimas:surfaceMap("mimas-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/saturn.html"),
+      enceladus:surfaceMap("enceladus-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/saturn.html"),
+      tethys:surfaceMap("tethys-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/saturn.html"),
+      dione:surfaceMap("dione-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/saturn.html"),
+      rhea:surfaceMap("rhea-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/saturn.html"),
+      titan:surfaceMap("titan-cassini.jpg", "Cassini 938 nm global mosaic", "NASA/JPL-Caltech/University of Arizona", "https://science.nasa.gov/photojournal/titan-mosaic-the-surface-under-the-haze/", { tint:[1.24,.74,.3] }),
+      iapetus:surfaceMap("iapetus-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/saturn.html"),
+      miranda:surfaceMap("miranda-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/uranus.html"),
+      ariel:surfaceMap("ariel-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/uranus.html"),
+      umbriel:surfaceMap("umbriel-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/uranus.html"),
+      titania:surfaceMap("titania-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/uranus.html"),
+      oberon:surfaceMap("oberon-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/uranus.html"),
+      triton:surfaceMap("triton-voyager.jpg", "Voyager global mosaic", "NASA/JPL/USGS", "https://maps.jpl.nasa.gov/tmaps/neptune.html")
+    };
+
     const bodies = [...PRIMARY_BODIES, ...MOONS];
     const bodyById = new Map(bodies.map(body => [body.id, body]));
     const craftById = new Map(SPACECRAFT.map(craft => [craft.id, craft]));
@@ -1372,6 +1743,7 @@
       body.model = new Float64Array(16);
       body.renderRadius = body.radiusKm * BODY_UNITS_PER_KM;
       body.children = [];
+      body.surfaceMap = SURFACE_MAPS[body.id] || null;
       if (body.parent && bodyById.has(body.parent)) bodyById.get(body.parent).children.push(body.id);
     }
     for (const craft of SPACECRAFT) craft.physicalPositionKm = [0,0,0];
@@ -1528,6 +1900,11 @@
       uniform float uTime;
       uniform float uAtmosphere;
       uniform float uSelected;
+      uniform sampler2D uSurfaceMap;
+      uniform float uHasSurfaceMap;
+      uniform vec3 uMapTint;
+      uniform vec2 uMapTransform;
+      uniform float uFillMapGaps;
       uniform int uKind;
       out vec4 fragColor;
 
@@ -1557,7 +1934,7 @@
         return value;
       }
 
-      vec3 surfaceColor() {
+      vec3 proceduralSurfaceColor() {
         vec3 p = normalize(vLocal);
         float terrain = fbm(p * 4.8);
         float detail = fbm(p * 16.0);
@@ -1592,6 +1969,17 @@
         vec3 rock = mix(uColorA, uColorB, terrainMix * (uKind == 5 ? .48 : .66));
         rock = mix(rock, uColorC, craters * (uKind == 5 ? .24 : .20));
         return rock;
+      }
+
+      vec3 surfaceColor() {
+        vec3 procedural = proceduralSurfaceColor();
+        if (uHasSurfaceMap < .5 || uKind == 0) return procedural;
+        vec2 mapUv = vec2(fract(vUv.x * uMapTransform.x + uMapTransform.y), clamp(vUv.y, .001, .999));
+        vec3 encodedMap = texture(uSurfaceMap, mapUv).rgb;
+        vec3 mapped = pow(max(encodedMap, vec3(0.0)), vec3(2.2)) * uMapTint;
+        if (uFillMapGaps < .5) return mapped;
+        float coverage = smoothstep(.012, .045, dot(encodedMap, vec3(.2126, .7152, .0722)));
+        return mix(procedural, mapped, coverage);
       }
 
       void main() {
@@ -1746,7 +2134,7 @@
     }
 
     const uniforms = (program, names) => Object.fromEntries(names.map(name => [name, gl.getUniformLocation(program, name)]));
-    const bodyU = uniforms(bodyProgram, ["uViewProj","uModel","uColorA","uColorB","uColorC","uSunPosition","uCamera","uTime","uAtmosphere","uSelected","uKind"]);
+    const bodyU = uniforms(bodyProgram, ["uViewProj","uModel","uColorA","uColorB","uColorC","uSunPosition","uCamera","uTime","uAtmosphere","uSelected","uSurfaceMap","uHasSurfaceMap","uMapTint","uMapTransform","uFillMapGaps","uKind"]);
     const lineU = uniforms(lineProgram, ["uViewProj","uOffset","uColor"]);
     const pointU = uniforms(pointProgram, ["uViewProj","uOffset","uPixelRatio","uSizeScale","uAlpha","uShape"]);
     const ringU = uniforms(ringProgram, ["uViewProj","uModel","uInnerRadius","uOuterRadius","uSunPosition","uColor","uOpacity"]);
@@ -1843,6 +2231,95 @@
 
     const sphere = createSphere(isCoarse ? 48 : 72, isCoarse ? 72 : 112);
     const ring = createRing();
+    const surfaceTextureRecords = new Map();
+    const anisotropyExtension = gl.getExtension("EXT_texture_filter_anisotropic")
+      || gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
+    let surfaceFallbackTexture = null;
+
+    function createSurfaceFallbackTexture() {
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([255,255,255]));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return texture;
+    }
+
+    function uploadSurfaceTexture(record, image) {
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (anisotropyExtension) {
+        const supported = gl.getParameter(anisotropyExtension.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
+        gl.texParameterf(gl.TEXTURE_2D, anisotropyExtension.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, supported));
+      }
+      gl.generateMipmap(gl.TEXTURE_2D);
+      record.texture = texture;
+      record.width = image.naturalWidth;
+      record.height = image.naturalHeight;
+      record.state = "ready";
+    }
+
+    function loadSurfaceCandidate(body, record, candidateIndex) {
+      const candidate = record.candidates[candidateIndex];
+      if (!candidate) {
+        record.state = "failed";
+        console.warn(`Surface map unavailable for ${body.name}; retaining procedural fallback.`);
+        if (state.selectedId === body.id) updateSurfaceSource(body);
+        return;
+      }
+      record.state = candidateIndex ? "loading-fallback" : "loading";
+      record.activeFile = candidate;
+      const image = new Image();
+      image.decoding = "async";
+      image.onload = () => {
+        try {
+          uploadSurfaceTexture(record, image);
+        } catch (error) {
+          console.warn(`Could not upload ${candidate} as a WebGL texture.`, error);
+          loadSurfaceCandidate(body, record, candidateIndex + 1);
+          return;
+        }
+        if (state.selectedId === body.id) updateSurfaceSource(body);
+      };
+      image.onerror = () => loadSurfaceCandidate(body, record, candidateIndex + 1);
+      const embeddedSource = location.protocol === "file:" ? window.SOL_SURFACE_MAP_DATA?.[candidate] : null;
+      record.delivery = embeddedSource ? "embedded-offline" : "local-file";
+      image.src = embeddedSource || new URL(candidate, document.baseURI).href;
+    }
+
+    function ensureSurfaceTexture(body) {
+      if (!body?.surfaceMap) return null;
+      let record = surfaceTextureRecords.get(body.id);
+      if (record) return record;
+      record = {
+        state:"idle",
+        texture:null,
+        width:0,
+        height:0,
+        activeFile:null,
+        delivery:null,
+        candidates:[body.surfaceMap.file, body.surfaceMap.fallbackFile].filter(Boolean)
+      };
+      surfaceTextureRecords.set(body.id, record);
+      loadSurfaceCandidate(body, record, 0);
+      return record;
+    }
+
+    function initialiseSurfaceTextures() {
+      surfaceFallbackTexture = createSurfaceFallbackTexture();
+      for (const id of ["mercury","venus","earth","mars","jupiter","pluto","ceres","moon"]) {
+        ensureSurfaceTexture(bodyById.get(id));
+      }
+    }
+
     const lineVao = gl.createVertexArray();
     gl.bindVertexArray(lineVao);
     const lineBuffer = gl.createBuffer();
@@ -1905,6 +2382,7 @@
     const gravityResponseData = new Float32Array(SYSTEM_RESPONSE_PLANETS.length * 2 * 7);
     const gravityResponsePoints = createPointResource(gravityResponseData, gl.DYNAMIC_DRAW);
     const gravityResponseLine = new Float32Array(6);
+    const gravityResponsePath = new Float32Array((RESPONSE_PATH_SAMPLES + 1) * 3);
 
     const state = {
       simDay:clamp((Date.now() - EPOCH_MS) / DAY_MS, START_DAY, END_DAY),
@@ -1942,6 +2420,8 @@
       physicalDurationSeconds:0,
       impactAnnounced:false,
       horizonDays:365.256,
+      visualScaleMode:"auto",
+      cameraMode:"target",
       responseKey:"",
       responses:[],
       sunImpulseMS:[0,0,0],
@@ -2013,6 +2493,169 @@
       const parent = bodyById.get(craft.parent);
       if (state.trueScale) return (parent.radiusKm + craft.altitudeKm) * BODY_UNITS_PER_KM;
       return parent.renderRadius + .34 + .62 * Math.log1p(craft.altitudeKm / 100);
+    }
+
+    function isMissionProbe(craft) {
+      return craft?.trajectoryKind === "mission";
+    }
+
+    function dayFromIso(date) {
+      return (Date.parse(`${date}T12:00:00Z`) - EPOCH_MS) / DAY_MS;
+    }
+
+    function missionEventDay(event) {
+      return event.day ?? (event.day = dayFromIso(event.date));
+    }
+
+    function missionTrajectoryEvents(craft) {
+      return craft.trajectoryEvents || (craft.trajectoryEvents = craft.events.filter(event => event.trajectory !== false && event.target));
+    }
+
+    function missionEventPhysicalPosition(event) {
+      if (event.physicalPositionKm) return event.physicalPositionKm;
+      const target = bodyById.get(event.target);
+      event.physicalPositionKm = target ? primaryPhysicalPositionAtDay(target, missionEventDay(event)) : [0,0,0];
+      return event.physicalPositionKm;
+    }
+
+    function missionSegmentPoint(craft, startEvent, endEvent, progress) {
+      const start = missionEventPhysicalPosition(startEvent);
+      const end = missionEventPhysicalPosition(endEvent);
+      const midpoint = scale3(add3(start, end), .5);
+      const radial = normalize3(length3(midpoint) > 1 ? midpoint : cross3(subtract3(end, start), [0,1,0]));
+      const chord = length3(subtract3(end, start));
+      const bend = endEvent.bend ?? craft.pathBend ?? .16;
+      const control = add3(midpoint, scale3(radial, chord * bend));
+      const inverse = 1 - progress;
+      return [
+        inverse * inverse * start[0] + 2 * inverse * progress * control[0] + progress * progress * end[0],
+        inverse * inverse * start[1] + 2 * inverse * progress * control[1] + progress * progress * end[1],
+        inverse * inverse * start[2] + 2 * inverse * progress * control[2] + progress * progress * end[2]
+      ];
+    }
+
+    function missionEscapeDirection(craft) {
+      if (craft.escapeDirection) return craft.escapeDirection;
+      const events = missionTrajectoryEvents(craft);
+      const last = missionEventPhysicalPosition(events.at(-1));
+      const previous = events.length > 1 ? missionEventPhysicalPosition(events.at(-2)) : [0,0,0];
+      const direction = normalize3(subtract3(last, previous));
+      const tilt = Math.sin((craft.terminal?.tiltDeg || 0) * DEG);
+      craft.escapeDirection = normalize3([direction[0], direction[1] + tilt, direction[2]]);
+      return craft.escapeDirection;
+    }
+
+    function missionOrbitOffset(craft, day, renderUnits) {
+      const terminal = craft.terminal;
+      const parent = bodyById.get(terminal.parent);
+      const startDay = missionEventDay(missionTrajectoryEvents(craft).at(-1));
+      const angle = terminal.phase + TAU * (day - startDay) / terminal.periodDays;
+      const physicalRadiusKm = parent.radiusKm + terminal.altitudeKm;
+      const radius = renderUnits
+        ? (state.trueScale
+          ? physicalRadiusKm * BODY_UNITS_PER_KM
+          : parent.renderRadius + .48 + .72 * Math.log1p(terminal.altitudeKm / Math.max(1, parent.radiusKm)))
+        : physicalRadiusKm;
+      return rotateOrbit(
+        Math.cos(angle) * radius,
+        Math.sin(angle) * radius,
+        terminal.iDeg * DEG,
+        terminal.phase * .35,
+        0
+      );
+    }
+
+    function missionSolarOrbitPoint(craft, day) {
+      const terminal = craft.terminal;
+      const finalEvent = missionTrajectoryEvents(craft).at(-1);
+      const startDay = missionEventDay(finalEvent);
+      const radial = normalize3(missionEventPhysicalPosition(finalEvent));
+      const basisX = scale3(radial, -1);
+      let tangent = normalize3(cross3([0,1,0], radial));
+      if (length3(tangent) < .5) tangent = [1,0,0];
+      const inclination = terminal.iDeg * DEG;
+      const basisZ = normalize3([tangent[0] * Math.cos(inclination), Math.sin(inclination), tangent[2] * Math.cos(inclination)]);
+      const mean = Math.PI + TAU * (day - startDay) / terminal.periodDays;
+      const eccentric = solveEccentricAnomaly(((mean % TAU) + TAU) % TAU, terminal.e);
+      const semiMajorKm = terminal.aAU * AU_KM;
+      const x = semiMajorKm * (Math.cos(eccentric) - terminal.e);
+      const z = semiMajorKm * Math.sqrt(1 - terminal.e ** 2) * Math.sin(eccentric);
+      return add3(scale3(basisX, x), scale3(basisZ, z));
+    }
+
+    function missionPhysicalPositionAtDay(craft, day) {
+      const events = missionTrajectoryEvents(craft);
+      const firstDay = missionEventDay(events[0]);
+      if (day <= firstDay) return copy3(missionEventPhysicalPosition(events[0]));
+
+      for (let index = 0; index < events.length - 1; index++) {
+        const startEvent = events[index];
+        const endEvent = events[index + 1];
+        const startDay = missionEventDay(startEvent);
+        const endDay = missionEventDay(endEvent);
+        if (day > endDay) continue;
+        if (startEvent.target === endEvent.target) {
+          const parent = bodyById.get(startEvent.target);
+          const parentPosition = primaryPhysicalPositionAtDay(parent, day);
+          const radius = parent.radiusKm * 2.2;
+          const angle = TAU * (day - startDay) / Math.max(.5, parent.rotationDays || 1);
+          return add3(parentPosition, rotateOrbit(Math.cos(angle) * radius, Math.sin(angle) * radius, 18 * DEG, 0, 0));
+        }
+        return missionSegmentPoint(craft, startEvent, endEvent, clamp((day - startDay) / (endDay - startDay), 0, 1));
+      }
+
+      const terminal = craft.terminal;
+      const finalEvent = events.at(-1);
+      const finalDay = missionEventDay(finalEvent);
+      if (craft.endDate && day > dayFromIso(craft.endDate)) {
+        const restingBody = bodyById.get(terminal.parent || finalEvent.target);
+        return restingBody ? primaryPhysicalPositionAtDay(restingBody, day) : copy3(missionEventPhysicalPosition(finalEvent));
+      }
+      if (terminal.kind === "escape") {
+        const distanceKm = Math.max(0, day - finalDay) * 86400 * terminal.speedKmS;
+        return add3(missionEventPhysicalPosition(finalEvent), scale3(missionEscapeDirection(craft), distanceKm));
+      }
+      if (terminal.kind === "solar-orbit") return missionSolarOrbitPoint(craft, day);
+      if (terminal.kind === "body-orbit") {
+        const parent = bodyById.get(terminal.parent);
+        return add3(primaryPhysicalPositionAtDay(parent, day), missionOrbitOffset(craft, day, false));
+      }
+      return copy3(missionEventPhysicalPosition(finalEvent));
+    }
+
+    function missionStageAtDay(craft, day) {
+      if (day < dayFromIso(craft.launchDate)) return "Pre-launch";
+      if (craft.endDate && day > dayFromIso(craft.endDate)) return "Mission complete";
+      let latest = craft.events[0];
+      for (const event of craft.events) {
+        if (missionEventDay(event) <= day) latest = event;
+        else break;
+      }
+      if (latest.trajectory === false && day < missionEventDay(latest) + 1) return latest.label;
+      const lastTrajectory = missionTrajectoryEvents(craft).at(-1);
+      if (day > missionEventDay(lastTrajectory)) return craft.terminalStatus || craft.status;
+      return latest.label;
+    }
+
+    function missionIsPresent(craft, day = state.simDay) {
+      if (day < dayFromIso(craft.launchDate)) return false;
+      return !craft.endDate || day <= dayFromIso(craft.endDate);
+    }
+
+    function updateMissionProbe(craft) {
+      craft.physicalPositionKm = missionPhysicalPositionAtDay(craft, state.simDay);
+      const terminal = craft.terminal;
+      const terminalStart = missionEventDay(missionTrajectoryEvents(craft).at(-1));
+      const afterEnd = craft.endDate && state.simDay > dayFromIso(craft.endDate);
+      if (terminal.kind === "body-orbit" && state.simDay >= terminalStart && !afterEnd) {
+        const parent = bodyById.get(terminal.parent);
+        craft.position = add3(parent.position, missionOrbitOffset(craft, state.simDay, true));
+      } else if (afterEnd && terminal.parent && bodyById.has(terminal.parent)) {
+        craft.position = copy3(bodyById.get(terminal.parent).position);
+      } else {
+        craft.position = renderPositionFromPhysicalKm(craft.physicalPositionKm);
+      }
+      craft.missionStage = missionStageAtDay(craft, state.simDay);
     }
 
     function solveEccentricAnomaly(meanAnomaly, eccentricity) {
@@ -2225,7 +2868,7 @@
           body.id === "moon" ? moonOrbitNormal(state.simDay) : (body.orbitFrame === "ecliptic" ? orbitNormal(body) : parentAxis(parent))
         );
       }
-      for (const craft of SPACECRAFT) {
+      for (const craft of LOCAL_SPACECRAFT) {
         const parent = bodyById.get(craft.parent);
         const radius = artificialDistance(craft);
         const physicalRadiusKm = parent.radiusKm + craft.altitudeKm;
@@ -2241,6 +2884,7 @@
           parent.physicalPositionKm[2] + physicalLocalKm[2]
         ];
       }
+      for (const craft of FAMOUS_PROBES) updateMissionProbe(craft);
       updateLandingPositions();
       outerOrbitRadius = solarDistance(39.482) * 1.12;
       lastSimulatedDay = state.simDay;
@@ -2350,11 +2994,14 @@
       return scale3(positionM, -gravitationalParameter / (radiusSquared * radius));
     }
 
-    function propagateCentralOrbit(positionM, velocityMS, gravitationalParameter, horizonDays, minimumRadiusM) {
+    function propagateCentralOrbit(positionM, velocityMS, gravitationalParameter, horizonDays, minimumRadiusM, sampleCount = 0) {
       let position = copy3(positionM);
       let velocity = copy3(velocityMS);
       const steps = Math.max(60, Math.ceil(horizonDays * 2));
       const stepSeconds = horizonDays * 86400 / steps;
+      const targetSamples = Math.min(Math.max(0, Math.floor(sampleCount)), steps + 1);
+      const samplesM = targetSamples ? [copy3(position)] : null;
+      let nextSample = 1;
       let acceleration = centralAcceleration(position, gravitationalParameter);
       for (let step = 0; step < steps; step++) {
         const nextPosition = [
@@ -2362,8 +3009,11 @@
           position[1] + velocity[1] * stepSeconds + .5 * acceleration[1] * stepSeconds ** 2,
           position[2] + velocity[2] * stepSeconds + .5 * acceleration[2] * stepSeconds ** 2
         ];
-        if (!nextPosition.every(Number.isFinite)) return { valid:false, collision:false, positionM:position };
-        if (length3(nextPosition) <= minimumRadiusM) return { valid:true, collision:true, positionM:nextPosition };
+        if (!nextPosition.every(Number.isFinite)) return { valid:false, collision:false, positionM:position, samplesM };
+        if (length3(nextPosition) <= minimumRadiusM) {
+          if (samplesM) samplesM.push(copy3(nextPosition));
+          return { valid:true, collision:true, positionM:nextPosition, samplesM };
+        }
         const nextAcceleration = centralAcceleration(nextPosition, gravitationalParameter);
         velocity = [
           velocity[0] + .5 * (acceleration[0] + nextAcceleration[0]) * stepSeconds,
@@ -2372,8 +3022,16 @@
         ];
         position = nextPosition;
         acceleration = nextAcceleration;
+        while (samplesM && nextSample < targetSamples && (step + 1) / steps >= nextSample / (targetSamples - 1)) {
+          samplesM.push(copy3(position));
+          nextSample++;
+        }
       }
-      return { valid:velocity.every(Number.isFinite), collision:false, positionM:position, velocityMS:velocity };
+      return { valid:velocity.every(Number.isFinite), collision:false, positionM:position, velocityMS:velocity, samplesM };
+    }
+
+    function trajectoryKilometres(samplesM) {
+      return samplesM ? samplesM.map(position => scale3(position, .001)) : [];
     }
 
     function describeOsculatingOrbit(body, positionM, velocityMS, gravitationalParameter, baselineSemiMajorM) {
@@ -2429,15 +3087,17 @@
           baseVelocityMS,
           gravitationalParameter,
           encounter.horizonDays,
-          (sun.radiusKm + body.radiusKm) * 1000
+          (sun.radiusKm + body.radiusKm) * 1000,
+          RESPONSE_PATH_SAMPLES
         );
+        const baselineTrackKm = trajectoryKilometres(baseProjection.samplesM);
 
         if (sunEncounter.collision) {
-          responses.push({ body, status:"invalid", orbitLabel:"Sun collision", deltaVMS:null, shiftKm:null, bodyEncounter });
+          responses.push({ body, status:"invalid", orbitLabel:"Sun collision", deltaVMS:null, shiftKm:null, bodyEncounter, baselineTrackKm, perturbedTrackKm:[] });
           continue;
         }
         if (bodyEncounter.collision) {
-          responses.push({ body, status:"collision", orbitLabel:"Visitor collision", deltaVMS:null, shiftKm:null, bodyEncounter });
+          responses.push({ body, status:"collision", orbitLabel:"Visitor collision", deltaVMS:null, shiftKm:null, bodyEncounter, baselineTrackKm, perturbedTrackKm:[] });
           continue;
         }
 
@@ -2445,7 +3105,7 @@
         const deltaVMS = length3(relativeImpulseMS);
         const perturbedVelocityMS = add3(baseVelocityMS, relativeImpulseMS);
         if (!Number.isFinite(deltaVMS) || deltaVMS >= LIGHT_SPEED_M_S || length3(perturbedVelocityMS) >= LIGHT_SPEED_M_S) {
-          responses.push({ body, status:"invalid", orbitLabel:"Relativistic limit", deltaVMS, shiftKm:null, bodyEncounter });
+          responses.push({ body, status:"invalid", orbitLabel:"Relativistic limit", deltaVMS, shiftKm:null, bodyEncounter, baselineTrackKm, perturbedTrackKm:[] });
           continue;
         }
 
@@ -2455,10 +3115,12 @@
           perturbedVelocityMS,
           gravitationalParameter,
           encounter.horizonDays,
-          (sun.radiusKm + body.radiusKm) * 1000
+          (sun.radiusKm + body.radiusKm) * 1000,
+          RESPONSE_PATH_SAMPLES
         );
+        const perturbedTrackKm = trajectoryKilometres(perturbedProjection.samplesM);
         if (!baseProjection.valid || !perturbedProjection.valid) {
-          responses.push({ body, status:"invalid", orbitLabel:"Integration failed", deltaVMS, shiftKm:null, bodyEncounter });
+          responses.push({ body, status:"invalid", orbitLabel:"Integration failed", deltaVMS, shiftKm:null, bodyEncounter, baselineTrackKm, perturbedTrackKm });
           continue;
         }
 
@@ -2475,6 +3137,8 @@
           shiftKm,
           baselinePositionKm,
           perturbedPositionKm,
+          baselineTrackKm,
+          perturbedTrackKm,
           relativeImpulseMS,
           limited:deltaVMS >= LIGHT_SPEED_M_S * .01 || deltaVMS >= visitor.speedKmS * 1000,
           bodyEncounter,
@@ -2493,6 +3157,109 @@
     function ensureGravityResponses() {
       if (encounter.responseKey !== gravityResponseKey()) return calculateGravityResponses();
       return encounter.responses;
+    }
+
+    function encounterReactionProgress() {
+      return clamp((encounter.progress - .5) * 2, 0, 1);
+    }
+
+    function responseTrackPoint(trackKm, progress) {
+      if (!trackKm?.length) return null;
+      if (trackKm.length === 1) return copy3(trackKm[0]);
+      const scaled = clamp(progress, 0, 1) * (trackKm.length - 1);
+      const lower = Math.floor(scaled);
+      const upper = Math.min(trackKm.length - 1, lower + 1);
+      const amount = scaled - lower;
+      return [
+        trackKm[lower][0] + (trackKm[upper][0] - trackKm[lower][0]) * amount,
+        trackKm[lower][1] + (trackKm[upper][1] - trackKm[lower][1]) * amount,
+        trackKm[lower][2] + (trackKm[upper][2] - trackKm[lower][2]) * amount
+      ];
+    }
+
+    function reactionVisualScale() {
+      const selected = Number(encounter.visualScaleMode);
+      if (Number.isFinite(selected) && selected >= 1) return selected;
+      let strongestRelativeShift = 0;
+      for (const response of ensureGravityResponses()) {
+        if (!Number.isFinite(response.shiftKm) || !response.baselinePositionKm) continue;
+        strongestRelativeShift = Math.max(
+          strongestRelativeShift,
+          response.shiftKm / Math.max(AU_KM * .05, length3(response.baselinePositionKm))
+        );
+      }
+      if (!strongestRelativeShift) return 1;
+      const ideal = clamp(.075 / strongestRelativeShift, 1, 1e6);
+      const magnitude = 10 ** Math.floor(Math.log10(ideal));
+      const normalized = ideal / magnitude;
+      const step = normalized >= 5 ? 5 : normalized >= 2 ? 2 : 1;
+      return clamp(step * magnitude, 1, 1e6);
+    }
+
+    function responseVisualPositionKm(response, progress, visualScale = reactionVisualScale()) {
+      const baseline = responseTrackPoint(response.baselineTrackKm, progress);
+      const perturbed = responseTrackPoint(response.perturbedTrackKm, progress);
+      if (!baseline || !perturbed) return null;
+      return add3(baseline, scale3(subtract3(perturbed, baseline), visualScale));
+    }
+
+    function responseCurrentShiftKm(response, progress = encounterReactionProgress()) {
+      const baseline = responseTrackPoint(response.baselineTrackKm, progress);
+      const perturbed = responseTrackPoint(response.perturbedTrackKm, progress);
+      return baseline && perturbed ? length3(subtract3(perturbed, baseline)) : null;
+    }
+
+    function reactionViewActive() {
+      return encounter.visible && encounter.cameraMode === "system" && encounter.progress >= .5;
+    }
+
+    function reactionDisplayPositionForBody(body) {
+      if (!reactionViewActive()) return body.position;
+      const progress = encounterReactionProgress();
+      const visualScale = reactionVisualScale();
+      const response = encounter.responses.find(item => item.body.id === body.id);
+      const physicalPositionKm = response && responseVisualPositionKm(response, progress, visualScale);
+      if (physicalPositionKm) return renderPositionFromPhysicalKm(physicalPositionKm);
+      const parentResponse = body.parent && encounter.responses.find(item => item.body.id === body.parent);
+      const parentPhysicalPositionKm = parentResponse && responseVisualPositionKm(parentResponse, progress, visualScale);
+      if (!parentPhysicalPositionKm) return body.position;
+      const parent = bodyById.get(body.parent);
+      const parentDisplay = renderPositionFromPhysicalKm(parentPhysicalPositionKm);
+      return add3(body.position, subtract3(parentDisplay, parent.position));
+    }
+
+    function writeReactionPath(response, perturbed, progress, visualScale) {
+      const source = perturbed ? response.perturbedTrackKm : response.baselineTrackKm;
+      if (!source?.length || progress <= 0) return gravityResponsePath.subarray(0, 0);
+      const available = perturbed
+        ? Math.min(response.baselineTrackKm.length, response.perturbedTrackKm.length)
+        : source.length;
+      const exact = clamp(progress, 0, 1) * (available - 1);
+      const whole = Math.floor(exact);
+      let count = whole + 1;
+      for (let index = 0; index <= whole; index++) {
+        const fraction = available <= 1 ? 0 : index / (available - 1);
+        const physicalPositionKm = perturbed
+          ? responseVisualPositionKm(response, fraction, visualScale)
+          : responseTrackPoint(response.baselineTrackKm, fraction);
+        const renderPosition = renderPositionFromPhysicalKm(physicalPositionKm);
+        const pointer = index * 3;
+        gravityResponsePath[pointer] = renderPosition[0];
+        gravityResponsePath[pointer + 1] = renderPosition[1];
+        gravityResponsePath[pointer + 2] = renderPosition[2];
+      }
+      if (exact > whole && whole + 1 < available) {
+        const physicalPositionKm = perturbed
+          ? responseVisualPositionKm(response, progress, visualScale)
+          : responseTrackPoint(response.baselineTrackKm, progress);
+        const renderPosition = renderPositionFromPhysicalKm(physicalPositionKm);
+        const pointer = count * 3;
+        gravityResponsePath[pointer] = renderPosition[0];
+        gravityResponsePath[pointer + 1] = renderPosition[1];
+        gravityResponsePath[pointer + 2] = renderPosition[2];
+        count++;
+      }
+      return gravityResponsePath.subarray(0, count * 3);
     }
 
     function encounterTrajectoryT() {
@@ -2521,9 +3288,13 @@
       if (encounter.phase === "running") {
         const previousProgress = encounter.progress;
         encounter.progress = Math.min(1, encounter.progress + delta / encounter.durationSeconds);
-        if (encounterPassage().id === "impact" && previousProgress < .5 && encounter.progress >= .5 && !encounter.impactAnnounced) {
-          encounter.impactAnnounced = true;
-          announce(`${encounterVisitor().name} impacts ${encounterTarget().name}. The visual effect is hypothetical; atlas ephemerides remain unchanged.`);
+        if (previousProgress < .5 && encounter.progress >= .5) {
+          const impact = encounterPassage().id === "impact";
+          encounter.impactAnnounced = impact;
+          frameEncounterSystemResponse(false);
+          announce(impact
+            ? `${encounterVisitor().name} impacts ${encounterTarget().name}. Reaction view is now showing the projected aftermath.`
+            : `${encounterVisitor().name} reaches closest approach to ${encounterTarget().name}. Reaction view is now showing the projected aftermath.`);
         }
         if (encounter.progress >= 1) encounter.phase = "complete";
       }
@@ -2551,7 +3322,9 @@
       if (!id || id === "sun") return null;
       const body = bodyById.get(id);
       if (body) return body.type === "Moon" ? body.parent : body.id;
-      return craftById.get(id)?.parent || null;
+      const craft = craftById.get(id);
+      if (isMissionProbe(craft) && craft.terminal.kind === "body-orbit") return craft.terminal.parent;
+      return craft?.parent || null;
     }
 
     function isBodyVisible(body) {
@@ -2561,8 +3334,15 @@
     }
 
     function isCraftVisible(craft) {
-      if (!state.focusId) return false;
       if (state.viewMode === "observer" && craft.id === state.focusId) return false;
+      if (isMissionProbe(craft)) {
+        if (craft.id === state.selectedId || craft.id === state.focusId) return true;
+        if (!missionIsPresent(craft)) return false;
+        if (!state.focusId || state.focusId === "sun") return true;
+        const rootId = localSystemRootId();
+        return craft.terminal.kind === "body-orbit" && craft.terminal.parent === rootId && state.simDay >= missionEventDay(missionTrajectoryEvents(craft).at(-1));
+      }
+      if (!state.focusId) return false;
       const rootId = localSystemRootId();
       return craft.parent === rootId || craft.parent === state.focusId || craft.id === state.focusId;
     }
@@ -2570,13 +3350,20 @@
     function familyExtent(body) {
       const moons = MOONS.filter(moon => moon.parent === body.id);
       const moonExtent = moons.reduce((maximum, moon) => Math.max(maximum, localDistance(moon) + moon.renderRadius), 0);
-      const craftExtent = SPACECRAFT.filter(craft => craft.parent === body.id).reduce((maximum, craft) => Math.max(maximum, artificialDistance(craft)), 0);
+      const craftExtent = LOCAL_SPACECRAFT.filter(craft => craft.parent === body.id).reduce((maximum, craft) => Math.max(maximum, artificialDistance(craft)), 0);
       return Math.max(body.renderRadius * (body.ring ? body.ring[1] : 1), moonExtent, craftExtent);
     }
 
     function focusDistanceFor(id) {
       const craft = craftById.get(id);
       if (craft) {
+        if (isMissionProbe(craft)) {
+          if (craft.terminal.kind === "body-orbit" && missionIsPresent(craft)) {
+            const parent = bodyById.get(craft.terminal.parent);
+            return Math.max(familyExtent(parent) * 1.8, 2.4);
+          }
+          return state.trueScale ? .85 : 9;
+        }
         const parent = bodyById.get(craft.parent);
         return Math.max(parent.renderRadius * 5.5, artificialDistance(craft) * 1.7, .8);
       }
@@ -2729,6 +3516,51 @@
       return points;
     }
 
+    function buildMissionPath(craft) {
+      const events = missionTrajectoryEvents(craft);
+      const points = [];
+      const appendPhysicalPoint = physical => points.push(...renderPositionFromPhysicalKm(physical));
+      for (let segment = 0; segment < events.length - 1; segment++) {
+        const samples = 30;
+        for (let index = segment ? 1 : 0; index <= samples; index++) {
+          appendPhysicalPoint(missionSegmentPoint(craft, events[segment], events[segment + 1], index / samples));
+        }
+      }
+
+      const terminal = craft.terminal;
+      const terminalStart = missionEventDay(events.at(-1));
+      if (terminal.kind === "escape") {
+        const endDay = Math.min(END_DAY, dayFromIso(terminal.pathEndDate || "2050-01-01"));
+        for (let index = 1; index <= 64; index++) {
+          const day = terminalStart + (endDay - terminalStart) * index / 64;
+          appendPhysicalPoint(missionPhysicalPositionAtDay(craft, day));
+        }
+      } else if (terminal.kind === "solar-orbit") {
+        for (let index = 1; index <= 160; index++) {
+          appendPhysicalPoint(missionSolarOrbitPoint(craft, terminalStart + terminal.periodDays * index / 160));
+        }
+      }
+      return new Float32Array(points);
+    }
+
+    function buildMissionBodyOrbit(craft) {
+      const terminal = craft.terminal;
+      const parent = bodyById.get(terminal.parent);
+      const physicalRadiusKm = parent.radiusKm + terminal.altitudeKm;
+      const radius = state.trueScale
+        ? physicalRadiusKm * BODY_UNITS_PER_KM
+        : parent.renderRadius + .48 + .72 * Math.log1p(terminal.altitudeKm / Math.max(1, parent.radiusKm));
+      const points = new Float32Array(128 * 3);
+      for (let index = 0; index < 128; index++) {
+        const angle = index / 128 * TAU;
+        const point = rotateOrbit(Math.cos(angle) * radius, Math.sin(angle) * radius, terminal.iDeg * DEG, terminal.phase * .35, 0);
+        points[index * 3] = point[0];
+        points[index * 3 + 1] = point[1];
+        points[index * 3 + 2] = point[2];
+      }
+      return points;
+    }
+
     function cachedOrbit(key, builder) {
       const scaleKey = state.trueScale ? "true" : "explore";
       const cacheKey = `${scaleKey}:${key}`;
@@ -2792,9 +3624,27 @@
           const active = state.focusId === moon.id || state.selectedId === moon.id;
           drawLine(cachedOrbit(`moon:${moon.id}`, () => buildOrbit(moon)), root.position, active ? [.48,.84,.91,.78] : [.57,.64,.72,.24]);
         }
-        for (const craft of SPACECRAFT.filter(item => item.parent === root.id)) {
+        for (const craft of LOCAL_SPACECRAFT.filter(item => item.parent === root.id)) {
           const active = state.focusId === craft.id || state.selectedId === craft.id;
           drawLine(cachedOrbit(`craft:${craft.id}`, () => buildCraftOrbit(craft)), root.position, active ? [.48,.84,.91,.76] : [.46,.82,.86,.22]);
+        }
+      }
+
+      for (const craft of FAMOUS_PROBES) {
+        const selected = state.selectedId === craft.id || state.focusId === craft.id;
+        if (!selected) continue;
+        const markerColor = craft.markerColor;
+        drawLine(
+          cachedOrbit(`mission:${craft.id}`, () => buildMissionPath(craft)),
+          [0,0,0],
+          [markerColor[0], markerColor[1], markerColor[2], .72],
+          gl.LINE_STRIP
+        );
+        const terminalStart = missionEventDay(missionTrajectoryEvents(craft).at(-1));
+        const beforeEnd = !craft.endDate || state.simDay <= dayFromIso(craft.endDate);
+        if (craft.terminal.kind === "body-orbit" && state.simDay >= terminalStart && beforeEnd) {
+          const parent = bodyById.get(craft.terminal.parent);
+          drawLine(cachedOrbit(`mission-local:${craft.id}`, () => buildMissionBodyOrbit(craft)), parent.position, [markerColor[0], markerColor[1], markerColor[2], .68]);
         }
       }
       gl.depthMask(true);
@@ -2831,22 +3681,32 @@
     }
 
     function drawGravityResponseVectors() {
-      if (!encounter.visible) return;
+      if (!reactionViewActive()) return;
       const responses = ensureGravityResponses();
-      const reveal = .28 + .72 * clamp((encounter.progress - .35) / .15, 0, 1);
+      const progress = encounterReactionProgress();
+      const visualScale = reactionVisualScale();
       gl.useProgram(lineProgram);
       gl.uniformMatrix4fv(lineU.uViewProj, false, viewProj);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
       for (const response of responses) {
-        if (!response.baselinePositionKm || !response.perturbedPositionKm) continue;
-        const baseline = renderPositionFromPhysicalKm(response.baselinePositionKm);
-        const perturbed = renderPositionFromPhysicalKm(response.perturbedPositionKm);
+        if (!response.baselineTrackKm?.length || !response.perturbedTrackKm?.length) continue;
+        const baselinePath = writeReactionPath(response, false, progress, visualScale);
+        if (baselinePath.length >= 6) drawLine(baselinePath, [0,0,0], [.48,.55,.66,.28], gl.LINE_STRIP);
+        const perturbedPath = writeReactionPath(response, true, progress, visualScale);
+        const responseColor = response.status === "bound" ? [.35,.86,.95] : [1,.38,.28];
+        if (perturbedPath.length >= 6) {
+          drawLine(perturbedPath, [0,0,0], [responseColor[0], responseColor[1], responseColor[2], .92], gl.LINE_STRIP);
+        }
+        const baselineKm = responseTrackPoint(response.baselineTrackKm, progress);
+        const perturbedKm = responseVisualPositionKm(response, progress, visualScale);
+        if (!baselineKm || !perturbedKm) continue;
+        const baseline = renderPositionFromPhysicalKm(baselineKm);
+        const perturbed = renderPositionFromPhysicalKm(perturbedKm);
         gravityResponseLine.set(baseline, 0);
         gravityResponseLine.set(perturbed, 3);
-        const responseColor = response.status === "bound" ? response.body.style.colors[0] : [1,.38,.28];
-        drawLine(gravityResponseLine, [0,0,0], [responseColor[0], responseColor[1], responseColor[2], .62 * reveal], gl.LINES);
+        drawLine(gravityResponseLine, [0,0,0], [responseColor[0], responseColor[1], responseColor[2], .82], gl.LINES);
       }
       gl.depthMask(true);
       gl.disable(gl.BLEND);
@@ -2881,7 +3741,11 @@
         craftData[pointer] = craft.position[0] - renderOrigin[0];
         craftData[pointer + 1] = craft.position[1] - renderOrigin[1];
         craftData[pointer + 2] = craft.position[2] - renderOrigin[2];
-        craftData[pointer + 3] = .43; craftData[pointer + 4] = .87; craftData[pointer + 5] = .95; craftData[pointer + 6] = 6.5;
+        const markerColor = craft.markerColor || [.43,.87,.95];
+        craftData[pointer + 3] = markerColor[0];
+        craftData[pointer + 4] = markerColor[1];
+        craftData[pointer + 5] = markerColor[2];
+        craftData[pointer + 6] = isMissionProbe(craft) ? (craft.id === state.selectedId ? 9.5 : 7.4) : 6.5;
         count++;
       }
       gl.bindBuffer(gl.ARRAY_BUFFER, craftPoints.buffer);
@@ -2946,12 +3810,27 @@
 
     function uploadGravityResponsePoints() {
       let count = 0;
-      if (encounter.visible) {
-        const reveal = .35 + .65 * clamp((encounter.progress - .35) / .15, 0, 1);
+      if (reactionViewActive()) {
+        const progress = encounterReactionProgress();
+        const visualScale = reactionVisualScale();
         for (const response of ensureGravityResponses()) {
-          if (!response.baselinePositionKm || !response.perturbedPositionKm) continue;
-          const baseline = renderPositionFromPhysicalKm(response.baselinePositionKm);
-          const perturbed = renderPositionFromPhysicalKm(response.perturbedPositionKm);
+          const baselineKm = responseTrackPoint(response.baselineTrackKm, progress);
+          const perturbedKm = responseVisualPositionKm(response, progress, visualScale);
+          if (!baselineKm || !perturbedKm) {
+            const pointer = count * 7;
+            const position = response.body.position;
+            gravityResponseData[pointer] = position[0] - renderOrigin[0];
+            gravityResponseData[pointer + 1] = position[1] - renderOrigin[1];
+            gravityResponseData[pointer + 2] = position[2] - renderOrigin[2];
+            gravityResponseData[pointer + 3] = 1;
+            gravityResponseData[pointer + 4] = .25;
+            gravityResponseData[pointer + 5] = .18;
+            gravityResponseData[pointer + 6] = 8.5;
+            count++;
+            continue;
+          }
+          const baseline = renderPositionFromPhysicalKm(baselineKm);
+          const perturbed = renderPositionFromPhysicalKm(perturbedKm);
           let pointer = count * 7;
           gravityResponseData[pointer] = baseline[0] - renderOrigin[0];
           gravityResponseData[pointer + 1] = baseline[1] - renderOrigin[1];
@@ -2966,10 +3845,10 @@
           gravityResponseData[pointer] = perturbed[0] - renderOrigin[0];
           gravityResponseData[pointer + 1] = perturbed[1] - renderOrigin[1];
           gravityResponseData[pointer + 2] = perturbed[2] - renderOrigin[2];
-          const markerColor = response.status === "bound" ? response.body.style.colors[0] : [1,.36,.24];
-          gravityResponseData[pointer + 3] = markerColor[0] * reveal;
-          gravityResponseData[pointer + 4] = markerColor[1] * reveal;
-          gravityResponseData[pointer + 5] = markerColor[2] * reveal;
+          const markerColor = response.status === "bound" ? [.35,.86,.95] : [1,.36,.24];
+          gravityResponseData[pointer + 3] = markerColor[0];
+          gravityResponseData[pointer + 4] = markerColor[1];
+          gravityResponseData[pointer + 5] = markerColor[2];
           gravityResponseData[pointer + 6] = response.status === "bound" ? 6.8 : 8.5;
           count++;
         }
@@ -3038,10 +3917,20 @@
       gl.uniform3fv(bodyU.uSunPosition, renderSun);
       gl.uniform3fv(bodyU.uCamera, renderEye);
       gl.uniform1f(bodyU.uTime, state.simDay);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.uniform1i(bodyU.uSurfaceMap, 0);
       gl.bindVertexArray(sphere.vao);
       for (const body of bodies) {
         if (!isBodyVisible(body)) continue;
-        gl.uniformMatrix4fv(bodyU.uModel, false, modelRelativeToRenderOrigin(body.model, body.position));
+        const displayPosition = reactionDisplayPositionForBody(body);
+        const textureRecord = surfaceTextureRecords.get(body.id);
+        const hasSurfaceMap = textureRecord?.state === "ready";
+        gl.bindTexture(gl.TEXTURE_2D, hasSurfaceMap ? textureRecord.texture : surfaceFallbackTexture);
+        gl.uniform1f(bodyU.uHasSurfaceMap, hasSurfaceMap ? 1 : 0);
+        gl.uniform3fv(bodyU.uMapTint, body.surfaceMap?.tint || [1,1,1]);
+        gl.uniform2f(bodyU.uMapTransform, body.surfaceMap?.longitudeScale ?? -1, body.surfaceMap?.longitudeOffset ?? .5);
+        gl.uniform1f(bodyU.uFillMapGaps, body.surfaceMap?.fillGaps ? 1 : 0);
+        gl.uniformMatrix4fv(bodyU.uModel, false, modelRelativeToRenderOrigin(body.model, displayPosition));
         gl.uniform3fv(bodyU.uColorA, body.style.colors[0]);
         gl.uniform3fv(bodyU.uColorB, body.style.colors[1]);
         gl.uniform3fv(bodyU.uColorC, body.style.colors[2]);
@@ -3052,6 +3941,11 @@
       }
       if (encounterObjectVisible()) {
         const visitor = encounterVisitor();
+        gl.bindTexture(gl.TEXTURE_2D, surfaceFallbackTexture);
+        gl.uniform1f(bodyU.uHasSurfaceMap, 0);
+        gl.uniform3f(bodyU.uMapTint, 1, 1, 1);
+        gl.uniform2f(bodyU.uMapTransform, -1, .5);
+        gl.uniform1f(bodyU.uFillMapGaps, 0);
         gl.uniformMatrix4fv(bodyU.uModel, false, modelRelativeToRenderOrigin(encounter.model, encounter.position));
         gl.uniform3fv(bodyU.uColorA, visitor.style.colors[0]);
         gl.uniform3fv(bodyU.uColorB, visitor.style.colors[1]);
@@ -3073,7 +3967,7 @@
       gl.depthMask(false);
       for (const body of bodies) {
         if (!body.ring || !isBodyVisible(body)) continue;
-        gl.uniformMatrix4fv(ringU.uModel, false, modelRelativeToRenderOrigin(body.model, body.position));
+        gl.uniformMatrix4fv(ringU.uModel, false, modelRelativeToRenderOrigin(body.model, reactionDisplayPositionForBody(body)));
         gl.uniform1f(ringU.uInnerRadius, body.ring[0]);
         gl.uniform1f(ringU.uOuterRadius, body.ring[1]);
         gl.uniform3fv(ringU.uColor, body.id === "saturn" ? [.83,.72,.52] : [.40,.72,.76]);
@@ -3100,8 +3994,8 @@
       };
     }
 
-    function projectedRadius(body) {
-      const distance = Math.max(.0001, length3(subtract3(body.position, camera.eye)));
+    function projectedRadius(body, position = body.position) {
+      const distance = Math.max(.0001, length3(subtract3(position, camera.eye)));
       return body.renderRadius * canvas.clientHeight / (2 * Math.tan(camera.fov / 2) * distance);
     }
 
@@ -3159,8 +4053,16 @@
       objectSelect:$("objectSelect"),
       factGrid:$("factGrid"),
       objectNote:$("objectNote"),
+      surfaceSource:$("surfaceSource"),
+      surfaceSourceText:$("surfaceSourceText"),
+      surfaceSourceLink:$("surfaceSourceLink"),
       focusButton:$("focusButton"),
       observeButton:$("observeButton"),
+      probeSection:$("probeSection"),
+      probeStatus:$("probeStatus"),
+      probeSummary:$("probeSummary"),
+      probeTimeline:$("probeTimeline"),
+      probeSource:$("probeSource"),
       observerBar:$("observerBar"),
       observerOrigin:$("observerOrigin"),
       observerReadout:$("observerReadout"),
@@ -3177,6 +4079,10 @@
       encounterProfile:$("encounterProfile"),
       encounterReadout:$("encounterReadout"),
       encounterHorizon:$("encounterHorizon"),
+      encounterVisualScale:$("encounterVisualScale"),
+      reactionPhase:$("reactionPhase"),
+      reactionMoment:$("reactionMoment"),
+      reactionScaleNote:$("reactionScaleNote"),
       gravitySummary:$("gravitySummary"),
       gravityTable:$("gravityTable"),
       encounterRun:$("encounterRun"),
@@ -3204,6 +4110,7 @@
     let detailsOpen = innerWidth > 760;
     const labelById = new Map();
     const dateFormatter = new Intl.DateTimeFormat("en-GB", { day:"numeric", month:"long", year:"numeric", timeZone:"UTC" });
+    const missionDateFormatter = new Intl.DateTimeFormat("en-GB", { day:"2-digit", month:"short", year:"2-digit", timeZone:"UTC" });
 
     function cssColor(rgb) {
       return `rgb(${Math.round(rgb[0] * 255)} ${Math.round(rgb[1] * 255)} ${Math.round(rgb[2] * 255)})`;
@@ -3289,7 +4196,8 @@
       addSelectGroup(ui.objectSelect, "Sun and planets", PRIMARY_BODIES.slice(0, 9));
       addSelectGroup(ui.objectSelect, "Dwarf worlds and asteroids", PRIMARY_BODIES.slice(9));
       addSelectGroup(ui.objectSelect, "Major moons", MOONS);
-      addSelectGroup(ui.objectSelect, "Artificial satellites · schematic", SPACECRAFT);
+      addSelectGroup(ui.objectSelect, "Artificial satellites · schematic", LOCAL_SPACECRAFT);
+      addSelectGroup(ui.objectSelect, "Historic probes · schematic routes", FAMOUS_PROBES);
       ui.objectSelect.value = state.selectedId;
     }
 
@@ -3306,6 +4214,7 @@
       ui.encounterPassage.value = encounter.passageId;
       ui.encounterTarget.value = encounter.targetId;
       ui.encounterHorizon.value = String(encounter.horizonDays);
+      ui.encounterVisualScale.value = encounter.visualScaleMode;
       configureEncounterGeometry();
       updateEncounterUI(true);
     }
@@ -3372,7 +4281,7 @@
       const header = document.createElement("div");
       header.className = "gravity-row header";
       header.setAttribute("role", "row");
-      for (const label of ["Planet", "Relative Δv", "Shift", "Orbit"]) {
+      for (const label of ["Body", "Relative Δv", "Shift @ horizon", "Outcome"]) {
         const cell = document.createElement("span");
         cell.setAttribute("role", "columnheader");
         cell.textContent = label;
@@ -3380,17 +4289,11 @@
       }
       ui.gravityTable.append(header);
 
-      for (const response of responses) {
+      const appendRow = (values, status = "bound") => {
         const row = document.createElement("div");
         row.className = "gravity-row";
-        row.dataset.status = response.status;
+        row.dataset.status = status;
         row.setAttribute("role", "row");
-        const values = [
-          response.body.name,
-          response.deltaVMS === null ? "—" : formatDeltaV(response.deltaVMS),
-          response.shiftKm === null ? "—" : formatKm(response.shiftKm),
-          response.orbitLabel
-        ];
         for (const value of values) {
           const cell = document.createElement("span");
           cell.setAttribute("role", "cell");
@@ -3398,6 +4301,22 @@
           row.append(cell);
         }
         ui.gravityTable.append(row);
+      };
+
+      appendRow([
+        "Sun",
+        encounter.sunEncounter?.collision ? "—" : formatDeltaV(length3(encounter.sunImpulseMS)),
+        "Frame origin",
+        encounter.sunEncounter?.collision ? "Visitor collision" : "Recoil removed"
+      ], encounter.sunEncounter?.collision ? "collision" : "bound");
+
+      for (const response of responses) {
+        appendRow([
+          response.body.name,
+          response.deltaVMS === null ? "—" : formatDeltaV(response.deltaVMS),
+          response.shiftKm === null ? "—" : formatKm(response.shiftKm),
+          response.orbitLabel
+        ], response.status);
       }
 
       if (!responses.length) {
@@ -3422,6 +4341,37 @@
       ui.gravityTable.dataset.signature = signature;
     }
 
+    function formatVisualMultiplier(value) {
+      return value.toLocaleString("en-GB", { maximumFractionDigits:value < 10 ? 1 : 0 });
+    }
+
+    function updateReactionLiveUI() {
+      const visualScale = reactionVisualScale();
+      ui.reactionScaleNote.textContent = visualScale === 1
+        ? "Physical displacement"
+        : `${encounter.visualScaleMode === "auto" ? "Auto" : "Selected"} visibility ×${formatVisualMultiplier(visualScale)}`;
+      if (!encounter.visible) {
+        ui.reactionPhase.textContent = "Preview";
+        ui.reactionMoment.textContent = `${formatDuration(encounter.horizonDays)} outcome · physical values ready`;
+        return;
+      }
+      if (encounter.progress < .5) {
+        ui.reactionPhase.textContent = "Approach";
+        ui.reactionMoment.textContent = `Impulse in ${formatPhysicalTime((.5 - encounter.progress) * 2 * encounter.physicalDurationSeconds)} · paired paths ready`;
+        return;
+      }
+      const progress = encounterReactionProgress();
+      const elapsedDays = encounter.horizonDays * progress;
+      const ranked = ensureGravityResponses()
+        .map(response => ({ response, shiftKm:responseCurrentShiftKm(response, progress) }))
+        .filter(item => Number.isFinite(item.shiftKm))
+        .sort((a, b) => b.shiftKm - a.shiftKm);
+      ui.reactionPhase.textContent = progress >= 1 ? "Projected outcome" : progress > 0 ? "Aftermath" : "Gravity impulse";
+      ui.reactionMoment.textContent = ranked[0]
+        ? `T+${formatDuration(elapsedDays)} · ${ranked[0].response.body.name} ${formatKm(ranked[0].shiftKm)} from baseline`
+        : `T+${formatDuration(elapsedDays)} · no stable heliocentric projection`;
+    }
+
     function updateEncounterUI(force = false) {
       if (!ui.encounterSection) return;
       const visitor = encounterVisitor();
@@ -3429,6 +4379,7 @@
       const passage = encounterPassage();
       const prediction = encounterPrediction();
       updateGravityResponseUI(force);
+      updateReactionLiveUI();
       const signature = `${visitor.id}:${passage.id}:${target.id}`;
       if (force || ui.encounterReadout.dataset.signature !== signature) {
         ui.encounterReadout.textContent = "";
@@ -3447,12 +4398,18 @@
       }
 
       ui.encounterSection.dataset.passage = passage.id;
-      ui.encounterProgress.value = encounter.visible ? encounter.progress : 0;
+      const timelineProgress = encounter.visible ? encounter.progress : 0;
+      ui.encounterProgress.value = timelineProgress;
+      ui.encounterProgress.style.setProperty("--encounter-progress", `${timelineProgress * 100}%`);
+      ui.encounterProgress.disabled = !encounter.visible;
+      ui.encounterVisualScale.value = encounter.visualScaleMode;
       ui.encounterRun.classList.toggle("danger", passage.id === "impact");
       ui.encounterRun.classList.toggle("primary", passage.id !== "impact");
       ui.encounterRun.setAttribute("aria-pressed", String(encounter.phase === "running"));
       ui.encounterClear.disabled = !encounter.visible;
       ui.encounterSystemView.disabled = !encounter.visible;
+      ui.encounterSystemView.textContent = encounter.cameraMode === "system" ? "Target view" : "Reaction view";
+      ui.encounterSystemView.setAttribute("aria-pressed", String(encounter.cameraMode === "system"));
 
       if (!encounter.visible || encounter.phase === "idle") {
         ui.encounterState.textContent = "Ready";
@@ -3463,23 +4420,24 @@
 
       const impact = passage.id === "impact";
       const atOrAfterApproach = encounter.progress >= .5;
+      const reactionDays = encounter.horizonDays * encounterReactionProgress();
       if (encounter.phase === "complete") {
         ui.encounterState.textContent = impact ? "Impact complete" : "Transit complete";
-        ui.encounterClock.textContent = "Projected response shown · atlas unchanged";
+        ui.encounterClock.textContent = `T+${formatDuration(encounter.horizonDays)} projection · atlas unchanged`;
         ui.encounterRun.textContent = "Replay encounter";
         return;
       }
 
       ui.encounterState.textContent = encounter.phase === "paused"
-        ? (atOrAfterApproach ? "Paused at event" : "Paused inbound")
+        ? (encounterReactionProgress() > 0 ? "Paused aftermath" : atOrAfterApproach ? "Paused at event" : "Paused inbound")
         : (impact && atOrAfterApproach ? "Impact" : atOrAfterApproach ? "Outbound" : "Inbound");
       if (impact) {
         ui.encounterClock.textContent = atOrAfterApproach
-          ? "Projected aftermath · atlas unchanged"
+          ? `T+${formatDuration(reactionDays)} projected aftermath`
           : `Impact in ${formatPhysicalTime((1 - encounter.progress * 2) * encounter.physicalDurationSeconds)}`;
       } else {
         ui.encounterClock.textContent = atOrAfterApproach
-          ? `${formatPhysicalTime((encounter.progress - .5) * encounter.physicalDurationSeconds)} after closest approach`
+          ? `T+${formatDuration(reactionDays)} projected aftermath`
           : `Closest approach in ${formatPhysicalTime((.5 - encounter.progress) * encounter.physicalDurationSeconds)}`;
       }
       ui.encounterRun.textContent = encounter.phase === "paused" ? "Resume encounter" : "Pause encounter";
@@ -3496,12 +4454,23 @@
       addSelectGroup(ui.observerTargetSelect, "Sun and planets", withoutOrigin(PRIMARY_BODIES.slice(0, 9)));
       addSelectGroup(ui.observerTargetSelect, "Dwarf worlds and asteroids", withoutOrigin(PRIMARY_BODIES.slice(9)));
       addSelectGroup(ui.observerTargetSelect, "Major moons", withoutOrigin(MOONS));
-      addSelectGroup(ui.observerTargetSelect, "Artificial satellites · schematic", withoutOrigin(SPACECRAFT));
+      addSelectGroup(ui.observerTargetSelect, "Artificial satellites · schematic", withoutOrigin(LOCAL_SPACECRAFT));
+      addSelectGroup(ui.observerTargetSelect, "Historic probes · schematic routes", withoutOrigin(FAMOUS_PROBES));
       ui.observerTargetSelect.dataset.origin = origin.id;
     }
 
     function factsFor(record) {
       if (craftById.has(record.id)) {
+        if (isMissionProbe(record)) {
+          return [
+            ["Mission", record.mission],
+            ["Launch", record.launched],
+            ["At this date", missionStageAtDay(record, state.simDay)],
+            ["Milestones", String(record.events.length)],
+            ["Path model", "Dated keyframes"],
+            ["Tracking", "Not live"]
+          ];
+        }
         return [
           ["Marker", "Visibility enhanced"],
           ["Parent", bodyById.get(record.parent).name],
@@ -3532,6 +4501,10 @@
     }
 
     function observerParent(record = observerRecord()) {
+      if (isMissionProbe(record) && record.terminal.kind === "body-orbit") {
+        const terminalStart = missionEventDay(missionTrajectoryEvents(record).at(-1));
+        if (state.simDay >= terminalStart && missionIsPresent(record)) return bodyById.get(record.terminal.parent) || null;
+      }
       if (!record?.parent) return null;
       return bodyById.get(record.parent) || null;
     }
@@ -3618,21 +4591,100 @@
       ui.sceneDescription.textContent = `Observer sky from ${origin.name}${target ? ` looking toward ${target.name}` : " in free look"}. ${occluder ? `${target.name} is geometrically occulted by ${occluder.name}. ` : ""}Natural bodies use true relative distances and angular sizes.`;
     }
 
+    function updateProbeTimeline(record) {
+      const probe = isMissionProbe(record);
+      ui.probeSection.classList.toggle("visible", probe);
+      if (!probe) {
+        ui.probeTimeline.textContent = "";
+        return;
+      }
+
+      ui.probeStatus.textContent = missionStageAtDay(record, state.simDay);
+      ui.probeSummary.textContent = `${record.mission}. ${record.status}.`;
+      ui.probeSource.href = record.source;
+      ui.probeSource.setAttribute("aria-label", `Open NASA mission profile for ${record.name}`);
+      ui.probeTimeline.textContent = "";
+      let currentIndex = -1;
+      for (let index = 0; index < record.events.length; index++) {
+        if (missionEventDay(record.events[index]) <= state.simDay) currentIndex = index;
+      }
+      ui.probeSection.dataset.signature = `${record.id}:${currentIndex}:${missionStageAtDay(record, state.simDay)}`;
+      for (let index = 0; index < record.events.length; index++) {
+        const event = record.events[index];
+        const row = document.createElement("div");
+        row.className = "probe-event";
+        row.setAttribute("role", "listitem");
+        row.classList.toggle("complete", index <= currentIndex);
+        row.classList.toggle("current", index === currentIndex);
+        const time = document.createElement("time");
+        time.dateTime = event.date;
+        time.textContent = missionDateFormatter.format(new Date(`${event.date}T12:00:00Z`));
+        const marker = document.createElement("span");
+        marker.className = "probe-event-marker";
+        marker.setAttribute("aria-hidden", "true");
+        const copy = document.createElement("span");
+        const label = document.createElement("strong");
+        label.textContent = event.label;
+        const target = document.createElement("small");
+        target.textContent = event.target ? bodyById.get(event.target)?.name || "Mission encounter" : "Mission milestone";
+        copy.append(label, target);
+        row.append(time, marker, copy);
+        ui.probeTimeline.append(row);
+      }
+    }
+
+    function updateSurfaceSource(record) {
+      const craft = craftById.has(record.id);
+      ui.surfaceSource.hidden = craft;
+      if (craft) return;
+
+      const spec = record.surfaceMap;
+      const textureRecord = surfaceTextureRecords.get(record.id);
+      ui.surfaceSource.dataset.state = textureRecord?.state || (spec ? "idle" : "procedural");
+      if (spec) {
+        const status = textureRecord?.state;
+        const suffix = status === "ready"
+          ? spec.credit
+          : status === "failed"
+            ? "map unavailable; procedural fallback"
+            : status === "loading-fallback"
+              ? "loading compact fallback"
+              : "loading local mosaic";
+        ui.surfaceSourceText.textContent = `${spec.label} · ${suffix}`;
+        ui.surfaceSourceLink.hidden = false;
+        ui.surfaceSourceLink.href = spec.source;
+        ui.surfaceSourceLink.setAttribute("aria-label", `Open source for ${record.name}'s surface map`);
+        return;
+      }
+
+      const dynamicAtmosphere = ["saturn","uranus","neptune"].includes(record.id);
+      ui.surfaceSourceText.textContent = record.id === "sun"
+        ? "Procedural stellar photosphere"
+        : dynamicAtmosphere
+          ? "Dynamic atmosphere model · no fixed visible surface"
+          : "Procedural surface model · no global mosaic applied";
+      ui.surfaceSourceLink.hidden = true;
+      ui.surfaceSourceLink.removeAttribute("href");
+    }
+
     function updateDetail() {
       const record = bodyById.get(state.selectedId) || craftById.get(state.selectedId) || bodyById.get("earth");
+      if (bodyById.has(record.id)) ensureSurfaceTexture(record);
       ui.objectType.textContent = record.type;
       ui.objectName.textContent = record.name;
       ui.objectSelect.value = record.id;
       ui.objectNote.textContent = record.note;
-      ui.focusButton.textContent = `Focus ${record.name}`;
+      const probe = isMissionProbe(record);
+      ui.focusButton.textContent = probe ? "Focus probe" : `Focus ${record.name}`;
       ui.focusButton.setAttribute("aria-label", `Orbit around ${record.name}`);
       ui.focusButton.setAttribute("aria-pressed", String(state.viewMode === "orbit" && state.focusId === record.id));
       ui.observeButton.hidden = record.id === "sun";
-      ui.observeButton.textContent = `Sky from ${record.name}`;
+      ui.observeButton.textContent = probe ? "Sky from probe" : `Sky from ${record.name}`;
       ui.observeButton.setAttribute("aria-label", `Observe the sky from ${record.name} with true angular sizes`);
       ui.observeButton.setAttribute("aria-pressed", String(state.viewMode === "observer" && state.focusId === record.id));
       const craft = craftById.has(record.id);
       ui.objectOrb.classList.toggle("spacecraft", craft);
+      ui.objectOrb.classList.toggle("probe", probe);
       if (craft) {
         ui.objectOrb.style.removeProperty("--object-color");
         ui.objectOrb.style.removeProperty("--object-light");
@@ -3653,8 +4705,10 @@
         fact.append(labelElement, valueElement);
         ui.factGrid.append(fact);
       }
+      updateSurfaceSource(record);
       const moonSelected = record.id === "moon";
       ui.landingSection.classList.toggle("visible", moonSelected);
+      updateProbeTimeline(record);
       ui.sceneDescription.textContent = `${record.name}, ${record.type}, selected. ${record.note}`;
       updateRailState();
       updateLabels();
@@ -3678,6 +4732,7 @@
       encounter.progress = 0;
       encounter.visible = false;
       encounter.impactAnnounced = false;
+      encounter.cameraMode = "target";
       configureEncounterGeometry();
       updateEncounterUI(true);
       announce(`${encounterVisitor().name}, ${encounterPassage().label.toLowerCase()} at ${encounterTarget().name}, selected.`);
@@ -3688,11 +4743,23 @@
       encounter.responseKey = "";
       ensureGravityResponses();
       updateEncounterUI(true);
+      if (encounter.visible && encounter.cameraMode === "system") frameEncounterSystemResponse(false);
       announce(`Planet response projected ${formatDuration(encounter.horizonDays)} after encounter.`);
+    }
+
+    function changeEncounterVisualScale() {
+      encounter.visualScaleMode = ui.encounterVisualScale.value;
+      updateEncounterUI(true);
+      if (encounter.visible && encounter.cameraMode === "system") frameEncounterSystemResponse(false);
+      const scale = reactionVisualScale();
+      announce(scale === 1
+        ? "Reaction displacement shown at physical scale."
+        : `Reaction displacement shown at ${formatVisualMultiplier(scale)} times physical scale; table values remain physical.`);
     }
 
     function frameEncounterScene() {
       const target = encounterTarget();
+      encounter.cameraMode = "target";
       focusObject(target.id, false);
       const extent = Math.max(encounter.halfLengthKm, encounter.closestDistanceKm) * BODY_UNITS_PER_KM;
       camera.distanceGoal = Math.max(focusDistanceFor(target.id), extent * 2.65, 1.2);
@@ -3704,6 +4771,7 @@
       camera.yawGoal = Math.atan2(cameraRadial[0], cameraRadial[2]);
       camera.pitchGoal = clamp(Math.asin(cameraRadial[1]), -1.25, 1.25);
       camera.fovGoal = 43 * DEG;
+      updateEncounterUI();
     }
 
     function launchEncounter() {
@@ -3715,32 +4783,60 @@
       encounter.visible = true;
       encounter.phase = prefersReducedMotion ? "paused" : "running";
       encounter.impactAnnounced = prefersReducedMotion && encounterPassage().id === "impact";
+      encounter.cameraMode = prefersReducedMotion ? "system" : "target";
       state.playing = false;
       state.activeLanding = null;
       configureEncounterGeometry();
       ensureGravityResponses();
       updateEncounterPosition();
-      frameEncounterScene();
+      if (prefersReducedMotion) frameEncounterSystemResponse(false);
+      else frameEncounterScene();
       updatePlaybackUI();
       updateEncounterUI(true);
-      ui.sceneDescription.textContent = `${encounterVisitor().name} on a hypothetical ${encounterPassage().label.toLowerCase()} trajectory at ${encounterTarget().name}. Sun-relative planetary orbit projections are shown without altering atlas ephemerides.`;
+      ui.sceneDescription.textContent = `${encounterVisitor().name} on a hypothetical ${encounterPassage().label.toLowerCase()} trajectory at ${encounterTarget().name}. At closest approach, reaction view animates paired baseline and perturbed planetary paths without altering atlas ephemerides.`;
       dismissHint();
       if (innerWidth <= 760) setDetailsOpen(false);
       announce(`${encounterVisitor().name} encounter at ${encounterTarget().name} ${prefersReducedMotion ? "placed at closest approach" : "started"}.`);
     }
 
-    function frameEncounterSystemResponse() {
+    function frameEncounterSystemResponse(speak = true) {
       if (!encounter.visible) return;
       const responses = ensureGravityResponses();
+      const visualScale = reactionVisualScale();
+      encounter.cameraMode = "system";
       resetOverview(false);
       let extent = outerOrbitRadius;
       for (const response of responses) {
         if (response.baselinePositionKm) extent = Math.max(extent, length3(renderPositionFromPhysicalKm(response.baselinePositionKm)));
-        if (response.perturbedPositionKm) extent = Math.max(extent, length3(renderPositionFromPhysicalKm(response.perturbedPositionKm)));
+        const displayPositionKm = responseVisualPositionKm(response, 1, visualScale);
+        if (displayPositionKm) extent = Math.max(extent, length3(renderPositionFromPhysicalKm(displayPositionKm)));
       }
       camera.distanceGoal = Math.max(outerOrbitRadius * 1.72, extent * 1.78);
+      updateEncounterUI();
       if (innerWidth <= 760) setDetailsOpen(false);
-      announce(`Solar System response at the ${formatDuration(encounter.horizonDays)} projection horizon.`);
+      if (speak) announce(`Solar System reaction view through the ${formatDuration(encounter.horizonDays)} projection horizon.`);
+    }
+
+    function toggleEncounterView() {
+      if (!encounter.visible) return;
+      if (encounter.cameraMode === "system") {
+        frameEncounterScene();
+        if (innerWidth <= 760) setDetailsOpen(false);
+        announce(`Target view restored at ${encounterTarget().name}.`);
+      } else {
+        frameEncounterSystemResponse();
+      }
+    }
+
+    function scrubEncounterTimeline() {
+      if (!encounter.visible) return;
+      encounter.progress = clamp(Number(ui.encounterProgress.value), 0, 1);
+      encounter.phase = encounter.progress >= 1 ? "complete" : "paused";
+      encounter.impactAnnounced = encounterPassage().id === "impact" && encounter.progress >= .5;
+      updateEncounterPosition();
+      if (encounter.progress >= .5 && encounter.cameraMode !== "system") frameEncounterSystemResponse(false);
+      else if (encounter.progress < .5 && encounter.cameraMode !== "target") frameEncounterScene();
+      updateEncounterUI(true);
     }
 
     function toggleEncounterPlayback() {
@@ -3759,6 +4855,7 @@
       encounter.phase = "idle";
       encounter.progress = 0;
       encounter.impactAnnounced = false;
+      encounter.cameraMode = "target";
       encounter.responseKey = "";
       updateEncounterPosition();
       updateEncounterUI();
@@ -3939,8 +5036,8 @@
       for (const record of [...bodies, ...SPACECRAFT]) {
         const label = document.createElement("button");
         label.type = "button";
-        label.className = `space-label${record.type === "Moon" ? " moon-label" : ""}`;
-        const labelColor = record.style ? cssColor(record.style.colors[0]) : "#81d8e8";
+        label.className = `space-label${record.type === "Moon" ? " moon-label" : ""}${isMissionProbe(record) ? " probe-label" : ""}`;
+        const labelColor = record.style ? cssColor(record.style.colors[0]) : record.markerColor ? cssColor(record.markerColor) : "#81d8e8";
         label.style.setProperty("--label-color", labelColor);
         const locator = document.createElement("span");
         locator.className = "locator";
@@ -3978,6 +5075,9 @@
         return record.parent === rootId || record.id === rootId || record.id === state.selectedId || record.id === state.focusId;
       }
       if (!isCraftVisible(record)) return false;
+      if (isMissionProbe(record)) {
+        return record.id === state.selectedId || record.id === state.focusId || (systemMode() && record.labelInOverview);
+      }
       const rootId = localSystemRootId();
       return record.parent === rootId || record.parent === state.focusId || record.id === state.selectedId || record.id === state.focusId;
     }
@@ -3986,7 +5086,7 @@
       if (!labelById.size) return;
       for (const record of [...bodies, ...SPACECRAFT]) {
         const label = labelById.get(record.id);
-        const position = record.position;
+        const position = bodyById.has(record.id) ? reactionDisplayPositionForBody(record) : record.position;
         if (!position || !labelShouldShow(record)) {
           label.classList.remove("visible", "selected");
           continue;
@@ -3996,7 +5096,7 @@
           label.classList.remove("visible", "selected");
           continue;
         }
-        const radius = bodyById.has(record.id) ? projectedRadius(record) : 2;
+        const radius = bodyById.has(record.id) ? projectedRadius(record, position) : 2;
         label.style.left = `${projected.x}px`;
         label.style.top = `${projected.y - clamp(radius + 11, 13, 78)}px`;
         label.classList.add("visible");
@@ -4031,6 +5131,11 @@
 
       const focusedBody = bodyById.get(state.focusId);
       const focusedCraft = craftById.get(state.focusId);
+      if (isMissionProbe(focusedCraft)) {
+        const events = missionTrajectoryEvents(focusedCraft);
+        const intervals = events.slice(1).map((event, index) => missionEventDay(event) - missionEventDay(events[index]));
+        return { label:`${focusedCraft.name} route`, periodDays:Math.min(365.256, ...intervals) };
+      }
       const root = focusedBody?.type === "Moon"
         ? bodyById.get(focusedBody.parent)
         : (focusedBody || bodyById.get(focusedCraft?.parent));
@@ -4097,6 +5202,15 @@
       ui.timeStatus.textContent = rateLabel();
       ui.timeRange.value = String(state.simDay);
       ui.timeRange.setAttribute("aria-valuetext", formatDate(state.simDay));
+      const selectedProbe = craftById.get(state.selectedId);
+      if (isMissionProbe(selectedProbe)) {
+        let currentIndex = -1;
+        for (let index = 0; index < selectedProbe.events.length; index++) {
+          if (missionEventDay(selectedProbe.events[index]) <= state.simDay) currentIndex = index;
+        }
+        const signature = `${selectedProbe.id}:${currentIndex}:${missionStageAtDay(selectedProbe, state.simDay)}`;
+        if (ui.probeSection.dataset.signature !== signature) updateDetail();
+      }
     }
 
     function updatePlaybackUI() {
@@ -4181,7 +5295,8 @@
       }
       for (const body of bodies) {
         if (!isBodyVisible(body)) continue;
-        candidates.push({ id:body.id, kind:"body", position:body.position, hit:clamp(projectedRadius(body) + 7, 13, 90), priority:1 });
+        const position = reactionDisplayPositionForBody(body);
+        candidates.push({ id:body.id, kind:"body", position, hit:clamp(projectedRadius(body, position) + 7, 13, 90), priority:1 });
       }
       let best = null;
       for (const candidate of candidates) {
@@ -4371,9 +5486,16 @@
     ui.encounterPassage.addEventListener("change", changeEncounterConfiguration);
     ui.encounterTarget.addEventListener("change", changeEncounterConfiguration);
     ui.encounterHorizon.addEventListener("change", changeEncounterHorizon);
+    ui.encounterVisualScale.addEventListener("change", changeEncounterVisualScale);
     ui.encounterRun.addEventListener("click", toggleEncounterPlayback);
-    ui.encounterSystemView.addEventListener("click", frameEncounterSystemResponse);
+    ui.encounterSystemView.addEventListener("click", toggleEncounterView);
     ui.encounterClear.addEventListener("click", clearEncounter);
+    ui.encounterProgress.addEventListener("input", scrubEncounterTimeline);
+    ui.encounterProgress.addEventListener("change", () => {
+      announce(encounter.progress < .5
+        ? `Encounter paused inbound at ${Math.round(encounter.progress * 200)} percent of approach.`
+        : `Reaction paused at T plus ${formatDuration(encounter.horizonDays * encounterReactionProgress())}.`);
+    });
     ui.focusButton.addEventListener("click", () => focusObject(state.selectedId));
     ui.observeButton.addEventListener("click", () => observeObject(state.selectedId));
     ui.observerTargetSelect.addEventListener("change", () => {
@@ -4449,6 +5571,7 @@
     renderSiteList();
     updateSimulation();
     resetOverview(false);
+    initialiseSurfaceTextures();
     updateDetail();
     updatePlaybackUI();
     updateTimeUI();
@@ -4463,9 +5586,37 @@
           physicalPositionKm:[...body.physicalPositionKm]
         }])),
         spacecraft:Object.fromEntries(SPACECRAFT.map(craft => [craft.id, {
+          trajectoryKind:isMissionProbe(craft) ? "mission-keyframes" : "local-orbit",
           position:[...craft.position],
-          physicalPositionKm:[...craft.physicalPositionKm]
+          physicalPositionKm:[...craft.physicalPositionKm],
+          missionStage:isMissionProbe(craft) ? craft.missionStage : null,
+          milestoneCount:isMissionProbe(craft) ? craft.events.length : 0,
+          visible:isCraftVisible(craft)
         }])),
+        probeCatalog:{
+          count:FAMOUS_PROBES.length,
+          ids:FAMOUS_PROBES.map(craft => craft.id),
+          model:"authored mission keyframes with schematic interpolation"
+        },
+        surfaceMaps:{
+          catalogCount:Object.keys(SURFACE_MAPS).length,
+          readyCount:[...surfaceTextureRecords.values()].filter(record => record.state === "ready").length,
+          failedCount:[...surfaceTextureRecords.values()].filter(record => record.state === "failed").length,
+          ids:Object.keys(SURFACE_MAPS),
+          dynamicAtmospheres:["saturn","uranus","neptune"],
+          model:"local observation-derived mosaics with procedural gap and load fallback",
+          bodies:Object.fromEntries(Object.keys(SURFACE_MAPS).map(id => {
+            const record = surfaceTextureRecords.get(id);
+            return [id, {
+              state:record?.state || "idle",
+              width:record?.width || 0,
+              height:record?.height || 0,
+              activeFile:record?.activeFile || null,
+              delivery:record?.delivery || null,
+              label:SURFACE_MAPS[id].label
+            }];
+          }))
+        },
         encounter:{
           catalogCount:ENCOUNTER_VISITORS.length,
           visitorId:encounter.visitorId,
@@ -4478,6 +5629,12 @@
           halfLengthKm:encounter.halfLengthKm,
           physicalDurationSeconds:encounter.physicalDurationSeconds,
           horizonDays:encounter.horizonDays,
+          reactionProgress:encounterReactionProgress(),
+          reactionTimeDays:encounter.horizonDays * encounterReactionProgress(),
+          cameraMode:encounter.cameraMode,
+          visualScaleMode:encounter.visualScaleMode,
+          visualScale:reactionVisualScale(),
+          responseModel:"paired sampled heliocentric two-body trajectories after a straight-line impulse",
           responseEpochDay:encounter.responseEpochDay,
           position:[...encounter.position],
           physicalPositionKm:[...encounter.physicalPositionKm],
@@ -4493,6 +5650,11 @@
             orbitLabel:response.orbitLabel,
             deltaVMS:response.deltaVMS,
             shiftKm:response.shiftKm,
+            currentShiftKm:responseCurrentShiftKm(response),
+            baselineSamples:response.baselineTrackKm?.length || 0,
+            perturbedSamples:response.perturbedTrackKm?.length || 0,
+            displayedPhysicalPositionKm:responseVisualPositionKm(response, encounterReactionProgress()),
+            displayedRenderPosition:[...reactionDisplayPositionForBody(response.body)],
             closestDistanceKm:response.bodyEncounter.closestDistanceKm,
             limited:Boolean(response.limited)
           }))

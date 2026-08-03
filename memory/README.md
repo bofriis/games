@@ -9,7 +9,7 @@ Læs her først for navigation:
 
 ## Topic Guide
 - Repo-struktur og arbejdsmåde: `MEMORY.md`
-- Sol Atlas hypothetical Encounter Lab, visitor catalog, Sun-relative eight-planet gravity response, orbit projections, mobile stacking correction, and browser verification: [2026-08-02.md](/Users/bofriis/Dropbox/workspace/games/memory/2026-08-02.md)
+- Sol Atlas hypothetical Encounter Lab, animated/scrubbable eight-planet reaction paths, historic probe catalog and schematic mission routes, observation-derived planet/moon maps, orbit projections, mobile stacking correction, and browser verification: [2026-08-02.md](/Users/bofriis/Dropbox/workspace/games/memory/2026-08-02.md)
 - Standalone raw-WebGL 2 Solar System atlas, proportional bodies, parent-relative orbits, lunar landing sites, true-scale mode, and browser verification: [2026-07-16.md](/Users/bofriis/Dropbox/workspace/games/memory/2026-07-16.md)
 - Standalone raw-WebGL 2 sea-wave simulation, UI controls, and verification status: [2026-07-15.md](/Users/bofriis/Dropbox/workspace/games/memory/2026-07-15.md)
 - Dependency-free DOOM-inspired Canvas raycaster, gameplay gating, performance optimization, and verification: [2026-07-14.md](/Users/bofriis/Dropbox/workspace/games/memory/2026-07-14.md)
