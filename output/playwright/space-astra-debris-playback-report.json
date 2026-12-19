@@ -1,0 +1,76 @@
+{
+  "sourceSHA256": "790adadcce1471525a977fa56934e9b17ce1b157dc24a583c22c8152074684ab",
+  "assertions": 323,
+  "passed": 17,
+  "total": 17,
+  "cases": [
+    {
+      "name": "initial snapshot and frontier clamp do not extrapolate",
+      "passed": true
+    },
+    {
+      "name": "independent cubic trajectory and derivative, every body and actual-first stride",
+      "passed": true
+    },
+    {
+      "name": "far-field short-step velocity is stable through rounded slider times",
+      "passed": true
+    },
+    {
+      "name": "exact contact chooses post topology without a prefetched page",
+      "passed": true
+    },
+    {
+      "name": "exact contact chooses post topology with a prefetched page",
+      "passed": true
+    },
+    {
+      "name": "strictly pre-contact time cannot reveal future topology without next page",
+      "passed": true
+    },
+    {
+      "name": "strictly pre-contact time cannot reveal a prefetched future topology",
+      "passed": true
+    },
+    {
+      "name": "rewind across contact restores old metadata with no mixed topology",
+      "passed": true
+    },
+    {
+      "name": "duplicate event result cannot grow transition history or resurrect old bodies",
+      "passed": true
+    },
+    {
+      "name": "unread cache is preserved until displayed; displayed pages then evict",
+      "passed": true
+    },
+    {
+      "name": "byte-based pruning and event retention are bounded after display advances",
+      "passed": true
+    },
+    {
+      "name": "topology bookkeeping survives eviction of previous phase",
+      "passed": true
+    },
+    {
+      "name": "backward appended physical segment is rejected",
+      "passed": true
+    },
+    {
+      "name": "reservation at exact capacity evicts only consumed pages and permits bounded append",
+      "passed": true
+    },
+    {
+      "name": "reservation may drop final fully consumed page using frontier snapshot",
+      "passed": true
+    },
+    {
+      "name": "reservation handles topology transition at evicted endpoint without revival",
+      "passed": true
+    },
+    {
+      "name": "oversized and invalid reservations cannot discard useful history",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-10-07",
+  "passed": 21,
+  "checks": {
+    "27_unique_countries": true,
+    "bounded_finite_priors": true,
+    "country_sources_resolve": true,
+    "finding_sources_resolve": true,
+    "initial_settlements_zero": true,
+    "india_sources_resolve": true,
+    "india_macro_year_2024": true,
+    "india_rd_year_2020": true,
+    "india_renewable_year_2021": true,
+    "india_rd_alias_identity": true,
+    "india_units_plausible": true,
+    "us_deep_space_has_independent_anchor": true,
+    "china_mars_and_moon_anchors": true,
+    "leo_records_labeled": true,
+    "28_unique_sources": true,
+    "all_role_sources_resolve": true,
+    "russia_explicit_meo": true,
+    "india_explicit_geo": true,
+    "qzss_not_meo": true,
+    "galileo_shared_eu_owner": true,
+    "no_duplicated_galileo_national_meo": true
+  },
+  "hashes": {
+    "wopr-space-data.json": "609ba1296da5b8eb7a5c8691ef87f3ff2d193a543b1d42f18f27d8cd16733882",
+    "wopr-india-data.json": "0a590d95d803bb2303e793e26f0dbcc87043460ceca848a26c38bae9947ffd0a"
+  }
+}

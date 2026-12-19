@@ -1,0 +1,141 @@
+{
+  "target": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "htmlSHA256": "4afec38daba7f815431ebbfb5210c6822936e283246f95a831160ee700996153",
+  "bytes": 2837546,
+  "passed": 29,
+  "total": 29,
+  "checks": [
+    {
+      "name": "Executable syntax: geopolitics-core",
+      "pass": true
+    },
+    {
+      "name": "Executable syntax: space-data-core",
+      "pass": true
+    },
+    {
+      "name": "Executable syntax: world-data-core",
+      "pass": true
+    },
+    {
+      "name": "Executable syntax: strategic-core",
+      "pass": true
+    },
+    {
+      "name": "Executable syntax: campaign-core",
+      "pass": true
+    },
+    {
+      "name": "Executable syntax: space-core",
+      "pass": true
+    },
+    {
+      "name": "Executable syntax: space-view",
+      "pass": true
+    },
+    {
+      "name": "Executable syntax: strategic-globe",
+      "pass": true
+    },
+    {
+      "name": "Executable syntax: application",
+      "pass": true
+    },
+    {
+      "name": "Preserved embedded geographic/texture payload: earth-data",
+      "pass": true
+    },
+    {
+      "name": "Preserved embedded geographic/texture payload: atmosphere-data",
+      "pass": true
+    },
+    {
+      "name": "Preserved embedded geographic/texture payload: land-data",
+      "pass": true
+    },
+    {
+      "name": "Preserved embedded geographic/texture payload: country-data",
+      "pass": true
+    },
+    {
+      "name": "Country economic IDs unique",
+      "pass": true
+    },
+    {
+      "name": "Comprehensive economy roster contains197 country entries",
+      "pass": true,
+      "detail": 197
+    },
+    {
+      "name": "Previous27 economic observations and scenario assumptions retained",
+      "pass": true
+    },
+    {
+      "name": "All countries have an individual space profile",
+      "pass": true
+    },
+    {
+      "name": "Existing27 orbital roles and priors retained",
+      "pass": true
+    },
+    {
+      "name": "Public baseline contains no human Moon/Mars settlements",
+      "pass": true
+    },
+    {
+      "name": "Source registry IDs unique",
+      "pass": true
+    },
+    {
+      "name": "Economic source references resolve",
+      "pass": true
+    },
+    {
+      "name": "Space source references resolve",
+      "pass": true
+    },
+    {
+      "name": "World source references resolve",
+      "pass": true
+    },
+    {
+      "name": "Greenland is separate geography with Denmark parent ledger",
+      "pass": true
+    },
+    {
+      "name": "Territorial parent IDs resolve or are explicitly unassigned",
+      "pass": true
+    },
+    {
+      "name": "North and south polar regions are present",
+      "pass": true
+    },
+    {
+      "name": "Static shell IDs are unique",
+      "pass": true
+    },
+    {
+      "name": "No unresolved assembly placeholders",
+      "pass": true
+    },
+    {
+      "name": "Offline runtime has no remote script/style dependency",
+      "pass": true
+    }
+  ],
+  "countries": 197,
+  "worldCounts": {
+    "countries": 197,
+    "unMembers": 193,
+    "observerStates": 2,
+    "additionalEconomies": 2,
+    "territories": 52,
+    "polarRegions": 4,
+    "actors": 197,
+    "regions": 266,
+    "atlasEntries": 250,
+    "arcticSupplementalAnchors": 4
+  },
+  "references": 108,
+  "identifiedReferences": 105
+}

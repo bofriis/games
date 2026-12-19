@@ -1,0 +1,49 @@
+<!-- Insert the section after .encounter-status and before Physics & limits. -->
+<section class="encounter-climate" id="encounterClimateSection" aria-labelledby="encounterClimateHeading">
+  <div class="gravity-response-head"><h4 id="encounterClimateHeading" tabindex="-1">Planet temperatures</h4><span class="climate-estimate-label">Estimates</span></div>
+  <p class="climate-epoch" id="encounterClimateEpoch">Run an encounter to estimate heating at each physical time.</p>
+  <table class="climate-table" id="encounterClimateTable" aria-describedby="encounterClimateProxyNote encounterClimateRadiation">
+    <caption>If heating persisted</caption>
+    <thead><tr><th scope="col">Planet</th><th scope="col">Mean proxy</th><th scope="col">Δ vs reference</th></tr></thead>
+    <tbody>
+      <tr data-climate-body="mercury"><th scope="row">Mercury <small>surface</small></th><td data-climate-temperature>—</td><td data-climate-delta>—</td></tr>
+      <tr data-climate-body="venus"><th scope="row">Venus <small>surface</small></th><td data-climate-temperature>—</td><td data-climate-delta>—</td></tr>
+      <tr data-climate-body="earth"><th scope="row">Earth <small>surface</small></th><td data-climate-temperature>—</td><td data-climate-delta>—</td></tr>
+      <tr data-climate-body="mars"><th scope="row">Mars <small>surface</small></th><td data-climate-temperature>—</td><td data-climate-delta>—</td></tr>
+      <tr data-climate-body="jupiter"><th scope="row">Jupiter <small>1-bar air</small></th><td data-climate-temperature>—</td><td data-climate-delta>—</td></tr>
+      <tr data-climate-body="saturn"><th scope="row">Saturn <small>1-bar air</small></th><td data-climate-temperature>—</td><td data-climate-delta>—</td></tr>
+      <tr data-climate-body="uranus"><th scope="row">Uranus <small>1-bar air</small></th><td data-climate-temperature>—</td><td data-climate-delta>—</td></tr>
+      <tr data-climate-body="neptune"><th scope="row">Neptune <small>1-bar air</small></th><td data-climate-temperature>—</td><td data-climate-delta>—</td></tr>
+    </tbody>
+  </table>
+  <p class="climate-note" id="encounterClimateProxyNote">Calibrated mean-temperature proxies under the current heating. These are neither temperatures reached now nor forecasts. Giant planets use their 1-bar atmosphere, not a solid surface. Δ compares the same time without the visitor.</p>
+  <p class="climate-note climate-radiation" id="encounterClimateRadiation">The same heating assumptions are used for the encounter and its no-visitor reference.</p>
+  <div class="climate-earth">
+    <div class="gravity-response-head"><h4>Earth · estimated now</h4><span class="climate-estimate-label">50 m ocean model</span></div>
+    <dl class="climate-earth-values">
+      <div><dt>Mean temperature</dt><dd id="encounterEarthTemperature">—</dd></div>
+      <div><dt>Δ vs no visitor</dt><dd id="encounterEarthDelta">—</dd></div>
+      <div class="climate-flux"><dt>Incoming energy</dt><dd id="encounterEarthFlux">—</dd></div>
+    </dl>
+    <p class="climate-note climate-source-flux" id="encounterEarthDistance">Earth–Sun distance and separate light sources will follow the encounter.</p>
+    <p class="climate-note" id="encounterEarthReference">Both thermal runs begin at 15 °C at T−H.</p>
+    <div class="climate-assessment" id="encounterEarthAssessment" data-severity="neutral">
+      <strong id="encounterEarthThermal">Awaiting the encounter</strong>
+      <p id="encounterEarthThermalDetail">Run the encounter to compare Earth with the same system without the visitor.</p>
+    </div>
+    <p class="climate-note"><b>Ozone protection</b> <span id="encounterEarthOzone">Not estimated: UV spectrum, ozone chemistry and shielding absent.</span></p>
+  </div>
+  <details class="encounter-settings climate-assumptions" id="encounterClimateAssumptions">
+    <summary>Model, uncertainty &amp; sources</summary>
+    <p class="encounter-disclosure">All planets use fixed reflectivity and calibrated temperature scaling. Sun and any specified visitor luminosity heat them at their actual integrated distances. Averaged absorbed energy is <span class="climate-formula">Q = (1 − A) ΣF / 4</span>. The table uses <span class="climate-formula">Tproxy = Tref [(Q + Qint) / (Qref + Qint)]<sup>¼</sup></span>, with fixed internal heating. This scaling does not simulate changing atmospheres or the time required to reach that temperature.</p>
+    <p class="encounter-disclosure">Earth's separate estimate integrates <span class="climate-formula">C dT/dt = Q − εσT<sup>4</sup></span> for an illustrative, globally mixed 50 m water layer. Both branches start at 15 °C at T−H, with fixed albedo and effective greenhouse emissivity. Clouds, ice feedback, circulation, evaporation, atmospheric loss and biological adaptation are absent; intense heating can invalidate these assumptions.</p>
+    <p class="encounter-disclosure">The ±2 K and ±5 K bands mark illustrative thermal stress relative to the no-visitor run. Global means of 0 °C and 50 °C are freezing/heat markers, not boundaries for extinction or survival. The strong-forcing flag uses twice or one-quarter present Earth's incoming energy as an illustrative model warning. No temperature here establishes habitability, surface liquid water or ozone survival.</p>
+    <p class="encounter-disclosure">Reference data: <a href="https://nssdc.gsfc.nasa.gov/planetary/planetfact.html" target="_blank" rel="noopener noreferrer">NASA individual planet fact sheets</a>. Giant-planet albedo and internal heat: <a href="https://doi.org/10.1038/s41467-018-06107-2" target="_blank" rel="noopener noreferrer">Jupiter</a> · <a href="https://doi.org/10.1038/s41467-024-48969-9" target="_blank" rel="noopener noreferrer">Saturn</a> · <a href="https://academic.oup.com/mnras/article/540/2/1719/8133900" target="_blank" rel="noopener noreferrer">Uranus</a> · <a href="https://doi.org/10.1029/91JA01087" target="_blank" rel="noopener noreferrer">Neptune</a>.</p>
+    <p class="encounter-disclosure">Context: <a href="https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/" target="_blank" rel="noopener noreferrer">NASA planetary temperatures</a> · <a href="https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/" target="_blank" rel="noopener noreferrer">NASA energy budget</a> · <a href="https://gml.noaa.gov/ozwv/faq_cat-2.html" target="_blank" rel="noopener noreferrer">NOAA ozone and UV</a>. These sources provide physical context, not validation of this encounter climate approximation.</p>
+  </details>
+</section>
+
+<!-- Insert these two elements at the END of #encounterHud. The existing event
+     framing helper already measures that entire HUD rectangle. -->
+<small class="encounter-hud-climate" id="encounterHudClimate">Earth thermal estimate preparing…</small>
+<button class="climate-open" id="encounterClimateOpen" type="button" aria-controls="encounterClimateSection">All planet temperatures <span aria-hidden="true">↗</span></button>

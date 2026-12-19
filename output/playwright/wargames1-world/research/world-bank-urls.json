@@ -1,0 +1,8 @@
+{
+  "gdp": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&date=2015:2024&per_page=20000&source=2",
+  "population": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=2015:2024&per_page=20000&source=2",
+  "military-pct": "https://api.worldbank.org/v2/country/all/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2015:2024&per_page=20000&source=2",
+  "military-usd": "https://api.worldbank.org/v2/country/all/indicator/MS.MIL.XPND.CD?format=json&date=2015:2024&per_page=20000&source=2",
+  "rd": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=2015:2024&per_page=20000&source=2",
+  "renewable": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.RNEW.ZS?format=json&date=2015:2024&per_page=20000&source=2"
+}

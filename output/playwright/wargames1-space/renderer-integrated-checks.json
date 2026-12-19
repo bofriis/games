@@ -1,0 +1,348 @@
+{
+  "date": "2026-10-07T09:18:10.839Z",
+  "initialHash": "e992dd3844c76e4357100ae90568f2d6f07c5676a2a04a17bfdbcf7e9d79f733",
+  "finalHash": "e992dd3844c76e4357100ae90568f2d6f07c5676a2a04a17bfdbcf7e9d79f733",
+  "componentHashes": {
+    "campaignEngine": "d009f4ad71bc30c3dcbb1f11b03ec5aba0d19ee054347bd6c562c2ab4cca84d1",
+    "spaceEngine": "4993b37e3864e6dc4e45b8934bbe67a23a7cbc9df8315a4eb834b57c1efb9aa3",
+    "renderer": "36d1f06a8d5992568557b3c55886c8f46ed863fad26bbbcc576664d5f15142cf"
+  },
+  "checks": [
+    {
+      "name": "Actual national space model has 27 factions including India",
+      "pass": true
+    },
+    {
+      "name": "Space renderer uses actual dual clocks",
+      "pass": true
+    },
+    {
+      "name": "Orbit camera checkbox matches initialized renderer",
+      "pass": true,
+      "detail": {
+        "checkbox": true,
+        "renderer": true
+      }
+    },
+    {
+      "name": "Public baseline has no invented Moon/Mars surface installations",
+      "pass": true
+    },
+    {
+      "name": "All current model assets and exact health/status are represented",
+      "pass": true
+    },
+    {
+      "name": "View control earth renders correct bodies/domains",
+      "pass": true
+    },
+    {
+      "name": "View control moon renders correct bodies/domains",
+      "pass": true
+    },
+    {
+      "name": "View control mars renders correct bodies/domains",
+      "pass": true
+    },
+    {
+      "name": "View control overview renders correct bodies/domains",
+      "pass": true
+    },
+    {
+      "name": "Moon tab defaults toward actual southern sites",
+      "pass": true
+    },
+    {
+      "name": "All 27 country selectors update model asset highlights",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Body hit test opens contextual details",
+      "pass": true
+    },
+    {
+      "name": "Asset hit test selects actual asset and owning country",
+      "pass": true,
+      "detail": {
+        "kind": "asset",
+        "id": "SPACE-ASSET-15",
+        "actor": "japan",
+        "x": 439.43790596226745,
+        "y": 233.99771507167708,
+        "radius": 10,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "name": "Paused integrated space motion and frames remain idle",
+      "pass": true
+    },
+    {
+      "name": "Actual model-year change moves orbit assets",
+      "pass": true
+    },
+    {
+      "name": "Integrated mission geometry preserves actual progress",
+      "pass": true
+    },
+    {
+      "name": "Mission hit test opens actual transfer detail",
+      "pass": true,
+      "detail": {
+        "kind": "mission",
+        "id": "SPACE-MISSION-1",
+        "actor": "usa",
+        "x": 541.5900951834419,
+        "y": 200.34847279321025,
+        "radius": 12,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "name": "Future display remains tied to explicit planning clock",
+      "pass": true,
+      "detail": {
+        "year": 2061,
+        "hours": 168
+      }
+    },
+    {
+      "name": "Actual projected lunar asset count and types preserved",
+      "pass": true,
+      "detail": {
+        "model": 52,
+        "render": 52
+      }
+    },
+    {
+      "name": "Actual southern surface outposts visible in Moon view",
+      "pass": true,
+      "detail": [
+        {
+          "id": "SPACE-ASSET-120",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-131",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-135",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-139",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-150",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-153",
+          "visible": true,
+          "type": "outpost"
+        },
+        {
+          "id": "SPACE-ASSET-158",
+          "visible": true,
+          "type": "outpost"
+        },
+        {
+          "id": "SPACE-ASSET-163",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-166",
+          "visible": true,
+          "type": "outpost"
+        },
+        {
+          "id": "SPACE-ASSET-167",
+          "visible": true,
+          "type": "outpost"
+        },
+        {
+          "id": "SPACE-ASSET-170",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-174",
+          "visible": true,
+          "type": "outpost"
+        },
+        {
+          "id": "SPACE-ASSET-175",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-179",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-184",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-185",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-188",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-190",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-195",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-197",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-198",
+          "visible": true,
+          "type": "outpost"
+        },
+        {
+          "id": "SPACE-ASSET-202",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-203",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-206",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-209",
+          "visible": true,
+          "type": "outpost"
+        },
+        {
+          "id": "SPACE-ASSET-210",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-211",
+          "visible": true,
+          "type": "extractor"
+        },
+        {
+          "id": "SPACE-ASSET-213",
+          "visible": true,
+          "type": "extractor"
+        }
+      ]
+    },
+    {
+      "name": "Actual projected Mars assets and habitat states preserved",
+      "pass": true,
+      "detail": {
+        "assets": 10,
+        "habitats": 1,
+        "strategies": [
+          {
+            "id": "usa",
+            "strategy": "mars"
+          },
+          {
+            "id": "china",
+            "strategy": "mars"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Future public assets are labelled projections, not present-day facts",
+      "pass": true
+    },
+    {
+      "name": "Space panel/control bounds at 1440",
+      "pass": true,
+      "detail": {
+        "width": 1440,
+        "doc": 1440,
+        "bad": [],
+        "labels": []
+      }
+    },
+    {
+      "name": "Space labels remain bounded at 1440",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Space panel/control bounds at 390",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "bad": [],
+        "labels": []
+      }
+    },
+    {
+      "name": "Space labels remain bounded at 390",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Space panel/control bounds at 320",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "bad": [],
+        "labels": []
+      }
+    },
+    {
+      "name": "Space labels remain bounded at 320",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "No runtime external requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "No JavaScript errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "passed": 30,
+  "failed": 0,
+  "errors": [],
+  "requests": []
+}

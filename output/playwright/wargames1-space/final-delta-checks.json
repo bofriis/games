@@ -1,0 +1,40 @@
+{
+  "htmlSHA256": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7",
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "name": "Final page and shared-orbit baseline load without errors",
+      "pass": true
+    },
+    {
+      "name": "Paused model does not redraw or move the space scene",
+      "pass": true
+    },
+    {
+      "name": "Mission inspector exposes cargo lots rather than hiding payload objects",
+      "pass": true
+    },
+    {
+      "name": "New run clears previous spatial selection",
+      "pass": true
+    },
+    {
+      "name": "Space hypothesis is reflected in global campaign status with classic fiction disabled",
+      "pass": true
+    },
+    {
+      "name": "Final direct arrival guard rejects cloned and early missions without mutation",
+      "pass": true
+    },
+    {
+      "name": "Mobile shortcut remains discoverable with no new overflow",
+      "pass": true
+    },
+    {
+      "name": "No final JavaScript errors",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

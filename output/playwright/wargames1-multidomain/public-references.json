@@ -1,0 +1,174 @@
+{
+  "asOf": "2026-10-07",
+  "sources": [
+    {
+      "id": "nato-washington",
+      "title": "Washington Summit Declaration",
+      "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration",
+      "organization": "NATO",
+      "date": "2024-07-10",
+      "claim": "NATO identifies Russian aggression as a central security concern, describes challenges from China, and states that Iran and DPRK supplied military support to Russia. It also addresses cyber, hybrid and space threats from state and non-state actors. These are attributed NATO assessments from 2024.",
+      "modelUse": "Separate named actors and different domains; do not convert this declaration into numerical probabilities or a single unified adversary."
+    },
+    {
+      "id": "nato-resilience",
+      "title": "Resilience, civil preparedness and Article 3",
+      "url": "https://nato.int/en/what-we-do/deterrence-and-defence/resilience-civil-preparedness-and-article-3",
+      "organization": "NATO",
+      "date": "2026-09-18",
+      "claim": "Civil preparedness covers government continuity, essential services and civilian support. Seven connected requirements include energy, communications, transport, food and water, mass-casualty capacity, population movement, and continuity of government. A disruption in one area can affect others.",
+      "modelUse": "Model connected service capacity, backups, continuity, recovery and civilian pressure instead of only projectile counts."
+    },
+    {
+      "id": "nato-cyber",
+      "title": "Cyber defence",
+      "url": "https://www.nato.int/en/what-we-do/deterrence-and-defence/cyber-defence",
+      "organization": "NATO",
+      "date": "2024-07-30",
+      "claim": "NATO treats cyberspace as an operational domain, supports prevention, detection, response and recovery, and describes political consultation. Significant cumulative cyber activity might lead to Article 5 consideration case by case.",
+      "modelUse": "Include cyber disruption and delayed attribution; represent escalation decisions as explicit scenario assumptions, never an automatic real-world rule."
+    },
+    {
+      "id": "cisa-dependencies",
+      "title": "Infrastructure Dependency Primer: Learn",
+      "url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/resilience-services/infrastructure-dependency-primer/learn",
+      "organization": "CISA",
+      "date": null,
+      "claim": "Infrastructure systems have dependencies; communications, energy, transportation and water are central examples. Electricity supports nearly all other infrastructure operations.",
+      "modelUse": "Use a directed, aggregate dependency graph and show the originating disruption separately from propagated loss of service."
+    },
+    {
+      "id": "cisa-resilience",
+      "title": "Infrastructure Dependency Primer: Implement",
+      "url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/resilience-services/infrastructure-dependency-primer/implement",
+      "organization": "CISA",
+      "date": null,
+      "claim": "Resilience measures include backup power, alternate providers, commodity reserves, continuity procedures, maintenance and recovery planning. Backup systems may themselves depend on other services, and workarounds have limits in duration.",
+      "modelUse": "Backup power and fuel are finite buffers; transport, staff and supplies limit repair. Compare preparedness policies using identical assumed incidents."
+    },
+    {
+      "id": "fema-lifelines",
+      "title": "Community Lifelines Toolkit 2.1",
+      "url": "https://www.fema.gov/sites/default/files/documents/fema_lifelines-toolkit-v2.1_2023.pdf",
+      "organization": "FEMA",
+      "date": "2023-07",
+      "claim": "The lifelines framework assesses safety, food/shelter, health, energy, communications, transportation, hazardous materials and water. It connects incident status, human impact, response actions, limiting factors and expected restoration.",
+      "modelUse": "Organize city/service telemetry around availability, unmet need, repair constraints and restoration rather than fabricated casualty predictions."
+    },
+    {
+      "id": "nist-response",
+      "title": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile (SP 800-61 Rev. 3)",
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=959417",
+      "organization": "NIST",
+      "date": "2025-04",
+      "claim": "Preparedness involves governance, identification and protection. Incident handling includes detection, prioritization, containment, eradication, restoration, reporting and communication. These functions are integrated, not a universal fixed sequence.",
+      "modelUse": "Abstract cyber events into concealed disruption, detection, containment and recovery, with configurable times and no exploit implementation."
+    },
+    {
+      "id": "icrc-urban",
+      "title": "Urban services during protracted armed conflict: A call for a better approach to assisting affected people",
+      "url": "https://www.icrc.org/en/document/urban-services-protracted-conflict-report",
+      "organization": "ICRC",
+      "date": "2015-10-06",
+      "claim": "Urban conflict causes both direct damage and cumulative degradation of interconnected essential services. The report emphasizes prolonged loss of electricity, water and sanitation and the resulting civilian consequences.",
+      "modelUse": "Track immediate damage separately from delayed service degradation; include cumulative disruption and restoration over days."
+    },
+    {
+      "id": "unama-authorities",
+      "title": "UNAMA press releases — Five years on, Afghanistan’s future depends on inclusive progress and sustained international engagement",
+      "url": "https://unama.unmissions.org/en/press-releases",
+      "organization": "UNAMA",
+      "date": "2026-08-13",
+      "claim": "UNAMA describes the Taliban as Afghanistan’s de facto authorities following their 2021 takeover. Its August 2026 statement calls for inclusive progress and sustained international engagement.",
+      "modelUse": "Keep Taliban as a distinct governing movement/de facto authority label and Afghanistan as the civilian geography; do not infer strategic arsenals or cyber parity."
+    },
+    {
+      "id": "un-afghanistan",
+      "title": "Noon briefing of 17 April 2026 — Afghanistan",
+      "url": "https://www.un.org/sg/en/content/highlight/2026-04-17.html",
+      "organization": "United Nations / OCHA briefing",
+      "date": "2026-04-17",
+      "claim": "OCHA reports that cross-border hostilities damaged civilian homes, health facilities and schools, while insecurity and access constraints obstructed humanitarian assistance.",
+      "modelUse": "Regional conflict affects civilian services and the capacity to deliver aid; nationality is not a proxy for hostility."
+    }
+  ],
+  "actorNotes": [
+    {
+      "id": "nato",
+      "name": "NATO",
+      "type": "Defensive alliance of member states",
+      "context": "Represent member countries separately from alliance-level coordination. Consultation and collective response are political decisions, not automatic damage thresholds.",
+      "sourceUrls": [
+        "https://nato.int/en/what-we-do/deterrence-and-defence/resilience-civil-preparedness-and-article-3",
+        "https://www.nato.int/en/what-we-do/deterrence-and-defence/cyber-defence"
+      ]
+    },
+    {
+      "id": "russia",
+      "name": "Russia",
+      "type": "State",
+      "context": "Named in NATO’s 2024 declaration in relation to aggression against Ukraine and Euro-Atlantic security. Scenario actions are hypothetical, not forecasts.",
+      "sourceUrls": [
+        "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+      ]
+    },
+    {
+      "id": "china",
+      "name": "China",
+      "type": "State",
+      "context": "NATO’s 2024 declaration describes strategic challenges and concern over China–Russia relations. Do not collapse China and Russia into one actor.",
+      "sourceUrls": [
+        "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+      ]
+    },
+    {
+      "id": "iran",
+      "name": "Iran",
+      "type": "State",
+      "context": "NATO’s 2024 declaration describes destabilizing actions and military support to Russia. This does not establish a numerical attack likelihood or a nuclear arsenal.",
+      "sourceUrls": [
+        "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+      ]
+    },
+    {
+      "id": "dprk",
+      "name": "North Korea (DPRK)",
+      "type": "State",
+      "context": "NATO’s 2024 declaration addresses DPRK military support to Russia and proliferation concerns. Keep its scenario inputs distinct from other states.",
+      "sourceUrls": [
+        "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+      ]
+    },
+    {
+      "id": "taliban",
+      "name": "Taliban",
+      "type": "Governing movement / de facto authorities in Afghanistan",
+      "context": "Separate the Taliban actor label from Afghanistan’s population. These sources do not substantiate strategic nuclear or equivalent global cyber capability; regional security and humanitarian scenarios are appropriate.",
+      "sourceUrls": [
+        "https://unama.unmissions.org/en/press-releases",
+        "https://www.un.org/sg/en/content/highlight/2026-04-17.html"
+      ]
+    },
+    {
+      "id": "unknown",
+      "name": "Unattributed / non-state incident",
+      "type": "Unknown actor or non-state group",
+      "context": "An observed outage does not establish hostile origin or state responsibility. Keep origin, claimed attribution and model ground truth distinct.",
+      "sourceUrls": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=959417"
+      ]
+    }
+  ],
+  "limits": [
+    "Conceptual relationships are source-grounded; every numerical coupling, incident severity, delay, resource level and recovery time is an explicit illustrative scenario assumption unless separately calibrated.",
+    "No sourced statistical probability of conflict, actor ranking, attack success, casualty count or country resilience score is established by these references.",
+    "A named-actor scenario is a hypothetical tabletop exercise; its event list is not a report of actual operations or an intelligence forecast.",
+    "City markers denote aggregate metropolitan service demand. They are not maps of actual facilities, networks, weapon targets, vulnerabilities or operational plans.",
+    "Cyber and information effects are abstractions of availability, integrity, detection delay and coordination; no exploit, access mechanism, malware or attack execution is modeled.",
+    "Escalation is an explicit scenario rule or user decision. NATO collective defence cannot be predicted from a service outage alone.",
+    "Countries and civilian populations remain distinct from governments, armed forces and other organizations. Taliban is not interchangeable with Afghanistan or with a nuclear-armed state.",
+    "A category inventory can cover major domains without claiming every attack type or military-grade completeness. Physical damage, dependency losses and information uncertainty need separate state variables.",
+    "No chemical/biological agent behavior, weaponized dispersal, nuclear yield-to-damage computation or precise civilian casualty forecasting is supported by this model.",
+    "Dates describe the reference publication or page update; asOf is the research date. Source links may require internet, but the simulator should run offline."
+  ]
+}

@@ -1,0 +1,15 @@
+# Living-campaign independent review
+
+- Confirmed: Read current stable memory, index and 2026-10-07 multi-domain implementation notes. Root requested a read-only engine review plus primary-source concept references; no target HTML edits.
+- Confirmed: Created `/private/tmp/wopr-campaign-research.json` with ESA satellite-services and 2026 space-environment references, NASA technology-readiness reference, game/source distinctions, and review plan.
+- Confirmed: Optional reverse-engineered alien technology must be labeled science-fiction lore; no factual support is claimed.
+- Open question: Awaiting campaign engine draft/API for independent budget, R&D, defense-coupling, determinism and long-running bound checks.
+
+## Independent engine review and verification
+
+- Confirmed: Reviewed the living campaign source read-only. Found and reproduced fresh paid operations starting at the closed 168-hour episode boundary, and stale structural recovery telemetry after incident damage. Engine agent corrected both.
+- Confirmed: A 2,000-hour balance audit found permanent control markers had no restoration cycle; root/engine agent added paid holding costs and abstract control restoration. This keeps the control layer active without adding tactical machinery.
+- Confirmed: Eleven independent checks passed against the corrected draft engine. Covered paid/noninstant R&D, research prerequisites, seeded frame-chunk reproducibility, ceasefire suppression and later resumption, defense-to-damage coupling, satellite-to-defense coupling, quiet baseline, sci-fi prerequisite/cost gating and disabled-mode absence, terminal no-purchase boundary, structural telemetry, and 2,000-hour bounds/accounting. The long run produced 1,234 operations, 111 research milestones and 52 control restorations; maximum treasury reconciliation error was about 1.04e-8 credits.
+- Confirmed: A subsequent small review finding identified held fronts as ongoing simulation state that must be protected from history pruning. Engine agent included held in live retention. The isolated held-front regression passes against the actual final embedded engine: ongoing held control survives while retained front count remains 48.
+- Confirmed: Durable independent runner extracts both engine scripts from the self-contained HTML. It supports an optional target HTML argument and `--held-only` for the retention regression. Durable artifacts: `output/playwright/wargames1-campaign/verify-independent.cjs`, `independent-draft-checks.json` (11 draft checks), `heldfront-independent-check.json` (one final-artifact regression), and `campaign-references.json`. The checks are scoped separately so draft validation is not represented as a full rerun on the final artifact.
+- Confirmed: Final-artifact held-front check tested HTML SHA256 `1f73533c54e544c87b5fc2a7c6ac02859bc9acf17bea1cf815cb3020945e3835` and extracted campaign-core SHA256 `d5dd222d3174b0ddb82cd4914ef5afcb10bf87c432cff8c3328303d7864fd704`. Prior 11-check draft engine SHA256 was `257df10e40e573ad1258926988bd77ca68de5898463c8f64453ef9bfcd393070`.

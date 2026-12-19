@@ -1,0 +1,97 @@
+{
+  "checks": 20,
+  "reference": {
+    "days": 30,
+    "bodyCount": 37,
+    "steps": 10301,
+    "wallMs": 1469.8529999999998
+  },
+  "forced": {
+    "slices": 84,
+    "totalSteps": 1426,
+    "totalRejected": 2
+  },
+  "benchmarks": [
+    {
+      "budgetMs": 12,
+      "slices": 127,
+      "totalSteps": 10301,
+      "rejectedSteps": 0,
+      "wallMs": 1545.605,
+      "medianSliceMs": 12.14729199999988,
+      "p95SliceMs": 12.239541999999801,
+      "maxSliceMs": 12.79099999999994,
+      "meanStepsPerSlice": 81.11023622047244,
+      "maxPositionErrorKm": 0.0000013747885936106199,
+      "maxVelocityErrorKmS": 1.850347082658348e-11,
+      "maximumDrift": [
+        {
+          "energy": 1.1012035817374764e-14,
+          "momentum": 7.840746154256267e-15,
+          "angularMomentum": 2.7659175048121856e-14,
+          "barycentreKm": 0.000002626474969137991
+        },
+        {
+          "energy": 4.171797548808749e-15,
+          "momentum": 2.929448204331564e-16,
+          "angularMomentum": 2.451615517419373e-15,
+          "barycentreKm": 5.659169610727031e-9
+        }
+      ]
+    },
+    {
+      "budgetMs": 16,
+      "slices": 94,
+      "totalSteps": 10301,
+      "rejectedSteps": 0,
+      "wallMs": 1512.4135,
+      "medianSliceMs": 16.147875000000113,
+      "p95SliceMs": 16.238040999999612,
+      "maxSliceMs": 17.84054200000037,
+      "meanStepsPerSlice": 109.58510638297872,
+      "maxPositionErrorKm": 0.0000013747885936106199,
+      "maxVelocityErrorKmS": 1.882316717267367e-11,
+      "maximumDrift": [
+        {
+          "energy": 1.0736734921940394e-14,
+          "momentum": 7.681280869223059e-15,
+          "angularMomentum": 2.7256757321157488e-14,
+          "barycentreKm": 0.000002626474969137991
+        },
+        {
+          "energy": 3.952229256766183e-15,
+          "momentum": 2.927441762933879e-16,
+          "angularMomentum": 2.328754489626522e-15,
+          "barycentreKm": 5.5779287375985286e-9
+        }
+      ]
+    },
+    {
+      "budgetMs": 20,
+      "slices": 75,
+      "totalSteps": 10301,
+      "rejectedSteps": 0,
+      "wallMs": 1500.459833,
+      "medianSliceMs": 20.132249999999658,
+      "p95SliceMs": 20.19129199999952,
+      "maxSliceMs": 20.86491599999954,
+      "meanStepsPerSlice": 137.34666666666666,
+      "maxPositionErrorKm": 0.0000013747885936106199,
+      "maxVelocityErrorKmS": 1.824907446093533e-11,
+      "maximumDrift": [
+        {
+          "energy": 1.1012035817374764e-14,
+          "momentum": 7.768424803179085e-15,
+          "angularMomentum": 2.6247607569261054e-14,
+          "barycentreKm": 0.000002626474969137991
+        },
+        {
+          "energy": 4.391365840851315e-15,
+          "momentum": 2.887549275700402e-16,
+          "angularMomentum": 2.328471761638672e-15,
+          "barycentreKm": 5.5665767088076415e-9
+        }
+      ]
+    }
+  ]
+}

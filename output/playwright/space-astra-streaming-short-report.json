@@ -1,0 +1,338 @@
+{
+  "mode": "short",
+  "checks": [
+    {
+      "name": "launch selects streaming and preserves full signed request",
+      "pass": true,
+      "evidence": {
+        "requestedSeconds": 63116236.8,
+        "referenceOffsetSeconds": 31558118.4,
+        "phase": "computing",
+        "streaming": true
+      }
+    },
+    {
+      "name": "first interval becomes playable while later physics computes",
+      "pass": true,
+      "evidence": {
+        "phase": "running",
+        "timeSeconds": 82789.45967527284,
+        "streaming": {
+          "segmentCount": 1,
+          "computedSeconds": 7776000,
+          "complete": false,
+          "cachedSegments": 1,
+          "cachedIntervals": [
+            {
+              "startSeconds": 0,
+              "endSeconds": 7776000
+            }
+          ],
+          "cachedBytes": 32129000,
+          "checkpointBytes": 7104,
+          "activeStartSeconds": 0,
+          "activeEndSeconds": 7776000,
+          "pendingSeekSeconds": null,
+          "playing": true,
+          "jobKind": "forward",
+          "trailSamples": 60
+        }
+      }
+    },
+    {
+      "name": "Pause holds physical time while background frontier advances",
+      "pass": true,
+      "evidence": {
+        "pausedTime": 248368.37902581852,
+        "currentTime": 248368.37902581852,
+        "frontierBefore": 7776000,
+        "frontierAfter": 15552000
+      }
+    },
+    {
+      "name": "cached seek shows exact requested physical time",
+      "pass": true,
+      "evidence": {
+        "elapsedDays": 45,
+        "phase": "paused",
+        "active": [
+          0,
+          7776000
+        ]
+      }
+    },
+    {
+      "name": "uncached early seek reconstructs both physical and visitor-free branches",
+      "pass": true,
+      "evidence": {
+        "positionKm": 0,
+        "velocityKmS": 0,
+        "frontierBefore": 31104000,
+        "frontierAfter": 38880000,
+        "segmentsBefore": 4,
+        "segmentsAfter": 5
+      }
+    },
+    {
+      "name": "entire requested interval completes beyond the former dense storage limit",
+      "pass": true,
+      "evidence": {
+        "requestedDays": 730.512,
+        "reachedDays": 730.512,
+        "segments": 9,
+        "steps": 250826,
+        "wallSeconds": 48.196
+      }
+    },
+    {
+      "name": "dense playback cache and global paths remain bounded",
+      "pass": true,
+      "evidence": {
+        "segmentCount": 9,
+        "computedSeconds": 63116236.8,
+        "complete": true,
+        "cachedSegments": 2,
+        "cachedIntervals": [
+          {
+            "startSeconds": 23328000,
+            "endSeconds": 31104000
+          },
+          {
+            "startSeconds": 62208000,
+            "endSeconds": 63116236.8
+          }
+        ],
+        "cachedBytes": 35884800,
+        "checkpointBytes": 35520,
+        "activeStartSeconds": 23328000,
+        "activeEndSeconds": 31104000,
+        "pendingSeekSeconds": null,
+        "playing": false,
+        "jobKind": null,
+        "trailSamples": 481
+      }
+    },
+    {
+      "name": "end slider reaches physical T+H and all 37 states remain finite",
+      "pass": true,
+      "evidence": {
+        "phase": "complete",
+        "elapsedDays": 730.512,
+        "signedDays": 365.256,
+        "bodyCount": 37
+      }
+    },
+    {
+      "name": "a newer uncached seek wins over an in-flight older seek",
+      "pass": true,
+      "evidence": {
+        "elapsedDays": 405.0000000000003,
+        "phase": "paused",
+        "job": null
+      }
+    },
+    {
+      "name": "actual and control paths remain continuous across a chunk boundary",
+      "pass": true,
+      "evidence": {
+        "maximumJumpKm": 0.5927925863059088,
+        "boundKm": 0.7927938459195216
+      }
+    },
+    {
+      "name": "T0 jump reconstructs the true midpoint without resetting the baseline",
+      "pass": true,
+      "evidence": {
+        "elapsedDays": 365.256,
+        "signedDays": 0,
+        "earthShiftKm": 233242.1463407806,
+        "segments": 9
+      }
+    },
+    {
+      "name": "Replay loads the beginning and advances the same physical experiment",
+      "pass": true,
+      "evidence": {
+        "elapsedDays": 1.141425,
+        "generation": 4
+      }
+    },
+    {
+      "name": "Clear cancels an active reconstruction without stale revival",
+      "pass": true,
+      "evidence": {
+        "phase": "idle",
+        "streaming": null,
+        "computing": false,
+        "generation": 5
+      }
+    },
+    {
+      "name": "contact ends streaming exactly at physical first contact",
+      "pass": true,
+      "evidence": {
+        "time": 85326.6151266454,
+        "contactTime": 85326.6151266454,
+        "separation": 69911.49999997813,
+        "radius": 69911.5,
+        "status": "contact",
+        "phase": "limited"
+      }
+    },
+    {
+      "name": "contact never schedules a continuation through colliding bodies",
+      "pass": true,
+      "evidence": {
+        "segments": 1,
+        "job": null
+      }
+    },
+    {
+      "name": "reconfiguration cancels forward work and commits the edited value",
+      "pass": true,
+      "evidence": {
+        "generationBefore": 10,
+        "generationAfter": 11,
+        "streaming": null,
+        "computing": false
+      }
+    },
+    {
+      "name": "positive-progress step budgets continue automatically to the requested endpoint",
+      "pass": true,
+      "evidence": {
+        "statuses": [
+          "step-limit",
+          "step-limit",
+          "step-limit",
+          "step-limit",
+          "completed"
+        ],
+        "segments": 5,
+        "reachedDays": 60
+      }
+    },
+    {
+      "name": "streaming browser run has no uncaught or console errors",
+      "pass": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "telemetry": [
+    {
+      "wallSeconds": 15.012,
+      "phase": "paused",
+      "elapsedDays": 225.0000000000004,
+      "reachedDays": 270,
+      "status": "streaming",
+      "segmentCount": 3,
+      "computedSeconds": 23328000,
+      "complete": false,
+      "cachedSegments": 2,
+      "cachedBytes": 64258000,
+      "checkpointBytes": 14208,
+      "activeStartSeconds": 15552000,
+      "activeEndSeconds": 23328000,
+      "pendingSeekSeconds": null,
+      "playing": false,
+      "jobKind": "forward",
+      "trailSamples": 178
+    },
+    {
+      "wallSeconds": 30.012,
+      "phase": "seeking",
+      "elapsedDays": 45,
+      "reachedDays": 450,
+      "status": "streaming",
+      "segmentCount": 5,
+      "computedSeconds": 38880000,
+      "complete": false,
+      "cachedSegments": 2,
+      "cachedBytes": 64258000,
+      "checkpointBytes": 21312,
+      "activeStartSeconds": 0,
+      "activeEndSeconds": 7776000,
+      "pendingSeekSeconds": 27215999.999999993,
+      "playing": false,
+      "jobKind": "forward",
+      "trailSamples": 296
+    },
+    {
+      "wallSeconds": 45.012,
+      "phase": "paused",
+      "elapsedDays": 314.9999999999999,
+      "reachedDays": 630,
+      "status": "streaming",
+      "segmentCount": 7,
+      "computedSeconds": 54432000,
+      "complete": false,
+      "cachedSegments": 2,
+      "cachedBytes": 64258000,
+      "checkpointBytes": 28416,
+      "activeStartSeconds": 23328000,
+      "activeEndSeconds": 31104000,
+      "pendingSeekSeconds": null,
+      "playing": false,
+      "jobKind": "forward",
+      "trailSamples": 414
+    },
+    {
+      "wallSeconds": 60.015,
+      "phase": "seeking",
+      "elapsedDays": 405.0000000000003,
+      "reachedDays": 730.512,
+      "status": "completed",
+      "segmentCount": 9,
+      "computedSeconds": 63116236.8,
+      "complete": true,
+      "cachedSegments": 2,
+      "cachedBytes": 35884800,
+      "checkpointBytes": 35520,
+      "activeStartSeconds": 31104000,
+      "activeEndSeconds": 38880000,
+      "pendingSeekSeconds": 7775999.990000015,
+      "playing": false,
+      "jobKind": "seek",
+      "trailSamples": 481
+    },
+    {
+      "wallSeconds": 75.015,
+      "phase": "paused",
+      "elapsedDays": 365.256,
+      "reachedDays": 730.512,
+      "status": "completed",
+      "segmentCount": 9,
+      "computedSeconds": 63116236.8,
+      "complete": true,
+      "cachedSegments": 2,
+      "cachedBytes": 64258000,
+      "checkpointBytes": 35520,
+      "activeStartSeconds": 31104000,
+      "activeEndSeconds": 38880000,
+      "pendingSeekSeconds": null,
+      "playing": false,
+      "jobKind": null,
+      "trailSamples": 481
+    },
+    {
+      "wallSeconds": 90.016,
+      "phase": "running",
+      "elapsedDays": 0.375,
+      "reachedDays": 43.681763889457805,
+      "status": "streaming",
+      "segmentCount": 3,
+      "computedSeconds": 3774104.4000491546,
+      "complete": false,
+      "cachedSegments": 2,
+      "cachedBytes": 10413000,
+      "checkpointBytes": 14208,
+      "activeStartSeconds": 0,
+      "activeEndSeconds": 1258070.2268245257,
+      "pendingSeekSeconds": null,
+      "playing": true,
+      "jobKind": "forward",
+      "trailSamples": 350
+    }
+  ]
+}

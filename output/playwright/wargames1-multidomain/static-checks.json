@@ -1,0 +1,64 @@
+{
+  "target": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "sha256": "c2153806b9e3017a4a9b0da5f526f712a9833877b1c14b327b11e03f50a7c693",
+  "bytes": 1116020,
+  "scripts": [
+    "8f150c14b8468aa82986d7114e6966e86e92b442bafd6ba85fecb794216c54ff",
+    "897cff2f802ca7ef9d024c90b2963d5a46a64b6aa80abf73de54ac23e1d6df2e",
+    "c537b34f0728d203a877a6047cb16bfb6593fc63f04ba1981f7a4946fba9bfd1"
+  ],
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Static DOM identifiers are unique",
+      "passed": true,
+      "detail": 88
+    },
+    {
+      "name": "No external runtime dependencies",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Executable script 1 syntax",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Executable script 2 syntax",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Executable script 3 syntax",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Preserved original earth-data asset",
+      "passed": true,
+      "detail": "d336933273bc636bd8622b02151e0cc50a74b501187717f6bd2fb5fe731c60d7"
+    },
+    {
+      "name": "Preserved original atmosphere-data asset",
+      "passed": true,
+      "detail": "9bf956be1e48a0c9c2fb5b1f03cfe616eb974952a2ca5bfbeae3f7295e08a211"
+    },
+    {
+      "name": "Preserved original land-data asset",
+      "passed": true,
+      "detail": "340fbe4cb718c7d330a671cf8394780522af55b033deb0b44bdf97f68137dfa9"
+    },
+    {
+      "name": "No unfilled assembly placeholders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No trailing whitespace",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Direct-file WebGL startup",
+      "pass": true
+    },
+    {
+      "name": "Fish swim through world space",
+      "pass": true
+    },
+    {
+      "name": "Feed button drops eight pellets",
+      "pass": true
+    },
+    {
+      "name": "Fish actually consume food and update counter",
+      "pass": true
+    },
+    {
+      "name": "Add fish updates residents",
+      "pass": true
+    },
+    {
+      "name": "Pause stops simulation and animation scheduling",
+      "pass": true
+    },
+    {
+      "name": "Moonlight changes while paused",
+      "pass": true
+    },
+    {
+      "name": "Drag orbits without feeding",
+      "pass": true
+    },
+    {
+      "name": "Wheel changes zoom",
+      "pass": true
+    },
+    {
+      "name": "Reset camera restores view",
+      "pass": true
+    },
+    {
+      "name": "Two-finger pinch zooms",
+      "pass": true
+    },
+    {
+      "name": "Pinch to original finger rotation has no jump",
+      "pass": true
+    },
+    {
+      "name": "Pinch to second finger keeps rotation active",
+      "pass": true
+    },
+    {
+      "name": "Pinch gestures never feed",
+      "pass": true
+    },
+    {
+      "name": "Water click feeds once and resumes",
+      "pass": true
+    },
+    {
+      "name": "Space feeds from canvas",
+      "pass": true
+    },
+    {
+      "name": "P pauses from canvas",
+      "pass": true
+    },
+    {
+      "name": "Background click outside glass does not feed",
+      "pass": true
+    },
+    {
+      "name": "Settings exposes accessible controls",
+      "pass": true
+    },
+    {
+      "name": "Pace control changes speed",
+      "pass": true
+    },
+    {
+      "name": "Bubble control toggles stream",
+      "pass": true
+    },
+    {
+      "name": "Escape closes settings and restores focus",
+      "pass": true
+    },
+    {
+      "name": "Auto feed adds a small helping",
+      "pass": true
+    },
+    {
+      "name": "390px controls fit and have 44px touch targets",
+      "pass": true,
+      "detail": {
+        "overflow": false,
+        "buttons": [
+          {
+            "x": 23,
+            "y": 737,
+            "width": 110.078125,
+            "height": 44,
+            "right": 133.078125,
+            "bottom": 781
+          },
+          {
+            "x": 135.859375,
+            "y": 737,
+            "width": 44,
+            "height": 44,
+            "right": 179.859375,
+            "bottom": 781
+          },
+          {
+            "x": 182.640625,
+            "y": 737,
+            "width": 44,
+            "height": 44,
+            "right": 226.640625,
+            "bottom": 781
+          },
+          {
+            "x": 229.4375,
+            "y": 737,
+            "width": 44,
+            "height": 44,
+            "right": 273.4375,
+            "bottom": 781
+          },
+          {
+            "x": 276.21875,
+            "y": 737,
+            "width": 44,
+            "height": 44,
+            "right": 320.21875,
+            "bottom": 781
+          },
+          {
+            "x": 323,
+            "y": 737,
+            "width": 44,
+            "height": 44,
+            "right": 367,
+            "bottom": 781
+          }
+        ]
+      }
+    },
+    {
+      "name": "320px viewport has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Short landscape controls fit",
+      "pass": true
+    },
+    {
+      "name": "WebGL context loss preserves world and falls back",
+      "pass": true
+    },
+    {
+      "name": "Fallback pointer binding feeds exactly one pinch",
+      "pass": true
+    },
+    {
+      "name": "Software renderer preserves eating",
+      "pass": true
+    },
+    {
+      "name": "Denied WebGL boots directly into Canvas",
+      "pass": true
+    },
+    {
+      "name": "Direct Canvas boot has one pointer handler",
+      "pass": true
+    },
+    {
+      "name": "Direct Canvas feeding completes",
+      "pass": true
+    },
+    {
+      "name": "Unavailable renderers show message and disable controls",
+      "pass": true
+    },
+    {
+      "name": "Unavailable renderers handle keyboard and resize safely",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Reduced motion starts paused",
+      "pass": true
+    },
+    {
+      "name": "Explicit feed resumes reduced-motion world",
+      "pass": true
+    },
+    {
+      "name": "No external requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "No JavaScript errors",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "source": "wargames1-openai-gpt6.1-xhigh.html",
+  "sources": {
+    "strategic": "cdb5fd5dd79220eae29c6962c904da0b91fcd0a4649d6dabeb78e908120cef20",
+    "campaign": "c05304f3b4b9cd79af505c480f054865d8addad4797e3477f314298aeb6e6329",
+    "space": "339e6b94b69c905e8d2118e142c6249404a0bda42f8003740e81a37549f86746"
+  },
+  "passed": 28,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "27 independent national space programs include India and preserve provenance",
+      "passed": true
+    },
+    {
+      "name": "Documented orbital roles keep Russian MEO and Indian GEO separate from deep-space scores",
+      "passed": true
+    },
+    {
+      "name": "Shared Galileo access is visible without duplicating a French national MEO proxy",
+      "passed": true
+    },
+    {
+      "name": "Public opening state contains only explicitly labeled orbital proxies",
+      "passed": true
+    },
+    {
+      "name": "Separate planning clock is exact and configurable without changing campaign hours",
+      "passed": true
+    },
+    {
+      "name": "Invalid and extreme configuration is bounded",
+      "passed": true
+    },
+    {
+      "name": "Annual space budget is a share of the existing industry allocation",
+      "passed": true
+    },
+    {
+      "name": "Space purchases are actual industry debits, with closed allowance accounting",
+      "passed": true,
+      "detail": {
+        "maximumNationalOrPortfolioError": 1.1311840353300795e-11
+      }
+    },
+    {
+      "name": "Zero intensity creates no space purchases while annual reappropriation conserves funds",
+      "passed": true,
+      "detail": {
+        "maximumNationalOrPortfolioError": 4.774847184307873e-11
+      }
+    },
+    {
+      "name": "Research is paid and takes positive model time",
+      "passed": true
+    },
+    {
+      "name": "Project prerequisites include arrived reconnaissance and mode-specific validation",
+      "passed": true
+    },
+    {
+      "name": "Invalid program and unaffordable mission requests do not debit a treasury",
+      "passed": true
+    },
+    {
+      "name": "Mars missions have a schematic window wait and nonzero funded transfer",
+      "passed": true
+    },
+    {
+      "name": "No public mode helium stockpile produces a fusion benefit",
+      "passed": true
+    },
+    {
+      "name": "Fictional advantages require selected beneficiaries and completed paid-stage technology",
+      "passed": true
+    },
+    {
+      "name": "Secret-program opening endowment is explicitly fictional and noncash",
+      "passed": true,
+      "detail": {
+        "maximumNationalOrPortfolioError": 2.842170943040401e-14
+      }
+    },
+    {
+      "name": "Public orbit shares sum to one where capacity exists and do not imply ownership",
+      "passed": true
+    },
+    {
+      "name": "Timestamped orbital pressure degrades an actual proxy and adds debris",
+      "passed": true
+    },
+    {
+      "name": "Mission reservations and country/global caps reject before debit",
+      "passed": true
+    },
+    {
+      "name": "Dormant-asset pruning handles zero retained-history slots correctly",
+      "passed": true
+    },
+    {
+      "name": "Mars local production stops without funded upkeep, and resupply includes water",
+      "passed": true
+    },
+    {
+      "name": "Fixed five-minute state is independent of frame chunk size",
+      "passed": true
+    },
+    {
+      "name": "Space strategies and national policies replay exactly at their recorded times",
+      "passed": true
+    },
+    {
+      "name": "Completed episodes reject fresh space research, missions and policies",
+      "passed": true
+    },
+    {
+      "name": "Helium return reserves cargo only after funding and Earth fusion requires delivery",
+      "passed": true
+    },
+    {
+      "name": "Failed return cargo is counted once and no Earth stock is invented",
+      "passed": true
+    },
+    {
+      "name": "A natural 60-year public plan reaches lunar resources and Mars habitat without public fusion",
+      "passed": true,
+      "detail": {
+        "planningYear": 2086,
+        "usaMilestones": 19,
+        "missions": 727,
+        "maximumNationalOrPortfolioError": 1.823946149670519e-8
+      }
+    },
+    {
+      "name": "Long-running histories, active missions, caps and all resource accounts remain bounded",
+      "passed": true,
+      "detail": {
+        "planningYear": 2126,
+        "assets": 321,
+        "retainedMissions": 240,
+        "totalMissions": 1075,
+        "maximumNationalOrPortfolioError": 5.361903276934754e-8
+      }
+    }
+  ]
+}

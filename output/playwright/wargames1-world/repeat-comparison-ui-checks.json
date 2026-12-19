@@ -1,0 +1,285 @@
+{
+  "target": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "loadedHTMLSha256": "c2861e6183d65c687b89d0be1abeed1da5886b0e18cfd70d2390be723b9d3391",
+  "currentFileSha256": "c2861e6183d65c687b89d0be1abeed1da5886b0e18cfd70d2390be723b9d3391",
+  "date": "2026-10-07T11:27:22.907Z",
+  "scope": "Actual world-enhanced HTML UI repeat-mode, comparison and export regression using offline Chromium and independent references from the exact loaded scripts.",
+  "comparisonMs": 28860.416834000003,
+  "exportPath": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/output/playwright/wargames1-world/repeat-comparison-export.json",
+  "loadedScriptHashes": {
+    "worldData": "d5275179e54da4a9797902dab1480bc9b71436704885f46bf4263b4698973f8d",
+    "data": "b4611422fc037714d33cfbf90f8006eecf195cd59f333fc3e62b61f84eeb2c73",
+    "base": "1a07721e49c6918f45137b3e76a33ae86cc46cc4d609139596eb76edea0b4981",
+    "campaign": "f712990f39ba2e91258c4d92f0b175f2324967f1d74de899cfa60c3ac7268669",
+    "space": "0fefeafe3a321e863e4aca4cb1262fbed9937a916bc196a9f882d4647e165f56",
+    "spaceData": "6b0e9821ec009a15751cea244fee5ba6275b437c6b27dc1256a1aa3d89e268ac"
+  },
+  "loadedScriptNormalizedHashes": {
+    "worldData": "27fb7ca1f0c634f75ab89767bcd3020b95c05b2cab324c0b3acd3c3e1fb080f9",
+    "base": "ac8ae08d5e9f3f9a6bb6d0ca3d46d571db65b5c75e579d7a994845d8620d9799",
+    "campaign": "4e81e9f1bea53173191abaa21737251e0e128e0975524cfd0a133db58f1d56b5",
+    "space": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690"
+  },
+  "passed": 24,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Loaded HTML uses WoprSpace for live state and planning clock",
+      "pass": true,
+      "evidence": {
+        "planningYear": 2026.5,
+        "programs": 197
+      }
+    },
+    {
+      "name": "Actual HTML starts with 197 national factions and no alliance treasury",
+      "pass": true,
+      "evidence": {
+        "mode": "continuous",
+        "countries": 197,
+        "paused": true
+      }
+    },
+    {
+      "name": "Repeat campaign reaches the end boundary with all 197 factions",
+      "pass": true,
+      "evidence": {
+        "run": 3,
+        "seed": 1983,
+        "scenario": 14,
+        "configuration": {
+          "scenario": 14,
+          "seed": 1983,
+          "resilience": 50,
+          "response": 50,
+          "backup": 8,
+          "tempo": 1,
+          "ceasefireAt": 24,
+          "policy": "balanced",
+          "mode": "episodes",
+          "aggression": 55,
+          "researchPace": 1,
+          "scifi": false,
+          "aiWeight": 60,
+          "supplyShock": 0,
+          "scifiBeneficiary": "all",
+          "spaceYearsPerDay": 1,
+          "spaceIntensity": 50,
+          "spaceHypothesis": "public",
+          "hypothesisBeneficiary": "usa"
+        },
+        "time": 167.75
+      }
+    },
+    {
+      "name": "Repeat automatically archives once at 168h and starts another campaign",
+      "pass": true,
+      "evidence": {
+        "run": 4,
+        "time": 0.16666666666666666,
+        "archives": 1,
+        "factions": 197,
+        "paused": true
+      }
+    },
+    {
+      "name": "Autoarchived next run retains all197 space programs and reset planning time",
+      "pass": true,
+      "evidence": {
+        "planningYear": 2026.0069444444443,
+        "spacePrograms": 197
+      }
+    },
+    {
+      "name": "Repeated campaign changes both seed and scenario",
+      "pass": true,
+      "evidence": {
+        "oldSeed": 1983,
+        "newSeed": 106713,
+        "oldScenario": 14,
+        "newScenario": 15
+      }
+    },
+    {
+      "name": "Archive identifies the completed configuration and actual 168-hour endpoint",
+      "pass": true,
+      "evidence": {
+        "scenario": 14,
+        "name": "Arctic & Greenland · access and resilience",
+        "seed": 1983,
+        "mode": "episodes",
+        "hours": 168,
+        "metrics": {
+          "availability": 99.89216209813867,
+          "affectedDemand": 0.10783790186133047,
+          "theaterAvailability": 97.6444393361728,
+          "serviceHoursLost": 0.28483736158693507,
+          "peakAffectedDemand": 0.24889051633695658,
+          "activeIncidents": 0,
+          "scheduledIncidents": 0,
+          "resolvedIncidents": 66,
+          "cancelledIncidents": 0,
+          "totalIncidents": 67,
+          "escalation": 8.107989929452408,
+          "recovery": 100,
+          "resources": {
+            "containmentTeams": 4,
+            "backupKits": 5,
+            "repairTeams": 4,
+            "aidTeams": 4,
+            "negotiations": 1
+          },
+          "restorationCapacity": 0.32999999999999996,
+          "stepHours": 0.08333333333333333,
+          "horizonHours": 168,
+          "campaignDay": 8,
+          "researchMilestones": 772,
+          "activeFronts": 0,
+          "onlineSatellites": 262,
+          "totalOperations": 53,
+          "spacePlanningYear": 2033,
+          "spaceInvestment": 11058.217155552233,
+          "spaceProjects": 376,
+          "spaceMissions": 226
+        },
+        "operations": 53,
+        "research": 772
+      }
+    },
+    {
+      "name": "Archived loss and operations match an independent 168-hour run",
+      "pass": true,
+      "evidence": {
+        "archivedLoss": 0.28483736158693507,
+        "referenceLoss": 0.28483736158693507,
+        "archivedOperations": 53,
+        "referenceOperations": 53
+      }
+    },
+    {
+      "name": "Nine-run comparison completes within the 180-second bound",
+      "pass": true,
+      "evidence": {
+        "wallMilliseconds": 28860.416834000003,
+        "text": "Nine completed runs / three shared seeds. Your live run is unchanged."
+      }
+    },
+    {
+      "name": "Comparison exposes three conditions and its 72-hour horizon",
+      "pass": true
+    },
+    {
+      "name": "Comparison leaves the paused live model, RNG and balances unchanged",
+      "pass": true,
+      "evidence": {
+        "beforeTime": 0.16666666666666666,
+        "afterTime": 0.16666666666666666,
+        "paused": true
+      }
+    },
+    {
+      "name": "Comparison preserves user actions and completed-campaign archives",
+      "pass": true
+    },
+    {
+      "name": "Downloaded export includes nine samples over three matched seed sets",
+      "pass": true,
+      "evidence": [
+        {
+          "label": "CONSTRAINED RESPONSE",
+          "seeds": [
+            106713,
+            106714,
+            106715
+          ]
+        },
+        {
+          "label": "CURRENT SETUP",
+          "seeds": [
+            106713,
+            106714,
+            106715
+          ]
+        },
+        {
+          "label": "STRONGER PREPAREDNESS",
+          "seeds": [
+            106713,
+            106714,
+            106715
+          ]
+        }
+      ]
+    },
+    {
+      "name": "All nine exported samples exactly match independent 72-hour runs",
+      "pass": true,
+      "evidence": {
+        "samples": 9,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "Export includes the space engine, source pack and explicit projection assumptions",
+      "pass": true,
+      "evidence": {
+        "schema": "wopr-space-1.0",
+        "sources": 53,
+        "programs": 197,
+        "planningRate": 1
+      }
+    },
+    {
+      "name": "Public comparison and live export preserve unsupported-technology separation",
+      "pass": true
+    },
+    {
+      "name": "Export retains 197 national fiscal ledgers and portfolio accounts",
+      "pass": true
+    },
+    {
+      "name": "Export retains dated macroeconomic provenance, source links and assumptions",
+      "pass": true,
+      "evidence": {
+        "countries": 197,
+        "sources": 67,
+        "baselineYear": 2024,
+        "asOf": "2026-10-07"
+      }
+    },
+    {
+      "name": "Export distinguishes DPRK unknown values from Iceland military zero",
+      "pass": true,
+      "evidence": {
+        "dprkGDP": null,
+        "dprkMilitary": null,
+        "icelandMilitary": 0
+      }
+    },
+    {
+      "name": "Export carries repeat archive, replay configuration and model derivation",
+      "pass": true
+    },
+    {
+      "name": "Reopening unchanged comparison reuses completed results",
+      "pass": true,
+      "evidence": {
+        "wallMilliseconds": 95.47312499996042
+      }
+    },
+    {
+      "name": "Comparison and export still preserve the live paused state",
+      "pass": true
+    },
+    {
+      "name": "No browser JavaScript errors",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "Actual HTML works offline without runtime HTTP requests",
+      "pass": true,
+      "evidence": []
+    }
+  ]
+}

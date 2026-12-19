@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3‑D Aquarium</title>
+<style>
+  body{margin:0; overflow:hidden;background:#000;}
+  #container{width:100%;height:100vh}
+</style>
+</head>
+<body>
+<div id="container"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.155.0/examples/jsm/controls/OrbitControls.js';
+
+  // ------------------------------------------------------------------
+  // Basic Three.js setup
+  // ------------------------------------------------------------------
+  const container = document.getElementById('container');
+  const scene    = new THREE.Scene();
+  scene.background = new THREE.Color(0x1e90ff); // water colour
+
+  const camera   = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight, 0.1, 200);
+  camera.position.set(60,40,80);
+
+  const renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  container.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+
+  // ------------------------------------------------------------------
+  // Lighting
+  // ------------------------------------------------------------------
+  const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+  scene.add(ambient);
+
+  const dir = new THREE.DirectionalLight(0xffffff, 0.6);
+  dir.position.set(-1,2,4);
+  scene.add(dir);
+
+  // ------------------------------------------------------------------
+  // Aquarium (transparent box)
+  // ------------------------------------------------------------------
+  const aquariumSize = {x:50, y:30, z:20};
+  const wallMat = new THREE.MeshStandardMaterial({
+    color:0x004080, transparent:true, opacity:0.2
+  });
+  const aquarium = new THREE.Mesh(
+    new THREE.BoxGeometry(aquariumSize.x, aquariumSize.y, aquariumSize.z),
+    wallMat
+  );
+  aquarium.position.set(0, aquariumSize.y/2, 0); // floor at y=0
+  scene.add(aquarium);
+
+  // ------------------------------------------------------------------
+  // Fish class (simple geometry, random swim)
+  // ------------------------------------------------------------------
+  class Fish {
+    constructor() {
+      this.group = new THREE.Group();
+
+      // Body (cylinder rotated to face +X)
+      const bodyGeom = new THREE.CylinderGeometry(0.5,1.5,2,12);
+      const bodyMat  = new THREE.MeshStandardMaterial({color:0xffa500});
+      const body     = new THREE.Mesh(bodyGeom,bodyMat);
+      body.rotation.z = Math.PI/2;
+      this.group.add(body);
+
+      // Tail (cone, rotated to align with X)
+      const tailGeom = new THREE.ConeGeometry(0.3,1,12);
+      const tailMat  = new THREE.MeshStandardMaterial({color:0xffa500});
+      const tail     = new THREE.Mesh(tailGeom,tailMat);
+      tail.rotation.z = Math.PI/2;        // point along +X
+      tail.position.x = -1.5;             // behind the body
+      this.group.add(tail);
+
+      scene.add(this.group);
+
+      // Random initial position inside aquarium
+      this.position = new THREE.Vector3(
+        (Math.random()-0.5)*aquariumSize.x,
+        Math.random()*aquariumSize.y,
+        (Math.random()-0.5)*aquariumSize.z
+      );
+      this.group.position.copy(this.position);
+
+      // Random velocity (speed 0.05–0.15)
+      const speed = 0.05 + Math.random()*0.1;
+      this.velocity = new THREE.Vector3(
+        (Math.random()-0.5)*speed,
+        (Math.random()-0.5)*speed*0.2,   // less vertical movement
+        (Math.random()-0.5)*speed
+      );
+    }
+
+    update(deltaTime) {
+      // Small random drift to velocity
+      const change = 0.02;
+      this.velocity.x += (Math.random()-0.5)*change;
+      this.velocity.y += (Math.random()-0.5)*change*0.2;
+      this.velocity.z += (Math.random()-0.5)*change;
+
+      // Clamp speed
+      const maxSpeed = 0.1;
+      if (this.velocity.length() > maxSpeed) this.velocity.setLength(maxSpeed);
+
+      // Move
+      this.position.addScaledVector(this.velocity, deltaTime);
+      
+      // Bounce off aquarium walls
+      const m = 1;   // margin from wall
+      if (this.position.x < -aquariumSize.x/2 + m) { this.position.x = -aquariumSize.x/2+m; this.velocity.x *= -1;}
+      if (this.position.x >  aquariumSize.x/2 - m) { this.position.x =  aquariumSize.x/2-m; this.velocity.x *= -1;}
+      if (this.position.y < 0 + m)                 { this.position.y = 0+m;                 this.velocity.y *= -1;}
+      if (this.position.y > aquariumSize.y - m)    { this.position.y = aquariumSize.y-m;    this.velocity.y *= -1;}
+      if (this.position.z < -aquariumSize.z/2 + m) { this.position.z = -aquariumSize.z/2+m; this.velocity.z *= -1;}
+      if (this.position.z >  aquariumSize.z/2 - m) { this.position.z =  aquariumSize.z/2-m; this.velocity.z *= -1;}
+
+      // Update group position
+      this.group.position.copy(this.position);
+
+      // Smoothly orient fish along velocity direction
+      const forward = new THREE.Vector3(1,0,0); // fish points along +X
+      const dir = this.velocity.clone().normalize();
+      const quat = new THREE.Quaternion().setFromUnitVectors(forward, dir);
+      this.group.quaternion.slerp(quat, 0.2);
+    }
+
+    // Remove food from scene & list
+    eatFood(food) {
+      scene.remove(food.mesh);
+      const i = foods.indexOf(food);
+      if (i>-1) foods.splice(i,1);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Food class (tiny green sphere)
+  // ------------------------------------------------------------------
+  class Food {
+    constructor(pos) {
+      const geom = new THREE.SphereGeometry(0.2,8,8);
+      const mat  = new THREE.MeshStandardMaterial({color:0x00ff00});
+      this.mesh = new THREE.Mesh(geom,mat);
+      this.mesh.position.copy(pos);
+      scene.add(this.mesh);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Create fish and food
+  // ------------------------------------------------------------------
+  const fishes = [];
+  const numFish = 10;
+  for (let i=0;i<numFish;i++) fishes.push(new Fish());
+
+  const foods = [];
+  function spawnFood() {
+    const pos = new THREE.Vector3(
+      (Math.random()-0.5)*aquariumSize.x,
+      Math.random()*aquariumSize.y,
+      (Math.random()-0.5)*aquariumSize.z
+    );
+    foods.push(new Food(pos));
+  }
+  // initial food
+  for (let i=0;i<5;i++) spawnFood();
+
+  let foodTimer = 0; // spawn a new food every 10s
+
+  // ------------------------------------------------------------------
+  // Animation loop
+  // ------------------------------------------------------------------
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const delta = clock.getDelta();
+
+    // Update fish
+    fishes.forEach(fish => {
+      fish.update(delta);
+
+      // Check for food collision (iterate backwards to avoid index issues)
+      for (let i = foods.length-1; i>=0; i--) {
+        const food = foods[i];
+        if (fish.position.distanceTo(food.mesh.position) < 0.5) {
+          fish.eatFood(food);
+        }
+      }
+    });
+
+    // Spawn food over time
+    foodTimer += delta;
+    if (foodTimer > 10) { spawnFood(); foodTimer = 0; }
+
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // ------------------------------------------------------------------
+  // Handle window resize
+  // ------------------------------------------------------------------
+  window.addEventListener('resize', onResize);
+  function onResize() {
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  }
+</script>
+</body>
+</html>

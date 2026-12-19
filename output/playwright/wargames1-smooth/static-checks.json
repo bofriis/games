@@ -1,0 +1,113 @@
+{
+  "sha256": "89d1096293cd780486a8b914832dd1de6c7746c6b663a4ab6df7a9c2f4f4ccd8",
+  "bytes": 2840918,
+  "checks": [
+    {
+      "name": "Script roster and DOM IDs preserved",
+      "passed": true
+    },
+    {
+      "name": "DOM IDs unique",
+      "passed": true
+    },
+    {
+      "name": "Only application and globe renderer scripts changed",
+      "passed": true,
+      "changed": [
+        "strategic-globe",
+        "app"
+      ]
+    },
+    {
+      "name": "land-data JSON parses and is preserved",
+      "passed": true
+    },
+    {
+      "name": "country-data JSON parses and is preserved",
+      "passed": true
+    },
+    {
+      "name": "research-data JSON parses and is preserved",
+      "passed": true
+    },
+    {
+      "name": "geopolitics-data JSON parses and is preserved",
+      "passed": true
+    },
+    {
+      "name": "geopolitics-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "space-data JSON parses and is preserved",
+      "passed": true
+    },
+    {
+      "name": "space-data-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "world-data JSON parses and is preserved",
+      "passed": true
+    },
+    {
+      "name": "world-data-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "strategic-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "campaign-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "space-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "space-view executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "strategic-globe executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "app executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "land-data asset preserved",
+      "passed": true
+    },
+    {
+      "name": "country-data asset preserved",
+      "passed": true
+    },
+    {
+      "name": "earth-data asset preserved",
+      "passed": true
+    },
+    {
+      "name": "atmosphere-data asset preserved",
+      "passed": true
+    },
+    {
+      "name": "Durable components reproduce final HTML byte for byte",
+      "passed": true
+    }
+  ],
+  "passed": 23,
+  "failed": 0
+}

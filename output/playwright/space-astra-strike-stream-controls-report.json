@@ -1,0 +1,260 @@
+{
+  "checks": [
+    {
+      "name": "streamed target approach retains the global minimum with global elapsed time",
+      "pass": true,
+      "evidence": {
+        "segments": 5,
+        "approach": {
+          "timeSeconds": 2636651.856730698,
+          "distanceKm": 65096.72283234492,
+          "surfaceGapKm": 54707.22283234492,
+          "relativeSpeedKmS": 1565.5700649990008,
+          "radialSpeedKmS": -4.408773969492889e-7
+        },
+        "winningChunk": {
+          "offsetSeconds": 2515960.1402397193,
+          "status": "step-limit",
+          "targetApproach": {
+            "timeSeconds": 120691.716490979,
+            "distanceKm": 65096.72283234492,
+            "surfaceGapKm": 54707.22283234492,
+            "relativeSpeedKmS": 1565.5700649990008,
+            "radialSpeedKmS": -4.408773969492889e-7
+          }
+        }
+      }
+    },
+    {
+      "name": "streamed approach also agrees with the independent one-shot physical result",
+      "pass": true,
+      "evidence": {
+        "stream": {
+          "timeSeconds": 2636651.856730698,
+          "distanceKm": 65096.72283234492,
+          "surfaceGapKm": 54707.22283234492,
+          "relativeSpeedKmS": 1565.5700649990008,
+          "radialSpeedKmS": -4.408773969492889e-7
+        },
+        "oneShot": {
+          "distanceKm": 65096.722832860345,
+          "timeSeconds": 2636651.8567308113
+        }
+      }
+    },
+    {
+      "name": "event state has been evicted before explicit closest-view reconstruction",
+      "pass": true,
+      "evidence": [
+        {
+          "startSeconds": 0,
+          "endSeconds": 1258037.3934473272
+        },
+        {
+          "startSeconds": 4940535.626711881,
+          "endSeconds": 5184000
+        }
+      ]
+    },
+    {
+      "name": "Streamed cold closest-view: action identifies the actual event",
+      "pass": true,
+      "evidence": {
+        "selectedContact": false,
+        "text": "VIEW CLOSEST APPROACH",
+        "expectedTime": 2636651.856730698
+      }
+    },
+    {
+      "name": "Streamed cold closest-view: explicit view pauses at the genuine physical event",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 2636651.856730698,
+        "expectedTime": 2636651.856730698,
+        "distanceKm": 65096.72220702237,
+        "expectedDistanceKm": 65096.72283234492,
+        "phase": "paused"
+      }
+    },
+    {
+      "name": "Streamed cold closest-view: event camera fits both physical radii outside controls",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "applied": true,
+          "generation": 6,
+          "timeSeconds": 2636651.856730698,
+          "bodyIds": [
+            "mars",
+            "visitor"
+          ],
+          "visitorId": "white-dwarf",
+          "bodyRadiiKm": [
+            3389.5,
+            7000
+          ],
+          "bodyPositionsKm": [
+            [
+              -250256877.1621386,
+              7621375.387068904,
+              -113045726.3459416
+            ],
+            [
+              -250216242.65689114,
+              7622455.929172025,
+              -112994880.96607131
+            ]
+          ],
+          "centreKm": [
+            -250235433.04109338,
+            7621945.623509896,
+            -113018893.6215393
+          ],
+          "radiusKm": 37743.11110351118,
+          "distanceKm": 185340.28587467017,
+          "eyeDirection": [
+            -0.7811819742583576,
+            0,
+            0.6243033902629512
+          ],
+          "fov": 0.7504915783575618,
+          "fitHalfFov": 0.2342897046030698,
+          "viewportScale": {
+            "x": 0.5111111111111111,
+            "y": 0.60590625
+          },
+          "yaw": -0.8965568500644665,
+          "pitch": 0,
+          "viewport": {
+            "canvas": {
+              "left": 0,
+              "top": 0,
+              "width": 1440,
+              "height": 1000
+            },
+            "centreX": 720,
+            "centreY": 500,
+            "left": 352,
+            "right": 1088,
+            "top": 197.046875,
+            "bottom": 802.953125,
+            "width": 736,
+            "height": 605.90625,
+            "scale": {
+              "x": 0.5111111111111111,
+              "y": 0.60590625
+            },
+            "blocked": false,
+            "obstacles": [
+              {
+                "selector": ".masthead",
+                "left": 22,
+                "right": 1418,
+                "top": 20,
+                "bottom": 62
+              },
+              {
+                "selector": ".body-rail",
+                "left": 22,
+                "right": 118,
+                "top": 94,
+                "bottom": 363
+              },
+              {
+                "selector": ".timeline",
+                "left": 340,
+                "right": 1100,
+                "top": 814.953125,
+                "bottom": 980
+              },
+              {
+                "selector": "#detailPanel",
+                "left": 1100,
+                "right": 1418,
+                "top": 82,
+                "bottom": 798.953125
+              },
+              {
+                "selector": "#encounterHud",
+                "left": 138,
+                "right": 398,
+                "top": 96,
+                "bottom": 192.640625
+              }
+            ]
+          },
+          "renderUnitsPerKm": 0.000053366748033168506,
+          "distanceRender": 9.891008336668943,
+          "targetRender": [
+            -13354.25130407484,
+            406.758451612364,
+            -6031.450818888163
+          ],
+          "eyeRender": [
+            -13361.977981494685,
+            406.758451612364,
+            -6025.275828850461
+          ]
+        },
+        "projected": [
+          {
+            "left": 461.0663721431751,
+            "right": 508.2918545095271,
+            "top": 480.6892678953048,
+            "bottom": 527.1240030094541
+          },
+          {
+            "left": 882.1886122025885,
+            "right": 979.4501780648891,
+            "top": 448.5254173823923,
+            "bottom": 544.4748255223386
+          }
+        ],
+        "containsTargetKm": 37743.11110351326,
+        "containsVisitorKm": 37743.111103509116
+      }
+    },
+    {
+      "name": "loading event view preserves frontier, initial conditions and generation",
+      "pass": true,
+      "evidence": {
+        "frontier": 5184000,
+        "generation": 6
+      }
+    },
+    {
+      "name": "Play preserves a pending event time rather than replaying from zero",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 2636651.856730698,
+        "pendingSeekSeconds": null,
+        "expectedTime": 2636651.856730698,
+        "playing": true,
+        "eventCamera": null
+      }
+    },
+    {
+      "name": "manual Play cancels pending event framing and resumes after loading",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 2644751.856730698,
+        "eventCamera": null,
+        "phase": "running"
+      }
+    },
+    {
+      "name": "Clear cancels cold event loading without applying a stale view",
+      "pass": true,
+      "evidence": {
+        "phase": "idle",
+        "generation": 7
+      }
+    },
+    {
+      "name": "strike outcome regressions have no browser runtime or console errors",
+      "pass": true,
+      "evidence": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,52 @@
+<div class="impact-launch">
+  <button class="small-button primary impact-launch-button" id="encounterImpactRun" type="button">Simulate impact on Earth</button>
+  <p class="encounter-disclosure" id="encounterImpactIntent">Plans a surface intercept with the selected moving target, continues with live gravity and collisions.</p>
+</div>
+
+<section class="impact-panel" id="impactPanel" aria-labelledby="impactHeading" hidden>
+  <div class="section-heading"><h3 id="impactHeading">Impact outcome</h3><span id="impactHeadingDetail">Live gravity · approximate breakup</span></div>
+  <p class="impact-verdict" id="impactVerdict"></p>
+  <dl class="impact-metrics">
+    <div><dt id="impactReleasedLabel">Energy released · estimate</dt><dd id="impactReleased">—</dd></div>
+    <div><dt id="impactReleasedTNTLabel">Release TNT equivalent</dt><dd id="impactReleasedTNT">—</dd></div>
+    <div><dt>Thermal radiation · estimate</dt><dd id="impactRadiation">—</dd></div>
+    <div><dt>Fireball radius · characteristic</dt><dd id="impactFireballRadius">—</dd></div>
+    <div><dt>Impactor mass</dt><dd id="impactMass">—</dd></div>
+    <div><dt>Contact speed</dt><dd id="impactSpeed">—</dd></div>
+    <div><dt>Collision energy · centre of mass</dt><dd id="impactEnergy">—</dd></div>
+    <div><dt>TNT equivalent</dt><dd id="impactTNT">—</dd></div>
+    <div><dt>Coupled energy / binding benchmark</dt><dd id="impactBinding">—</dd></div>
+    <div><dt>Impact angle · above horizontal</dt><dd id="impactAngle">—</dd></div>
+  </dl>
+  <p class="encounter-disclosure" id="impactConsequence"></p>
+  <p class="encounter-disclosure" id="impactThermalState"></p>
+  <div class="impact-actions">
+    <button class="small-button" id="impactPlay" type="button">Pause debris</button>
+    <button class="small-button" id="impactReplay" type="button">Restart debris</button>
+    <button class="small-button" id="impactFocus" type="button">Follow remnant</button>
+    <button class="small-button" id="impactApproach" type="button">Past approach</button>
+  </div>
+  <label class="impact-time-label" for="impactRate">Base physical rate · Slow / Normal / Fast multiplies this</label>
+  <select id="impactRate" aria-label="Debris simulation speed"><option value="auto">Auto · flash, excavation, aftermath</option><option value="1">Real time · 1 s/s</option><option value="60">1 minute / second</option><option value="3600">1 hour / second</option><option value="86400">1 day / second</option></select>
+  <button class="small-button" id="impactExtend" type="button">Continue another 30 days</button>
+  <label class="impact-time-label" for="impactProgress">Retained physical history <span id="impactClock">Contact + 0 s</span></label>
+  <input id="impactProgress" type="range" min="0" max="1" step="any" value="0" aria-label="Post-impact physical time">
+  <p class="encounter-disclosure">For supported rocky impacts, the surface view shows the flash, growing cavity, incandescent melt, vapor, dust, an atmospheric-front guide and enhanced regional thermal exposure on the same clock. Unresolved spray is an illustration; massive debris parcels follow the solver. Surviving bodies and fragments continue under mutual gravity. Earth’s estimated hot vapor appears at physical scale and cools on the simulation clock; the planet blocks light from its far side. At Solar System zoom, a small optical point shows unresolved light, with intensity following its radiation and distance. The point uses fixed illustrative exposure; its size is not the plume radius. Diamonds and small crosshairs are location annotations. No blast ring propagates through empty space. The surface view is unavailable for compact-object contacts.</p>
+  <p class="encounter-disclosure" id="impactHistoryNote"></p>
+  <pre class="impact-collisions" id="impactCollisionList" aria-label="Recent collision events"></pre>
+  <details class="encounter-settings">
+    <summary>Energy model &amp; limits</summary>
+    <p class="encounter-disclosure">Collision energy is ½ μv², using reduced mass μ = Mm/(M+m) and the actual relative contact speed. The target's binding benchmark is 3GM²/(5R), for a uniform sphere. A chosen 25% coupling, reduced for grazing incidence, sets an approximate damage regime. Crossing that benchmark makes disruption plausible; it does not predict an exact breakup threshold.</p>
+    <p class="encounter-disclosure">For rocky impacts, released energy is the mechanical-energy loss after resolved debris motion and gravitational work: an estimate of unresolved heat and deformation, not all emitted as light. The TNT equivalent compares energy only. For compact-object contacts, the energy ledger is a formal Newtonian calculation; heat, radiation and blast yield are unknown.</p>
+    <p class="encounter-disclosure">For qualifying Earth impacts, Collins et al. (2005), equations 32–35, estimate the fireball scale and irradiation timescale. This view assumes 0.3% of contact kinetic energy becomes radiation, capped by the dissipated budget. A 3000 K effective hemisphere cools exponentially at fixed characteristic area after reaching peak size. The magnified surface view adds illustrative excavation/vapor structure and an enhanced regional exposure overlay; it is not a temperature or wildfire forecast. The atmospheric-front guide uses the paper’s 330 m/s approximation (equation 64), which is inaccurate close to the crater. The pulse shape and RGB exposure are visualization assumptions; air flow, radiation transport and secondary illumination are not solved. The pulse follows the original collision budget through minor fallback and is withdrawn after loss of the target or a greater than 1% change in its mass or radius; a 32-sample hemisphere estimates occlusion and inverse-square dimming for unresolved light. This estimate is unavailable for giant impacts, other atmospheres and stars.</p>
+    <p class="encounter-disclosure" id="impactModelLimits"></p>
+    <p class="encounter-disclosure">A Chicxulub-class impact can cause global environmental devastation without unbinding Earth. The crater scar and resolved fragment distribution are approximate; atmospheric entry, ocean depth, geology, ozone chemistry and biological survival are not resolved.</p>
+    <p class="encounter-disclosure" id="impactSources"></p>
+  </details>
+</section>
+
+<div class="impact-hud-controls" id="impactHudControls" hidden>
+  <p class="impact-hud-energy"><strong id="impactHudEnergy">Resolving energy…</strong><span id="impactHudEnergyDetail"></span><small id="impactHudThermal">Physical thermal scale · estimate</small></p>
+  <span id="impactHudClock">Contact + 0 s</span>
+  <div><button type="button" id="impactHudPlay">Pause</button><button type="button" id="impactHudReplay" aria-label="Restart debris from contact">Replay</button><button type="button" id="impactHudDetails">Details ↗</button><button type="button" id="impactSurfaceToggle" aria-pressed="true">Surface</button></div>
+</div>

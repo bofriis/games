@@ -1,0 +1,13 @@
+{
+  "sourceHash": "c3bbf929b9fe83cbfa299af5368117572de258406346decc19073c037e038dbe",
+  "errors": [],
+  "identity": {
+    "title": "Sol Atlas Astra — Solar System & Impact Lab v2",
+    "meta": "2026.09.25-impact.2",
+    "diagnostic": "2026.09.25-impact.2",
+    "badge": "Hypothetical · Impact v2",
+    "action": "Simulate impact on Sun"
+  },
+  "badgeOnScreen": true,
+  "passed": true
+}

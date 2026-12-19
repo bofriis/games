@@ -19,6 +19,12 @@ Single-writer memory:
 - Kun én coordinator-agent må konsolidere `AGENTS.md`, `CLAUDE.md`, `MEMORY.md` og `memory/README.md`.
 - Parallelle agenter skal skrive run-logs i `memory/runs/YYYY-MM-DD/agent-name.md`.
 
+## Forbedringsloop og design
+
+- Ved en manuel forbedringskørsel læses [optimize2.md](optimize2.md) og [forbedringsdashboardet](improvement/DASHBOARD.md).
+- Ved en udtrykkeligt bestilt kørsel med begge niveauer bruges [optimize3.md](optimize3.md) og den [fælles Four Runner-oversigt](four-runner/README.md).
+- Følg eksplicitte opgavekrav, projektets etablerede design og browser- eller platformkonventioner i den rækkefølge. Brug derefter [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) som baseline for UI og UX.
+
 Status-tags:
 - `Confirmed`
 - `Hypothesis`

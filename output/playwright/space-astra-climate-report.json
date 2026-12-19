@@ -1,0 +1,1174 @@
+{
+  "checks": [
+    {
+      "name": "climate becomes available with early live motion rather than a precomputed window",
+      "pass": true,
+      "evidence": {
+        "firstClimateMs": 260.7999999523163,
+        "timeSeconds": 6677.747028226666,
+        "reachedSeconds": 49864.111149227145,
+        "total": 5184000
+      }
+    },
+    {
+      "name": "all eight planets expose finite surface or one-bar temperature proxies",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "mercury",
+          "name": "Mercury",
+          "kind": "surface",
+          "albedo": 0.068,
+          "referenceK": 440,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.46250887865491325,
+          "visitorDistanceAU": 1.7080306702682828,
+          "solarFluxWm2": 6362.356158462147,
+          "visitorFluxWm2": 466.51627100634397,
+          "totalFluxWm2": 6828.872429468491,
+          "fluxRelativeEarth": 5.017540359638861,
+          "fluxRelativeNormal": 0.7518575741814512,
+          "absorbedWm2": 1591.1272760661582,
+          "equilibriumK": 409.28261350667236,
+          "meanProxyK": 409.71944077054184,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 402.4365770939738,
+          "deltaK": 7.282863676568013
+        },
+        {
+          "id": "venus",
+          "name": "Venus",
+          "kind": "surface",
+          "albedo": 0.77,
+          "referenceK": 737,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.7185309001194579,
+          "visitorDistanceAU": 2.103427555616571,
+          "solarFluxWm2": 2636.132443732986,
+          "visitorFluxWm2": 307.6118114393756,
+          "totalFluxWm2": 2943.7442551723616,
+          "fluxRelativeEarth": 2.1629274468569886,
+          "fluxRelativeNormal": 1.1316749529559986,
+          "absorbedWm2": 169.2652946724108,
+          "equilibriumK": 233.74323278247928,
+          "meanProxyK": 760.1475740545883,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 739.4909179219179,
+          "deltaK": 20.656656132670378
+        },
+        {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "surface",
+          "albedo": 0.294,
+          "referenceK": 288.15,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.982508301688376,
+          "visitorDistanceAU": 1.8349625380855,
+          "solarFluxWm2": 1409.891421091661,
+          "visitorFluxWm2": 404.2068979380762,
+          "totalFluxWm2": 1814.0983190297372,
+          "fluxRelativeEarth": 1.3329157377147225,
+          "fluxRelativeNormal": 1.3329157377147225,
+          "absorbedWm2": 320.1883533087486,
+          "equilibriumK": 274.1248761687114,
+          "meanProxyK": 309.61307865872027,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 290.57622090684845,
+          "deltaK": 19.03685775187182
+        },
+        {
+          "id": "mars",
+          "name": "Mars",
+          "kind": "surface",
+          "albedo": 0.25,
+          "referenceK": 214,
+          "internalWm2": 0,
+          "sunDistanceAU": 1.6452843875066445,
+          "visitorDistanceAU": 2.7558272867021514,
+          "solarFluxWm2": 502.7778911122081,
+          "visitorFluxWm2": 179.2066548850198,
+          "totalFluxWm2": 681.9845459972279,
+          "fluxRelativeEarth": 0.5010907758980366,
+          "fluxRelativeNormal": 1.1633790470968965,
+          "absorbedWm2": 127.87210237448022,
+          "equilibriumK": 217.91695271727926,
+          "meanProxyK": 222.25118375022973,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 205.94714358771193,
+          "deltaK": 16.304040162517794
+        },
+        {
+          "id": "jupiter",
+          "name": "Jupiter",
+          "kind": "1bar",
+          "albedo": 0.503,
+          "referenceK": 165,
+          "internalWm2": 7.485,
+          "sunDistanceAU": 5.333768798968519,
+          "visitorDistanceAU": 6.4107522978647005,
+          "solarFluxWm2": 47.839843703094544,
+          "visitorFluxWm2": 33.11617216920505,
+          "totalFluxWm2": 80.95601587229959,
+          "fluxRelativeEarth": 0.059482744946583094,
+          "fluxRelativeNormal": 1.6101998766510173,
+          "absorbedWm2": 10.058784972133223,
+          "equilibriumK": 115.40734418176636,
+          "meanProxyK": 175.42115888286435,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 164.08811487457402,
+          "deltaK": 11.33304400829033
+        },
+        {
+          "id": "saturn",
+          "name": "Saturn",
+          "kind": "1bar",
+          "albedo": 0.41,
+          "referenceK": 134,
+          "internalWm2": 2.84,
+          "sunDistanceAU": 9.406515702873428,
+          "visitorDistanceAU": 7.875407271183107,
+          "solarFluxWm2": 15.381566079178922,
+          "visitorFluxWm2": 21.94381234264998,
+          "totalFluxWm2": 37.3253784218289,
+          "fluxRelativeEarth": 0.027424965776509113,
+          "fluxRelativeNormal": 2.4942509429124833,
+          "absorbedWm2": 5.505493317219764,
+          "equilibriumK": 99.26499517158703,
+          "meanProxyK": 151.95101242524208,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 134.40080291161533,
+          "deltaK": 17.550209513626754
+        },
+        {
+          "id": "uranus",
+          "name": "Uranus",
+          "kind": "1bar",
+          "albedo": 0.349,
+          "referenceK": 76,
+          "internalWm2": 0.09,
+          "sunDistanceAU": 19.41886205239031,
+          "visitorDistanceAU": 18.55529561092352,
+          "solarFluxWm2": 3.6091968693425347,
+          "visitorFluxWm2": 3.9529595466138074,
+          "totalFluxWm2": 7.562156415956342,
+          "fluxRelativeEarth": 0.005556323597322809,
+          "fluxRelativeNormal": 2.045971920225585,
+          "absorbedWm2": 1.2307409566968948,
+          "equilibriumK": 68.25566923172649,
+          "meanProxyK": 89.34353656548883,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 75.60644058747496,
+          "deltaK": 13.737095978013869
+        },
+        {
+          "id": "neptune",
+          "name": "Neptune",
+          "kind": "1bar",
+          "albedo": 0.29,
+          "referenceK": 72,
+          "internalWm2": 0.433,
+          "sunDistanceAU": 29.874146765155597,
+          "visitorDistanceAU": 28.35218269388733,
+          "solarFluxWm2": 1.5249903822041748,
+          "visitorFluxWm2": 1.6931098168713365,
+          "totalFluxWm2": 3.2181001990755114,
+          "fluxRelativeEarth": 0.0023645115349562903,
+          "fluxRelativeNormal": 2.1379919323669667,
+          "absorbedWm2": 0.5712127853359033,
+          "equilibriumK": 56.33736699172426,
+          "meanProxyK": 78.79300444706631,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 72.08938917526372,
+          "deltaK": 6.70361527180259
+        }
+      ]
+    },
+    {
+      "name": "planet temperatures use physical Sun and visitor flux plus the separate no-visitor positions",
+      "pass": true,
+      "evidence": {
+        "sunDisplacementKm": 264478.4352033521,
+        "oracle": [
+          {
+            "id": "mercury",
+            "distanceErrorAU": 0,
+            "solarRelativeError": 0,
+            "visitorRelativeError": 0,
+            "totalRelativeError": 0,
+            "equilibriumErrorK": 0,
+            "proxyErrorK": 0,
+            "baselineProxyErrorK": 0
+          },
+          {
+            "id": "venus",
+            "distanceErrorAU": 0,
+            "solarRelativeError": 0,
+            "visitorRelativeError": 0,
+            "totalRelativeError": 0,
+            "equilibriumErrorK": 0,
+            "proxyErrorK": 0,
+            "baselineProxyErrorK": 0
+          },
+          {
+            "id": "earth",
+            "distanceErrorAU": 0,
+            "solarRelativeError": 0,
+            "visitorRelativeError": 0,
+            "totalRelativeError": 0,
+            "equilibriumErrorK": 0,
+            "proxyErrorK": 0,
+            "baselineProxyErrorK": 0
+          },
+          {
+            "id": "mars",
+            "distanceErrorAU": 0,
+            "solarRelativeError": 0,
+            "visitorRelativeError": 0,
+            "totalRelativeError": 0,
+            "equilibriumErrorK": 0,
+            "proxyErrorK": 0,
+            "baselineProxyErrorK": 0
+          },
+          {
+            "id": "jupiter",
+            "distanceErrorAU": 0,
+            "solarRelativeError": 0,
+            "visitorRelativeError": 0,
+            "totalRelativeError": 0,
+            "equilibriumErrorK": 0,
+            "proxyErrorK": 0,
+            "baselineProxyErrorK": 0
+          },
+          {
+            "id": "saturn",
+            "distanceErrorAU": 0,
+            "solarRelativeError": 0,
+            "visitorRelativeError": 0,
+            "totalRelativeError": 0,
+            "equilibriumErrorK": 0,
+            "proxyErrorK": 0,
+            "baselineProxyErrorK": 0
+          },
+          {
+            "id": "uranus",
+            "distanceErrorAU": 0,
+            "solarRelativeError": 0,
+            "visitorRelativeError": 0,
+            "totalRelativeError": 0,
+            "equilibriumErrorK": 0,
+            "proxyErrorK": 0,
+            "baselineProxyErrorK": 0
+          },
+          {
+            "id": "neptune",
+            "distanceErrorAU": 0,
+            "solarRelativeError": 0,
+            "visitorRelativeError": 0,
+            "totalRelativeError": 0,
+            "equilibriumErrorK": 0,
+            "proxyErrorK": 0,
+            "baselineProxyErrorK": 0
+          }
+        ],
+        "radiation": {
+          "luminositySolar": 1,
+          "known": true,
+          "description": "Assumed Sun-like spectrum and one solar luminosity."
+        }
+      }
+    },
+    {
+      "name": "Earth thermal history and signed climate clock match displayed simulation time",
+      "pass": true,
+      "evidence": {
+        "thermal": {
+          "timeSeconds": 518400,
+          "temperatureK": 288.43132969520775,
+          "referenceK": 288.17890626659715,
+          "deltaK": 0.25242342861059797
+        },
+        "climateTime": 518400,
+        "signedTime": -2073600,
+        "encounterTime": -2073600
+      }
+    },
+    {
+      "name": "Pause holds the complete Earth thermal state and forward frontier immutable",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "timeSeconds": 518400,
+          "temperatureK": 288.43132969520775,
+          "referenceK": 288.17890626659715,
+          "deltaK": 0.25242342861059797
+        },
+        "after": {
+          "timeSeconds": 518400,
+          "temperatureK": 288.43132969520775,
+          "referenceK": 288.17890626659715,
+          "deltaK": 0.25242342861059797
+        },
+        "frontierBefore": 895767.3732799916,
+        "frontierAfter": 895767.3732799916
+      }
+    },
+    {
+      "name": "climate UI labels all eight temperature proxies and does not invent an ozone forecast",
+      "pass": true,
+      "evidence": {
+        "ui": "PLANET TEMPERATURES\nEstimates\n\nDisplayed time · T − 24 d\n\nIf heating persisted\nPlanet\tMean proxy\tΔ vs reference\nMercury\nsurface\n\t136.6 °C\t+7.3 K\nVenus\nsurface\n\t487.0 °C\t+20.7 K\nEarth\nsurface\n\t36.5 °C\t+19.0 K\nMars\nsurface\n\t-50.9 °C\t+16.3 K\nJupiter\n1-bar air\n\t-97.7 °C\t+11.3 K\nSaturn\n1-bar air\n\t-121.2 °C\t+17.6 K\nUranus\n1-bar air\n\t-183.8 °C\t+13.7 K\nNeptune\n1-bar air\n\t-194.4 °C\t+6.7 K\n\nCalibrated mean-temperature proxies under the current heating. These are neither temperatures reached now nor forecasts. Giant planets use their 1-bar atmosphere, not a solid surface. Δ compares the same time without the visitor.\n\nAssumed Sun-like spectrum and one solar luminosity.\n\nEARTH · ESTIMATED NOW\n50 m ocean model\nMean temperature\n15.3 °C\nΔ vs no visitor\n+0.3 K\nIncoming energy\n1.33 × present Earth\n\nEarth–Sun 0.983 AU · Sun 1,410 W/m² + visitor 404 W/m²\n\nNo-visitor reference now: 15.0 °C\n\nSurface water thermally plausible\n\nAssuming today's atmosphere and pressure, this near-reference mean is compatible with liquid water. Regional conditions, UV exposure, ecosystem stress and continued water availability remain unresolved.\n\nOzone protection Not estimated: UV spectrum, ozone chemistry and shielding absent.\n\nModel, uncertainty & sources",
+        "ozone": "Not estimated: UV spectrum, ozone chemistry and shielding absent.",
+        "rendered": [
+          {
+            "id": "mercury",
+            "text": "136.6 °C"
+          },
+          {
+            "id": "venus",
+            "text": "487.0 °C"
+          },
+          {
+            "id": "earth",
+            "text": "36.5 °C"
+          },
+          {
+            "id": "mars",
+            "text": "-50.9 °C"
+          },
+          {
+            "id": "jupiter",
+            "text": "-97.7 °C"
+          },
+          {
+            "id": "saturn",
+            "text": "-121.2 °C"
+          },
+          {
+            "id": "uranus",
+            "text": "-183.8 °C"
+          },
+          {
+            "id": "neptune",
+            "text": "-194.4 °C"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Earth retains elapsed heating against its separately integrated visitor-free reference",
+      "pass": true,
+      "evidence": {
+        "a": {
+          "timeSeconds": 518400,
+          "temperatureK": 288.43132969520775,
+          "referenceK": 288.17890626659715,
+          "deltaK": 0.25242342861059797
+        },
+        "b": {
+          "timeSeconds": 1555200,
+          "temperatureK": 288.9895139934873,
+          "referenceK": 288.2360879152211,
+          "deltaK": 0.7534260782662159
+        }
+      }
+    },
+    {
+      "name": "thermal history can be tested after its earlier dense physical page is evicted",
+      "pass": true,
+      "evidence": {
+        "timeA": 518400,
+        "intervals": [
+          {
+            "startSeconds": 1932567.3732799916,
+            "endSeconds": 1948767.3732799916
+          },
+          {
+            "startSeconds": 1539000,
+            "endSeconds": 1555200
+          }
+        ]
+      }
+    },
+    {
+      "name": "climate storage is bounded by dense pages and compact physical checkpoints",
+      "pass": true,
+      "evidence": {
+        "cachedBytes": 736,
+        "checkpointBytes": 32,
+        "cachedSegments": 2,
+        "segments": 1
+      }
+    },
+    {
+      "name": "cold backward seek reconstructs Earth and reference temperature without reheating",
+      "pass": true,
+      "evidence": {
+        "original": {
+          "timeSeconds": 518400,
+          "temperatureK": 288.43132969520775,
+          "referenceK": 288.17890626659715,
+          "deltaK": 0.25242342861059797
+        },
+        "reconstructed": {
+          "timeSeconds": 518400,
+          "temperatureK": 288.43132969520775,
+          "referenceK": 288.17890626659715,
+          "deltaK": 0.25242342861059797
+        },
+        "errorK": 0,
+        "frontier": 1964967.3732799916
+      }
+    },
+    {
+      "name": "forward replay reproduces the same physical-time thermal state",
+      "pass": true,
+      "evidence": {
+        "original": {
+          "timeSeconds": 1555200,
+          "temperatureK": 288.9895139934873,
+          "referenceK": 288.2360879152211,
+          "deltaK": 0.7534260782662159
+        },
+        "replayed": {
+          "timeSeconds": 1555200,
+          "temperatureK": 288.9895139934873,
+          "referenceK": 288.2360879152211,
+          "deltaK": 0.7534260782662159
+        },
+        "errorK": 0
+      }
+    },
+    {
+      "name": "repeated paused climate diagnostics remain responsive",
+      "pass": true,
+      "evidence": {
+        "fortyFullDiagnosticQueriesMs": 1.4000000953674316
+      }
+    },
+    {
+      "name": "390px climate controls remain readable without horizontal page overflow",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "table": {
+          "left": 23,
+          "right": 367,
+          "width": 344
+        },
+        "text": "PLANET TEMPERATURES\nEstimates\n\nDisplayed time · T − 12 d\n\nIf heating persisted\nPlanet\tMean proxy\tΔ vs reference\nMercury\nsurface\n\t170.4 °C\t+24.1 K\nVenus\nsurface\n\t488.7 °C\t+22.6 K\nEarth\nsurface\n\t36.3 °C\t+18.8 K\nMars\nsurface\n\t-50.9 °C\t+16.8 K\nJupiter\n1-bar air\n\t-97.7 °C\t+11.4 K\nSaturn\n1-bar air\n\t-122.8 °C\t+15.9 K\nUranus\n1-bar air\n\t-184.5 °C\t+13.1 K\nNeptune\n1-bar air\n\t-194.5 °C\t+6.6 K\n\nCalibrated mean-temperature proxies under the current heating. These are neither temperatures reached now nor forecasts. Giant planets use their 1-bar atmosphere, not a solid surface. Δ compares the same time without the visitor.\n\nAssumed Sun-like spectrum and one solar luminosity.\n\nEARTH · ESTIMATED NOW\n50 m ocean model\nMean temperature\n15.8 °C\nΔ vs no visitor\n+0.8 K\nIncoming energy\n1.33 × present Earth\n\nEarth–Sun 0.978 AU · Sun 1,424 W/m² + visitor 386 W/m²\n\nNo-visitor reference now: 15.1 °C\n\nSurface water thermally plausible\n\nAssuming today's atmosphere and pressure, this near-reference mean is compatible with liquid water. Regional conditions, UV exposure, ecosystem stress and continued water availability remain unresolved.\n\nOzone protection Not estimated: UV spectrum, ozone chemistry and shielding absent.\n\nModel, uncertainty & sources"
+      }
+    },
+    {
+      "name": "320px climate controls remain readable without horizontal page overflow",
+      "pass": true,
+      "evidence": {
+        "width": 320,
+        "documentWidth": 320,
+        "bodyWidth": 320,
+        "table": {
+          "left": 23,
+          "right": 297,
+          "width": 274
+        },
+        "text": "PLANET TEMPERATURES\nEstimates\n\nDisplayed time · T − 12 d\n\nIf heating persisted\nPlanet\tMean proxy\tΔ vs reference\nMercury\nsurface\n\t170.4 °C\t+24.1 K\nVenus\nsurface\n\t488.7 °C\t+22.6 K\nEarth\nsurface\n\t36.3 °C\t+18.8 K\nMars\nsurface\n\t-50.9 °C\t+16.8 K\nJupiter\n1-bar air\n\t-97.7 °C\t+11.4 K\nSaturn\n1-bar air\n\t-122.8 °C\t+15.9 K\nUranus\n1-bar air\n\t-184.5 °C\t+13.1 K\nNeptune\n1-bar air\n\t-194.5 °C\t+6.6 K\n\nCalibrated mean-temperature proxies under the current heating. These are neither temperatures reached now nor forecasts. Giant planets use their 1-bar atmosphere, not a solid surface. Δ compares the same time without the visitor.\n\nAssumed Sun-like spectrum and one solar luminosity.\n\nEARTH · ESTIMATED NOW\n50 m ocean model\nMean temperature\n15.8 °C\nΔ vs no visitor\n+0.8 K\nIncoming energy\n1.33 × present Earth\n\nEarth–Sun 0.978 AU · Sun 1,424 W/m² + visitor 386 W/m²\n\nNo-visitor reference now: 15.1 °C\n\nSurface water thermally plausible\n\nAssuming today's atmosphere and pressure, this near-reference mean is compatible with liquid water. Regional conditions, UV exposure, ecosystem stress and continued water availability remain unresolved.\n\nOzone protection Not estimated: UV spectrum, ozone chemistry and shielding absent.\n\nModel, uncertainty & sources"
+      }
+    },
+    {
+      "name": "Clear cancels thermal history reconstruction and rejects stale temperatures",
+      "pass": true,
+      "evidence": {
+        "cancelled": {
+          "pending": 518400,
+          "generation": 4
+        },
+        "phase": "idle",
+        "generation": 5,
+        "climate": {
+          "ready": false,
+          "timeSeconds": 0,
+          "signedTimeSeconds": -2592000,
+          "seeking": false,
+          "visitorRadiation": {
+            "luminositySolar": 1,
+            "known": true,
+            "description": "Assumed Sun-like spectrum and one solar luminosity."
+          },
+          "planets": [],
+          "earth": null,
+          "model": {
+            "name": "Fixed-atmosphere temperature proxies and a 50 m Earth mixed-layer energy balance",
+            "solarConstantWm2": 1361,
+            "stefanBoltzmannWm2K4": 5.670374419e-8,
+            "earthInitialK": 288.15,
+            "earthHeatCapacityJm2K": 145186125,
+            "earthEffectiveEmissivity": 0.6144925226767308,
+            "initialization": "Both Earth branches start at 15 °C at T−H; earlier heating is not included.",
+            "planetTemperatureMeaning": "Calibrated mean proxy if current heating persisted; gas giants refer to the 1 bar atmosphere.",
+            "ozone": "Not simulated; stellar UV spectrum, atmospheric chemistry and shielding are absent.",
+            "limits": "Fixed albedo, greenhouse and internal heat; no ice, cloud, water-vapour or atmospheric-loss feedback, weather, tides, impact aftermath or survival probability.",
+            "strongFluxUpper": 2,
+            "strongFluxLower": 0.25
+          }
+        }
+      }
+    },
+    {
+      "name": "white-dwarf: radiation assumptions are explicit and no luminosity is fabricated",
+      "pass": true,
+      "evidence": {
+        "radiation": {
+          "luminositySolar": null,
+          "known": false,
+          "description": "Visitor radiation is unspecified and omitted; UV, particles, beaming and accretion are not modelled."
+        },
+        "earth": {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "surface",
+          "albedo": 0.294,
+          "referenceK": 288.15001469611786,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.9840665379765763,
+          "visitorDistanceAU": 1.9638244596734755,
+          "solarFluxWm2": 1405.429924848106,
+          "visitorFluxWm2": 0,
+          "totalFluxWm2": 1405.429924848106,
+          "fluxRelativeEarth": 1.032645058668704,
+          "fluxRelativeNormal": 1.032645058668704,
+          "absorbedWm2": 248.05838173569072,
+          "equilibriumK": 257.17902314295156,
+          "meanProxyK": 290.47341574620657,
+          "radiationKnown": false,
+          "baselineMeanProxyK": 290.473415837084,
+          "deltaK": -7.958078640513122e-13,
+          "temperatureK": 288.15001469611707,
+          "contact": false,
+          "heatingRateKPerYear": 1.7045257304386334
+        },
+        "headline": "Radiation unknown; life impacts unresolved",
+        "text": "PLANET TEMPERATURES\nEstimates\n\nDisplayed time · T − 23.9 h\n\nIf heating persisted\nPlanet\tMean proxy\tΔ vs reference\nMercury\nsurface\n\t178.7 °C *\t0.0 K *\nVenus\nsurface\n\t465.7 °C *\t0.0 K *\nEarth\nsurface\n\t17.3 °C *\t0.0 K *\nMars\nsurface\n\t-68.0 °C *\t0.0 K *\nJupiter\n1-bar air\n\t-109.1 °C *\t0.0 K *\nSaturn\n1-bar air\n\t-138.7 °C *\t0.0 K *\nUranus\n1-bar air\n\t-197.5 °C *\t0.0 K *\nNeptune\n1-bar air\n\t-201.1 °C *\t0.0 K *\n\nCalibrated mean-temperature proxies under the current heating. These are neither temperatures reached now nor forecasts. Giant planets use their 1-bar atmosphere, not a solid surface. Δ compares the same time without the visitor.\n\n* Visitor radiation is unknown and omitted. All temperatures are incomplete heat estimates.\n\nEARTH · ESTIMATED NOW\n50 m ocean model\nMean temperature\n15.0 °C *\nΔ vs no visitor\n0.0 K *\nIncoming energy\n1.03 × present Earth *\n\nEarth–Sun 0.984 AU · Sun 1,405 W/m² + visitor unknown\n\nNo-visitor reference now: 15.0 °C\n\nRadiation unknown; life impacts unresolved\n\nThe visitor's radiative output is unspecified. Heat estimates omit that source; a mild displayed temperature cannot establish tolerable conditions.\n\nOzone protection Not estimated: UV spectrum, ozone chemistry and shielding absent.\n\nModel, uncertainty & sources"
+      }
+    },
+    {
+      "name": "pulsar: radiation assumptions are explicit and no luminosity is fabricated",
+      "pass": true,
+      "evidence": {
+        "radiation": {
+          "luminositySolar": null,
+          "known": false,
+          "description": "Visitor radiation is unspecified and omitted; UV, particles, beaming and accretion are not modelled."
+        },
+        "earth": {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "surface",
+          "albedo": 0.294,
+          "referenceK": 288.1501303566423,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.9840688100410792,
+          "visitorDistanceAU": 1.9590205139364092,
+          "solarFluxWm2": 1405.4234350097443,
+          "visitorFluxWm2": 0,
+          "totalFluxWm2": 1405.4234350097443,
+          "fluxRelativeEarth": 1.0326402902349334,
+          "fluxRelativeNormal": 1.0326402902349334,
+          "absorbedWm2": 248.05723627921984,
+          "equilibriumK": 257.17872624924826,
+          "meanProxyK": 290.47308041664877,
+          "radiationKnown": false,
+          "baselineMeanProxyK": 290.47309634439875,
+          "deltaK": -3.126956471533049e-10,
+          "temperatureK": 288.1501303563296,
+          "contact": false,
+          "heatingRateKPerYear": 1.7041929174703905
+        },
+        "headline": "Radiation unknown; life impacts unresolved",
+        "text": "PLANET TEMPERATURES\nEstimates\n\nDisplayed time · T − 23.3 h\n\nIf heating persisted\nPlanet\tMean proxy\tΔ vs reference\nMercury\nsurface\n\t178.8 °C *\t0.0 K *\nVenus\nsurface\n\t465.7 °C *\t0.0 K *\nEarth\nsurface\n\t17.3 °C *\t0.0 K *\nMars\nsurface\n\t-68.0 °C *\t0.0 K *\nJupiter\n1-bar air\n\t-109.1 °C *\t0.0 K *\nSaturn\n1-bar air\n\t-138.7 °C *\t0.0 K *\nUranus\n1-bar air\n\t-197.5 °C *\t0.0 K *\nNeptune\n1-bar air\n\t-201.1 °C *\t0.0 K *\n\nCalibrated mean-temperature proxies under the current heating. These are neither temperatures reached now nor forecasts. Giant planets use their 1-bar atmosphere, not a solid surface. Δ compares the same time without the visitor.\n\n* Visitor radiation is unknown and omitted. All temperatures are incomplete heat estimates.\n\nEARTH · ESTIMATED NOW\n50 m ocean model\nMean temperature\n15.0 °C *\nΔ vs no visitor\n0.0 K *\nIncoming energy\n1.03 × present Earth *\n\nEarth–Sun 0.984 AU · Sun 1,405 W/m² + visitor unknown\n\nNo-visitor reference now: 15.0 °C\n\nRadiation unknown; life impacts unresolved\n\nThe visitor's radiative output is unspecified. Heat estimates omit that source; a mild displayed temperature cannot establish tolerable conditions.\n\nOzone protection Not estimated: UV spectrum, ozone chemistry and shielding absent.\n\nModel, uncertainty & sources"
+      }
+    },
+    {
+      "name": "magnetar: radiation assumptions are explicit and no luminosity is fabricated",
+      "pass": true,
+      "evidence": {
+        "radiation": {
+          "luminositySolar": null,
+          "known": false,
+          "description": "Visitor radiation is unspecified and omitted; UV, particles, beaming and accretion are not modelled."
+        },
+        "earth": {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "surface",
+          "albedo": 0.294,
+          "referenceK": 288.1500999814593,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.9840681934879397,
+          "visitorDistanceAU": 1.9568062164672433,
+          "solarFluxWm2": 1405.4251961041648,
+          "visitorFluxWm2": 0,
+          "totalFluxWm2": 1405.4251961041648,
+          "fluxRelativeEarth": 1.032641584205852,
+          "fluxRelativeNormal": 1.032641584205852,
+          "absorbedWm2": 248.05754711238507,
+          "equilibriumK": 257.1788068149689,
+          "meanProxyK": 290.4731714124064,
+          "radiationKnown": false,
+          "baselineMeanProxyK": 290.47318031314035,
+          "deltaK": -1.3739054338657297e-10,
+          "temperatureK": 288.1500999813219,
+          "contact": false,
+          "heatingRateKPerYear": 1.7042824975974376
+        },
+        "headline": "Radiation unknown; life impacts unresolved",
+        "text": "PLANET TEMPERATURES\nEstimates\n\nDisplayed time · T − 23.5 h\n\nIf heating persisted\nPlanet\tMean proxy\tΔ vs reference\nMercury\nsurface\n\t178.8 °C *\t0.0 K *\nVenus\nsurface\n\t465.7 °C *\t0.0 K *\nEarth\nsurface\n\t17.3 °C *\t0.0 K *\nMars\nsurface\n\t-68.0 °C *\t0.0 K *\nJupiter\n1-bar air\n\t-109.1 °C *\t0.0 K *\nSaturn\n1-bar air\n\t-138.7 °C *\t0.0 K *\nUranus\n1-bar air\n\t-197.5 °C *\t0.0 K *\nNeptune\n1-bar air\n\t-201.1 °C *\t0.0 K *\n\nCalibrated mean-temperature proxies under the current heating. These are neither temperatures reached now nor forecasts. Giant planets use their 1-bar atmosphere, not a solid surface. Δ compares the same time without the visitor.\n\n* Visitor radiation is unknown and omitted. All temperatures are incomplete heat estimates.\n\nEARTH · ESTIMATED NOW\n50 m ocean model\nMean temperature\n15.0 °C *\nΔ vs no visitor\n0.0 K *\nIncoming energy\n1.03 × present Earth *\n\nEarth–Sun 0.984 AU · Sun 1,405 W/m² + visitor unknown\n\nNo-visitor reference now: 15.0 °C\n\nRadiation unknown; life impacts unresolved\n\nThe visitor's radiative output is unspecified. Heat estimates omit that source; a mild displayed temperature cannot establish tolerable conditions.\n\nOzone protection Not estimated: UV spectrum, ozone chemistry and shielding absent.\n\nModel, uncertainty & sources"
+      }
+    },
+    {
+      "name": "stellar-black-hole: radiation assumptions are explicit and no luminosity is fabricated",
+      "pass": true,
+      "evidence": {
+        "radiation": {
+          "luminositySolar": null,
+          "known": false,
+          "description": "Visitor radiation is unspecified and omitted; UV, particles, beaming and accretion are not modelled."
+        },
+        "earth": {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "surface",
+          "albedo": 0.294,
+          "referenceK": 288.1500997915442,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.9840685903178095,
+          "visitorDistanceAU": 1.9590230072472576,
+          "solarFluxWm2": 1405.4240626169453,
+          "visitorFluxWm2": 0,
+          "totalFluxWm2": 1405.4240626169453,
+          "fluxRelativeEarth": 1.0326407513717453,
+          "fluxRelativeNormal": 1.0326407513717453,
+          "absorbedWm2": 248.05734705189084,
+          "equilibriumK": 257.1787549607365,
+          "meanProxyK": 290.47311284512585,
+          "radiationKnown": false,
+          "baselineMeanProxyK": 290.4731808380009,
+          "deltaK": -1.047567366185831e-9,
+          "temperatureK": 288.15009979049665,
+          "contact": false,
+          "heatingRateKPerYear": 1.7042391501255123
+        },
+        "headline": "Radiation unknown; life impacts unresolved",
+        "text": "PLANET TEMPERATURES\nEstimates\n\nDisplayed time · T − 23.5 h\n\nIf heating persisted\nPlanet\tMean proxy\tΔ vs reference\nMercury\nsurface\n\t178.8 °C *\t0.0 K *\nVenus\nsurface\n\t465.7 °C *\t0.0 K *\nEarth\nsurface\n\t17.3 °C *\t0.0 K *\nMars\nsurface\n\t-68.0 °C *\t0.0 K *\nJupiter\n1-bar air\n\t-109.1 °C *\t0.0 K *\nSaturn\n1-bar air\n\t-138.7 °C *\t0.0 K *\nUranus\n1-bar air\n\t-197.5 °C *\t0.0 K *\nNeptune\n1-bar air\n\t-201.1 °C *\t0.0 K *\n\nCalibrated mean-temperature proxies under the current heating. These are neither temperatures reached now nor forecasts. Giant planets use their 1-bar atmosphere, not a solid surface. Δ compares the same time without the visitor.\n\n* Visitor radiation is unknown and omitted. All temperatures are incomplete heat estimates.\n\nEARTH · ESTIMATED NOW\n50 m ocean model\nMean temperature\n15.0 °C *\nΔ vs no visitor\n0.0 K *\nIncoming energy\n1.03 × present Earth *\n\nEarth–Sun 0.984 AU · Sun 1,405 W/m² + visitor unknown\n\nNo-visitor reference now: 15.0 °C\n\nRadiation unknown; life impacts unresolved\n\nThe visitor's radiative output is unspecified. Heat estimates omit that source; a mild displayed temperature cannot establish tolerable conditions.\n\nOzone protection Not estimated: UV spectrum, ozone chemistry and shielding absent.\n\nModel, uncertainty & sources"
+      }
+    },
+    {
+      "name": "apophis: radiation assumptions are explicit and no luminosity is fabricated",
+      "pass": true,
+      "evidence": {
+        "radiation": {
+          "luminositySolar": 0,
+          "known": true,
+          "description": "Visitor luminosity is assumed negligible; reflected light, intrinsic heat and impact heating are omitted."
+        },
+        "earth": {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "surface",
+          "albedo": 0.294,
+          "referenceK": 288.15010383960356,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.9840682054279667,
+          "visitorDistanceAU": 1.9664863232107361,
+          "solarFluxWm2": 1405.425161999182,
+          "visitorFluxWm2": 0,
+          "totalFluxWm2": 1405.425161999182,
+          "fluxRelativeEarth": 1.0326415591470843,
+          "fluxRelativeNormal": 1.0326415591470843,
+          "absorbedWm2": 248.0575410928556,
+          "equilibriumK": 257.17880525475084,
+          "meanProxyK": 290.4731696502025,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 290.4731696502025,
+          "deltaK": 0,
+          "temperatureK": 288.15010383960356,
+          "contact": false,
+          "heatingRateKPerYear": 1.7042783926105167
+        },
+        "headline": "Surface water thermally plausible",
+        "text": "PLANET TEMPERATURES\nEstimates\n\nDisplayed time · T − 23.5 h\n\nIf heating persisted\nPlanet\tMean proxy\tΔ vs reference\nMercury\nsurface\n\t178.8 °C\t0.0 K\nVenus\nsurface\n\t465.7 °C\t0.0 K\nEarth\nsurface\n\t17.3 °C\t0.0 K\nMars\nsurface\n\t-68.0 °C\t0.0 K\nJupiter\n1-bar air\n\t-109.1 °C\t0.0 K\nSaturn\n1-bar air\n\t-138.7 °C\t0.0 K\nUranus\n1-bar air\n\t-197.5 °C\t0.0 K\nNeptune\n1-bar air\n\t-201.1 °C\t0.0 K\n\nCalibrated mean-temperature proxies under the current heating. These are neither temperatures reached now nor forecasts. Giant planets use their 1-bar atmosphere, not a solid surface. Δ compares the same time without the visitor.\n\nVisitor luminosity is assumed negligible; reflected light, intrinsic heat and impact heating are omitted.\n\nEARTH · ESTIMATED NOW\n50 m ocean model\nMean temperature\n15.0 °C\nΔ vs no visitor\n0.0 K\nIncoming energy\n1.03 × present Earth\n\nEarth–Sun 0.984 AU · Sun 1,405 W/m² + visitor 0 W/m²\n\nNo-visitor reference now: 15.0 °C\n\nSurface water thermally plausible\n\nAssuming today's atmosphere and pressure, this near-reference mean is compatible with liquid water. Regional conditions, UV exposure, ecosystem stress and continued water availability remain unresolved.\n\nOzone protection Not estimated: UV spectrum, ozone chemistry and shielding absent.\n\nModel, uncertainty & sources"
+      }
+    },
+    {
+      "name": "climate browser tests have no uncaught or console errors",
+      "pass": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "evidence": {
+    "sourceHash": "24013bf532016f37a2bd61a5c8601f30abcfd432837fd75fac3a90df73bc567a",
+    "a": {
+      "thermal": {
+        "timeSeconds": 518400,
+        "temperatureK": 288.43132969520775,
+        "referenceK": 288.17890626659715,
+        "deltaK": 0.25242342861059797
+      },
+      "climate": {
+        "ready": true,
+        "timeSeconds": 518400,
+        "signedTimeSeconds": -2073600,
+        "seeking": false,
+        "visitorRadiation": {
+          "luminositySolar": 1,
+          "known": true,
+          "description": "Assumed Sun-like spectrum and one solar luminosity."
+        },
+        "planets": [
+          {
+            "id": "mercury",
+            "name": "Mercury",
+            "kind": "surface",
+            "albedo": 0.068,
+            "referenceK": 440,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.46250887865491325,
+            "visitorDistanceAU": 1.7080306702682828,
+            "solarFluxWm2": 6362.356158462147,
+            "visitorFluxWm2": 466.51627100634397,
+            "totalFluxWm2": 6828.872429468491,
+            "fluxRelativeEarth": 5.017540359638861,
+            "fluxRelativeNormal": 0.7518575741814512,
+            "absorbedWm2": 1591.1272760661582,
+            "equilibriumK": 409.28261350667236,
+            "meanProxyK": 409.71944077054184,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 402.4365770939738,
+            "deltaK": 7.282863676568013
+          },
+          {
+            "id": "venus",
+            "name": "Venus",
+            "kind": "surface",
+            "albedo": 0.77,
+            "referenceK": 737,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.7185309001194579,
+            "visitorDistanceAU": 2.103427555616571,
+            "solarFluxWm2": 2636.132443732986,
+            "visitorFluxWm2": 307.6118114393756,
+            "totalFluxWm2": 2943.7442551723616,
+            "fluxRelativeEarth": 2.1629274468569886,
+            "fluxRelativeNormal": 1.1316749529559986,
+            "absorbedWm2": 169.2652946724108,
+            "equilibriumK": 233.74323278247928,
+            "meanProxyK": 760.1475740545883,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 739.4909179219179,
+            "deltaK": 20.656656132670378
+          },
+          {
+            "id": "earth",
+            "name": "Earth",
+            "kind": "surface",
+            "albedo": 0.294,
+            "referenceK": 288.15,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.982508301688376,
+            "visitorDistanceAU": 1.8349625380855,
+            "solarFluxWm2": 1409.891421091661,
+            "visitorFluxWm2": 404.2068979380762,
+            "totalFluxWm2": 1814.0983190297372,
+            "fluxRelativeEarth": 1.3329157377147225,
+            "fluxRelativeNormal": 1.3329157377147225,
+            "absorbedWm2": 320.1883533087486,
+            "equilibriumK": 274.1248761687114,
+            "meanProxyK": 309.61307865872027,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 290.57622090684845,
+            "deltaK": 19.03685775187182
+          },
+          {
+            "id": "mars",
+            "name": "Mars",
+            "kind": "surface",
+            "albedo": 0.25,
+            "referenceK": 214,
+            "internalWm2": 0,
+            "sunDistanceAU": 1.6452843875066445,
+            "visitorDistanceAU": 2.7558272867021514,
+            "solarFluxWm2": 502.7778911122081,
+            "visitorFluxWm2": 179.2066548850198,
+            "totalFluxWm2": 681.9845459972279,
+            "fluxRelativeEarth": 0.5010907758980366,
+            "fluxRelativeNormal": 1.1633790470968965,
+            "absorbedWm2": 127.87210237448022,
+            "equilibriumK": 217.91695271727926,
+            "meanProxyK": 222.25118375022973,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 205.94714358771193,
+            "deltaK": 16.304040162517794
+          },
+          {
+            "id": "jupiter",
+            "name": "Jupiter",
+            "kind": "1bar",
+            "albedo": 0.503,
+            "referenceK": 165,
+            "internalWm2": 7.485,
+            "sunDistanceAU": 5.333768798968519,
+            "visitorDistanceAU": 6.4107522978647005,
+            "solarFluxWm2": 47.839843703094544,
+            "visitorFluxWm2": 33.11617216920505,
+            "totalFluxWm2": 80.95601587229959,
+            "fluxRelativeEarth": 0.059482744946583094,
+            "fluxRelativeNormal": 1.6101998766510173,
+            "absorbedWm2": 10.058784972133223,
+            "equilibriumK": 115.40734418176636,
+            "meanProxyK": 175.42115888286435,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 164.08811487457402,
+            "deltaK": 11.33304400829033
+          },
+          {
+            "id": "saturn",
+            "name": "Saturn",
+            "kind": "1bar",
+            "albedo": 0.41,
+            "referenceK": 134,
+            "internalWm2": 2.84,
+            "sunDistanceAU": 9.406515702873428,
+            "visitorDistanceAU": 7.875407271183107,
+            "solarFluxWm2": 15.381566079178922,
+            "visitorFluxWm2": 21.94381234264998,
+            "totalFluxWm2": 37.3253784218289,
+            "fluxRelativeEarth": 0.027424965776509113,
+            "fluxRelativeNormal": 2.4942509429124833,
+            "absorbedWm2": 5.505493317219764,
+            "equilibriumK": 99.26499517158703,
+            "meanProxyK": 151.95101242524208,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 134.40080291161533,
+            "deltaK": 17.550209513626754
+          },
+          {
+            "id": "uranus",
+            "name": "Uranus",
+            "kind": "1bar",
+            "albedo": 0.349,
+            "referenceK": 76,
+            "internalWm2": 0.09,
+            "sunDistanceAU": 19.41886205239031,
+            "visitorDistanceAU": 18.55529561092352,
+            "solarFluxWm2": 3.6091968693425347,
+            "visitorFluxWm2": 3.9529595466138074,
+            "totalFluxWm2": 7.562156415956342,
+            "fluxRelativeEarth": 0.005556323597322809,
+            "fluxRelativeNormal": 2.045971920225585,
+            "absorbedWm2": 1.2307409566968948,
+            "equilibriumK": 68.25566923172649,
+            "meanProxyK": 89.34353656548883,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 75.60644058747496,
+            "deltaK": 13.737095978013869
+          },
+          {
+            "id": "neptune",
+            "name": "Neptune",
+            "kind": "1bar",
+            "albedo": 0.29,
+            "referenceK": 72,
+            "internalWm2": 0.433,
+            "sunDistanceAU": 29.874146765155597,
+            "visitorDistanceAU": 28.35218269388733,
+            "solarFluxWm2": 1.5249903822041748,
+            "visitorFluxWm2": 1.6931098168713365,
+            "totalFluxWm2": 3.2181001990755114,
+            "fluxRelativeEarth": 0.0023645115349562903,
+            "fluxRelativeNormal": 2.1379919323669667,
+            "absorbedWm2": 0.5712127853359033,
+            "equilibriumK": 56.33736699172426,
+            "meanProxyK": 78.79300444706631,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 72.08938917526372,
+            "deltaK": 6.70361527180259
+          }
+        ],
+        "earth": {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "surface",
+          "albedo": 0.294,
+          "referenceK": 288.17890626659715,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.982508301688376,
+          "visitorDistanceAU": 1.8349625380855,
+          "solarFluxWm2": 1409.891421091661,
+          "visitorFluxWm2": 404.2068979380762,
+          "totalFluxWm2": 1814.0983190297372,
+          "fluxRelativeEarth": 1.3329157377147225,
+          "fluxRelativeNormal": 1.3329157377147225,
+          "absorbedWm2": 320.1883533087486,
+          "equilibriumK": 274.1248761687114,
+          "meanProxyK": 309.61307865872027,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 290.57622090684845,
+          "deltaK": 0.25242342861059797,
+          "temperatureK": 288.43132969520775,
+          "contact": false,
+          "heatingRateKPerYear": 17.1787244397512
+        },
+        "model": {
+          "name": "Fixed-atmosphere temperature proxies and a 50 m Earth mixed-layer energy balance",
+          "solarConstantWm2": 1361,
+          "stefanBoltzmannWm2K4": 5.670374419e-8,
+          "earthInitialK": 288.15,
+          "earthHeatCapacityJm2K": 145186125,
+          "earthEffectiveEmissivity": 0.6144925226767308,
+          "initialization": "Both Earth branches start at 15 °C at T−H; earlier heating is not included.",
+          "planetTemperatureMeaning": "Calibrated mean proxy if current heating persisted; gas giants refer to the 1 bar atmosphere.",
+          "ozone": "Not simulated; stellar UV spectrum, atmospheric chemistry and shielding are absent.",
+          "limits": "Fixed albedo, greenhouse and internal heat; no ice, cloud, water-vapour or atmospheric-loss feedback, weather, tides, impact aftermath or survival probability.",
+          "strongFluxUpper": 2,
+          "strongFluxLower": 0.25
+        }
+      }
+    },
+    "b": {
+      "thermal": {
+        "timeSeconds": 1555200,
+        "temperatureK": 288.9895139934873,
+        "referenceK": 288.2360879152211,
+        "deltaK": 0.7534260782662159
+      },
+      "climate": {
+        "ready": true,
+        "timeSeconds": 1555200,
+        "signedTimeSeconds": -1036800,
+        "seeking": false,
+        "visitorRadiation": {
+          "luminositySolar": 1,
+          "known": true,
+          "description": "Assumed Sun-like spectrum and one solar luminosity."
+        },
+        "planets": [
+          {
+            "id": "mercury",
+            "name": "Mercury",
+            "kind": "surface",
+            "albedo": 0.068,
+            "referenceK": 440,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.4206933148951689,
+            "visitorDistanceAU": 0.8982702826893434,
+            "solarFluxWm2": 7690.00998193431,
+            "visitorFluxWm2": 1686.7241409305473,
+            "totalFluxWm2": 9376.734122864858,
+            "fluxRelativeEarth": 6.889591567130682,
+            "fluxRelativeNormal": 1.0323766689415703,
+            "absorbedWm2": 2184.779050627512,
+            "equilibriumK": 443.04612917158,
+            "meanProxyK": 443.5189922299831,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 419.3861496168617,
+            "deltaK": 24.132842613121397
+          },
+          {
+            "id": "venus",
+            "name": "Venus",
+            "kind": "surface",
+            "albedo": 0.77,
+            "referenceK": 737,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.7249183915853749,
+            "visitorDistanceAU": 1.8914549386605795,
+            "solarFluxWm2": 2589.8814727745053,
+            "visitorFluxWm2": 380.4224398904917,
+            "totalFluxWm2": 2970.303912664997,
+            "fluxRelativeEarth": 2.1824422576524594,
+            "fluxRelativeNormal": 1.1418853844806438,
+            "absorbedWm2": 170.79247497823732,
+            "equilibriumK": 234.26868989581132,
+            "meanProxyK": 761.8563933654807,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 739.2598804351971,
+            "deltaK": 22.596512930283552
+          },
+          {
+            "id": "earth",
+            "name": "Earth",
+            "kind": "surface",
+            "albedo": 0.294,
+            "referenceK": 288.15,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.9777783444302873,
+            "visitorDistanceAU": 1.8786274197239232,
+            "solarFluxWm2": 1423.5649822309208,
+            "visitorFluxWm2": 385.63532694083517,
+            "totalFluxWm2": 1809.200309171756,
+            "fluxRelativeEarth": 1.3293169060777046,
+            "fluxRelativeNormal": 1.3293169060777046,
+            "absorbedWm2": 319.3238545688149,
+            "equilibriumK": 273.9396563392508,
+            "meanProxyK": 309.4038802728261,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 290.56499892765015,
+            "deltaK": 18.838881345175935
+          },
+          {
+            "id": "mars",
+            "name": "Mars",
+            "kind": "surface",
+            "albedo": 0.25,
+            "referenceK": 214,
+            "internalWm2": 0,
+            "sunDistanceAU": 1.6571697660910403,
+            "visitorDistanceAU": 2.697957701657863,
+            "solarFluxWm2": 495.5918121259128,
+            "visitorFluxWm2": 186.97685565752693,
+            "totalFluxWm2": 682.5686677834397,
+            "fluxRelativeEarth": 0.5015199616336808,
+            "fluxRelativeNormal": 1.1643754847009744,
+            "absorbedWm2": 127.98162520939493,
+            "equilibriumK": 217.9635993666489,
+            "meanProxyK": 222.29875817209603,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 205.51737181839064,
+            "deltaK": 16.781386353705386
+          },
+          {
+            "id": "jupiter",
+            "name": "Jupiter",
+            "kind": "1bar",
+            "albedo": 0.503,
+            "referenceK": 165,
+            "internalWm2": 7.485,
+            "sunDistanceAU": 5.347707024188351,
+            "visitorDistanceAU": 6.3871085617841015,
+            "solarFluxWm2": 47.59078984193261,
+            "visitorFluxWm2": 33.36180421369318,
+            "totalFluxWm2": 80.9525940556258,
+            "fluxRelativeEarth": 0.05948023075358251,
+            "fluxRelativeNormal": 1.6101318173631844,
+            "absorbedWm2": 10.058359811411504,
+            "equilibriumK": 115.406124664508,
+            "meanProxyK": 175.42009607252388,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 164.06337215265395,
+            "deltaK": 11.356723919869921
+          },
+          {
+            "id": "saturn",
+            "name": "Saturn",
+            "kind": "1bar",
+            "albedo": 0.41,
+            "referenceK": 134,
+            "internalWm2": 2.84,
+            "sunDistanceAU": 9.385369370096454,
+            "visitorDistanceAU": 8.351785013161892,
+            "solarFluxWm2": 15.450957092075718,
+            "visitorFluxWm2": 19.511897789434503,
+            "totalFluxWm2": 34.962854881510225,
+            "fluxRelativeEarth": 0.02568909249192522,
+            "fluxRelativeNormal": 2.3363764131087463,
+            "absorbedWm2": 5.157021095022759,
+            "equilibriumK": 97.65551908071915,
+            "meanProxyK": 150.33934543773114,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 134.41198744627155,
+            "deltaK": 15.927357991459587
+          },
+          {
+            "id": "uranus",
+            "name": "Uranus",
+            "kind": "1bar",
+            "albedo": 0.349,
+            "referenceK": 76,
+            "internalWm2": 0.09,
+            "sunDistanceAU": 19.407241771883697,
+            "visitorDistanceAU": 19.14416974166749,
+            "solarFluxWm2": 3.6135202488809774,
+            "visitorFluxWm2": 3.713513889427091,
+            "totalFluxWm2": 7.327034138308068,
+            "fluxRelativeEarth": 0.0053835665968464865,
+            "fluxRelativeNormal": 1.9823586396442923,
+            "absorbedWm2": 1.1924748060096382,
+            "equilibriumK": 67.71881797053925,
+            "meanProxyK": 88.68924109093057,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 75.61003313061197,
+            "deltaK": 13.079207960318598
+          },
+          {
+            "id": "neptune",
+            "name": "Neptune",
+            "kind": "1bar",
+            "albedo": 0.29,
+            "referenceK": 72,
+            "internalWm2": 0.433,
+            "sunDistanceAU": 29.856948985817464,
+            "visitorDistanceAU": 28.73521791908059,
+            "solarFluxWm2": 1.5267476951428176,
+            "visitorFluxWm2": 1.6482729640348817,
+            "totalFluxWm2": 3.175020659177699,
+            "fluxRelativeEarth": 0.0023328586768388677,
+            "fluxRelativeNormal": 2.1093714099922862,
+            "absorbedWm2": 0.5635661670040416,
+            "equilibriumK": 56.14787108001727,
+            "meanProxyK": 78.6425811171626,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 72.08948899454393,
+            "deltaK": 6.553092122618679
+          }
+        ],
+        "earth": {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "surface",
+          "albedo": 0.294,
+          "referenceK": 288.2360879152211,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.9777783444302873,
+          "visitorDistanceAU": 1.8786274197239232,
+          "solarFluxWm2": 1423.5649822309208,
+          "visitorFluxWm2": 385.63532694083517,
+          "totalFluxWm2": 1809.200309171756,
+          "fluxRelativeEarth": 1.3293169060777046,
+          "fluxRelativeNormal": 1.3293169060777046,
+          "absorbedWm2": 319.3238545688149,
+          "equilibriumK": 273.9396563392508,
+          "meanProxyK": 309.4038802728261,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 290.56499892765015,
+          "deltaK": 0.7534260782662159,
+          "temperatureK": 288.9895139934873,
+          "contact": false,
+          "heatingRateKPerYear": 16.5838654871674
+        },
+        "model": {
+          "name": "Fixed-atmosphere temperature proxies and a 50 m Earth mixed-layer energy balance",
+          "solarConstantWm2": 1361,
+          "stefanBoltzmannWm2K4": 5.670374419e-8,
+          "earthInitialK": 288.15,
+          "earthHeatCapacityJm2K": 145186125,
+          "earthEffectiveEmissivity": 0.6144925226767308,
+          "initialization": "Both Earth branches start at 15 °C at T−H; earlier heating is not included.",
+          "planetTemperatureMeaning": "Calibrated mean proxy if current heating persisted; gas giants refer to the 1 bar atmosphere.",
+          "ozone": "Not simulated; stellar UV spectrum, atmospheric chemistry and shielding are absent.",
+          "limits": "Fixed albedo, greenhouse and internal heat; no ice, cloud, water-vapour or atmospheric-loss feedback, weather, tides, impact aftermath or survival probability.",
+          "strongFluxUpper": 2,
+          "strongFluxLower": 0.25
+        }
+      },
+      "storage": {
+        "cachedBytes": 736,
+        "checkpointBytes": 32,
+        "cachedSegments": 2,
+        "segments": 1
+      }
+    },
+    "earthDistanceText": "Earth–Sun 0.978 AU · Sun 1,424 W/m² + visitor 386 W/m²"
+  }
+}

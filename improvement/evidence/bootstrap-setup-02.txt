@@ -1,0 +1,6 @@
+PASS: 20 required artifacts, all 19 runner and ledger links in optimize2.md
+PASS: role contracts, coordinator link, source provenance and refinement template
+PASS: 101 repository-local links and anchors across 22 Markdown files
+PASS: both JSONL logs, schema/example, all score calculations, evidence refs, and disproof routing
+PASS: candidate proof input matches source digest and HEAD; legacy prompt matches HEAD
+Setup validation exit: 0

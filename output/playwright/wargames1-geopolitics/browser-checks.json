@@ -1,0 +1,97 @@
+{
+  "htmlSha256": "312d4d8c70c0ebed9d01b922f4e5a05c96be94b8f2c43ca0dae9174d7b1df95f",
+  "total": 22,
+  "passed": 22,
+  "results": [
+    {
+      "name": "Standalone page loads offline with 26 countries and 40 regions",
+      "pass": true
+    },
+    {
+      "name": "Nordic/Baltic filter contains all eight countries",
+      "pass": true
+    },
+    {
+      "name": "Historical USA GDP and military reference remain distinct from scenario funds",
+      "pass": true
+    },
+    {
+      "name": "Denmark has measured adoption evidence and its own GDP",
+      "pass": true
+    },
+    {
+      "name": "Iceland observed military zero and DPRK unknown remain distinct",
+      "pass": true
+    },
+    {
+      "name": "Policy preset immediately transfers model funds without changing historical data",
+      "pass": true
+    },
+    {
+      "name": "AI deployment policy changes modeled protection",
+      "pass": true
+    },
+    {
+      "name": "Budget draft survives UI refresh and rejects invalid total",
+      "pass": true
+    },
+    {
+      "name": "Valid custom spending applies and records replay action",
+      "pass": true
+    },
+    {
+      "name": "Country changes discard local draft and show correct allocations",
+      "pass": true
+    },
+    {
+      "name": "Timeline reconstructs policy changes exactly at later time",
+      "pass": true
+    },
+    {
+      "name": "AI map displays the same country index as policy panel",
+      "pass": true
+    },
+    {
+      "name": "Comparison evidence has 26 rows, national measurements and sources",
+      "pass": true
+    },
+    {
+      "name": "Export includes source data, economic ledgers and recorded policy actions",
+      "pass": true
+    },
+    {
+      "name": "Branching from earlier time replaces later director decisions",
+      "pass": true
+    },
+    {
+      "name": "AI dominance, supply pressure and fictional beneficiary configure a fresh campaign",
+      "pass": true
+    },
+    {
+      "name": "Exercise mode keeps economics view but disables dynamic policy controls",
+      "pass": true
+    },
+    {
+      "name": "Finite exercise reaches horizon and leaves residual state",
+      "pass": true
+    },
+    {
+      "name": "Campaign mode restores national policies and unchanged configuration fields",
+      "pass": true
+    },
+    {
+      "name": "Duplicate DOM IDs and unresolved build placeholders absent",
+      "pass": true
+    },
+    {
+      "name": "Desktop and mobile contain all content without horizontal body overflow",
+      "pass": true
+    },
+    {
+      "name": "No browser exceptions or external runtime requests",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

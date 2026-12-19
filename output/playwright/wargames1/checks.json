@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "name": "Offline initial scene has live routes and embedded land",
+      "pass": true
+    },
+    {
+      "name": "Real WebGL renderer and embedded NASA texture initialize",
+      "pass": true
+    },
+    {
+      "name": "Pause stops simulation clock",
+      "pass": true
+    },
+    {
+      "name": "Drag orbits the actual 3D geometry",
+      "pass": true
+    },
+    {
+      "name": "Manual orbit disables auto-rotation",
+      "pass": true
+    },
+    {
+      "name": "Wheel zoom changes perspective",
+      "pass": true
+    },
+    {
+      "name": "Reset view restores camera",
+      "pass": true
+    },
+    {
+      "name": "Grid toggle",
+      "pass": true
+    },
+    {
+      "name": "Tactical display changes the 3D material",
+      "pass": true
+    },
+    {
+      "name": "Synthesized audio initializes after gesture",
+      "pass": true
+    },
+    {
+      "name": "Space resumes simulation",
+      "pass": true
+    },
+    {
+      "name": "Scenario 2 selects its own run",
+      "pass": true
+    },
+    {
+      "name": "Scenario 3 selects its own run",
+      "pass": true
+    },
+    {
+      "name": "Scenario 4 selects its own run",
+      "pass": true
+    },
+    {
+      "name": "Scenario 5 selects its own run",
+      "pass": true
+    },
+    {
+      "name": "Complete scenario accounts for all launches and stops with auto-cycle off",
+      "pass": true
+    },
+    {
+      "name": "All five outcomes trigger Joshua learning conclusion",
+      "pass": true
+    },
+    {
+      "name": "Conclusion enters tic-tac-toe",
+      "pass": true
+    },
+    {
+      "name": "Tic-tac-toe evaluates an actual minimax tree",
+      "pass": true
+    },
+    {
+      "name": "Perfect-play games converge on draws",
+      "pass": true
+    },
+    {
+      "name": "Return from tic-tac-toe restores war metrics",
+      "pass": true
+    },
+    {
+      "name": "Help dialog opens",
+      "pass": true
+    },
+    {
+      "name": "Escape closes help",
+      "pass": true
+    },
+    {
+      "name": "390px layout has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "320px layout has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Reduced motion starts paused",
+      "pass": true
+    },
+    {
+      "name": "Software fallback starts without WebGL",
+      "pass": true
+    },
+    {
+      "name": "Software simulation controls operate",
+      "pass": true
+    },
+    {
+      "name": "No JavaScript errors",
+      "pass": true
+    },
+    {
+      "name": "No external requests: fully offline",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "requests": [
+    "file:///Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html"
+  ]
+}

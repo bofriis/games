@@ -1,0 +1,217 @@
+{
+  "sha256": "4afec38daba7f815431ebbfb5210c6822936e283246f95a831160ee700996153",
+  "checks": [
+    {
+      "name": "actual WebGL path retained",
+      "passed": true
+    },
+    {
+      "name": "2h/s target advances with responsive pause",
+      "passed": true,
+      "detail": {
+        "before": 12,
+        "after": 14.916666666666666,
+        "pauseMs": 869
+      }
+    },
+    {
+      "name": "2h/s API read flushes coherent model state",
+      "passed": true,
+      "detail": {
+        "time": 14.083333333333332,
+        "exportTime": 14.083333333333332,
+        "metricsSame": true,
+        "factionsSame": true,
+        "limited": true,
+        "debt": 0.4666666666666666,
+        "label": "COMPUTE LIMITED · TARGET 2h/s"
+      }
+    },
+    {
+      "name": "2h/s paused state discards bounded wall-clock debt",
+      "passed": true,
+      "detail": {
+        "t": 14.916666666666666,
+        "paused": true,
+        "debt": 0,
+        "exportTime": 14.916666666666666
+      }
+    },
+    {
+      "name": "24h/s target advances with responsive pause",
+      "passed": true,
+      "detail": {
+        "before": 14.916666666666666,
+        "after": 20.833333333333332,
+        "pauseMs": 506
+      }
+    },
+    {
+      "name": "24h/s API read flushes coherent model state",
+      "passed": true,
+      "detail": {
+        "time": 20.166666666666664,
+        "exportTime": 20.166666666666664,
+        "metricsSame": true,
+        "factionsSame": true,
+        "limited": true,
+        "debt": 1.714933333333369,
+        "label": "COMPUTE LIMITED · TARGET 1d/s"
+      }
+    },
+    {
+      "name": "24h/s paused state discards bounded wall-clock debt",
+      "passed": true,
+      "detail": {
+        "t": 20.833333333333332,
+        "paused": true,
+        "debt": 0,
+        "exportTime": 20.833333333333332
+      }
+    },
+    {
+      "name": "compute-limited state is exposed under load",
+      "passed": true,
+      "detail": {
+        "time": 20.166666666666664,
+        "exportTime": 20.166666666666664,
+        "metricsSame": true,
+        "factionsSame": true,
+        "limited": true,
+        "debt": 1.714933333333369,
+        "label": "COMPUTE LIMITED · TARGET 1d/s"
+      }
+    },
+    {
+      "name": "fixed-step seed and manual strategy replay remain exact",
+      "passed": true,
+      "detail": {
+        "targetTime": 20.75
+      }
+    },
+    {
+      "name": "paused model and renderer remain idle",
+      "passed": true,
+      "detail": {
+        "idleA": {
+          "time": 20.75,
+          "frames": 27
+        },
+        "idleB": {
+          "time": 20.75,
+          "frames": 27
+        }
+      }
+    },
+    {
+      "name": "repeat rotates scenario 14 → 15",
+      "passed": true,
+      "detail": {
+        "scenario": 15,
+        "archive": {
+          "scenario": 14,
+          "name": "Arctic & Greenland · access and resilience",
+          "seed": 1983,
+          "mode": "episodes",
+          "hours": 168,
+          "metrics": {
+            "availability": 99.89216209813867,
+            "affectedDemand": 0.10783790186133047,
+            "theaterAvailability": 97.6444393361728,
+            "serviceHoursLost": 0.28483736158693507,
+            "peakAffectedDemand": 0.24889051633695658,
+            "activeIncidents": 0,
+            "scheduledIncidents": 0,
+            "resolvedIncidents": 66,
+            "cancelledIncidents": 0,
+            "totalIncidents": 67,
+            "escalation": 8.107989929452408,
+            "recovery": 100,
+            "resources": {
+              "containmentTeams": 4,
+              "backupKits": 5,
+              "repairTeams": 4,
+              "aidTeams": 4,
+              "negotiations": 1
+            },
+            "restorationCapacity": 0.32999999999999996,
+            "stepHours": 0.08333333333333333,
+            "horizonHours": 168,
+            "campaignDay": 8,
+            "researchMilestones": 772,
+            "activeFronts": 0,
+            "onlineSatellites": 262,
+            "totalOperations": 53,
+            "spacePlanningYear": 2033,
+            "spaceInvestment": 11058.217155552233,
+            "spaceProjects": 376,
+            "spaceMissions": 226
+          },
+          "operations": 53,
+          "research": 772
+        },
+        "t": 0,
+        "programs": 197
+      }
+    },
+    {
+      "name": "repeat rotates scenario 15 → 0",
+      "passed": true,
+      "detail": {
+        "scenario": 0,
+        "archive": {
+          "scenario": 15,
+          "name": "Antarctic science · logistics continuity",
+          "seed": 106713,
+          "mode": "episodes",
+          "hours": 168,
+          "metrics": {
+            "availability": 99.94567257134177,
+            "affectedDemand": 0.05432742865822604,
+            "theaterAvailability": 95.087127296194,
+            "serviceHoursLost": 0.09868420323508677,
+            "peakAffectedDemand": 0.07697852397842553,
+            "activeIncidents": 0,
+            "scheduledIncidents": 0,
+            "resolvedIncidents": 14,
+            "cancelledIncidents": 0,
+            "totalIncidents": 14,
+            "escalation": 2.920190375265769,
+            "recovery": 100,
+            "resources": {
+              "containmentTeams": 4,
+              "backupKits": 5,
+              "repairTeams": 4,
+              "aidTeams": 4,
+              "negotiations": 1
+            },
+            "restorationCapacity": 0.32999999999999996,
+            "stepHours": 0.08333333333333333,
+            "horizonHours": 168,
+            "campaignDay": 8,
+            "researchMilestones": 771,
+            "activeFronts": 0,
+            "onlineSatellites": 266,
+            "totalOperations": 0,
+            "spacePlanningYear": 2033,
+            "spaceInvestment": 11082.237516663547,
+            "spaceProjects": 376,
+            "spaceMissions": 225
+          },
+          "operations": 0,
+          "research": 771
+        },
+        "t": 0,
+        "programs": 197
+      }
+    },
+    {
+      "name": "no browser exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "errors": []
+}

@@ -1,0 +1,241 @@
+{
+  "generatedAt": "2026-10-07T11:25:05.338Z",
+  "hashes": {
+    "strategic-core": "ac8ae08d5e9f3f9a6bb6d0ca3d46d571db65b5c75e579d7a994845d8620d9799",
+    "campaign-core": "4e81e9f1bea53173191abaa21737251e0e128e0975524cfd0a133db58f1d56b5",
+    "space-core": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+    "world-data": "18c78a6216f646ed073968d85f0ae98af1ef9a6c8143c6bf428de794ce23cb9d",
+    "geopolitics-data": "bc9281ada7603252c08a852be7ae19a5e58a50d3051b4672ba9268cb9b1f4c65",
+    "space-data": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9"
+  },
+  "passed": 19,
+  "total": 19,
+  "checks": [
+    {
+      "name": "roster and coordinates",
+      "passed": true,
+      "detail": {
+        "actors": 197,
+        "regions": 266,
+        "scenarios": 16
+      }
+    },
+    {
+      "name": "geographic provenance survives all exports",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "all scenarios valid dynamic indices",
+      "passed": true,
+      "detail": 16
+    },
+    {
+      "name": "quiet baseline all national economies progress",
+      "passed": true,
+      "detail": {
+        "cashError": 8.242295734817162e-12,
+        "projects": 60,
+        "spaceProjects": 168
+      }
+    },
+    {
+      "name": "fixed step deterministic chunking and replay",
+      "passed": true,
+      "detail": {
+        "time": 24,
+        "operations": 11,
+        "cashError": 7.673861546209082e-12
+      }
+    },
+    {
+      "name": "no territory or polar treasury",
+      "passed": true,
+      "detail": {
+        "nationalLedgers": 197,
+        "polar": 8
+      }
+    },
+    {
+      "name": "noncombat polar regions reject direct operations and fronts without cost",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "regional continuous participation 8",
+      "passed": true,
+      "detail": {
+        "actors": [
+          "dza",
+          "cod",
+          "egy",
+          "eth",
+          "gha",
+          "ken",
+          "nga",
+          "zaf"
+        ],
+        "operations": 27,
+        "cashError": 1.3415046851150692e-11
+      }
+    },
+    {
+      "name": "regional continuous participation 9",
+      "passed": true,
+      "detail": {
+        "actors": [
+          "usa",
+          "canada",
+          "cub",
+          "dom",
+          "gtm",
+          "jam",
+          "mex",
+          "pan"
+        ],
+        "operations": 30,
+        "cashError": 1.4836132322670892e-11
+      }
+    },
+    {
+      "name": "regional continuous participation 10",
+      "passed": true,
+      "detail": {
+        "actors": [
+          "arg",
+          "bol",
+          "bra",
+          "chl",
+          "col",
+          "ecu",
+          "pry",
+          "per",
+          "ury"
+        ],
+        "operations": 34,
+        "cashError": 1.375610736431554e-11
+      }
+    },
+    {
+      "name": "regional continuous participation 11",
+      "passed": true,
+      "detail": {
+        "actors": [
+          "india",
+          "bgd",
+          "kaz",
+          "kgz",
+          "pak",
+          "lka",
+          "tjk",
+          "uzb"
+        ],
+        "operations": 20,
+        "cashError": 1.3869794202037156e-11
+      }
+    },
+    {
+      "name": "regional continuous participation 12",
+      "passed": true,
+      "detail": {
+        "actors": [
+          "khm",
+          "idn",
+          "lao",
+          "mys",
+          "phl",
+          "sgp",
+          "tha",
+          "vnm"
+        ],
+        "operations": 21,
+        "cashError": 1.4154011296341196e-11
+      }
+    },
+    {
+      "name": "regional continuous participation 13",
+      "passed": true,
+      "detail": {
+        "actors": [
+          "aus",
+          "fji",
+          "nzl",
+          "png",
+          "wsm",
+          "slb",
+          "ton",
+          "vut"
+        ],
+        "operations": 18,
+        "cashError": 1.4154011296341196e-11
+      }
+    },
+    {
+      "name": "regional continuous participation 14",
+      "passed": true,
+      "detail": {
+        "actors": [
+          "denmark",
+          "norway",
+          "canada",
+          "russia"
+        ],
+        "operations": 20,
+        "cashError": 1.4154011296341196e-11
+      }
+    },
+    {
+      "name": "Antarctic logistics repeats without hostile government",
+      "passed": true,
+      "detail": {
+        "continuity": 3,
+        "cashError": 1.2789769243681803e-11
+      }
+    },
+    {
+      "name": "paid operations obey authored pairs and portfolio debit",
+      "passed": true,
+      "detail": {
+        "cost": 13.78902591877561,
+        "cashError": 2.842170943040401e-14
+      }
+    },
+    {
+      "name": "missing GDP uses labeled provided scale; observed zero military retained",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "quiet direct operation and front guards",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "bounded 100-year quiet planning and every country access",
+      "passed": true,
+      "detail": {
+        "ms": 146260.23525,
+        "year": 2126,
+        "assets": 1766,
+        "missions": 655,
+        "lifetimeMissions": 3419,
+        "minCountryMissions": 4,
+        "cashError": 3.0707951736985706e-09
+      }
+    }
+  ],
+  "embeddedArtifact": {
+    "path": "wargames1-openai-gpt6.1-xhigh.html",
+    "sha256": "c2861e6183d65c687b89d0be1abeed1da5886b0e18cfd70d2390be723b9d3391",
+    "engineMatches": {
+      "strategic-core": true,
+      "campaign-core": true,
+      "space-core": true
+    },
+    "dataMatches": {
+      "world-data": true,
+      "geopolitics-data": true,
+      "space-data": true
+    }
+  }
+}

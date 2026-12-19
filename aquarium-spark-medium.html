@@ -82,9 +82,13 @@
     </div>
     <canvas id="scene"></canvas>
 
-    <script src="https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.166.1/examples/js/controls/OrbitControls.js"></script>
-    <script>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.min.js" } }
+    </script>
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/controls/OrbitControls.js';
+
       const canvas = document.getElementById('scene');
       const renderer = new THREE.WebGLRenderer({ antialias: true, canvas });
       renderer.setPixelRatio(window.devicePixelRatio);
@@ -104,7 +108,7 @@
       );
       camera.position.set(18, 8, 18);
 
-      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.target.set(0, 0, 0);
       controls.enablePan = false;
@@ -337,10 +341,10 @@
         const x = atX ?? (Math.random() * tank.width - halfW) * 0.75;
         const z = atZ ?? (Math.random() * tank.depth - halfD) * 0.75;
         mesh.position.set(x, halfH - 0.2, z);
-        mesh.velocity = new THREE.Vector3(0, -0.025 - Math.random() * 0.015, 0);
 
         const food = {
           mesh,
+          velocity: new THREE.Vector3(0, -0.025 - Math.random() * 0.015, 0),
           age: 0,
           maxAge: 1200,
           consumed: false,

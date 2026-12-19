@@ -1,0 +1,29 @@
+
+    .impact-surface { position:absolute; z-index:3; left:138px; bottom:calc(var(--timeline-clearance,200px) + 12px); width:min(360px,calc(100vw - 24px)); border:1px solid #705135; border-radius:13px; overflow:hidden; box-shadow:0 12px 50px #0008; pointer-events:auto; }
+    .impact-active #encounterHudMotion,.impact-active #encounterHudScale,.impact-active #encounterHudClimate { display:none; }
+    .impact-active .hint { visibility:hidden; }
+    .impact-surface[hidden] { display:none; }
+    .impact-surface-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; background:#10121bea; font-size:12px; color:#ffdda7; }
+    .impact-surface-heading button { border:0; background:none; color:#cbbfae; font-size:23px; cursor:pointer; }
+    .impact-surface-visual { height:180px; pointer-events:none; }
+    .impact-surface-caption { padding:10px 14px; background:#10121bea; display:grid; gap:4px; font-size:10px; font-variant-numeric:tabular-nums; }
+    .impact-surface-caption strong { color:#ffda9c; }.impact-surface-caption span { color:#ddd3c3; }.impact-surface-caption small { font-size:9px; color:#9e9da7; }
+    @media(min-width:761px) and (max-height:800px) {
+      .impact-active #encounterHudMotion,.impact-active #encounterHudScale,.impact-active #encounterHudClimate,.impact-active #encounterClimateOpen,.impact-active #impactHudThermal { display:none; }
+      .impact-surface-visual { height:130px; }
+    }
+    @media(max-width:760px) {
+      .impact-active .encounter-hud { width:calc(100vw - 20px); }
+      .impact-active #encounterHudMotion,.impact-active #encounterHudScale,.impact-active #encounterHudClimate,.impact-active #encounterClimateOpen,.impact-active #impactHudThermal { display:none; }
+      .impact-active .impact-hud-controls { margin-top:4px;padding-top:4px; }
+      .impact-surface { left:50%; bottom:auto; top:calc(var(--panel-top-clearance,112px) + 177px); transform:translateX(-50%); }
+      .impact-surface-visual { height:clamp(120px,25vh,210px); }
+      .impact-surface-heading,.impact-surface-caption { padding:6px 10px; }
+      .impact-active:has(#detailPanel.open) .impact-surface { display:none; }
+    }
+    @media(max-width:760px) and (max-height:740px) {
+      /* Keep the impact transport reachable when there is no room for a date editor. */
+      .impact-active .timeline .epoch-controls,.impact-active .timeline .time-range-wrap { display:none; }
+      .impact-surface { top:calc(var(--panel-top-clearance,112px) + 148px); }
+      .impact-surface-visual { height:clamp(40px,calc(100dvh - var(--timeline-clearance,124px) - 408px),150px); }
+    }

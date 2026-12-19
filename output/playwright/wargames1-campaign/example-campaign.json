@@ -1,0 +1,3580 @@
+{
+  "schema": "wopr-campaign-1.0",
+  "initialConfiguration": {
+    "scenario": 6,
+    "seed": 105174,
+    "resilience": 50,
+    "response": 50,
+    "backup": 8,
+    "tempo": 1,
+    "ceasefireAt": 24,
+    "policy": "balanced",
+    "mode": "episodes",
+    "aggression": 55,
+    "researchPace": 4,
+    "scifi": true
+  },
+  "title": "Living hypothetical multi-domain campaign",
+  "units": {
+    "time": "hours",
+    "services": "0..1 synthetic normalized availability",
+    "availability": "percent of equal synthetic demand cohorts",
+    "serviceHoursLost": "full-system equivalent demand-hours",
+    "population": "synthetic demand cohort index; NOT people",
+    "backupHours": "energy-equivalent hours at full synthetic regional demand; not clock duration",
+    "escalation": "illustrative stress index; NOT probability"
+  },
+  "assumptions": [
+    "All incidents are hypothetical tabletop stress injects, not reports, intelligence, likelihood estimates or forecasts. Participant involvement is authored for the exercise.",
+    "City-centre coordinates are geographic labels. Every sector, dependency corridor, intensity, response rate and resource count is synthetic; no actual facility or vulnerability is represented.",
+    "Each regional anchor has one equal synthetic demand cohort. Availability and affected demand are model indices, not actual demographics, exposed populations or casualties.",
+    "Seven normalized service capacities evolve from structural damage, residual disruption, backup exhaustion, dependency bottlenecks and finite restoration resources. Service-hours lost are full-system equivalent demand-hours.",
+    "Attribution confidence growth is synthetic exercise uncertainty, not intelligence, evidence or a validated attribution estimate.",
+    "Cyber activity is represented only through generic availability loss, detection and isolation. There are no exploits, offensive procedures or real network configurations.",
+    "CBRN is an unattributed consequence-only emergency workload; no weapon mechanism, release, dispersion, blast, fallout, radiation or casualty model is present.",
+    "NATO is aggregated as an alliance. Other named state participants are distinct from the Taliban de facto authorities, whose scenario activity remains local or regional. Neutral geographic anchors are affected regions, not assigned combatants.",
+    "Backup reserve is energy measured in equivalent hours at full regional demand. Its assumed supported critical load share is 72%, with maximum coverage of 92% of the grid shortfall. Fuel use equals supplied shortfall × 0.72 × hours, including small and partial outages.",
+    "Cyber injects directly affect availability only; they cause no structural damage. Dependent physical services can lose capacity when their inputs or backups are unavailable.",
+    "Manual response resources are finite reserve deployment allowances. Automatic containment concurrency and structural repair throughput are separately limited by the response setting.",
+    "This is an autonomous fictional strategy game layered on the service-resilience model, not a prediction of any real actor's choices or capabilities. Authored hostility sets, budgets, technologies, control and effects are synthetic.",
+    "Six factions choose abstract actions from readiness, resources, fatigue, doctrine and observed service pressure. Operations use generic regional anchors; no facilities, offensive techniques, real weapon inventories or tactical routes are represented.",
+    "Credits and readiness are game resources, not national economic or military estimates. Every expenditure is recorded against income, opening balance and any overflow.",
+    "Continuous mode has no final war outcome. Episode mode ends after 168 hours and retains residual state for the host application to archive or start a new episode.",
+    "A campaign ceasefire is a 12-hour pause in new operations, not a treaty forecast. Existing pressures wind down while damaged services continue to recover.",
+    "Research requires paid project costs, prerequisites and elapsed simulated hours. Technology modifiers are explicitly assumed game effects; Taliban authorities are limited to local defense and logistics projects.",
+    "Satellite assets and orbital planes are schematic low-Earth-orbit service markers. No real constellation, trajectory targeting or antisatellite performance is modeled. Debris is an abstract service-risk index.",
+    "Exercise control requires ongoing paid support and erodes under local resilience, defensive pressure and occupier fatigue. Prior control can return; there is no permanent conquest absorbing state.",
+    "Regional controller indicates only exercise control. Country, civilian geographic identity and affiliation fields never change when an abstract front progresses.",
+    "Science-fiction anomaly and reverse-engineering research is disabled by default. When enabled, it is explicitly imaginary, prerequisite-gated and unrelated to real evidence of alien technology.",
+    "Rolling histories and event logs are bounded; lifetime counters and credit accounting are retained. A long-run export is a state-and-recent-history record, not an unlimited full replay log."
+  ],
+  "model": {
+    "stepHours": 0.08333333333333333,
+    "horizonHours": 168,
+    "backupCoverage": 0.92,
+    "backupLoadFraction": 0.72,
+    "dependencies": {
+      "power": {
+        "comms": 0.16,
+        "transport": 0.09
+      },
+      "comms": {
+        "power": 0.86
+      },
+      "water": {
+        "power": 0.82,
+        "comms": 0.1
+      },
+      "health": {
+        "power": 0.5,
+        "water": 0.25,
+        "comms": 0.18,
+        "transport": 0.17
+      },
+      "transport": {
+        "power": 0.3,
+        "comms": 0.3
+      },
+      "finance": {
+        "power": 0.24,
+        "comms": 0.76
+      },
+      "food": {
+        "power": 0.15,
+        "water": 0.16,
+        "transport": 0.66
+      }
+    },
+    "corridors": [
+      [
+        "london",
+        "paris"
+      ],
+      [
+        "london",
+        "newyork"
+      ],
+      [
+        "paris",
+        "brussels"
+      ],
+      [
+        "paris",
+        "madrid"
+      ],
+      [
+        "brussels",
+        "berlin"
+      ],
+      [
+        "berlin",
+        "warsaw"
+      ],
+      [
+        "berlin",
+        "rome"
+      ],
+      [
+        "warsaw",
+        "kyiv"
+      ],
+      [
+        "kyiv",
+        "moscow"
+      ],
+      [
+        "moscow",
+        "stpetersburg"
+      ],
+      [
+        "moscow",
+        "beijing"
+      ],
+      [
+        "washington",
+        "newyork"
+      ],
+      [
+        "newyork",
+        "ottawa"
+      ],
+      [
+        "washington",
+        "losangeles"
+      ],
+      [
+        "losangeles",
+        "tokyo"
+      ],
+      [
+        "tokyo",
+        "seoul"
+      ],
+      [
+        "tokyo",
+        "taipei"
+      ],
+      [
+        "taipei",
+        "shanghai"
+      ],
+      [
+        "shanghai",
+        "beijing"
+      ],
+      [
+        "shanghai",
+        "guangzhou"
+      ],
+      [
+        "guangzhou",
+        "dubai"
+      ],
+      [
+        "dubai",
+        "doha"
+      ],
+      [
+        "dubai",
+        "riyadh"
+      ],
+      [
+        "doha",
+        "tehran"
+      ],
+      [
+        "tehran",
+        "islamabad"
+      ],
+      [
+        "islamabad",
+        "kabul"
+      ],
+      [
+        "kabul",
+        "kandahar"
+      ],
+      [
+        "beijing",
+        "pyongyang"
+      ],
+      [
+        "pyongyang",
+        "seoul"
+      ]
+    ],
+    "sectorWeights": {
+      "power": 0.23,
+      "comms": 0.14,
+      "water": 0.16,
+      "health": 0.18,
+      "transport": 0.11,
+      "finance": 0.07,
+      "food": 0.11
+    },
+    "profiles": {
+      "cyber": {
+        "duration": 10,
+        "damage": 0,
+        "disruption": 0.9,
+        "secondary": {
+          "comms": 0.35,
+          "finance": 0.2
+        }
+      },
+      "kinetic": {
+        "duration": 0.8,
+        "damage": 0.73,
+        "disruption": 0.52,
+        "secondary": {
+          "power": 0.32,
+          "transport": 0.4,
+          "health": 0.2
+        }
+      },
+      "air": {
+        "duration": 1.5,
+        "damage": 0.48,
+        "disruption": 0.53,
+        "secondary": {
+          "transport": 0.4,
+          "power": 0.18
+        }
+      },
+      "maritime": {
+        "duration": 15,
+        "damage": 0.025,
+        "disruption": 0.8,
+        "secondary": {
+          "transport": 0.75,
+          "food": 0.3,
+          "finance": 0.15
+        }
+      },
+      "ground": {
+        "duration": 12,
+        "damage": 0.35,
+        "disruption": 0.62,
+        "secondary": {
+          "transport": 0.5,
+          "health": 0.25,
+          "food": 0.3
+        }
+      },
+      "electronic": {
+        "duration": 7,
+        "damage": 0,
+        "disruption": 0.86,
+        "secondary": {
+          "comms": 0.6,
+          "transport": 0.26
+        }
+      },
+      "information": {
+        "duration": 10,
+        "damage": 0,
+        "disruption": 0.25,
+        "secondary": {
+          "comms": 0.2,
+          "health": 0.18,
+          "finance": 0.2
+        }
+      },
+      "space": {
+        "duration": 11,
+        "damage": 0,
+        "disruption": 0.7,
+        "secondary": {
+          "comms": 0.7,
+          "transport": 0.28,
+          "finance": 0.15
+        }
+      },
+      "sabotage": {
+        "duration": 1,
+        "damage": 0.78,
+        "disruption": 0.55,
+        "secondary": {
+          "power": 0.15,
+          "transport": 0.14
+        }
+      },
+      "cbrn": {
+        "duration": 20,
+        "damage": 0,
+        "disruption": 0.84,
+        "secondary": {
+          "health": 0.9,
+          "water": 0.2,
+          "transport": 0.4,
+          "food": 0.3
+        }
+      }
+    },
+    "campaign": {
+      "projects": [
+        {
+          "id": "civil_defense",
+          "name": "Civil resilience",
+          "cost": 24,
+          "durationHours": 14,
+          "prerequisites": [],
+          "maxLevel": 3,
+          "scifi": false,
+          "local": true,
+          "description": "Reduce incoming disruption through assumed redundancy and coordination.",
+          "effects": "4% generic incident mitigation per level.",
+          "actors": [
+            "nato",
+            "russia",
+            "china",
+            "iran",
+            "dprk",
+            "taliban"
+          ]
+        },
+        {
+          "id": "network_hardening",
+          "name": "Network hardening",
+          "cost": 28,
+          "durationHours": 18,
+          "prerequisites": [],
+          "maxLevel": 3,
+          "scifi": false,
+          "local": true,
+          "description": "Harden generic digital services and improve incident detection.",
+          "effects": "8% cyber/electronic mitigation and faster cyber detection per level.",
+          "actors": [
+            "nato",
+            "russia",
+            "china",
+            "iran",
+            "dprk",
+            "taliban"
+          ]
+        },
+        {
+          "id": "logistics",
+          "name": "Resilient logistics",
+          "cost": 26,
+          "durationHours": 16,
+          "prerequisites": [],
+          "maxLevel": 3,
+          "scifi": false,
+          "local": true,
+          "description": "Improve readiness recovery, access and sustained support.",
+          "effects": "Higher readiness regeneration and 3% physical-incident mitigation per level.",
+          "actors": [
+            "nato",
+            "russia",
+            "china",
+            "iran",
+            "dprk",
+            "taliban"
+          ]
+        },
+        {
+          "id": "autonomous_systems",
+          "name": "Autonomous support systems",
+          "cost": 38,
+          "durationHours": 26,
+          "prerequisites": [
+            "network_hardening",
+            "logistics"
+          ],
+          "maxLevel": 3,
+          "scifi": false,
+          "local": false,
+          "description": "Generic sensing and support automation, without actual platform or weapon specifications.",
+          "effects": "Up to 12% assumed operation efficiency; modest front sustainment improvement.",
+          "actors": [
+            "nato",
+            "russia",
+            "china",
+            "iran",
+            "dprk"
+          ]
+        },
+        {
+          "id": "orbital_services",
+          "name": "Orbital service network",
+          "cost": 48,
+          "durationHours": 30,
+          "prerequisites": [
+            "network_hardening"
+          ],
+          "maxLevel": 3,
+          "scifi": false,
+          "local": false,
+          "description": "Unlock synthetic low-Earth-orbit communications and observation assets.",
+          "effects": "Launch capacity up to four assets; healthy assets improve sensing and mitigation.",
+          "actors": [
+            "nato",
+            "russia",
+            "china",
+            "iran",
+            "dprk"
+          ]
+        },
+        {
+          "id": "orbital_resilience",
+          "name": "Orbital resilience",
+          "cost": 44,
+          "durationHours": 30,
+          "prerequisites": [
+            "orbital_services",
+            "civil_defense"
+          ],
+          "maxLevel": 3,
+          "scifi": false,
+          "local": false,
+          "description": "Protect and maintain schematic orbital services.",
+          "effects": "Lower orbital disruption and better funded satellite repair.",
+          "actors": [
+            "nato",
+            "russia",
+            "china",
+            "iran",
+            "dprk"
+          ]
+        },
+        {
+          "id": "advanced_sensing",
+          "name": "Integrated sensing",
+          "cost": 50,
+          "durationHours": 36,
+          "prerequisites": [
+            "orbital_services",
+            "network_hardening"
+          ],
+          "maxLevel": 3,
+          "scifi": false,
+          "local": false,
+          "description": "Combine generic orbital and ground observations for improved defensive response.",
+          "effects": "4% defensive mitigation per level and improved detection.",
+          "actors": [
+            "nato",
+            "russia",
+            "china",
+            "iran",
+            "dprk"
+          ]
+        },
+        {
+          "id": "anomaly_study",
+          "name": "FICTIONAL / Anomaly study",
+          "cost": 56,
+          "durationHours": 36,
+          "prerequisites": [
+            "advanced_sensing",
+            "orbital_resilience"
+          ],
+          "maxLevel": 1,
+          "scifi": true,
+          "local": false,
+          "description": "Explicit science fiction: examine an imagined extraterrestrial artifact.",
+          "effects": "Unlock the fictional reverse-engineering branch; no claim of real evidence.",
+          "actors": [
+            "nato",
+            "russia",
+            "china",
+            "iran",
+            "dprk"
+          ]
+        },
+        {
+          "id": "exotic_materials",
+          "name": "FICTIONAL / Alien materials",
+          "cost": 80,
+          "durationHours": 48,
+          "prerequisites": [
+            "anomaly_study"
+          ],
+          "maxLevel": 2,
+          "scifi": true,
+          "local": false,
+          "description": "Explicit science fiction: reverse-engineer invented alien materials.",
+          "effects": "5% assumed incident and orbital mitigation per level.",
+          "actors": [
+            "nato",
+            "russia",
+            "china",
+            "iran",
+            "dprk"
+          ]
+        },
+        {
+          "id": "field_control",
+          "name": "FICTIONAL / Field systems",
+          "cost": 100,
+          "durationHours": 72,
+          "prerequisites": [
+            "exotic_materials",
+            "autonomous_systems"
+          ],
+          "maxLevel": 2,
+          "scifi": true,
+          "local": false,
+          "description": "Explicit science fiction: derive imaginary field-based protection from reverse engineering.",
+          "effects": "7% defensive mitigation per level; never an actual scientific or military prediction.",
+          "actors": [
+            "nato",
+            "russia",
+            "china",
+            "iran",
+            "dprk"
+          ]
+        }
+      ],
+      "doctrines": [
+        {
+          "id": "balanced",
+          "name": "Balanced",
+          "description": "Maintain readiness, research and defenses while exerting pressure."
+        },
+        {
+          "id": "defensive",
+          "name": "Defensive",
+          "description": "Fund protection and service restoration; fewer new operations."
+        },
+        {
+          "id": "pressure",
+          "name": "Sustained pressure",
+          "description": "Spend more resources on abstract operations; higher fatigue and less research reserve."
+        },
+        {
+          "id": "research",
+          "name": "Research priority",
+          "description": "Preserve funding and readiness for development; fewer new operations."
+        }
+      ],
+      "operationCosts": {
+        "cyber": 14,
+        "kinetic": 24,
+        "air": 22,
+        "maritime": 18,
+        "ground": 20,
+        "electronic": 15,
+        "information": 10,
+        "space": 26,
+        "sabotage": 16
+      },
+      "decisionIntervalHours": 2,
+      "budgetCap": 400,
+      "baseIncomeCreditsPerHour": 4.2,
+      "initialCredits": 100,
+      "temporaryCeasefireHours": 12,
+      "retention": {
+        "events": 360,
+        "history": 337,
+        "incidents": 280,
+        "fronts": 48,
+        "satellites": 36,
+        "researchEvents": 96,
+        "interventions": 256
+      }
+    }
+  },
+  "time": 0.16666666666666666,
+  "done": false,
+  "config": {
+    "scenario": 6,
+    "seed": 105174,
+    "resilience": 50,
+    "response": 50,
+    "backup": 8,
+    "tempo": 1,
+    "ceasefireAt": 24,
+    "policy": "balanced",
+    "mode": "episodes",
+    "aggression": 55,
+    "researchPace": 4,
+    "scifi": true
+  },
+  "scenario": {
+    "id": 6,
+    "name": "Cyber resilience exercise",
+    "subtitle": "Only generic digital incidents are injected; physical consequences emerge from service dependencies.",
+    "description": "Only generic digital incidents are injected; physical consequences emerge from service dependencies.",
+    "focus": [
+      "warsaw",
+      "berlin",
+      "london",
+      "newyork",
+      "taipei",
+      "seoul"
+    ],
+    "injects": [
+      [
+        1,
+        "cyber",
+        "russia",
+        "warsaw",
+        "moscow",
+        0.9,
+        "power",
+        "Utility control-service interruption"
+      ],
+      [
+        2,
+        "cyber",
+        "china",
+        "taipei",
+        "beijing",
+        0.87,
+        "comms",
+        "Digital communications-service loss"
+      ],
+      [
+        3,
+        "cyber",
+        "dprk",
+        "newyork",
+        "pyongyang",
+        0.86,
+        "finance",
+        "Financial-service availability incident"
+      ],
+      [
+        4,
+        "cyber",
+        "iran",
+        "london",
+        "tehran",
+        0.82,
+        "comms",
+        "Digital service availability incident"
+      ],
+      [
+        5,
+        "cyber",
+        "russia",
+        "berlin",
+        "moscow",
+        0.85,
+        "power",
+        "Second utility-service interruption"
+      ],
+      [
+        7,
+        "cyber",
+        "dprk",
+        "seoul",
+        "pyongyang",
+        0.8,
+        "comms",
+        "Regional digital-service disruption"
+      ]
+    ]
+  },
+  "policy": "balanced",
+  "ceasefireStarted": false,
+  "regions": [
+    {
+      "id": "london",
+      "name": "London",
+      "country": "United Kingdom",
+      "actor": "nato",
+      "lon": -0.1276,
+      "lat": 51.5072,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "country": "France",
+      "actor": "nato",
+      "lon": 2.3522,
+      "lat": 48.8566,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "berlin",
+      "name": "Berlin",
+      "country": "Germany",
+      "actor": "nato",
+      "lon": 13.405,
+      "lat": 52.52,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "warsaw",
+      "name": "Warsaw",
+      "country": "Poland",
+      "actor": "nato",
+      "lon": 21.0122,
+      "lat": 52.2297,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "brussels",
+      "name": "Brussels",
+      "country": "Belgium",
+      "actor": "nato",
+      "lon": 4.3517,
+      "lat": 50.8503,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "country": "Italy",
+      "actor": "nato",
+      "lon": 12.4964,
+      "lat": 41.9028,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "madrid",
+      "name": "Madrid",
+      "country": "Spain",
+      "actor": "nato",
+      "lon": -3.7038,
+      "lat": 40.4168,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "washington",
+      "name": "Washington",
+      "country": "United States",
+      "actor": "nato",
+      "lon": -77.0369,
+      "lat": 38.9072,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "newyork",
+      "name": "New York",
+      "country": "United States",
+      "actor": "nato",
+      "lon": -74.006,
+      "lat": 40.7128,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "losangeles",
+      "name": "Los Angeles",
+      "country": "United States",
+      "actor": "nato",
+      "lon": -118.2437,
+      "lat": 34.0522,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "ottawa",
+      "name": "Ottawa",
+      "country": "Canada",
+      "actor": "nato",
+      "lon": -75.6972,
+      "lat": 45.4215,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "nato",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "moscow",
+      "name": "Moscow",
+      "country": "Russia",
+      "actor": "russia",
+      "lon": 37.6173,
+      "lat": 55.7558,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "russia",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "stpetersburg",
+      "name": "St. Petersburg",
+      "country": "Russia",
+      "actor": "russia",
+      "lon": 30.3351,
+      "lat": 59.9343,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "russia",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "beijing",
+      "name": "Beijing",
+      "country": "China",
+      "actor": "china",
+      "lon": 116.4074,
+      "lat": 39.9042,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "china",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "shanghai",
+      "name": "Shanghai",
+      "country": "China",
+      "actor": "china",
+      "lon": 121.4737,
+      "lat": 31.2304,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "china",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "guangzhou",
+      "name": "Guangzhou",
+      "country": "China",
+      "actor": "china",
+      "lon": 113.2644,
+      "lat": 23.1291,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "china",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "taipei",
+      "name": "Taipei",
+      "country": "Taiwan",
+      "actor": "neutral",
+      "lon": 121.5654,
+      "lat": 25.033,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": null,
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "country": "Japan",
+      "actor": "neutral",
+      "lon": 139.6917,
+      "lat": 35.6895,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": null,
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "seoul",
+      "name": "Seoul",
+      "country": "South Korea",
+      "actor": "neutral",
+      "lon": 126.978,
+      "lat": 37.5665,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": null,
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "tehran",
+      "name": "Tehran",
+      "country": "Iran",
+      "actor": "iran",
+      "lon": 51.389,
+      "lat": 35.6892,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "iran",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "dubai",
+      "name": "Dubai",
+      "country": "United Arab Emirates",
+      "actor": "neutral",
+      "lon": 55.2708,
+      "lat": 25.2048,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": null,
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "doha",
+      "name": "Doha",
+      "country": "Qatar",
+      "actor": "neutral",
+      "lon": 51.531,
+      "lat": 25.2854,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": null,
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "riyadh",
+      "name": "Riyadh",
+      "country": "Saudi Arabia",
+      "actor": "neutral",
+      "lon": 46.6753,
+      "lat": 24.7136,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": null,
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "pyongyang",
+      "name": "Pyongyang",
+      "country": "North Korea",
+      "actor": "dprk",
+      "lon": 125.7625,
+      "lat": 39.0392,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "dprk",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "kabul",
+      "name": "Kabul",
+      "country": "Afghanistan",
+      "actor": "taliban",
+      "lon": 69.2075,
+      "lat": 34.5553,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "taliban",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "kandahar",
+      "name": "Kandahar",
+      "country": "Afghanistan",
+      "actor": "taliban",
+      "lon": 65.7372,
+      "lat": 31.6289,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": "taliban",
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "islamabad",
+      "name": "Islamabad",
+      "country": "Pakistan",
+      "actor": "neutral",
+      "lon": 73.0479,
+      "lat": 33.6844,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": null,
+      "control": 1,
+      "controlPressure": 0
+    },
+    {
+      "id": "kyiv",
+      "name": "Kyiv",
+      "country": "Ukraine",
+      "actor": "neutral",
+      "lon": 30.5234,
+      "lat": 50.4501,
+      "demandWeight": 1,
+      "population": 1,
+      "populationLabel": "One synthetic demand cohort; not actual population",
+      "note": "City centre is a geographic anchor for seven fictional sector networks, not a facility location.",
+      "services": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "integrity": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "disruption": {
+        "power": 0,
+        "comms": 0,
+        "water": 0,
+        "health": 0,
+        "transport": 0,
+        "finance": 0,
+        "food": 0
+      },
+      "backupHours": 8,
+      "initialBackupHours": 8,
+      "backupConsumed": 0,
+      "backupAdded": 0,
+      "backupSupport": 0,
+      "backupUse": 0,
+      "isolatedUntil": 0,
+      "aidUntil": 0,
+      "repairUntil": 0,
+      "availability": 99.99999999999999,
+      "affectedDemand": 1.4210854715202004e-14,
+      "recovery": 100,
+      "minimumAvailability": 99.99999999999999,
+      "serviceHoursLost": 1.850371707708594e-17,
+      "lastCascade": -999,
+      "controller": null,
+      "control": 1,
+      "controlPressure": 0
+    }
+  ],
+  "incidents": [],
+  "events": [
+    {
+      "id": "EVT-1",
+      "time": 0,
+      "kind": "system",
+      "region": null,
+      "domain": null,
+      "title": "Living campaign initialized",
+      "detail": "168-hour episode · autonomous hypothetical factions · explicit science-fiction branch ENABLED",
+      "causeId": null
+    },
+    {
+      "id": "EVT-2",
+      "time": 0,
+      "kind": "research",
+      "region": "washington",
+      "domain": null,
+      "title": "Research project funded",
+      "detail": "NATO · Network hardening · 28 credits · 18 base hours.",
+      "causeId": null
+    },
+    {
+      "id": "EVT-3",
+      "time": 0,
+      "kind": "research",
+      "region": "moscow",
+      "domain": null,
+      "title": "Research project funded",
+      "detail": "Russia · Network hardening · 28 credits · 18 base hours.",
+      "causeId": null
+    },
+    {
+      "id": "EVT-4",
+      "time": 0,
+      "kind": "research",
+      "region": "beijing",
+      "domain": null,
+      "title": "Research project funded",
+      "detail": "China · Network hardening · 28 credits · 18 base hours.",
+      "causeId": null
+    },
+    {
+      "id": "EVT-5",
+      "time": 0,
+      "kind": "research",
+      "region": "tehran",
+      "domain": null,
+      "title": "Research project funded",
+      "detail": "Iran · Network hardening · 28 credits · 18 base hours.",
+      "causeId": null
+    },
+    {
+      "id": "EVT-6",
+      "time": 0,
+      "kind": "research",
+      "region": "pyongyang",
+      "domain": null,
+      "title": "Research project funded",
+      "detail": "North Korea · Network hardening · 28 credits · 18 base hours.",
+      "causeId": null
+    },
+    {
+      "id": "EVT-7",
+      "time": 0,
+      "kind": "research",
+      "region": "kabul",
+      "domain": null,
+      "title": "Research project funded",
+      "detail": "Taliban authorities · Network hardening · 28 credits · 18 base hours.",
+      "causeId": null
+    }
+  ],
+  "metrics": {
+    "availability": 99.99999999999999,
+    "affectedDemand": 1.4210854715202004e-14,
+    "theaterAvailability": 99.99999999999999,
+    "serviceHoursLost": 1.850371707708594e-17,
+    "peakAffectedDemand": 1.4210854715202004e-14,
+    "activeIncidents": 0,
+    "scheduledIncidents": 0,
+    "resolvedIncidents": 0,
+    "cancelledIncidents": 0,
+    "totalIncidents": 0,
+    "escalation": 1.6438655095526167e-15,
+    "recovery": 100,
+    "resources": {
+      "containmentTeams": 4,
+      "backupKits": 5,
+      "repairTeams": 4,
+      "aidTeams": 4,
+      "negotiations": 1
+    },
+    "restorationCapacity": 0.32999999999999996,
+    "stepHours": 0.08333333333333333,
+    "horizonHours": 168,
+    "campaignDay": 1,
+    "researchMilestones": 0,
+    "activeFronts": 0,
+    "onlineSatellites": 3,
+    "totalOperations": 0
+  },
+  "history": [
+    {
+      "time": 0,
+      "availability": 100,
+      "theaterAvailability": 100,
+      "affectedDemand": 0,
+      "serviceHoursLost": 0,
+      "activeIncidents": 0,
+      "escalation": 0,
+      "recovery": 100,
+      "sectors": {
+        "power": 1,
+        "comms": 1,
+        "water": 1,
+        "health": 1,
+        "transport": 1,
+        "finance": 1,
+        "food": 1
+      },
+      "regions": {
+        "london": 100,
+        "paris": 100,
+        "berlin": 100,
+        "warsaw": 100,
+        "brussels": 100,
+        "rome": 100,
+        "madrid": 100,
+        "washington": 100,
+        "newyork": 100,
+        "losangeles": 100,
+        "ottawa": 100,
+        "moscow": 100,
+        "stpetersburg": 100,
+        "beijing": 100,
+        "shanghai": 100,
+        "guangzhou": 100,
+        "taipei": 100,
+        "tokyo": 100,
+        "seoul": 100,
+        "tehran": 100,
+        "dubai": 100,
+        "doha": 100,
+        "riyadh": 100,
+        "pyongyang": 100,
+        "kabul": 100,
+        "kandahar": 100,
+        "islamabad": 100,
+        "kyiv": 100
+      }
+    }
+  ],
+  "actors": [
+    {
+      "id": "nato",
+      "name": "NATO",
+      "short": "NATO",
+      "type": "Defensive alliance",
+      "color": "#62d7ff",
+      "domains": [
+        "cyber",
+        "air",
+        "maritime",
+        "ground",
+        "space"
+      ],
+      "note": "Alliance represented as one tabletop participant; members remain separate country anchors.",
+      "activeIncidents": 0,
+      "availability": 99.99999999999999,
+      "posture": "Monitoring",
+      "domainActivity": {
+        "cyber": 0,
+        "kinetic": 0,
+        "air": 0,
+        "maritime": 0,
+        "ground": 0,
+        "electronic": 0,
+        "information": 0,
+        "space": 0,
+        "sabotage": 0,
+        "cbrn": 0
+      }
+    },
+    {
+      "id": "russia",
+      "name": "Russia",
+      "short": "RUS",
+      "type": "State",
+      "color": "#ff796d",
+      "domains": [
+        "cyber",
+        "kinetic",
+        "air",
+        "maritime",
+        "ground",
+        "electronic",
+        "information",
+        "space"
+      ],
+      "note": "Domain participation describes hypothetical scenario injects, not an assessed capability score.",
+      "activeIncidents": 0,
+      "availability": 99.99999999999999,
+      "posture": "Monitoring",
+      "domainActivity": {
+        "cyber": 0,
+        "kinetic": 0,
+        "air": 0,
+        "maritime": 0,
+        "ground": 0,
+        "electronic": 0,
+        "information": 0,
+        "space": 0,
+        "sabotage": 0,
+        "cbrn": 0
+      }
+    },
+    {
+      "id": "china",
+      "name": "China",
+      "short": "CHN",
+      "type": "State",
+      "color": "#ffb55b",
+      "domains": [
+        "cyber",
+        "kinetic",
+        "air",
+        "maritime",
+        "electronic",
+        "information",
+        "space"
+      ],
+      "note": "Domain participation describes hypothetical scenario injects, not an assessed capability score.",
+      "activeIncidents": 0,
+      "availability": 99.99999999999999,
+      "posture": "Monitoring",
+      "domainActivity": {
+        "cyber": 0,
+        "kinetic": 0,
+        "air": 0,
+        "maritime": 0,
+        "ground": 0,
+        "electronic": 0,
+        "information": 0,
+        "space": 0,
+        "sabotage": 0,
+        "cbrn": 0
+      }
+    },
+    {
+      "id": "iran",
+      "name": "Iran",
+      "short": "IRN",
+      "type": "State",
+      "color": "#cba3ff",
+      "domains": [
+        "cyber",
+        "air",
+        "maritime",
+        "information",
+        "sabotage"
+      ],
+      "note": "Regional tabletop participant; scenario effects use generic assumed intensities.",
+      "activeIncidents": 0,
+      "availability": 99.99999999999999,
+      "posture": "Monitoring",
+      "domainActivity": {
+        "cyber": 0,
+        "kinetic": 0,
+        "air": 0,
+        "maritime": 0,
+        "ground": 0,
+        "electronic": 0,
+        "information": 0,
+        "space": 0,
+        "sabotage": 0,
+        "cbrn": 0
+      }
+    },
+    {
+      "id": "dprk",
+      "name": "North Korea",
+      "short": "DPRK",
+      "type": "State",
+      "color": "#ff77b4",
+      "domains": [
+        "cyber",
+        "kinetic",
+        "ground",
+        "information"
+      ],
+      "note": "Regional tabletop participant; no actual weapon inventory or performance is modeled.",
+      "activeIncidents": 0,
+      "availability": 99.99999999999999,
+      "posture": "Monitoring",
+      "domainActivity": {
+        "cyber": 0,
+        "kinetic": 0,
+        "air": 0,
+        "maritime": 0,
+        "ground": 0,
+        "electronic": 0,
+        "information": 0,
+        "space": 0,
+        "sabotage": 0,
+        "cbrn": 0
+      }
+    },
+    {
+      "id": "taliban",
+      "name": "Taliban authorities",
+      "short": "TAL",
+      "type": "De facto authorities in Afghanistan",
+      "color": "#d2bd83",
+      "domains": [
+        "ground",
+        "information",
+        "sabotage"
+      ],
+      "note": "Local and regional disruption only; no assumed nuclear or global peer capability.",
+      "activeIncidents": 0,
+      "availability": 99.99999999999999,
+      "posture": "Monitoring",
+      "domainActivity": {
+        "cyber": 0,
+        "kinetic": 0,
+        "air": 0,
+        "maritime": 0,
+        "ground": 0,
+        "electronic": 0,
+        "information": 0,
+        "space": 0,
+        "sabotage": 0,
+        "cbrn": 0
+      }
+    }
+  ],
+  "factions": [
+    {
+      "id": "nato",
+      "name": "NATO",
+      "short": "NATO",
+      "type": "Defensive alliance",
+      "color": "#62d7ff",
+      "domains": [
+        "cyber",
+        "air",
+        "maritime",
+        "ground",
+        "space"
+      ],
+      "note": "Alliance represented as one tabletop participant; members remain separate country anchors.",
+      "budget": 72.68916666666667,
+      "initialBudget": 100,
+      "income": 0.7,
+      "spent": 28.01083333333333,
+      "overflow": 0,
+      "spending": {
+        "operations": 0,
+        "defense": 0,
+        "research": 28,
+        "orbital": 0.010833333333333334,
+        "fronts": 0
+      },
+      "readiness": 78.19151923076922,
+      "fatigue": 7.8916666666666675,
+      "guard": 27.891666666666666,
+      "doctrine": "balanced",
+      "researchFocus": "auto",
+      "researchProject": "network_hardening",
+      "researchProgress": 0.03703703703703703,
+      "researchWork": 0.6666666666666665,
+      "researchDuration": 18,
+      "researchPaid": 28,
+      "researchStartedAt": 0,
+      "tech": {
+        "civil_defense": 0,
+        "network_hardening": 0,
+        "logistics": 0,
+        "autonomous_systems": 0,
+        "orbital_services": 1,
+        "orbital_resilience": 0,
+        "advanced_sensing": 0,
+        "anomaly_study": 0,
+        "exotic_materials": 0,
+        "field_control": 0
+      },
+      "orbitals": 1,
+      "decision": "Funding Network hardening",
+      "decisionAt": 0,
+      "operations": 0,
+      "defense": 0,
+      "nextOperation": 1.5,
+      "nextResearch": 0,
+      "available": true
+    },
+    {
+      "id": "russia",
+      "name": "Russia",
+      "short": "RUS",
+      "type": "State",
+      "color": "#ff796d",
+      "domains": [
+        "cyber",
+        "kinetic",
+        "air",
+        "maritime",
+        "ground",
+        "electronic",
+        "information",
+        "space"
+      ],
+      "note": "Domain participation describes hypothetical scenario injects, not an assessed capability score.",
+      "budget": 72.68916666666667,
+      "initialBudget": 100,
+      "income": 0.7,
+      "spent": 28.01083333333333,
+      "overflow": 0,
+      "spending": {
+        "operations": 0,
+        "defense": 0,
+        "research": 28,
+        "orbital": 0.010833333333333334,
+        "fronts": 0
+      },
+      "readiness": 78.19151923076922,
+      "fatigue": 7.8916666666666675,
+      "guard": 27.891666666666666,
+      "doctrine": "balanced",
+      "researchFocus": "auto",
+      "researchProject": "network_hardening",
+      "researchProgress": 0.03703703703703703,
+      "researchWork": 0.6666666666666665,
+      "researchDuration": 18,
+      "researchPaid": 28,
+      "researchStartedAt": 0,
+      "tech": {
+        "civil_defense": 0,
+        "network_hardening": 0,
+        "logistics": 0,
+        "autonomous_systems": 0,
+        "orbital_services": 1,
+        "orbital_resilience": 0,
+        "advanced_sensing": 0,
+        "anomaly_study": 0,
+        "exotic_materials": 0,
+        "field_control": 0
+      },
+      "orbitals": 1,
+      "decision": "Funding Network hardening",
+      "decisionAt": 0,
+      "operations": 0,
+      "defense": 0,
+      "nextOperation": 1.85,
+      "nextResearch": 0,
+      "available": true
+    },
+    {
+      "id": "china",
+      "name": "China",
+      "short": "CHN",
+      "type": "State",
+      "color": "#ffb55b",
+      "domains": [
+        "cyber",
+        "kinetic",
+        "air",
+        "maritime",
+        "electronic",
+        "information",
+        "space"
+      ],
+      "note": "Domain participation describes hypothetical scenario injects, not an assessed capability score.",
+      "budget": 72.68916666666667,
+      "initialBudget": 100,
+      "income": 0.7,
+      "spent": 28.01083333333333,
+      "overflow": 0,
+      "spending": {
+        "operations": 0,
+        "defense": 0,
+        "research": 28,
+        "orbital": 0.010833333333333334,
+        "fronts": 0
+      },
+      "readiness": 78.19151923076922,
+      "fatigue": 7.8916666666666675,
+      "guard": 27.891666666666666,
+      "doctrine": "balanced",
+      "researchFocus": "auto",
+      "researchProject": "network_hardening",
+      "researchProgress": 0.03703703703703703,
+      "researchWork": 0.6666666666666665,
+      "researchDuration": 18,
+      "researchPaid": 28,
+      "researchStartedAt": 0,
+      "tech": {
+        "civil_defense": 0,
+        "network_hardening": 0,
+        "logistics": 0,
+        "autonomous_systems": 0,
+        "orbital_services": 1,
+        "orbital_resilience": 0,
+        "advanced_sensing": 0,
+        "anomaly_study": 0,
+        "exotic_materials": 0,
+        "field_control": 0
+      },
+      "orbitals": 1,
+      "decision": "Funding Network hardening",
+      "decisionAt": 0,
+      "operations": 0,
+      "defense": 0,
+      "nextOperation": 2.2,
+      "nextResearch": 0,
+      "available": true
+    },
+    {
+      "id": "iran",
+      "name": "Iran",
+      "short": "IRN",
+      "type": "State",
+      "color": "#cba3ff",
+      "domains": [
+        "cyber",
+        "air",
+        "maritime",
+        "information",
+        "sabotage"
+      ],
+      "note": "Regional tabletop participant; scenario effects use generic assumed intensities.",
+      "budget": 72.69999999999999,
+      "initialBudget": 100,
+      "income": 0.7,
+      "spent": 28,
+      "overflow": 0,
+      "spending": {
+        "operations": 0,
+        "defense": 0,
+        "research": 28,
+        "orbital": 0,
+        "fronts": 0
+      },
+      "readiness": 78.19151923076922,
+      "fatigue": 7.8916666666666675,
+      "guard": 27.891666666666666,
+      "doctrine": "balanced",
+      "researchFocus": "auto",
+      "researchProject": "network_hardening",
+      "researchProgress": 0.03703703703703703,
+      "researchWork": 0.6666666666666665,
+      "researchDuration": 18,
+      "researchPaid": 28,
+      "researchStartedAt": 0,
+      "tech": {
+        "civil_defense": 0,
+        "network_hardening": 0,
+        "logistics": 0,
+        "autonomous_systems": 0,
+        "orbital_services": 0,
+        "orbital_resilience": 0,
+        "advanced_sensing": 0,
+        "anomaly_study": 0,
+        "exotic_materials": 0,
+        "field_control": 0
+      },
+      "orbitals": 0,
+      "decision": "Funding Network hardening",
+      "decisionAt": 0,
+      "operations": 0,
+      "defense": 0,
+      "nextOperation": 2.55,
+      "nextResearch": 0,
+      "available": true
+    },
+    {
+      "id": "dprk",
+      "name": "North Korea",
+      "short": "DPRK",
+      "type": "State",
+      "color": "#ff77b4",
+      "domains": [
+        "cyber",
+        "kinetic",
+        "ground",
+        "information"
+      ],
+      "note": "Regional tabletop participant; no actual weapon inventory or performance is modeled.",
+      "budget": 72.69999999999999,
+      "initialBudget": 100,
+      "income": 0.7,
+      "spent": 28,
+      "overflow": 0,
+      "spending": {
+        "operations": 0,
+        "defense": 0,
+        "research": 28,
+        "orbital": 0,
+        "fronts": 0
+      },
+      "readiness": 78.19151923076922,
+      "fatigue": 7.8916666666666675,
+      "guard": 27.891666666666666,
+      "doctrine": "balanced",
+      "researchFocus": "auto",
+      "researchProject": "network_hardening",
+      "researchProgress": 0.03703703703703703,
+      "researchWork": 0.6666666666666665,
+      "researchDuration": 18,
+      "researchPaid": 28,
+      "researchStartedAt": 0,
+      "tech": {
+        "civil_defense": 0,
+        "network_hardening": 0,
+        "logistics": 0,
+        "autonomous_systems": 0,
+        "orbital_services": 0,
+        "orbital_resilience": 0,
+        "advanced_sensing": 0,
+        "anomaly_study": 0,
+        "exotic_materials": 0,
+        "field_control": 0
+      },
+      "orbitals": 0,
+      "decision": "Funding Network hardening",
+      "decisionAt": 0,
+      "operations": 0,
+      "defense": 0,
+      "nextOperation": 2.9,
+      "nextResearch": 0,
+      "available": true
+    },
+    {
+      "id": "taliban",
+      "name": "Taliban authorities",
+      "short": "TAL",
+      "type": "De facto authorities in Afghanistan",
+      "color": "#d2bd83",
+      "domains": [
+        "ground",
+        "information",
+        "sabotage"
+      ],
+      "note": "Local and regional disruption only; no assumed nuclear or global peer capability.",
+      "budget": 72.69999999999999,
+      "initialBudget": 100,
+      "income": 0.7,
+      "spent": 28,
+      "overflow": 0,
+      "spending": {
+        "operations": 0,
+        "defense": 0,
+        "research": 28,
+        "orbital": 0,
+        "fronts": 0
+      },
+      "readiness": 78.19151923076922,
+      "fatigue": 7.8916666666666675,
+      "guard": 27.891666666666666,
+      "doctrine": "balanced",
+      "researchFocus": "auto",
+      "researchProject": "network_hardening",
+      "researchProgress": 0.03703703703703703,
+      "researchWork": 0.6666666666666665,
+      "researchDuration": 18,
+      "researchPaid": 28,
+      "researchStartedAt": 0,
+      "tech": {
+        "civil_defense": 0,
+        "network_hardening": 0,
+        "logistics": 0,
+        "autonomous_systems": 0,
+        "orbital_services": 0,
+        "orbital_resilience": 0,
+        "advanced_sensing": 0,
+        "anomaly_study": 0,
+        "exotic_materials": 0,
+        "field_control": 0
+      },
+      "orbitals": 0,
+      "decision": "Funding Network hardening",
+      "decisionAt": 0,
+      "operations": 0,
+      "defense": 0,
+      "nextOperation": 3.25,
+      "nextResearch": 0,
+      "available": true
+    }
+  ],
+  "fronts": [],
+  "satellites": [
+    {
+      "id": "SAT-0001",
+      "name": "NATO-01",
+      "actor": "nato",
+      "status": "online",
+      "health": 1,
+      "role": "communications",
+      "inclinationDeg": 46.53747970238328,
+      "longitudeAscendingNodeDeg": 196.49070675484836,
+      "altitudeKm": 854.3453214690089,
+      "periodHours": 1.7045049310196192,
+      "phaseDeg": 44.64205023832619,
+      "launchedAt": 0,
+      "initial": true,
+      "cost": 0
+    },
+    {
+      "id": "SAT-0002",
+      "name": "RUS-02",
+      "actor": "russia",
+      "status": "online",
+      "health": 1,
+      "role": "communications",
+      "inclinationDeg": 50.243067909032106,
+      "longitudeAscendingNodeDeg": 315.27313236147165,
+      "altitudeKm": 618.4256504289806,
+      "periodHours": 1.7324396827723831,
+      "phaseDeg": 228.5763714183122,
+      "launchedAt": 0,
+      "initial": true,
+      "cost": 0
+    },
+    {
+      "id": "SAT-0003",
+      "name": "CHN-03",
+      "actor": "china",
+      "status": "online",
+      "health": 1,
+      "role": "communications",
+      "inclinationDeg": 61.837754387408495,
+      "longitudeAscendingNodeDeg": 227.83246183767915,
+      "altitudeKm": 572.9093274567276,
+      "periodHours": 1.631367541057989,
+      "phaseDeg": 238.26766289770603,
+      "launchedAt": 0,
+      "initial": true,
+      "cost": 0
+    }
+  ],
+  "researchEvents": [],
+  "campaign": {
+    "day": 1,
+    "phase": "reorganization and research",
+    "cycle": 1,
+    "mode": "episodes",
+    "horizonHours": 168,
+    "windowHours": 168,
+    "truceUntil": 0,
+    "activeOperations": 0,
+    "totalOperations": 0,
+    "totalResearch": 0,
+    "totalDefenses": 0,
+    "totalCaptures": 0,
+    "totalControlRestorations": 0,
+    "orbitalDebris": 0,
+    "debris": 0,
+    "scifi": true,
+    "retention": {
+      "events": 360,
+      "history": 337,
+      "incidents": 280,
+      "fronts": 48,
+      "satellites": 36,
+      "researchEvents": 96,
+      "interventions": 256
+    },
+    "totals": {
+      "operations": 0,
+      "resolved": 0,
+      "defenses": 0,
+      "research": 0,
+      "launches": 3,
+      "captures": 0,
+      "withdrawals": 0,
+      "controlRestorations": 0,
+      "manualActions": 0,
+      "creditIncome": 4.2,
+      "creditSpent": 168.03249999999997,
+      "resourceDeliveries": 0
+    }
+  },
+  "interventions": [],
+  "accounting": {
+    "initialBackupHours": 224,
+    "backupHoursAdded": 0,
+    "backupHoursConsumed": 0,
+    "backupHoursRemaining": 224,
+    "incidentTotal": 0,
+    "byStatus": {
+      "scheduled": 0,
+      "undetected": 0,
+      "active": 0,
+      "detected": 0,
+      "contained": 0,
+      "resolved": 0,
+      "cancelled": 0,
+      "unresolved": 0
+    },
+    "creditBalances": [
+      {
+        "actor": "nato",
+        "initial": 100,
+        "income": 0.7,
+        "spent": 28.01083333333333,
+        "overflow": 0,
+        "remaining": 72.68916666666667,
+        "spending": {
+          "operations": 0,
+          "defense": 0,
+          "research": 28,
+          "orbital": 0.010833333333333334,
+          "fronts": 0
+        }
+      },
+      {
+        "actor": "russia",
+        "initial": 100,
+        "income": 0.7,
+        "spent": 28.01083333333333,
+        "overflow": 0,
+        "remaining": 72.68916666666667,
+        "spending": {
+          "operations": 0,
+          "defense": 0,
+          "research": 28,
+          "orbital": 0.010833333333333334,
+          "fronts": 0
+        }
+      },
+      {
+        "actor": "china",
+        "initial": 100,
+        "income": 0.7,
+        "spent": 28.01083333333333,
+        "overflow": 0,
+        "remaining": 72.68916666666667,
+        "spending": {
+          "operations": 0,
+          "defense": 0,
+          "research": 28,
+          "orbital": 0.010833333333333334,
+          "fronts": 0
+        }
+      },
+      {
+        "actor": "iran",
+        "initial": 100,
+        "income": 0.7,
+        "spent": 28,
+        "overflow": 0,
+        "remaining": 72.69999999999999,
+        "spending": {
+          "operations": 0,
+          "defense": 0,
+          "research": 28,
+          "orbital": 0,
+          "fronts": 0
+        }
+      },
+      {
+        "actor": "dprk",
+        "initial": 100,
+        "income": 0.7,
+        "spent": 28,
+        "overflow": 0,
+        "remaining": 72.69999999999999,
+        "spending": {
+          "operations": 0,
+          "defense": 0,
+          "research": 28,
+          "orbital": 0,
+          "fronts": 0
+        }
+      },
+      {
+        "actor": "taliban",
+        "initial": 100,
+        "income": 0.7,
+        "spent": 28,
+        "overflow": 0,
+        "remaining": 72.69999999999999,
+        "spending": {
+          "operations": 0,
+          "defense": 0,
+          "research": 28,
+          "orbital": 0,
+          "fronts": 0
+        }
+      }
+    ],
+    "lifetimeOperations": 0,
+    "lifetimeResolved": 0,
+    "retainedOperations": 0,
+    "lifetimeResearch": 0,
+    "lifetimeManualActions": 0
+  },
+  "randomState": 2842643944,
+  "recordedActions": [],
+  "replayPosition": 0,
+  "completedRuns": [
+    {
+      "scenario": 5,
+      "name": "Global multi-domain stress",
+      "seed": 444,
+      "mode": "episodes",
+      "hours": 168,
+      "metrics": {
+        "availability": 99.10086214842586,
+        "affectedDemand": 0.8991378515741388,
+        "theaterAvailability": 99.10086214842586,
+        "serviceHoursLost": 2.7056403808643905,
+        "peakAffectedDemand": 2.7657131156951493,
+        "activeIncidents": 0,
+        "scheduledIncidents": 0,
+        "resolvedIncidents": 83,
+        "cancelledIncidents": 0,
+        "totalIncidents": 84,
+        "escalation": 8.991791544976646,
+        "recovery": 100,
+        "resources": {
+          "containmentTeams": 4,
+          "backupKits": 5,
+          "repairTeams": 4,
+          "aidTeams": 4,
+          "negotiations": 1
+        },
+        "restorationCapacity": 0.32999999999999996,
+        "stepHours": 0.08333333333333333,
+        "horizonHours": 168,
+        "campaignDay": 8,
+        "researchMilestones": 51,
+        "activeFronts": 1,
+        "onlineSatellites": 10,
+        "totalOperations": 84
+      },
+      "operations": 84,
+      "research": 51
+    }
+  ],
+  "replay": {
+    "initialConfiguration": {
+      "scenario": 6,
+      "seed": 105174,
+      "resilience": 50,
+      "response": 50,
+      "backup": 8,
+      "tempo": 1,
+      "ceasefireAt": 24,
+      "policy": "balanced",
+      "mode": "episodes",
+      "aggression": 55,
+      "researchPace": 4,
+      "scifi": true
+    },
+    "targetTime": 0.16666666666666666,
+    "actions": [],
+    "note": "Replay reconstructs decisions from the seed and initial state; exported detailed logs are a bounded recent window in campaign mode."
+  },
+  "research": {
+    "asOf": "2026-10-07",
+    "sources": [
+      {
+        "id": "nato-washington",
+        "title": "Washington Summit Declaration",
+        "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration",
+        "organization": "NATO",
+        "date": "2024-07-10",
+        "claim": "NATO identifies Russian aggression as a central security concern, describes challenges from China, and states that Iran and DPRK supplied military support to Russia. It also addresses cyber, hybrid and space threats from state and non-state actors. These are attributed NATO assessments from 2024.",
+        "modelUse": "Separate named actors and different domains; do not convert this declaration into numerical probabilities or a single unified adversary."
+      },
+      {
+        "id": "nato-resilience",
+        "title": "Resilience, civil preparedness and Article 3",
+        "url": "https://nato.int/en/what-we-do/deterrence-and-defence/resilience-civil-preparedness-and-article-3",
+        "organization": "NATO",
+        "date": "2026-09-18",
+        "claim": "Civil preparedness covers government continuity, essential services and civilian support. Seven connected requirements include energy, communications, transport, food and water, mass-casualty capacity, population movement, and continuity of government. A disruption in one area can affect others.",
+        "modelUse": "Model connected service capacity, backups, continuity, recovery and civilian pressure instead of only projectile counts."
+      },
+      {
+        "id": "nato-cyber",
+        "title": "Cyber defence",
+        "url": "https://www.nato.int/en/what-we-do/deterrence-and-defence/cyber-defence",
+        "organization": "NATO",
+        "date": "2024-07-30",
+        "claim": "NATO treats cyberspace as an operational domain, supports prevention, detection, response and recovery, and describes political consultation. Significant cumulative cyber activity might lead to Article 5 consideration case by case.",
+        "modelUse": "Include cyber disruption and delayed attribution; represent escalation decisions as explicit scenario assumptions, never an automatic real-world rule."
+      },
+      {
+        "id": "cisa-dependencies",
+        "title": "Infrastructure Dependency Primer: Learn",
+        "url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/resilience-services/infrastructure-dependency-primer/learn",
+        "organization": "CISA",
+        "date": null,
+        "claim": "Infrastructure systems have dependencies; communications, energy, transportation and water are central examples. Electricity supports nearly all other infrastructure operations.",
+        "modelUse": "Use a directed, aggregate dependency graph and show the originating disruption separately from propagated loss of service."
+      },
+      {
+        "id": "cisa-resilience",
+        "title": "Infrastructure Dependency Primer: Implement",
+        "url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/resilience-services/infrastructure-dependency-primer/implement",
+        "organization": "CISA",
+        "date": null,
+        "claim": "Resilience measures include backup power, alternate providers, commodity reserves, continuity procedures, maintenance and recovery planning. Backup systems may themselves depend on other services, and workarounds have limits in duration.",
+        "modelUse": "Backup power and fuel are finite buffers; transport, staff and supplies limit repair. Compare preparedness policies using identical assumed incidents."
+      },
+      {
+        "id": "fema-lifelines",
+        "title": "Community Lifelines Toolkit 2.1",
+        "url": "https://www.fema.gov/sites/default/files/documents/fema_lifelines-toolkit-v2.1_2023.pdf",
+        "organization": "FEMA",
+        "date": "2023-07",
+        "claim": "The lifelines framework assesses safety, food/shelter, health, energy, communications, transportation, hazardous materials and water. It connects incident status, human impact, response actions, limiting factors and expected restoration.",
+        "modelUse": "Organize city/service telemetry around availability, unmet need, repair constraints and restoration rather than fabricated casualty predictions."
+      },
+      {
+        "id": "nist-response",
+        "title": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile (SP 800-61 Rev. 3)",
+        "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=959417",
+        "organization": "NIST",
+        "date": "2025-04",
+        "claim": "Preparedness involves governance, identification and protection. Incident handling includes detection, prioritization, containment, eradication, restoration, reporting and communication. These functions are integrated, not a universal fixed sequence.",
+        "modelUse": "Abstract cyber events into concealed disruption, detection, containment and recovery, with configurable times and no exploit implementation."
+      },
+      {
+        "id": "icrc-urban",
+        "title": "Urban services during protracted armed conflict: A call for a better approach to assisting affected people",
+        "url": "https://www.icrc.org/en/document/urban-services-protracted-conflict-report",
+        "organization": "ICRC",
+        "date": "2015-10-06",
+        "claim": "Urban conflict causes both direct damage and cumulative degradation of interconnected essential services. The report emphasizes prolonged loss of electricity, water and sanitation and the resulting civilian consequences.",
+        "modelUse": "Track immediate damage separately from delayed service degradation; include cumulative disruption and restoration over days."
+      },
+      {
+        "id": "unama-authorities",
+        "title": "UNAMA press releases — Five years on, Afghanistan’s future depends on inclusive progress and sustained international engagement",
+        "url": "https://unama.unmissions.org/en/press-releases",
+        "organization": "UNAMA",
+        "date": "2026-08-13",
+        "claim": "UNAMA describes the Taliban as Afghanistan’s de facto authorities following their 2021 takeover. Its August 2026 statement calls for inclusive progress and sustained international engagement.",
+        "modelUse": "Keep Taliban as a distinct governing movement/de facto authority label and Afghanistan as the civilian geography; do not infer strategic arsenals or cyber parity."
+      },
+      {
+        "id": "un-afghanistan",
+        "title": "Noon briefing of 17 April 2026 — Afghanistan",
+        "url": "https://www.un.org/sg/en/content/highlight/2026-04-17.html",
+        "organization": "United Nations / OCHA briefing",
+        "date": "2026-04-17",
+        "claim": "OCHA reports that cross-border hostilities damaged civilian homes, health facilities and schools, while insecurity and access constraints obstructed humanitarian assistance.",
+        "modelUse": "Regional conflict affects civilian services and the capacity to deliver aid; nationality is not a proxy for hostility."
+      },
+      {
+        "title": "Satellite communications",
+        "url": "https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Satellite_communications",
+        "organization": "European Space Agency",
+        "date": null,
+        "claim": "Satellite services support communications, remote connectivity and emergency services, alongside terrestrial systems. Designs, orbits and service roles vary.",
+        "modelUse": "Give abstract communications satellites service-support effects and represent redundancy; do not imply every city depends equally or exclusively on satellites."
+      },
+      {
+        "title": "ESA’s Annual Space Environment Report, Issue 10.0",
+        "url": "https://www.sdo.esoc.esa.int/publications/Space_Environment_Report_I10R0_20260501.pdf",
+        "organization": "European Space Agency Space Debris Office",
+        "date": "2026-05-01",
+        "claim": "Orbital debris creates shared collision risks. Mitigation includes limiting debris release, preventing breakups and collisions, and post-mission disposal. Some environment assessments depend on modeling assumptions and incomplete observation.",
+        "modelUse": "Treat debris as a common burden affecting all factions, preserve consequences of losses and maintenance, and label the game’s risk/decay rates as invented rather than orbital predictions."
+      },
+      {
+        "title": "Technology Readiness Levels",
+        "url": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/technology-readiness-levels/",
+        "organization": "NASA",
+        "date": "2023-09-27",
+        "updated": "2026-06-25",
+        "claim": "NASA’s nine technology-readiness levels describe increasing maturity, from basic research through experimental validation, prototypes and successful operational demonstration. Readiness is assessed against evidence, not simply funding elapsed.",
+        "modelUse": "Separate funded research, maturation and deployment. The game’s unlock thresholds, costs and benefits are invented progression rules, not empirical TRL predictions."
+      }
+    ],
+    "actorNotes": [
+      {
+        "id": "nato",
+        "name": "NATO",
+        "type": "Defensive alliance of member states",
+        "context": "Represent member countries separately from alliance-level coordination. Consultation and collective response are political decisions, not automatic damage thresholds.",
+        "sourceUrls": [
+          "https://nato.int/en/what-we-do/deterrence-and-defence/resilience-civil-preparedness-and-article-3",
+          "https://www.nato.int/en/what-we-do/deterrence-and-defence/cyber-defence"
+        ]
+      },
+      {
+        "id": "russia",
+        "name": "Russia",
+        "type": "State",
+        "context": "Named in NATO’s 2024 declaration in relation to aggression against Ukraine and Euro-Atlantic security. Scenario actions are hypothetical, not forecasts.",
+        "sourceUrls": [
+          "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+        ]
+      },
+      {
+        "id": "china",
+        "name": "China",
+        "type": "State",
+        "context": "NATO’s 2024 declaration describes strategic challenges and concern over China–Russia relations. Do not collapse China and Russia into one actor.",
+        "sourceUrls": [
+          "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+        ]
+      },
+      {
+        "id": "iran",
+        "name": "Iran",
+        "type": "State",
+        "context": "NATO’s 2024 declaration describes destabilizing actions and military support to Russia. This does not establish a numerical attack likelihood or a nuclear arsenal.",
+        "sourceUrls": [
+          "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+        ]
+      },
+      {
+        "id": "dprk",
+        "name": "North Korea (DPRK)",
+        "type": "State",
+        "context": "NATO’s 2024 declaration addresses DPRK military support to Russia and proliferation concerns. Keep its scenario inputs distinct from other states.",
+        "sourceUrls": [
+          "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+        ]
+      },
+      {
+        "id": "taliban",
+        "name": "Taliban",
+        "type": "Governing movement / de facto authorities in Afghanistan",
+        "context": "Separate the Taliban actor label from Afghanistan’s population. These sources do not substantiate strategic nuclear or equivalent global cyber capability; regional security and humanitarian scenarios are appropriate.",
+        "sourceUrls": [
+          "https://unama.unmissions.org/en/press-releases",
+          "https://www.un.org/sg/en/content/highlight/2026-04-17.html"
+        ]
+      },
+      {
+        "id": "unknown",
+        "name": "Unattributed / non-state incident",
+        "type": "Unknown actor or non-state group",
+        "context": "An observed outage does not establish hostile origin or state responsibility. Keep origin, claimed attribution and model ground truth distinct.",
+        "sourceUrls": [
+          "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=959417"
+        ]
+      }
+    ],
+    "limits": [
+      "Conceptual relationships are source-grounded; every numerical coupling, incident severity, delay, resource level and recovery time is an explicit illustrative scenario assumption unless separately calibrated.",
+      "No sourced statistical probability of conflict, actor ranking, attack success, casualty count or country resilience score is established by these references.",
+      "A named-actor scenario is a hypothetical tabletop exercise; its event list is not a report of actual operations or an intelligence forecast.",
+      "City markers denote aggregate metropolitan service demand. They are not maps of actual facilities, networks, weapon targets, vulnerabilities or operational plans.",
+      "Cyber and information effects are abstractions of availability, integrity, detection delay and coordination; no exploit, access mechanism, malware or attack execution is modeled.",
+      "Escalation is an explicit scenario rule or user decision. NATO collective defence cannot be predicted from a service outage alone.",
+      "Countries and civilian populations remain distinct from governments, armed forces and other organizations. Taliban is not interchangeable with Afghanistan or with a nuclear-armed state.",
+      "A category inventory can cover major domains without claiming every attack type or military-grade completeness. Physical damage, dependency losses and information uncertainty need separate state variables.",
+      "No chemical/biological agent behavior, weaponized dispersal, nuclear yield-to-damage computation or precise civilian casualty forecasting is supported by this model.",
+      "Dates describe the reference publication or page update; asOf is the research date. Source links may require internet, but the simulator should run offline."
+    ],
+    "campaignContext": "Documented concepts: satellite-dependent services, orbital debris as a shared risk, and development maturity assessed through evidence. All campaign faction budgets, R&D pacing, unlock effects, satellite strengths, invasion/control mechanics and risk rates are fictional game assumptions. Optional alien artifacts and reverse-engineered alien technology are science-fiction lore with no factual claim or source support. Enabling that mode changes the game rules; it does not reveal a classified or documented real-world program."
+  },
+  "comparison": [
+    {
+      "label": "CONSTRAINED RESPONSE",
+      "configuration": {
+        "scenario": 6,
+        "seed": 105174,
+        "resilience": 25,
+        "response": 25,
+        "backup": 4,
+        "tempo": 1,
+        "ceasefireAt": 24,
+        "policy": "balanced",
+        "mode": "episodes",
+        "aggression": 55,
+        "researchPace": 4,
+        "scifi": true
+      },
+      "samples": [
+        {
+          "seed": 105174,
+          "loss": 0.8872307247785679,
+          "availability": 98.74485179824255,
+          "peak": 2.0354794934599028,
+          "theaterAvailability": 94.93626930516116
+        },
+        {
+          "seed": 105175,
+          "loss": 0.8624414711147214,
+          "availability": 98.64480310568383,
+          "peak": 2.2093664486852447,
+          "theaterAvailability": 94.26093771324436
+        },
+        {
+          "seed": 105176,
+          "loss": 0.8528077607897131,
+          "availability": 98.05830062338806,
+          "peak": 2.066015725549363,
+          "theaterAvailability": 91.57669845778427
+        }
+      ],
+      "meanLoss": 0.8674933188943341,
+      "minLoss": 0.8528077607897131,
+      "maxLoss": 0.8872307247785679,
+      "meanAvailability": 98.48265184243814
+    },
+    {
+      "label": "CURRENT SETUP",
+      "configuration": {
+        "scenario": 6,
+        "seed": 105174,
+        "resilience": 50,
+        "response": 50,
+        "backup": 8,
+        "tempo": 1,
+        "ceasefireAt": 24,
+        "policy": "balanced",
+        "mode": "episodes",
+        "aggression": 55,
+        "researchPace": 4,
+        "scifi": true
+      },
+      "samples": [
+        {
+          "seed": 105174,
+          "loss": 0.4939643837620301,
+          "availability": 99.50001081591026,
+          "peak": 1.4683922930687316,
+          "theaterAvailability": 98.10426660596896
+        },
+        {
+          "seed": 105175,
+          "loss": 0.43709288166099947,
+          "availability": 99.09509259211771,
+          "peak": 1.6484927337497481,
+          "theaterAvailability": 96.14871205065879
+        },
+        {
+          "seed": 105176,
+          "loss": 0.4715335468284491,
+          "availability": 99.5451470571068,
+          "peak": 1.702041388494493,
+          "theaterAvailability": 98.1548147672072
+        }
+      ],
+      "meanLoss": 0.4675302707504929,
+      "minLoss": 0.43709288166099947,
+      "maxLoss": 0.4939643837620301,
+      "meanAvailability": 99.38008348837826
+    },
+    {
+      "label": "STRONGER PREPAREDNESS",
+      "configuration": {
+        "scenario": 6,
+        "seed": 105174,
+        "resilience": 80,
+        "response": 80,
+        "backup": 16,
+        "tempo": 1,
+        "ceasefireAt": 24,
+        "policy": "balanced",
+        "mode": "episodes",
+        "aggression": 55,
+        "researchPace": 4,
+        "scifi": true
+      },
+      "samples": [
+        {
+          "seed": 105174,
+          "loss": 0.2432990699470959,
+          "availability": 99.29601502789762,
+          "peak": 0.9307762045006314,
+          "theaterAvailability": 96.88517049428896
+        },
+        {
+          "seed": 105175,
+          "loss": 0.2693862366586596,
+          "availability": 99.8101106550845,
+          "peak": 1.157336315369804,
+          "theaterAvailability": 99.25369761732149
+        },
+        {
+          "seed": 105176,
+          "loss": 0.24559880326141637,
+          "availability": 99.6059128770855,
+          "peak": 0.8871978832310248,
+          "theaterAvailability": 98.3860227361413
+        }
+      ],
+      "meanLoss": 0.25276136995572396,
+      "minLoss": 0.2432990699470959,
+      "maxLoss": 0.2693862366586596,
+      "meanAvailability": 99.57067952002255
+    }
+  ],
+  "display": {
+    "selectedRegion": "london",
+    "layer": "all",
+    "enabledDomains": [
+      "cyber",
+      "kinetic",
+      "air",
+      "maritime",
+      "ground",
+      "electronic",
+      "information",
+      "space",
+      "sabotage",
+      "cbrn"
+    ],
+    "geometry": "City anchors and schematic incident relations; no real facility networks."
+  }
+}

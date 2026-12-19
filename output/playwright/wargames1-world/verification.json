@@ -1,0 +1,194 @@
+{
+  "date": "2026-10-07",
+  "artifact": "wargames1-openai-gpt6.1-xhigh.html",
+  "bytes": 2837546,
+  "sha256": "4afec38daba7f815431ebbfb5210c6822936e283246f95a831160ee700996153",
+  "worldCounts": {
+    "countries": 197,
+    "unMembers": 193,
+    "observerStates": 2,
+    "additionalEconomies": 2,
+    "territories": 52,
+    "polarRegions": 4,
+    "actors": 197,
+    "regions": 266,
+    "atlasEntries": 250,
+    "arcticSupplementalAnchors": 4
+  },
+  "scenarios": 16,
+  "referenceRecords": 108,
+  "reports": [
+    {
+      "report": "research/world-data-checks.json",
+      "runnerOrGuide": "research/README.md",
+      "passed": 32,
+      "total": 32,
+      "status": "passing",
+      "scope": "Final country, geography, economic provenance and source validation",
+      "reportSHA256": "9e31da838097c52cfaa9bd71659e240115091775d6609e7b5b5b2a2ebad61a75",
+      "provenance": {
+        "hashes": {
+          "world-data": "18c78a6216f646ed073968d85f0ae98af1ef9a6c8143c6bf428de794ce23cb9d",
+          "geopolitics-data": "bc9281ada7603252c08a852be7ae19a5e58a50d3051b4672ba9268cb9b1f4c65",
+          "space-data": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9"
+        }
+      }
+    },
+    {
+      "report": "engine-checks.json",
+      "runnerOrGuide": "verify-world-engine.cjs",
+      "passed": 19,
+      "total": 19,
+      "status": "passing",
+      "scope": "Final exact engine/data components;19 checks including100 planning years",
+      "reportSHA256": "0e68541a3fa27a634e9cc9f2eb0b2ad393aa2c73fb1ef0a9b545336d2e17659a",
+      "provenance": {
+        "hashes": {
+          "strategic-core": "ac8ae08d5e9f3f9a6bb6d0ca3d46d571db65b5c75e579d7a994845d8620d9799",
+          "campaign-core": "4e81e9f1bea53173191abaa21737251e0e128e0975524cfd0a133db58f1d56b5",
+          "space-core": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+          "world-data": "18c78a6216f646ed073968d85f0ae98af1ef9a6c8143c6bf428de794ce23cb9d",
+          "geopolitics-data": "bc9281ada7603252c08a852be7ae19a5e58a50d3051b4672ba9268cb9b1f4c65",
+          "space-data": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9"
+        },
+        "embeddedArtifact": {
+          "path": "wargames1-openai-gpt6.1-xhigh.html",
+          "sha256": "c2861e6183d65c687b89d0be1abeed1da5886b0e18cfd70d2390be723b9d3391",
+          "engineMatches": {
+            "strategic-core": true,
+            "campaign-core": true,
+            "space-core": true
+          },
+          "dataMatches": {
+            "world-data": true,
+            "geopolitics-data": true,
+            "space-data": true
+          }
+        }
+      }
+    },
+    {
+      "report": "static-checks.json",
+      "runnerOrGuide": "verify-static.py",
+      "passed": 29,
+      "total": 29,
+      "status": "passing",
+      "scope": "Final HTML syntax, preserved assets/data, source registry, geographic identity and offline dependencies",
+      "reportSHA256": "2a5ecad26a3b7d7e11d1da5ca2406c01b7fdf2f2e65c90398c4aa14e239384da",
+      "provenance": {
+        "htmlSHA256": "4afec38daba7f815431ebbfb5210c6822936e283246f95a831160ee700996153"
+      }
+    },
+    {
+      "report": "browser-checks.json",
+      "runnerOrGuide": "verify-browser.cjs",
+      "passed": 14,
+      "total": 14,
+      "status": "passing-predecessor",
+      "scope": "Broad application controls/export/replay on c2861 predecessor; final change only playback scheduling/snapshot flushing",
+      "reportSHA256": "d7f5255bfefc6f6e4c758ddedf0372ab71bd6b154c07eb247557421c6351443e",
+      "provenance": {
+        "htmlSHA256": "c2861e6183d65c687b89d0be1abeed1da5886b0e18cfd70d2390be723b9d3391"
+      }
+    },
+    {
+      "report": "repeat-comparison-ui-checks.json",
+      "runnerOrGuide": "verify-repeat-comparison-ui.cjs",
+      "passed": 24,
+      "total": 24,
+      "status": "passing-predecessor",
+      "scope": "24 actual UI/archive/comparison/export checks on c2861 predecessor; nine independent matching references; final playback boundaries separately checked",
+      "reportSHA256": "c273686614c430feba621bb307bdfba80fe31626a4d9081159dc786a7b493fcd",
+      "provenance": {
+        "loadedHTMLSha256": "c2861e6183d65c687b89d0be1abeed1da5886b0e18cfd70d2390be723b9d3391",
+        "currentFileSha256": "c2861e6183d65c687b89d0be1abeed1da5886b0e18cfd70d2390be723b9d3391"
+      }
+    },
+    {
+      "report": "world-ui-checks.json",
+      "runnerOrGuide": "verify-world-ui.cjs",
+      "passed": 31,
+      "total": 31,
+      "status": "passing-provisional",
+      "scope": "Provisional262-anchor atlas/UI coverage; final geography exercised in later WebGL/delta suites",
+      "reportSHA256": "76c07e826eef5be869eb1cd9368d841cedc8c0ca71c316a59bce179fb6303b68",
+      "provenance": {
+        "sha256": "5d45c1da6aeb1d1b050da7202a188d487cc481bc3fb3bd54cb6085f4f027d578"
+      }
+    },
+    {
+      "report": "world-final-ui-checks.json",
+      "runnerOrGuide": "verify-world-final-ui.cjs",
+      "passed": 25,
+      "total": 26,
+      "status": "responsiveness-finding-resolved-by-final-delta",
+      "scope": "Final-data WebGL controls/poles/search/evidence/mobile;25 passed, live-pause latency failed and triggered the subsequent application fix",
+      "reportSHA256": "78adb7230cbc58626ba8f841f20c36ab92e75e087ebad4d486c389c53370d7fb",
+      "provenance": {
+        "sha256": "c2861e6183d65c687b89d0be1abeed1da5886b0e18cfd70d2390be723b9d3391"
+      }
+    },
+    {
+      "report": "world-playback-checks.json",
+      "runnerOrGuide": "verify-world-playback.cjs",
+      "passed": 13,
+      "total": 13,
+      "status": "passing-final",
+      "scope": "Final HTML WebGL/live-state/pause/replay/compute-limit and actual14\u219215\u21920 episode transitions",
+      "reportSHA256": "110510b2fd2380af76e530849c14c12e271234ab3abe50807bf0f2e5bb3ce575",
+      "provenance": {
+        "sha256": "4afec38daba7f815431ebbfb5210c6822936e283246f95a831160ee700996153"
+      }
+    }
+  ],
+  "verifiedFinalComponents": {
+    "strategic-core": {
+      "normalizedEmbeddedSHA256": "ac8ae08d5e9f3f9a6bb6d0ca3d46d571db65b5c75e579d7a994845d8620d9799",
+      "matchesEngineTest": true
+    },
+    "campaign-core": {
+      "normalizedEmbeddedSHA256": "4e81e9f1bea53173191abaa21737251e0e128e0975524cfd0a133db58f1d56b5",
+      "matchesEngineTest": true
+    },
+    "space-core": {
+      "normalizedEmbeddedSHA256": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+      "matchesEngineTest": true
+    },
+    "world-data": {
+      "componentFileSHA256": "18c78a6216f646ed073968d85f0ae98af1ef9a6c8143c6bf428de794ce23cb9d",
+      "embeddedJSONSemanticallyEqual": true,
+      "matchesEngineTest": true
+    },
+    "geopolitics-data": {
+      "componentFileSHA256": "bc9281ada7603252c08a852be7ae19a5e58a50d3051b4672ba9268cb9b1f4c65",
+      "embeddedJSONSemanticallyEqual": true,
+      "matchesEngineTest": true
+    },
+    "space-data": {
+      "componentFileSHA256": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9",
+      "embeddedJSONSemanticallyEqual": true,
+      "matchesEngineTest": true
+    }
+  },
+  "finalPlaybackEvidence": {
+    "pauseAt2HoursPerSecondMs": 869,
+    "pauseAt24HoursPerSecondMs": 506,
+    "priorPauseMs": 10114,
+    "note": "Measured in headless WebGL/SwiftShader during this session; not a general device performance guarantee."
+  },
+  "reproducibleBuild": {
+    "command": "python3 output/playwright/wargames1-world/assemble-world.py",
+    "componentsDirectory": "components/",
+    "testedOutputSHA256": "4afec38daba7f815431ebbfb5210c6822936e283246f95a831160ee700996153",
+    "byteExact": true
+  },
+  "provenanceNote": "The final application change only budgets live stepping and snapshot/redraw work, flushes current state on interaction, and labels compute-limited playback. Final static/delta checks cover that change. All three engine scripts and all three datasets match the reviewed/tested final components. Earlier broad suites retain their actual loaded hashes; no full predecessor run is relabeled a final-file run. The historical WebGL responsiveness failure is retained and its final fix tested13/13.",
+  "limitations": [
+    "Internal simulation/UI consistency is verified; no empirical global military/AI dominance forecast is claimed.",
+    "166 newly added national space profiles are explicitly unassessed common priors;4 additional programs have selected official context.",
+    "Territorial parent funding is a model convention, not aggregation of observed GDP or a judgment of sovereignty.",
+    "Region cohorts and nearest-anchor dependencies are synthetic; polar regions have no national treasury, attack role or conquest state."
+  ],
+  "guide": "war-games.md",
+  "memory": "memory/2026-10-07.md"
+}

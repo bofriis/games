@@ -1,0 +1,281 @@
+{
+  "input": "/Users/bofriis/Dropbox/workspace/games/output/playwright/space-astra-mars-strike-input.json",
+  "model": "reduced major-body shooting prototype; full 37-body validation still required",
+  "bodies": [
+    "sun",
+    "mercury",
+    "venus",
+    "earth",
+    "mars",
+    "jupiter",
+    "saturn",
+    "uranus",
+    "neptune",
+    "moon",
+    "visitor"
+  ],
+  "calls": 29,
+  "wallMs": 3905.57325,
+  "history": [
+    {
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -5575967664.3982525,
+        244671156.16580057,
+        -5274232075.041508
+      ],
+      "norm": 7679114750.442987,
+      "status": "completed",
+      "contact": null,
+      "approach": {
+        "timeSeconds": 315581184,
+        "distanceKm": 7679114750.442986,
+        "surfaceGapKm": 7679104360.942986,
+        "relativeSpeedKmS": 41.27526541397435,
+        "radialSpeedKmS": -37.69198942720658
+      },
+      "timeSeconds": 315581184,
+      "steps": 5477,
+      "frames": 5474,
+      "wallMs": 120.30341599999998
+    },
+    {
+      "delta": [
+        5547298560.939079,
+        -244875415.1220405,
+        5244499822.925605
+      ],
+      "residual": [
+        335050468.6759641,
+        -3909043.8582233684,
+        15643634.596238501
+      ],
+      "norm": 335438251.3775812,
+      "status": "completed",
+      "contact": null,
+      "approach": {
+        "timeSeconds": 311273076.0674688,
+        "distanceKm": 62647575.342654936,
+        "surfaceGapKm": 62637185.842654936,
+        "relativeSpeedKmS": 78.31838226478092,
+        "radialSpeedKmS": 1.0112345513687827e-9
+      },
+      "timeSeconds": 315581184,
+      "steps": 5514,
+      "frames": 5511,
+      "wallMs": 131.199292
+    },
+    {
+      "delta": [
+        5371737398.57225,
+        -227543562.591079,
+        5076400978.968027
+      ],
+      "residual": [
+        -8259053.427731872,
+        14067229.486435104,
+        -19889107.323292047
+      ],
+      "norm": 25723053.844044026,
+      "status": "completed",
+      "contact": null,
+      "approach": {
+        "timeSeconds": 315581184,
+        "distanceKm": 25723053.84404405,
+        "surfaceGapKm": 25712664.34404405,
+        "relativeSpeedKmS": 92.4141024061622,
+        "radialSpeedKmS": -69.88503440749678
+      },
+      "timeSeconds": 315581184,
+      "steps": 5480,
+      "frames": 5477,
+      "wallMs": 131.05608299999994
+    },
+    {
+      "delta": [
+        5367925934.309411,
+        -245081335.7896813,
+        5093383592.037309
+      ],
+      "residual": [
+        -5247022.010620713,
+        -4531475.008003827,
+        2817720.984870255
+      ],
+      "norm": 7483652.669430866,
+      "status": "completed",
+      "contact": null,
+      "approach": {
+        "timeSeconds": 315542299.5010687,
+        "distanceKm": 1011055.3823090694,
+        "surfaceGapKm": 1000665.8823090694,
+        "relativeSpeedKmS": 399.8744845077379,
+        "radialSpeedKmS": -1.798307231408976e-7
+      },
+      "timeSeconds": 315581184,
+      "steps": 5554,
+      "frames": 5550,
+      "wallMs": 144.51241700000014
+    },
+    {
+      "delta": [
+        5363867558.271328,
+        -247393708.2546719,
+        5094460536.829366
+      ],
+      "residual": [
+        -3367843.0224434137,
+        1364216.1030040737,
+        -3108262.8274052143
+      ],
+      "norm": 4781709.945589074,
+      "status": "completed",
+      "contact": null,
+      "approach": {
+        "timeSeconds": 315581184,
+        "distanceKm": 4781709.945589038,
+        "surfaceGapKm": 4771320.445589038,
+        "relativeSpeedKmS": 188.87758254383326,
+        "radialSpeedKmS": -180.94757873309658
+      },
+      "timeSeconds": 315581184,
+      "steps": 5498,
+      "frames": 5494,
+      "wallMs": 131.0071250000001
+    },
+    {
+      "delta": [
+        5363576120.203845,
+        -249825264.01924837,
+        5096924239.287386
+      ],
+      "residual": [
+        -2283740.1733229756,
+        -671649.5669621928,
+        -270119.1706173122
+      ],
+      "norm": 2395735.1035506283,
+      "status": "completed",
+      "contact": null,
+      "approach": {
+        "timeSeconds": 315574833.77821785,
+        "distanceKm": 59084.626937955734,
+        "surfaceGapKm": 48695.126937955734,
+        "relativeSpeedKmS": 1642.5062540224399,
+        "radialSpeedKmS": -0.00013965528653561991
+      },
+      "timeSeconds": 315581184,
+      "steps": 5610,
+      "frames": 5559,
+      "wallMs": 133.82341600000018
+    },
+    {
+      "delta": [
+        5362850328.664637,
+        -250446092.1963479,
+        5097334921.09333
+      ],
+      "residual": [
+        -1324396.3834972382,
+        171976.0457671145,
+        -802493.6441751719
+      ],
+      "norm": 1558074.962856346,
+      "status": "completed",
+      "contact": null,
+      "approach": {
+        "timeSeconds": 315581184,
+        "distanceKm": 1558074.9628563235,
+        "surfaceGapKm": 1547685.4628563235,
+        "relativeSpeedKmS": 323.4007234428289,
+        "radialSpeedKmS": -321.3002327927789
+      },
+      "timeSeconds": 315581184,
+      "steps": 5511,
+      "frames": 5507,
+      "wallMs": 142.69870899999978
+    },
+    {
+      "delta": [
+        5362823581.819657,
+        -250939266.66392523,
+        5097845756.159445
+      ],
+      "residual": [
+        -193.01273828744888,
+        6777.222616387531,
+        -7872.338276565075
+      ],
+      "norm": 10389.499999994583,
+      "hit": true,
+      "status": "contact",
+      "contact": {
+        "branch": "actual",
+        "pair": [
+          4,
+          10
+        ],
+        "contactDistanceKm": 10389.5,
+        "timeSeconds": 315579694.52360874,
+        "ids": [
+          "mars",
+          "visitor"
+        ]
+      },
+      "approach": {
+        "timeSeconds": 315579694.52360874,
+        "distanceKm": 10389.5,
+        "surfaceGapKm": 0,
+        "relativeSpeedKmS": 3915.5185847974976,
+        "radialSpeedKmS": -3134.2554162771626
+      },
+      "timeSeconds": 315579694.52360874,
+      "steps": 5573,
+      "frames": 5539,
+      "wallMs": 135.1295409999998
+    }
+  ],
+  "result": {
+    "delta": [
+      5362823581.819657,
+      -250939266.66392523,
+      5097845756.159445
+    ],
+    "residual": [
+      -193.01273828744888,
+      6777.222616387531,
+      -7872.338276565075
+    ],
+    "norm": 10389.499999994583,
+    "hit": true,
+    "status": "contact",
+    "contact": {
+      "branch": "actual",
+      "pair": [
+        4,
+        10
+      ],
+      "contactDistanceKm": 10389.5,
+      "timeSeconds": 315579694.52360874,
+      "ids": [
+        "mars",
+        "visitor"
+      ]
+    },
+    "approach": {
+      "timeSeconds": 315579694.52360874,
+      "distanceKm": 10389.5,
+      "surfaceGapKm": 0,
+      "relativeSpeedKmS": 3915.5185847974976,
+      "radialSpeedKmS": -3134.2554162771626
+    },
+    "timeSeconds": 315579694.52360874,
+    "steps": 5573,
+    "frames": 5539,
+    "wallMs": 135.1295409999998
+  }
+}

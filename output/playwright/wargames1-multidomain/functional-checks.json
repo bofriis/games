@@ -1,0 +1,251 @@
+{
+  "target": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "sha256": "c2153806b9e3017a4a9b0da5f526f712a9833877b1c14b327b11e03f50a7c693",
+  "timestamp": "2026-10-07T01:48:08.611Z",
+  "passed": 45,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Computed six-hour warm start is paused for reduced motion",
+      "pass": true
+    },
+    {
+      "name": "Warm start matches engine reconstruction",
+      "pass": true
+    },
+    {
+      "name": "28 cities, six actors, ten domains, seven service layers",
+      "pass": true
+    },
+    {
+      "name": "Backup deployment consumes finite allowance and records time",
+      "pass": true
+    },
+    {
+      "name": "Isolation and recovery-policy changes recorded",
+      "pass": true
+    },
+    {
+      "name": "Forward seek replays interventions exactly",
+      "pass": true
+    },
+    {
+      "name": "Backward seek restores reserves and retains future actions",
+      "pass": true
+    },
+    {
+      "name": "Playback applies actions at their original model boundary",
+      "pass": true,
+      "detail": {
+        "time": 6,
+        "replayIndex": 3
+      }
+    },
+    {
+      "name": "Playback at action boundary matches independent reconstruction",
+      "pass": true
+    },
+    {
+      "name": "New intervention after rewind replaces future branch",
+      "pass": true
+    },
+    {
+      "name": "Branched timeline remains reproducible",
+      "pass": true
+    },
+    {
+      "name": "Cancelled configuration cannot leak into restart",
+      "pass": true
+    },
+    {
+      "name": "Applying configuration starts new reproducible run",
+      "pass": true
+    },
+    {
+      "name": "Changed configuration matches reference",
+      "pass": true
+    },
+    {
+      "name": "Nine matched-seed comparisons finish",
+      "pass": true
+    },
+    {
+      "name": "Comparison leaves live run unchanged",
+      "pass": true
+    },
+    {
+      "name": "Export contains model, inputs, events, sources and action provenance",
+      "pass": true
+    },
+    {
+      "name": "Comparison exports three conditions and nine matched seed samples",
+      "pass": true
+    },
+    {
+      "name": "Stronger preparedness improves loss in this fixture",
+      "pass": true,
+      "detail": [
+        {
+          "label": "CONSTRAINED RESPONSE",
+          "loss": 1.3116781275691274
+        },
+        {
+          "label": "CURRENT SETUP",
+          "loss": 0.9620059938506915
+        },
+        {
+          "label": "STRONGER PREPAREDNESS",
+          "loss": 0.6951130480156706
+        }
+      ]
+    },
+    {
+      "name": "Deep dive includes dated sources and explicit limitations",
+      "pass": true
+    },
+    {
+      "name": "Escape dismisses modal",
+      "pass": true
+    },
+    {
+      "name": "Scenario 0 initializes and simulates reproducibly",
+      "pass": true,
+      "detail": {
+        "name": "European hybrid crisis",
+        "incidents": 9
+      }
+    },
+    {
+      "name": "Scenario 1 initializes and simulates reproducibly",
+      "pass": true,
+      "detail": {
+        "name": "Indo-Pacific disruption",
+        "incidents": 8
+      }
+    },
+    {
+      "name": "Scenario 2 initializes and simulates reproducibly",
+      "pass": true,
+      "detail": {
+        "name": "Gulf regional crisis",
+        "incidents": 7
+      }
+    },
+    {
+      "name": "Scenario 3 initializes and simulates reproducibly",
+      "pass": true,
+      "detail": {
+        "name": "Korean peninsula crisis",
+        "incidents": 7
+      }
+    },
+    {
+      "name": "Scenario 4 initializes and simulates reproducibly",
+      "pass": true,
+      "detail": {
+        "name": "Afghanistan regional instability",
+        "incidents": 6
+      }
+    },
+    {
+      "name": "Scenario 5 initializes and simulates reproducibly",
+      "pass": true,
+      "detail": {
+        "name": "Global multi-domain stress",
+        "incidents": 16
+      }
+    },
+    {
+      "name": "Scenario 6 initializes and simulates reproducibly",
+      "pass": true,
+      "detail": {
+        "name": "Cyber resilience exercise",
+        "incidents": 6
+      }
+    },
+    {
+      "name": "Scenario 7 initializes and simulates reproducibly",
+      "pass": true,
+      "detail": {
+        "name": "Quiet baseline",
+        "incidents": 0
+      }
+    },
+    {
+      "name": "Quiet baseline retains services without invented attacks",
+      "pass": true,
+      "detail": {
+        "availability": 99.99999999999999,
+        "activeIncidents": 0,
+        "serviceHoursLost": 2.2204460492503115e-15
+      }
+    },
+    {
+      "name": "Global exercise includes all ten domains with CBRN consequences",
+      "pass": true
+    },
+    {
+      "name": "Manual ceasefire spends negotiation allowance and is recorded",
+      "pass": true
+    },
+    {
+      "name": "Ceasefire changes scheduling while preserving existing losses",
+      "pass": true
+    },
+    {
+      "name": "Seventy-two-hour completion pauses and preserves results",
+      "pass": true
+    },
+    {
+      "name": "Completed run disables interventions",
+      "pass": true
+    },
+    {
+      "name": "Run again starts clean state with same seed",
+      "pass": true
+    },
+    {
+      "name": "Manual reserve exhaustion prevents overspending",
+      "pass": true
+    },
+    {
+      "name": "Event detail opens and shows recorded consequence",
+      "pass": true
+    },
+    {
+      "name": "Space starts simulation from non-input focus",
+      "pass": true
+    },
+    {
+      "name": "Space pauses simulation",
+      "pass": true
+    },
+    {
+      "name": "Final desktop has no horizontal page overflow",
+      "pass": true
+    },
+    {
+      "name": "Final mobile has no horizontal page overflow",
+      "pass": true
+    },
+    {
+      "name": "Mobile comparison dialog contents fit",
+      "pass": true
+    },
+    {
+      "name": "No JavaScript errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Fully offline execution without runtime network requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "followup": {
+    "timestamp": "2026-10-07T01:48:38.445Z",
+    "scope": "Only quiet-baseline assertion repeated after changing exact equality to numerical tolerance 1e-8. No production code changed.",
+    "originalIssue": "Test expected floating-point weighted availability to equal integer 100 exactly."
+  }
+}

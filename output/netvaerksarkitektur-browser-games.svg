@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1125" viewBox="0 0 1800 1125">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .title { font: 700 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #102033; }
+      .subtitle { font: 400 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #5b6674; }
+      .zone-title { font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #334155; letter-spacing: .5px; }
+      .node-title { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #102033; }
+      .node-body { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #435266; }
+      .label { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .small { font: 400 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #64748b; }
+      .note-title { font: 700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #102033; }
+      .note-body { font: 400 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #435266; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 18; }
+      .zone { fill: #eef4fb; stroke: #d4dfec; stroke-width: 2; rx: 24; }
+      .client-zone { fill: #f0f7f2; stroke: #cfe7d6; }
+      .edge-zone { fill: #eef4fb; stroke: #d4dfec; }
+      .host-zone { fill: #fff6e6; stroke: #ead7a9; }
+      .ops-zone { fill: #f3efff; stroke: #d9cff7; }
+      .accent-blue { fill: #e8f1ff; stroke: #86aeea; }
+      .accent-green { fill: #e9f8ef; stroke: #7bc59a; }
+      .accent-amber { fill: #fff1d6; stroke: #e2ad43; }
+      .accent-purple { fill: #f0eafe; stroke: #a78bfa; }
+      .accent-red { fill: #fff0f0; stroke: #ef9a9a; }
+      .arrow { fill: none; stroke: #35516f; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrowhead); }
+      .arrow-soft { fill: none; stroke: #6b7f99; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 8 9; marker-end: url(#arrowhead-soft); }
+      .divider { stroke: #d9e2ef; stroke-width: 2; }
+    </style>
+    <marker id="arrowhead" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#35516f"/>
+    </marker>
+    <marker id="arrowhead-soft" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#6b7f99"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#0f172a" flood-opacity=".10"/>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="1800" height="1125"/>
+  <text class="title" x="78" y="84">Netværksarkitektur - Browser Games</text>
+  <text class="subtitle" x="80" y="124">Statisk hosting af standalone HTML/CSS/JavaScript-spil uden app-server eller database.</text>
+
+  <rect class="zone client-zone" x="62" y="182" width="330" height="665"/>
+  <text class="zone-title" x="92" y="224">KLIENTZONE</text>
+
+  <rect class="zone edge-zone" x="442" y="182" width="360" height="665"/>
+  <text class="zone-title" x="472" y="224">EDGE / PERIMETER</text>
+
+  <rect class="zone host-zone" x="852" y="182" width="460" height="665"/>
+  <text class="zone-title" x="882" y="224">STATISK CONTENT-ZONE</text>
+
+  <rect class="zone ops-zone" x="1362" y="182" width="376" height="665"/>
+  <text class="zone-title" x="1392" y="224">OPS / KONTROLPLAN</text>
+
+  <g filter="url(#shadow)">
+    <rect class="card accent-green" x="104" y="280" width="246" height="142"/>
+    <text class="node-title" x="132" y="326">Spiller</text>
+    <text class="node-body" x="132" y="363">Browser på desktop,</text>
+    <text class="node-body" x="132" y="390">tablet eller mobil</text>
+
+    <rect class="card accent-green" x="104" y="536" width="246" height="182"/>
+    <text class="node-title" x="132" y="582">Browser-runtime</text>
+    <text class="node-body" x="132" y="620">Canvas / WebGL</text>
+    <text class="node-body" x="132" y="649">Audio</text>
+    <text class="node-body" x="132" y="678">LocalStorage</text>
+
+    <rect class="card accent-blue" x="500" y="280" width="244" height="132"/>
+    <text class="node-title" x="528" y="326">DNS</text>
+    <text class="node-body" x="528" y="363">Domæne peger mod</text>
+    <text class="node-body" x="528" y="390">edge/CDN</text>
+
+    <rect class="card accent-blue" x="500" y="510" width="244" height="168"/>
+    <text class="node-title" x="528" y="556">CDN + TLS</text>
+    <text class="node-body" x="528" y="594">HTTPS terminering</text>
+    <text class="node-body" x="528" y="623">Cache</text>
+    <text class="node-body" x="528" y="652">Basic WAF/rate limit</text>
+
+    <rect class="card accent-amber" x="910" y="268" width="344" height="158"/>
+    <text class="node-title" x="938" y="314">Statisk webroot</text>
+    <text class="node-body" x="938" y="352">HTML-filer pr. spil</text>
+    <text class="node-body" x="938" y="381">Inline eller lokale scripts</text>
+    <text class="node-body" x="938" y="410">Ingen server-side session</text>
+
+    <rect class="card accent-amber" x="910" y="526" width="344" height="160"/>
+    <text class="node-title" x="938" y="572">Assets</text>
+    <text class="node-body" x="938" y="610">Billeder, teksturer, lyd</text>
+    <text class="node-body" x="938" y="639">Cache-control</text>
+    <text class="node-body" x="938" y="668">Versionérbare filer</text>
+
+    <rect class="card accent-purple" x="1410" y="268" width="280" height="158"/>
+    <text class="node-title" x="1438" y="314">Workspace</text>
+    <text class="node-body" x="1438" y="352">Git / Dropbox</text>
+    <text class="node-body" x="1438" y="381">Lokale HTML-spil</text>
+    <text class="node-body" x="1438" y="410">Review og backup</text>
+
+    <rect class="card accent-purple" x="1410" y="526" width="280" height="160"/>
+    <text class="node-title" x="1438" y="572">Deploy</text>
+    <text class="node-body" x="1438" y="610">Upload/sync til host</text>
+    <text class="node-body" x="1438" y="639">Rollback pr. fil</text>
+    <text class="node-body" x="1438" y="668">Adgangsstyring</text>
+  </g>
+
+  <path class="arrow" d="M350 351 C410 351 436 351 492 351"/>
+  <text class="small" x="374" y="333">HTTPS</text>
+
+  <path class="arrow" d="M622 412 C622 448 622 470 622 502"/>
+  <text class="small" x="642" y="466">resolve</text>
+
+  <path class="arrow" d="M744 594 C805 594 844 348 902 348"/>
+  <text class="small" x="782" y="470">GET .html</text>
+
+  <path class="arrow" d="M910 608 C818 608 810 606 752 606"/>
+  <text class="small" x="782" y="632">assets</text>
+
+  <path class="arrow" d="M500 605 C430 605 408 626 358 626"/>
+  <text class="small" x="376" y="658">download</text>
+
+  <path class="arrow-soft" d="M227 422 C227 468 227 494 227 528"/>
+  <text class="small" x="248" y="482">kører lokalt</text>
+
+  <path class="arrow-soft" d="M1410 350 C1354 350 1318 350 1262 350"/>
+  <text class="small" x="1308" y="333">source</text>
+
+  <path class="arrow" d="M1550 426 C1550 466 1550 492 1550 518"/>
+  <text class="small" x="1572" y="476">release</text>
+
+  <path class="arrow" d="M1410 606 C1348 606 1324 606 1262 606"/>
+  <text class="small" x="1303" y="633">sync</text>
+
+  <path class="arrow-soft" d="M744 640 C816 760 1038 785 1410 667"/>
+  <text class="small" x="936" y="787">adgangslogs / fejl</text>
+
+  <rect class="card accent-red" x="78" y="900" width="1650" height="190" filter="url(#shadow)"/>
+  <text class="note-title" x="110" y="948">Sikkerheds- og driftsprincipper</text>
+  <line class="divider" x1="110" y1="970" x2="1696" y2="970"/>
+  <text class="note-body" x="110" y="1004">1. Brug HTTPS overalt, og lad CDN håndtere cache, TLS og basal trafikbeskyttelse.</text>
+  <text class="note-body" x="110" y="1034">2. Hold spil som statiske filer: ingen database, ingen server-sessioner, minimal angrebsflade.</text>
+  <text class="note-body" x="110" y="1064">3. ROM'er og lokale input bliver i browseren og uploades ikke.</text>
+  <text class="note-body" x="910" y="1004">4. Versionér assets og HTML, så rollback kan ske pr. spilfil uden at ændre klientopsætning.</text>
+  <text class="note-body" x="910" y="1034">5. Overvåg 404/5xx, cache-hit-rate og klientfejl, men undgå unødvendig persondata.</text>
+
+  <text class="label" x="910" y="742">Primært flow</text>
+  <text class="small" x="910" y="770">Spilleren henter statiske filer via DNS/CDN, og selve spillet afvikles i browseren.</text>
+  <text class="label" x="104" y="786">Ingen backend i runtime</text>
+  <text class="small" x="104" y="814">Spillet fortsætter lokalt efter download, med GPU/audio/local storage på klienten.</text>
+</svg>

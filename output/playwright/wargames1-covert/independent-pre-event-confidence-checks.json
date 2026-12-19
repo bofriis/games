@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-10-07T14:12:57.498Z",
+  "base": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/output/playwright/wargames1-covert/components",
+  "hashes": {
+    "strategic-core.js": "9af284f5e978de868936cca6d027fd4042b2c9e9648ec4a9baa495fed76e0a06",
+    "campaign-core.js": "4508d9c3f3288ec83a42387277cb86c5380a7702a00376a93185a015c8cdd032",
+    "space-core.js": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+    "world-data.json": "9db089fc60710e997f51e84dc5d8f536f5a58f7f83e082e871fcfaf5e89792c8",
+    "geopolitics-data.json": "268d90731d166b53ad1bbd3c49f8bc80c41c15de2ea63540bd71ff0602f60fe0",
+    "space-data.json": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9",
+    "app.js": "979dff50dd9fd5457796e84482490ab1f36b995d97ad83cf78235db5a9326a67",
+    "strategic-globe.js": "a5764e08ddb8b704814a4fa0805cce7fca3a891a38aafc230a06cb945e280437"
+  },
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "name": "19 scenarios, 11 domains, Israel single national actor",
+      "passed": true,
+      "ms": 19.11491699999999,
+      "detail": {
+        "actors": 197,
+        "scenarios": 19,
+        "domains": 11
+      }
+    },
+    {
+      "name": "covert source IDs resolve",
+      "passed": true,
+      "ms": 48.59745800000002,
+      "detail": [
+        "covert_europol_2026",
+        "covert_treasury_foxtrot_2025",
+        "covert_treasury_iran_support_2023",
+        "covert_911_commission_2004"
+      ]
+    },
+    {
+      "name": "opening and direct sponsor transfers debit one defense ledger",
+      "passed": true,
+      "ms": 11.011000000000024,
+      "detail": {
+        "transferred": 2.5,
+        "residual": 2.842170943040401e-14
+      }
+    },
+    {
+      "name": "reserve cap credits only accepted amount",
+      "passed": true,
+      "ms": 9.989082999999994,
+      "detail": 2.842170943040401e-14
+    },
+    {
+      "name": "funding freeze records rejected proposal with no cash debit",
+      "passed": true,
+      "ms": 9.73879199999999,
+      "detail": 2.842170943040401e-14
+    },
+    {
+      "name": "unfunded national request never creates network credits",
+      "passed": true,
+      "ms": 9.406583000000012,
+      "detail": 2.842170943040401e-14
+    },
+    {
+      "name": "exogenous supply is explicit and does not debit nations",
+      "passed": true,
+      "ms": 12.011415999999997,
+      "detail": 2.842170943040401e-14
+    },
+    {
+      "name": "invalid network inputs and intervention inputs leave all ledgers untouched",
+      "passed": true,
+      "ms": 115.00858399999998,
+      "detail": true
+    },
+    {
+      "name": "network incidents separate non-state actor from state sponsor",
+      "passed": true,
+      "ms": 11.34720900000002,
+      "detail": {
+        "incident": "NST-000001",
+        "sponsor": "iran",
+        "residual": 2.842170943040401e-14
+      }
+    },
+    {
+      "name": "finite disruption reserve seizes funds and contains pressure",
+      "passed": true,
+      "ms": 10.581833000000074,
+      "detail": 2.842170943040401e-14
+    },
+    {
+      "name": "interstate truce blocks new state funding but retains autonomous reserves",
+      "passed": true,
+      "ms": 11.658999999999992,
+      "detail": {
+        "residual": 2.842170943040401e-14,
+        "truceUntil": 12
+      }
+    },
+    {
+      "name": "quiet, disabled, pressure-zero and aggression-zero gates",
+      "passed": true,
+      "ms": 3322.4736660000003,
+      "detail": [
+        {
+          "scenario": 7
+        },
+        {
+          "scenario": 16,
+          "covertEnabled": false
+        },
+        {
+          "scenario": 17,
+          "covertPressure": 0
+        },
+        {
+          "scenario": 18,
+          "aggression": 0
+        }
+      ]
+    },
+    {
+      "name": "polar hostile/defensive requests reject without payment",
+      "passed": true,
+      "ms": 9.21833400000014,
+      "detail": 2.842170943040401e-14
+    },
+    {
+      "name": "covert probabilities and defense indices are bounded at configuration extremes",
+      "passed": true,
+      "ms": 25.57549999999992,
+      "detail": true
+    },
+    {
+      "name": "AI defense and finite guard change defensive effect; policy changes recorded",
+      "passed": true,
+      "ms": 8.163500000000113,
+      "detail": {
+        "low": 0.32399999999999995,
+        "high": 0.636,
+        "policy": 0.8360000000000001
+      }
+    },
+    {
+      "name": "motivation metadata cannot change network behavior",
+      "passed": true,
+      "ms": 5128.91275,
+      "detail": {
+        "incidents": 4,
+        "residual": 8.01492205937393e-12
+      }
+    },
+    {
+      "name": "seeded 24h chunk equivalence and replayed policy/interventions",
+      "passed": true,
+      "ms": 6869.426875000001,
+      "detail": {
+        "time": 24,
+        "incidents": 4,
+        "residual": 1.1084466677857563e-11
+      }
+    },
+    {
+      "name": "authored exercise has attributed-as-unknown generic incidents and obeys switches",
+      "passed": true,
+      "ms": 4664.623458999999,
+      "detail": [
+        {
+          "scenario": 5,
+          "incidents": 3
+        },
+        {
+          "scenario": 16,
+          "incidents": 2
+        },
+        {
+          "scenario": 17,
+          "incidents": 6
+        },
+        {
+          "scenario": 18,
+          "incidents": 6
+        }
+      ]
+    },
+    {
+      "name": "72h combined space/campaign run retains accounting, bounded uncertainty, no polar network",
+      "passed": true,
+      "ms": 9769.803874999998,
+      "detail": {
+        "time": 72,
+        "covertIncidents": 13,
+        "disruptions": 6,
+        "israelOperations": 6,
+        "maxResidual": 3.5981884138891473e-11
+      }
+    },
+    {
+      "name": "Europe and worldwide network scenarios avoid invented state warfare",
+      "passed": true,
+      "ms": 7599.014333000003,
+      "detail": [
+        {
+          "scenario": 17,
+          "incidents": 5,
+          "residual": 1.2164491636212915e-11
+        },
+        {
+          "scenario": 18,
+          "incidents": 7,
+          "residual": 1.2391865311656147e-11
+        }
+      ]
+    },
+    {
+      "name": "renderer animation architecture and cached small markers retained",
+      "passed": true,
+      "ms": 1.4803329999995185,
+      "detail": true
+    }
+  ]
+}

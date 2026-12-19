@@ -1,0 +1,506 @@
+{
+  "created": "2026-10-07T08:33:26.454Z",
+  "file": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "initialHash": "75401b95afe3545dc45c5e72b38ea3d476d00dacca5ab30afdc7ec7af819eb61",
+  "finalHash": "75401b95afe3545dc45c5e72b38ea3d476d00dacca5ab30afdc7ec7af819eb61",
+  "loads": [
+    {
+      "software": false,
+      "hash": "75401b95afe3545dc45c5e72b38ea3d476d00dacca5ab30afdc7ec7af819eb61",
+      "at": "2026-10-07T08:33:01.834Z"
+    },
+    {
+      "software": true,
+      "hash": "75401b95afe3545dc45c5e72b38ea3d476d00dacca5ab30afdc7ec7af819eb61",
+      "at": "2026-10-07T08:33:24.704Z"
+    }
+  ],
+  "artifactChanged": false,
+  "checks": [
+    {
+      "name": "Integrated national engine has 26 factions and 40 regions",
+      "pass": true,
+      "detail": {
+        "factions": 26,
+        "regions": 40,
+        "time": 12
+      }
+    },
+    {
+      "name": "Embedded WebGL assets loaded",
+      "pass": true,
+      "detail": {
+        "renderer": "webgl",
+        "error": "",
+        "textureReady": true,
+        "atmosphereReady": true,
+        "frames": 6,
+        "yaw": -2.1949697005393687,
+        "pitch": 0.6813625773445703,
+        "zoom": 1,
+        "view": "earth",
+        "rotating": false,
+        "countryRings": 333,
+        "satellites": 12,
+        "fronts": 6,
+        "defenseFlashes": 0,
+        "selectedAssetId": null
+      }
+    },
+    {
+      "name": "AI index labels match all actual country compute values",
+      "pass": true,
+      "detail": {
+        "known": 35
+      }
+    },
+    {
+      "name": "Unmodeled anchors display AI N/A without fake 100",
+      "pass": true,
+      "detail": [
+        {
+          "id": "brussels",
+          "label": "AI N/A"
+        },
+        {
+          "id": "dubai",
+          "label": "AI N/A"
+        },
+        {
+          "id": "doha",
+          "label": "AI N/A"
+        },
+        {
+          "id": "riyadh",
+          "label": "AI N/A"
+        },
+        {
+          "id": "islamabad",
+          "label": "AI N/A"
+        }
+      ]
+    },
+    {
+      "name": "AI layer uses positive capacity and hides service legend",
+      "pass": true,
+      "detail": {
+        "legendHidden": true,
+        "title": "AI CAPACITY / MODEL / COUNTRY INDEX, NOT SERVICE %"
+      }
+    },
+    {
+      "name": "Stronger AI makes taller blue-violet columns",
+      "pass": true
+    },
+    {
+      "name": "All 26 actor controls focus correctly and draw AI labels",
+      "pass": true,
+      "detail": [
+        {
+          "id": "usa",
+          "pass": true,
+          "selected": "newyork",
+          "label": "AI INDEX 45"
+        },
+        {
+          "id": "uk",
+          "pass": true,
+          "selected": "london",
+          "label": "AI INDEX 36"
+        },
+        {
+          "id": "france",
+          "pass": true,
+          "selected": "paris",
+          "label": "AI INDEX 33"
+        },
+        {
+          "id": "germany",
+          "pass": true,
+          "selected": "berlin",
+          "label": "AI INDEX 37"
+        },
+        {
+          "id": "poland",
+          "pass": true,
+          "selected": "warsaw",
+          "label": "AI INDEX 23"
+        },
+        {
+          "id": "ukraine",
+          "pass": true,
+          "selected": "kyiv",
+          "label": "AI INDEX 16"
+        },
+        {
+          "id": "denmark",
+          "pass": true,
+          "selected": "aarhus",
+          "label": "AI INDEX 35"
+        },
+        {
+          "id": "sweden",
+          "pass": true,
+          "selected": "stockholm",
+          "label": "AI INDEX 38"
+        },
+        {
+          "id": "norway",
+          "pass": true,
+          "selected": "oslo",
+          "label": "AI INDEX 31"
+        },
+        {
+          "id": "finland",
+          "pass": true,
+          "selected": "helsinki",
+          "label": "AI INDEX 34"
+        },
+        {
+          "id": "iceland",
+          "pass": true,
+          "selected": "reykjavik",
+          "label": "AI INDEX 27"
+        },
+        {
+          "id": "estonia",
+          "pass": true,
+          "selected": "tallinn",
+          "label": "AI INDEX 27"
+        },
+        {
+          "id": "latvia",
+          "pass": true,
+          "selected": "riga",
+          "label": "AI INDEX 20"
+        },
+        {
+          "id": "lithuania",
+          "pass": true,
+          "selected": "vilnius",
+          "label": "AI INDEX 22"
+        },
+        {
+          "id": "netherlands",
+          "pass": true,
+          "selected": "amsterdam",
+          "label": "AI INDEX 39"
+        },
+        {
+          "id": "italy",
+          "pass": true,
+          "selected": "rome",
+          "label": "AI INDEX 26"
+        },
+        {
+          "id": "spain",
+          "pass": true,
+          "selected": "madrid",
+          "label": "AI INDEX 27"
+        },
+        {
+          "id": "canada",
+          "pass": true,
+          "selected": "ottawa",
+          "label": "AI INDEX 32"
+        },
+        {
+          "id": "japan",
+          "pass": true,
+          "selected": "tokyo",
+          "label": "AI INDEX 42"
+        },
+        {
+          "id": "southkorea",
+          "pass": true,
+          "selected": "seoul",
+          "label": "AI INDEX 51"
+        },
+        {
+          "id": "taiwan",
+          "pass": true,
+          "selected": "taipei",
+          "label": "AI INDEX 42"
+        },
+        {
+          "id": "russia",
+          "pass": true,
+          "selected": "moscow",
+          "label": "AI INDEX 11"
+        },
+        {
+          "id": "china",
+          "pass": true,
+          "selected": "beijing",
+          "label": "AI INDEX 33"
+        },
+        {
+          "id": "iran",
+          "pass": true,
+          "selected": "tehran",
+          "label": "AI INDEX 7"
+        },
+        {
+          "id": "dprk",
+          "pass": true,
+          "selected": "pyongyang",
+          "label": "AI INDEX 3"
+        },
+        {
+          "id": "taliban",
+          "pass": true,
+          "selected": "kabul",
+          "label": "AI INDEX 3"
+        }
+      ]
+    },
+    {
+      "name": "Selected neutral region visibly says AI N/A",
+      "pass": true,
+      "detail": {
+        "selected": {
+          "id": "brussels",
+          "availability": null,
+          "metricLabel": "AI N/A",
+          "metricKind": "ai-index",
+          "metricValue": null,
+          "metricKnown": false,
+          "screen": {
+            "x": 428,
+            "y": 218.28,
+            "z": 1.013,
+            "q": [
+              6.938893903907228e-18,
+              -5.551115123125783e-17,
+              1.013
+            ]
+          },
+          "visible": true,
+          "selected": true,
+          "actor": "neutral",
+          "deficit": 0,
+          "magnitude": 0,
+          "height": 1.018,
+          "color": "#718795"
+        },
+        "labels": [
+          "≈",
+          "▰",
+          "≈",
+          "▰",
+          "◈",
+          "≋",
+          "≈",
+          "≈",
+          "✧",
+          "◈",
+          "BRUSSELS",
+          "AI N/A",
+          "COUNTRY AI NOT MODELED",
+          "WASHINGTON",
+          "AI INDEX 45",
+          "NEW YORK",
+          "AI INDEX 45",
+          "AMSTERDAM",
+          "AI INDEX 39",
+          "STOCKHOLM",
+          "AI INDEX 38",
+          "BEIJING",
+          "AI INDEX 33",
+          "PARIS",
+          "AI INDEX 33",
+          "OTTAWA",
+          "AI INDEX 32",
+          "MADRID",
+          "AI INDEX 27",
+          "TEHRAN",
+          "AI INDEX 7",
+          "JP-09 / 100%"
+        ]
+      }
+    },
+    {
+      "name": "Service layer regression: all",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "legendHidden": false
+      }
+    },
+    {
+      "name": "Service layer regression: power",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "legendHidden": false
+      }
+    },
+    {
+      "name": "Service layer regression: comms",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "legendHidden": false
+      }
+    },
+    {
+      "name": "Service layer regression: water",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "legendHidden": false
+      }
+    },
+    {
+      "name": "Service layer regression: health",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "legendHidden": false
+      }
+    },
+    {
+      "name": "Service layer regression: transport",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "legendHidden": false
+      }
+    },
+    {
+      "name": "Service layer regression: finance",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "legendHidden": false
+      }
+    },
+    {
+      "name": "Service layer regression: food",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "legendHidden": false
+      }
+    },
+    {
+      "name": "Paused AI globe and orbital assets stay idle",
+      "pass": true
+    },
+    {
+      "name": "AI layer follows dynamic 72-hour compute values",
+      "pass": true
+    },
+    {
+      "name": "Orbital assets and fronts retain model geometry",
+      "pass": true,
+      "detail": {
+        "satellites": 12,
+        "fronts": 15
+      }
+    },
+    {
+      "name": "Domain filter still hides orbital assets",
+      "pass": true
+    },
+    {
+      "name": "Domain filter still hides fronts",
+      "pass": true
+    },
+    {
+      "name": "Tactical AI view works",
+      "pass": true
+    },
+    {
+      "name": "Earth AI view restores",
+      "pass": true
+    },
+    {
+      "name": "Context loss preserves AI mapping in software",
+      "pass": true
+    },
+    {
+      "name": "Context restore preserves AI and has no GL errors",
+      "pass": true
+    },
+    {
+      "name": "Viewport 1440 page has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "doc": 1440,
+        "body": 1440,
+        "height": 3636
+      }
+    },
+    {
+      "name": "Viewport 1440 controls remain inside width",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Viewport 1440 service and AI layer text fits",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Viewport 390 page has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "doc": 390,
+        "body": 390,
+        "height": 7910
+      }
+    },
+    {
+      "name": "Viewport 390 controls remain inside width",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Viewport 390 service and AI layer text fits",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Viewport 320 page has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "doc": 320,
+        "body": 320,
+        "height": 8335
+      }
+    },
+    {
+      "name": "Viewport 320 controls remain inside width",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Viewport 320 service and AI layer text fits",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Unavailable WebGL falls back to correct AI labels",
+      "pass": true
+    },
+    {
+      "name": "Software fallback service layer remains correct",
+      "pass": true
+    },
+    {
+      "name": "Offline runtime sends no network requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Browser has no JavaScript errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "passed": 38,
+  "failed": 0,
+  "errors": [],
+  "externalRequests": []
+}

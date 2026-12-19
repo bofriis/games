@@ -1,0 +1,128 @@
+{
+  "asOf": "2026-10-07",
+  "baselineYear": 2024,
+  "country": {
+    "id": "india",
+    "iso3": "IND",
+    "name": "India",
+    "alliances": [],
+    "populationBasis": "WDI mid-year resident-population estimate",
+    "fieldSourceIds": {
+      "gdpUsd": [
+        "wb-india-gdp"
+      ],
+      "population": [
+        "wb-india-population"
+      ],
+      "rdPct": [
+        "wb-india-rd"
+      ],
+      "militaryPct": [
+        "wb-india-military"
+      ],
+      "militaryExpenditureUsd": [
+        "wb-india-military-usd"
+      ],
+      "renewableElectricityPct": [
+        "wb-india-renewable"
+      ]
+    },
+    "notes": [
+      "R&D is the latest non-null WDI observation through 2024 and is dated 2020; renewable-electricity share is dated 2021. GDP is annual national output, not a treasury."
+    ],
+    "gdpUsd": 3760813470500.86,
+    "gdpYear": 2024,
+    "population": 1450935791,
+    "populationYear": 2024,
+    "rdPct": 0.64558,
+    "rdYear": 2020,
+    "militaryPct": 2.2712033218142,
+    "militaryPctYear": 2024,
+    "militaryExpenditureUsd": 86125976248.5524,
+    "militaryUsdYear": 2024,
+    "renewableElectricityPct": 19.131292447169,
+    "renewableElectricityYear": 2021,
+    "militaryYear": 2024,
+    "rdPercentGDP": 0.64558,
+    "militaryStatus": "SIPRI reported/estimated expenditure as distributed by WDI",
+    "sourceIds": [
+      "wb-india-gdp",
+      "wb-india-population",
+      "wb-india-rd",
+      "wb-india-military",
+      "wb-india-military-usd",
+      "wb-india-renewable"
+    ],
+    "sources": [
+      "wb-india-gdp",
+      "wb-india-population",
+      "wb-india-rd",
+      "wb-india-military",
+      "wb-india-military-usd",
+      "wb-india-renewable"
+    ],
+    "missingFlags": [],
+    "missing": []
+  },
+  "sources": [
+    {
+      "id": "wb-india-gdp",
+      "title": "India — GDP (current US$)",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/NY.GDP.MKTP.CD?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "wb-india-population",
+      "title": "India — Population, total",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "wb-india-rd",
+      "title": "India — Research and development expenditure (% of GDP)",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "wb-india-military",
+      "title": "India — Military expenditure (% of GDP)",
+      "organization": "World Bank, World Development Indicators / SIPRI",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "wb-india-military-usd",
+      "title": "India — Military expenditure (current USD)",
+      "organization": "World Bank, World Development Indicators / SIPRI",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/MS.MIL.XPND.CD?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "wb-india-renewable",
+      "title": "India — Renewable electricity output (% of total electricity output)",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/EG.ELC.RNEW.ZS?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    }
+  ],
+  "methodology": [
+    "Compatible with the existing 26-country WDI baseline. Preserve observation years and nulls.",
+    "Military current dollars are a direct observation; do not recompute from differently revised GDP and military-share denominators.",
+    "R&D is whole-economy expenditure, not government AI investment; India R&D observation is 2020."
+  ]
+}

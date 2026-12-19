@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-10-07",
+  "scope": "Dated public context for synthetic state-linked and autonomous violent-extremist incidents; not live intelligence or calibrated probabilities.",
+  "sources": [
+    {
+      "id": "covert_europol_2026",
+      "organization": "Europol",
+      "title": "European Union Terrorism Situation and Trend Report 2026 (covering 2025)",
+      "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/EU-TE-SAT-2026.pdf",
+      "date": "2026-07-13",
+      "retrieved": "2026-10-07",
+      "claim": "EU Member States reported 45 terrorist attacks in 2025: 22 completed, 20 foiled and 3 failed. Categories included jihadist, right-wing, left-wing/anarchist and other or unspecified terrorism.",
+      "modelUse": "Separate incident outcomes and motivations; do not infer sponsorship from ideology or treat all reported attempts as completed attacks.",
+      "locator": "Report pp. 18–19, 47–48"
+    },
+    {
+      "id": "covert_treasury_foxtrot_2025",
+      "organization": "U.S. Department of the Treasury / OFAC",
+      "title": "Treasury Sanctions Swedish Gang and Leader Serving Iranian Regime",
+      "url": "https://home.treasury.gov/news/press-releases/sb0047",
+      "date": "2025-03-12",
+      "retrieved": "2026-10-07",
+      "claim": "Treasury attributed a January 2024 Foxtrot Network attack in Sweden to Iranian sponsorship and described Iran's use of criminal proxies abroad.",
+      "modelUse": "Context for a distinct state-linked criminal-proxy category, with attribution explicitly labelled an official assessment; no inference that all European terrorism is Iran-directed."
+    },
+    {
+      "id": "covert_treasury_iran_support_2023",
+      "organization": "U.S. Department of the Treasury / OFAC",
+      "title": "Treasury Targets Additional Sources of Support and Financing to Hamas",
+      "url": "https://home.treasury.gov/news/press-releases/jy1845",
+      "date": "2023-10-27",
+      "retrieved": "2026-10-07",
+      "claim": "Treasury describes Iranian financial and other support for Hamas, Palestinian Islamic Jihad and Hezbollah in its sanctions announcement.",
+      "modelUse": "Dated public context for Iranian support relationships; the source does not establish that Iran ordered every action by a supported group. Synthetic budgets and incident rates are assumptions."
+    },
+    {
+      "id": "covert_joint_iran_threats_2025",
+      "organization": "Fourteen governments; published by UK Foreign, Commonwealth & Development Office",
+      "title": "Statement on state threats from Iranian intelligence services: 31 July 2025",
+      "url": "https://www.gov.uk/government/news/statement-on-state-threats-from-iranian-intelligence-services-31-july-2025",
+      "date": "2025-07-31",
+      "retrieved": "2026-10-07",
+      "claim": "Fourteen governments, including Denmark, Finland and Sweden, condemned Iranian intelligence threats in Europe and North America and assessed increasing cooperation with criminal organisations.",
+      "modelUse": "Official multinational assessment supporting international defensive cooperation and attribution uncertainty; no blanket claim about a religion, population or every incident."
+    },
+    {
+      "id": "covert_911_commission_2004",
+      "organization": "National Commission on Terrorist Attacks Upon the United States",
+      "title": "The 9/11 Commission Report — Executive Summary",
+      "url": "https://911commission.gov/report/911Report_Exec.htm",
+      "date": "2004-07-22",
+      "retrieved": "2026-10-07",
+      "claim": "The Commission attributes the September 11, 2001 attacks to al-Qaeda and describes failures of intelligence coordination and preparedness.",
+      "modelUse": "Historical context for a rare, severe civilian-disruption scenario and coordinated emergency response, without reproducing operational methods."
+    },
+    {
+      "id": "covert_911_iran_finding_2004",
+      "organization": "National Commission on Terrorist Attacks Upon the United States",
+      "title": "The 9/11 Commission Report — Chapter 7, Iran and Hezbollah finding",
+      "url": "https://911commission.gov/report/911Report_Ch7.htm",
+      "date": "2004-07-22",
+      "retrieved": "2026-10-07",
+      "claim": "The Commission found evidence of Iranian facilitation of al-Qaeda transit, but no evidence Iran or Hezbollah knew of the planning for the eventual 9/11 attack; it called for further investigation.",
+      "modelUse": "Preserve the distinction between support relationships and knowledge or command of a specific attack. Do not label 9/11 an Iranian-directed operation.",
+      "locator": "Section 7.3, Assistance from Hezbollah and Iran to al Qaeda"
+    },
+    {
+      "id": "covert_oecd_israel_ai_2025",
+      "organization": "OECD",
+      "title": "OECD Economic Surveys: Israel 2025 — Reaping the benefits of AI",
+      "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-israel-2025_d6dd02bc-en/full-report/reaping-the-benefits-of-ai_83fe6ccd.html",
+      "date": "2025-04-02",
+      "retrieved": "2026-10-07",
+      "claim": "The OECD describes Israel's substantial AI-related business activity while identifying computing infrastructure and specialist human-capital constraints.",
+      "modelUse": "Israeli technology-sector context only. Civilian AI activity is not a measured score of military, surveillance or counterterrorism effectiveness. Existing dated economic values remain unchanged."
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Iranian support to Hamas, Palestinian Islamic Jihad and Hezbollah, and Iranian use of overseas criminal proxies, are described in dated official assessments. Sponsorship and direct command of a particular incident are separate questions.",
+      "evidenceStatus": "Attributed official assessments / sanctions findings",
+      "sourceIds": ["covert_treasury_iran_support_2023", "covert_treasury_foxtrot_2025", "covert_joint_iran_threats_2025"],
+      "modelUse": "Represent sponsor, network and incident attribution separately. All simulated networks, budgets, locations and outcomes remain scenario assumptions."
+    },
+    {
+      "claim": "Europol's 2026 report covers 2025: 45 reported attacks included 22 completed, 20 foiled and 3 failed. Ideology counts were 24 jihadist, 12 left-wing/anarchist, 5 right-wing and 4 other/unspecified.",
+      "evidenceStatus": "Reported EU Member State statistics for 2025",
+      "sourceIds": ["covert_europol_2026"],
+      "modelUse": "Keep prevention, failure and completed incidents distinct. These EU counts neither calibrate global simulated frequency nor establish a state sponsor."
+    },
+    {
+      "claim": "The 9/11 Commission identified al-Qaeda as responsible. Its Iran-related finding distinguishes transit facilitation from foreknowledge of the attack plan.",
+      "evidenceStatus": "Historical commission findings (2004)",
+      "sourceIds": ["covert_911_commission_2004", "covert_911_iran_finding_2004"],
+      "modelUse": "A rare catastrophic disruption is a fictional stress test, not a replay, forecast, or automatic attribution to Iran."
+    },
+    {
+      "claim": "Israel has a substantial civilian AI ecosystem with documented infrastructure and skills constraints. Its existing World Bank economic reference and Israeli Space Agency context remain available in the country profile.",
+      "evidenceStatus": "Dated OECD economic analysis plus existing public references",
+      "sourceIds": ["covert_oecd_israel_ai_2025", "world-space-israel"],
+      "modelUse": "Make Israel visible in the regional scenario and country controls; retain authored capability priors as assumptions rather than presenting invented military-effectiveness measurements."
+    },
+    {
+      "claim": "Violent-extremist organisations, state intelligence services and criminal proxies are distinct actors. Religious identity of a population does not establish violent intent or sponsorship.",
+      "evidenceStatus": "Model scope and attribution rule",
+      "sourceIds": ["covert_europol_2026", "covert_joint_iran_threats_2025"],
+      "modelUse": "Motivation is descriptive context, not a population-level risk multiplier. Keep uncertain and unattributed incidents possible, with civilian protection, investigation and recovery as model responses."
+    }
+  ]
+}

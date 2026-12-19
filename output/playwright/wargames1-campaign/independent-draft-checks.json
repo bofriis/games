@@ -1,0 +1,445 @@
+{
+  "time": "2026-10-07T02:19:39.534Z",
+  "reviewedEngineHash": "257df10e40e573ad1258926988bd77ca68de5898463c8f64453ef9bfcd393070",
+  "results": [
+    {
+      "name": "No newly paid research unlock is instantaneous",
+      "pass": true,
+      "evidence": {
+        "funded": [
+          {
+            "actor": "nato",
+            "project": "network_hardening",
+            "cost": 28,
+            "progress": 0.05555555555555553
+          },
+          {
+            "actor": "russia",
+            "project": "network_hardening",
+            "cost": 28,
+            "progress": 0.05555555555555553
+          },
+          {
+            "actor": "china",
+            "project": "network_hardening",
+            "cost": 28,
+            "progress": 0.05555555555555553
+          },
+          {
+            "actor": "iran",
+            "project": "network_hardening",
+            "cost": 28,
+            "progress": 0.05555555555555553
+          },
+          {
+            "actor": "dprk",
+            "project": "network_hardening",
+            "cost": 28,
+            "progress": 0.05555555555555553
+          },
+          {
+            "actor": "taliban",
+            "project": "network_hardening",
+            "cost": 28,
+            "progress": 0.05555555555555553
+          }
+        ]
+      }
+    },
+    {
+      "name": "Seeded result independent of advance chunking",
+      "pass": true,
+      "evidence": {
+        "time": 120,
+        "operations": 70
+      }
+    },
+    {
+      "name": "Research continues while temporary ceasefire suppresses new operations and then resumes",
+      "pass": true,
+      "evidence": {
+        "operationsBefore": 18,
+        "after": 34
+      }
+    },
+    {
+      "name": "Research prerequisites reject without budget or research effects",
+      "pass": true,
+      "evidence": {
+        "ok": false,
+        "reason": "Prerequisites required: Network hardening, Resilient logistics"
+      }
+    },
+    {
+      "name": "Higher defensive research decreases matched incident severity and direct damage",
+      "pass": true,
+      "evidence": {
+        "sameIncoming": 0.511460206902586,
+        "base": 0.4764763287504491,
+        "improved": 0.35372587909382847
+      }
+    },
+    {
+      "name": "Satellite denial affects service-support defenses",
+      "pass": true,
+      "evidence": {
+        "before": 0.0684,
+        "after": 0.0504
+      }
+    },
+    {
+      "name": "Quiet baseline is peaceful while research and resource accounting continue",
+      "pass": true,
+      "evidence": {
+        "time": 240,
+        "availability": 99.99999999999999,
+        "research": 54
+      }
+    },
+    {
+      "name": "Continuous run passes 72 and 168 hours, stays finite and bounded at 2000h",
+      "pass": true,
+      "evidence": {
+        "operations": 1234,
+        "research": 111,
+        "retained": {
+          "events": 360,
+          "history": 337,
+          "incidents": 278,
+          "fronts": 48,
+          "satellites": 20,
+          "researchEvents": 96,
+          "interventions": 0
+        },
+        "controlRestorations": 52,
+        "ledgerMaxError": 1.0328506050427677e-8,
+        "fronts": [
+          {
+            "actor": "taliban",
+            "status": "contested",
+            "progress": 0.65,
+            "age": 1996
+          },
+          {
+            "actor": "russia",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1448
+          },
+          {
+            "actor": "nato",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1362
+          },
+          {
+            "actor": "dprk",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1288
+          },
+          {
+            "actor": "china",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1244
+          },
+          {
+            "actor": "iran",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1230
+          },
+          {
+            "actor": "russia",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1180
+          },
+          {
+            "actor": "nato",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1172
+          },
+          {
+            "actor": "iran",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1134
+          },
+          {
+            "actor": "russia",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1100
+          },
+          {
+            "actor": "dprk",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1094
+          },
+          {
+            "actor": "iran",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1050
+          },
+          {
+            "actor": "china",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1048
+          },
+          {
+            "actor": "nato",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 1034
+          },
+          {
+            "actor": "russia",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 968
+          },
+          {
+            "actor": "iran",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 954
+          },
+          {
+            "actor": "dprk",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 932
+          },
+          {
+            "actor": "russia",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 882
+          },
+          {
+            "actor": "china",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 880
+          },
+          {
+            "actor": "nato",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 848
+          },
+          {
+            "actor": "iran",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 838
+          },
+          {
+            "actor": "russia",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 790
+          },
+          {
+            "actor": "china",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 702
+          },
+          {
+            "actor": "dprk",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 700
+          },
+          {
+            "actor": "nato",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 666
+          },
+          {
+            "actor": "russia",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 658
+          },
+          {
+            "actor": "iran",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 616
+          },
+          {
+            "actor": "russia",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 554
+          },
+          {
+            "actor": "iran",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 530
+          },
+          {
+            "actor": "nato",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 526
+          },
+          {
+            "actor": "china",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 514
+          },
+          {
+            "actor": "dprk",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 510
+          },
+          {
+            "actor": "iran",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 432
+          },
+          {
+            "actor": "nato",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 398
+          },
+          {
+            "actor": "russia",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 374
+          },
+          {
+            "actor": "dprk",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 348
+          },
+          {
+            "actor": "iran",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 338
+          },
+          {
+            "actor": "china",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 336
+          },
+          {
+            "actor": "nato",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 280
+          },
+          {
+            "actor": "russia",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 272
+          },
+          {
+            "actor": "iran",
+            "status": "withdrawn",
+            "progress": 1,
+            "age": 180
+          },
+          {
+            "actor": "nato",
+            "status": "held",
+            "progress": 1,
+            "age": 180
+          },
+          {
+            "actor": "china",
+            "status": "held",
+            "progress": 1,
+            "age": 164
+          },
+          {
+            "actor": "russia",
+            "status": "held",
+            "progress": 1,
+            "age": 128
+          },
+          {
+            "actor": "dprk",
+            "status": "held",
+            "progress": 1,
+            "age": 102
+          },
+          {
+            "actor": "nato",
+            "status": "advancing",
+            "progress": 0.8232100173685258,
+            "age": 76
+          },
+          {
+            "actor": "iran",
+            "status": "held",
+            "progress": 1,
+            "age": 58
+          },
+          {
+            "actor": "iran",
+            "status": "advancing",
+            "progress": 0.05944521983912523,
+            "age": 2
+          }
+        ],
+        "exportBytes": 829069
+      }
+    },
+    {
+      "name": "Optional fictional branch has paid prerequisites and bounded progress",
+      "pass": true,
+      "evidence": {
+        "milestones": 20,
+        "sample": {
+          "id": "RND-42",
+          "time": 76,
+          "actor": "nato",
+          "project": "exotic_materials",
+          "name": "FICTIONAL / Alien materials",
+          "level": 1,
+          "scifi": true,
+          "cost": 80,
+          "startedAt": 64,
+          "workHours": 48.000000000000064,
+          "effect": "5% assumed incident and orbital mitigation per level."
+        }
+      }
+    },
+    {
+      "name": "Episode never starts fresh operations at the closed terminal boundary",
+      "pass": true,
+      "evidence": {
+        "time": 168,
+        "unresolved": 5
+      }
+    },
+    {
+      "name": "Structural recovery telemetry reflects freshly applied integrity damage",
+      "pass": true,
+      "evidence": {
+        "recovery": 99.99999998806302
+      }
+    }
+  ]
+}

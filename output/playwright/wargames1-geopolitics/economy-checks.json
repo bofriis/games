@@ -1,0 +1,128 @@
+{
+  "engine": "wargames1-openai-gpt6.1-xhigh.html",
+  "passed": 27,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "There are26 national ledgers and no NATO or EU double-counting ledger",
+      "passed": true
+    },
+    {
+      "name": "Country GDP, military and R&D reference values and years survive unchanged",
+      "passed": true
+    },
+    {
+      "name": "GDP output is compressed into ordered game income rather than real-time treasury expenditure",
+      "passed": true
+    },
+    {
+      "name": "Observed military zero is preserved and Iceland has no offensive military or front role",
+      "passed": true
+    },
+    {
+      "name": "Missing DPRK GDP and Afghanistan R&D/military remain unknown and fallbacks are explicit",
+      "passed": true
+    },
+    {
+      "name": "Annual scenario portfolio projections sum the explicitly assumed envelope, not historical budgets",
+      "passed": true
+    },
+    {
+      "name": "Every political-agenda preset contains exactly five shares totaling100 percent",
+      "passed": true
+    },
+    {
+      "name": "Invalid allocations are rejected without spending or changing the ledger",
+      "passed": true
+    },
+    {
+      "name": "Reallocation transfers existing funds without creating credits and changes future flows",
+      "passed": true
+    },
+    {
+      "name": "Operations cannot spend civil or AI appropriations when defense funds are zero",
+      "passed": true
+    },
+    {
+      "name": "Zero AI appropriation prevents new AI spending while other portfolios continue to invest",
+      "passed": true
+    },
+    {
+      "name": "National and all portfolio ledgers reconcile after a14-day autonomous campaign",
+      "passed": true,
+      "detail": {
+        "national": 1.0924168236670084e-9,
+        "portfolio": 1.9400658857193775e-10,
+        "operations": 702,
+        "research": 235
+      }
+    },
+    {
+      "name": "Default autonomous operations never attack a NATO/EU or scenario-aligned partner",
+      "passed": true
+    },
+    {
+      "name": "Direct operation requests also enforce allied-hostility constraints before payment",
+      "passed": true
+    },
+    {
+      "name": "AI policies trade assurance and defense against rapid offensive adoption",
+      "passed": true
+    },
+    {
+      "name": "AI weighting changes actual defensive mitigation and can be switched off",
+      "passed": true
+    },
+    {
+      "name": "Chip, cloud and energy constraints reduce usable AI under a supply shock",
+      "passed": true
+    },
+    {
+      "name": "Medicine and trade dependencies affect actual care delivery and economic receipts",
+      "passed": true
+    },
+    {
+      "name": "Energy/civil/AI allocation choices change funded capacity over time",
+      "passed": true
+    },
+    {
+      "name": "Economic policies and resource decisions replay exactly at recorded times",
+      "passed": true
+    },
+    {
+      "name": "Fixed-step economic state is independent of frame-chunk size",
+      "passed": true
+    },
+    {
+      "name": "Missing macro data cannot silently become measured AI or military capability claims",
+      "passed": true
+    },
+    {
+      "name": "Science-fiction beneficiary policy is optional, explicit and restricted",
+      "passed": true
+    },
+    {
+      "name": "Continuous economy and expanded orbital/front collections remain bounded for30 days",
+      "passed": true,
+      "detail": {
+        "operations": 1417,
+        "research": 454,
+        "captures": 64,
+        "restorations": 13,
+        "satellites": 68
+      }
+    },
+    {
+      "name": "Episode endpoint creates no new purchases or operations at168h",
+      "passed": true
+    },
+    {
+      "name": "Export contains raw evidence, assumption provenance, units and portfolio accounting",
+      "passed": true
+    },
+    {
+      "name": "Invalid targets and prohibited military channels reject before any portfolio debit",
+      "passed": true
+    }
+  ]
+}

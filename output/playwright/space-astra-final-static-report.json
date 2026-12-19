@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "parse_checks": [
+    "inline executable script 1",
+    "inline executable script 2",
+    "embedded engine",
+    "standalone engine",
+    "standalone stream adapter"
+  ],
+  "unique_html_ids": 112,
+  "resolved_literal_dom_ids": 105,
+  "embedded_engine_match": "exact code; boundary whitespace ignored",
+  "embedded_stream_adapter_match": "verbatim standalone content, one occurrence",
+  "original_sha256": "0411406054c0dbf092acdad12011dc3ba8ede968aa80ea917061fec17f30ce3e",
+  "main_sha256": "e5301f7a0e91bc6e87910b5935434ad099dff179a8f7245b4f46bae9755c9b29",
+  "standalone_engine_sha256": "d449a5227e1f3629ccb1be14bf2a7108ebcd3891e8e395b49f21d0eeba5333b2",
+  "standalone_adapter_sha256": "3cc841c2aced6295c1200ef063d232b0bc8e1dac68b47914b4703267f2a6435f"
+}

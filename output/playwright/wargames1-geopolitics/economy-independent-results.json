@@ -1,0 +1,159 @@
+{
+  "scope": "Independent review of current economic campaign draft; no application edits.",
+  "hashes": {
+    "data": {
+      "path": "/private/tmp/wopr-geopolitics-data.json",
+      "sha256": "b988510caad760e330bdf21db15ede20e6f18377ee0f79892fb971fc5c0590cf"
+    },
+    "base": {
+      "path": "/private/tmp/wopr-multidomain-engine.js",
+      "sha256": "5d5fae4ea92c22c5e49b9af87f9a67bac40a65bcd3b069e90d91dfa15c0ee697"
+    },
+    "campaign": {
+      "path": "/private/tmp/wopr-campaign-engine.js",
+      "sha256": "c05304f3b4b9cd79af505c480f054865d8addad4797e3477f314298aeb6e6329"
+    }
+  },
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "name": "26 national ledgers, no duplicate alliance treasury",
+      "pass": true
+    },
+    {
+      "name": "Source values are retained with null GDP/R&D/military and observed Iceland zero",
+      "pass": true
+    },
+    {
+      "name": "Country spending ratios are not reused as portfolio allocations",
+      "pass": true
+    },
+    {
+      "name": "Initial national and portfolio ledgers reconcile",
+      "pass": true
+    },
+    {
+      "name": "Invalid allocation is rejected without mutation",
+      "pass": true
+    },
+    {
+      "name": "100 allocation changes transfer existing funds without creating money",
+      "pass": true
+    },
+    {
+      "name": "Zero defense allocation blocks operation funding without debiting other pools",
+      "pass": true
+    },
+    {
+      "name": "Iceland cannot initiate a ground front",
+      "pass": true
+    },
+    {
+      "name": "Iceland direct military operations fail before charging funds",
+      "pass": true
+    },
+    {
+      "name": "Invalid operation/front targets fail before charging funds",
+      "pass": true
+    },
+    {
+      "name": "Shared NATO/EU memberships and scenario partner sets cannot initiate hostile operations",
+      "pass": true
+    },
+    {
+      "name": "AI offense weight affects operation cost and resulting disruption with defender AI held at zero",
+      "pass": true,
+      "evidence": {
+        "noAI": {
+          "cost": 14,
+          "severity": 0.419227842353991
+        },
+        "weightedAI": {
+          "cost": 13.31133394222391,
+          "severity": 0.49656033847110664
+        }
+      }
+    },
+    {
+      "name": "AI defense reduces resulting disruption with attacker state and RNG held constant",
+      "pass": true,
+      "evidence": {
+        "noAI": 0.49656033847110664,
+        "defensiveAI": 0.24636198183467398
+      }
+    },
+    {
+      "name": "Defensive AI policy improves cyber detection timing",
+      "pass": true,
+      "evidence": {
+        "competitive": 2.3763592139505922,
+        "defensive": 2.162495296281545
+      }
+    },
+    {
+      "name": "Funded energy-versus-AI priorities change capacities gradually",
+      "pass": true,
+      "evidence": {
+        "aiPriority": {
+          "energy": 0.5254974404646264,
+          "industry": 0.5235437169611499,
+          "civil": 0.30917034964601364,
+          "ai": 0.9407863818479703
+        },
+        "energyPriority": {
+          "energy": 0.9431426663688295,
+          "industry": 0.5235437169611499,
+          "civil": 0.30917034964601364,
+          "ai": 0.46483240820808497
+        }
+      }
+    },
+    {
+      "name": "Supply shock changes dependencies and civilian-service outcomes",
+      "pass": true,
+      "evidence": {
+        "baseline": 99.99999999999999,
+        "shock": 95.62392964681676
+      }
+    },
+    {
+      "name": "Seed and timed interventions replay identically across advance chunk sizes",
+      "pass": true
+    },
+    {
+      "name": "30-day autonomous run keeps national/portfolio ledgers and services bounded",
+      "pass": true,
+      "evidence": {
+        "hours": 720,
+        "operations": 1678,
+        "research": 407,
+        "maxNationalLedgerError": 5.7710849432623945e-9,
+        "events": 360,
+        "incidents": 267,
+        "fronts": 40,
+        "satellites": 71
+      }
+    },
+    {
+      "name": "No retained autonomous incident targets an allied country or gives Iceland military attacks",
+      "pass": true
+    },
+    {
+      "name": "Economic export keeps source observations separate from scenario derivation",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "longRun": {
+      "hours": 720,
+      "operations": 1678,
+      "research": 407,
+      "maxNationalLedgerError": 5.7710849432623945e-9,
+      "events": 360,
+      "incidents": 267,
+      "fronts": 40,
+      "satellites": 71
+    }
+  }
+}

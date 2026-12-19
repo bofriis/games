@@ -1,0 +1,93 @@
+{
+  "reports": [
+    {
+      "horizonDays": 1,
+      "status": "contact",
+      "requestedSeconds": 172800,
+      "reachedSeconds": 86384.24675568874,
+      "collision": {
+        "branch": "actual",
+        "pair": [
+          17,
+          36
+        ],
+        "contactDistanceKm": 7006.2,
+        "timeSeconds": 86384.24675568874,
+        "ids": [
+          "deimos",
+          "visitor"
+        ]
+      },
+      "frames": 257,
+      "steps": 558,
+      "contactRadiusKm": 10389.5,
+      "minimumRetainedSeparationKm": 47295.61510469546,
+      "minimumHermiteSeparationKm": 47295.61510469546,
+      "closestElapsedSeconds": 86384.24675568874,
+      "closestEncounterSeconds": -15.753244311257731,
+      "method": "minimum retained Mars/visitor separation, refined with cubic Hermite in adjacent intervals",
+      "conic": {
+        "muKm3S2": 79629914754.37363,
+        "periapsisKm": 1694.75,
+        "semiAxisKm": 16251003.011096658,
+        "eccentricity": 1.0001042858707763,
+        "impactParameterKm": 234703.31672917327,
+        "contactDistanceKm": 10389.5,
+        "collision": true,
+        "peakSpeedKmS": 3915.8423691470825,
+        "deflectionRadians": 3.1127098824443067,
+        "timeScaleSeconds": 232157.1858728094,
+        "startTime": -86400,
+        "endTime": 86400,
+        "incomingDirection": [
+          0.6974376144306446,
+          0.004939073082308103,
+          0.7166284808283712
+        ],
+        "speedInfinityKmS": 70,
+        "nominalContactTimeSeconds": -2.1461006751435017,
+        "initialBoundaryKm": 15025130.070343763,
+        "exitFocusingRatio": 2.1631763498903074
+      }
+    },
+    {
+      "horizonDays": 30,
+      "status": "completed",
+      "requestedSeconds": 5184000,
+      "reachedSeconds": 5184000,
+      "collision": null,
+      "frames": 6248,
+      "steps": 20966,
+      "contactRadiusKm": 10389.5,
+      "minimumRetainedSeparationKm": 65097.647759380474,
+      "minimumHermiteSeparationKm": 65096.722588546356,
+      "closestElapsedSeconds": 2636651.8567987937,
+      "closestEncounterSeconds": 44651.856798793655,
+      "method": "minimum retained Mars/visitor separation, refined with cubic Hermite in adjacent intervals",
+      "conic": {
+        "muKm3S2": 79629914754.37363,
+        "periapsisKm": 1694.75,
+        "semiAxisKm": 16251003.011096658,
+        "eccentricity": 1.0001042858707763,
+        "impactParameterKm": 234703.31672917327,
+        "contactDistanceKm": 10389.5,
+        "collision": true,
+        "peakSpeedKmS": 3915.8423691470825,
+        "deflectionRadians": 3.1127098824443067,
+        "timeScaleSeconds": 232157.1858728094,
+        "startTime": -2592000,
+        "endTime": 2592000,
+        "incomingDirection": [
+          0.6974376144306446,
+          0.004939073082308103,
+          0.7166284808283712
+        ],
+        "speedInfinityKmS": 70,
+        "nominalContactTimeSeconds": -2.1461006751435017,
+        "initialBoundaryKm": 220526835.43784937,
+        "exitFocusingRatio": 0.147383450896856
+      }
+    }
+  ],
+  "errors": []
+}

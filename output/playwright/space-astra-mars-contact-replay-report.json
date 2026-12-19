@@ -1,0 +1,77 @@
+{
+  "checks": 12,
+  "bodyCount": 37,
+  "durationSeconds": 5184000,
+  "checkpoint": "T−30 days; horizon is shorter than the 90-day sparse checkpoint spacing",
+  "forwardVsWholeSeconds": 1.6763806343078613e-8,
+  "replayVsForwardSeconds": -6.51925802230835e-9,
+  "maxAbsolutePairedStateDifference": 0.00336456298828125,
+  "runs": [
+    {
+      "budgetMs": null,
+      "timeSeconds": 2573113.2573466483,
+      "slices": 1,
+      "steps": 10620,
+      "wallMs": 1289.81375,
+      "collision": {
+        "branch": "actual",
+        "pair": [
+          4,
+          36
+        ],
+        "contactDistanceKm": 10389.5,
+        "timeSeconds": 2573113.2573466483,
+        "ids": [
+          "mars",
+          "visitor"
+        ]
+      },
+      "surfaceGapKm": 2.066371962428093e-9,
+      "maxSliceMs": 1289.5265
+    },
+    {
+      "budgetMs": 16,
+      "timeSeconds": 2573113.257346665,
+      "slices": 163,
+      "steps": 10724,
+      "wallMs": 1640.872709,
+      "collision": {
+        "branch": "actual",
+        "pair": [
+          4,
+          36
+        ],
+        "contactDistanceKm": 10389.5,
+        "timeSeconds": 2.8166190861334504,
+        "ids": [
+          "mars",
+          "visitor"
+        ]
+      },
+      "surfaceGapKm": 6.2282197177410126e-9,
+      "maxSliceMs": 16.24737499999992
+    },
+    {
+      "budgetMs": 12,
+      "timeSeconds": 2573113.2573466585,
+      "slices": 164,
+      "steps": 10721,
+      "wallMs": 1590.1959999999995,
+      "collision": {
+        "branch": "actual",
+        "pair": [
+          4,
+          36
+        ],
+        "contactDistanceKm": 10389.5,
+        "timeSeconds": 5.233155840719872,
+        "ids": [
+          "mars",
+          "visitor"
+        ]
+      },
+      "surfaceGapKm": 3.4251570468768477e-9,
+      "maxSliceMs": 12.563874999999825
+    }
+  ]
+}

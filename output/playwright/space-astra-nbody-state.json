@@ -1,0 +1,255 @@
+{
+  "terminal": {
+    "generation": 8,
+    "computing": false,
+    "phase": "running",
+    "status": "completed",
+    "progress": 0.0015625,
+    "timeSeconds": 98619.12,
+    "requestedSeconds": 63116236.8,
+    "reachedSeconds": 63116236.8,
+    "frames": 73244,
+    "steps": 250819,
+    "collision": null
+  },
+  "response": {
+    "mercury": {
+      "shiftKm": 251545527.06698385,
+      "deltaVMS": 41061.387361093344,
+      "solarRelativeShiftKm": 34550422.7700891
+    },
+    "venus": {
+      "shiftKm": 383602373.2063962,
+      "deltaVMS": 31107.365828973878,
+      "solarRelativeShiftKm": 228532703.2035737
+    },
+    "earth": {
+      "shiftKm": 502530767.39865345,
+      "deltaVMS": 28961.457121439093,
+      "solarRelativeShiftKm": 338576730.13722885
+    },
+    "mars": {
+      "shiftKm": 175147156.17744297,
+      "deltaVMS": 7942.920427164646,
+      "solarRelativeShiftKm": 86844551.97301652
+    },
+    "jupiter": {
+      "shiftKm": 62830555.41706563,
+      "deltaVMS": 3177.77753358226,
+      "solarRelativeShiftKm": 159875553.9408672
+    },
+    "saturn": {
+      "shiftKm": 61434109.504452445,
+      "deltaVMS": 2885.451518742589,
+      "solarRelativeShiftKm": 272150892.97338694
+    },
+    "uranus": {
+      "shiftKm": 56211087.9001704,
+      "deltaVMS": 1817.4248701354284,
+      "solarRelativeShiftKm": 217472694.16594246
+    },
+    "neptune": {
+      "shiftKm": 8250365.742664766,
+      "deltaVMS": 349.31298635796077,
+      "solarRelativeShiftKm": 225869757.65743238
+    }
+  },
+  "conservation": {
+    "method": "Dormand–Prince 5(4), coupled Newtonian gravity, paired visitor-free baseline",
+    "acceptedSteps": 250819,
+    "rejectedSteps": 0,
+    "forceEvaluations": 1504915,
+    "maxAcceptedScaledError": 0.5918393120690753,
+    "relativeTolerance": 1e-10,
+    "positionToleranceKm": 0.001,
+    "velocityToleranceKmS": 1e-10,
+    "maximumDrift": [
+      {
+        "energy": 1.826261941867911e-14,
+        "momentum": 1.9686489287300592e-14,
+        "angularMomentum": 2.710304496096499e-13,
+        "barycentreKm": 0.000040574480143381815
+      },
+      {
+        "energy": 1.5369850885058306e-14,
+        "momentum": 1.3165731960737898e-15,
+        "angularMomentum": 1.0542638922647682e-14,
+        "barycentreKm": 2.966461396775562e-8
+      }
+    ],
+    "interpolation": {
+      "maximumPositionErrorKm": 0.0668845937061766,
+      "maximumVelocityErrorKmS": 0.00019999973191666613,
+      "checkedStates": 177576,
+      "positionToleranceKm": 0.1,
+      "velocityToleranceKmS": 0.0002,
+      "retainedFrames": 73244,
+      "skippedAcceptedSteps": 177576
+    },
+    "initialInvariants": [
+      {
+        "energy": 431313878619006.6,
+        "energyScale": 438053261506263.2,
+        "momentum": [
+          -5342322901355.463,
+          3600647706607.9033,
+          8646683396982.132
+        ],
+        "angularMomentum": [
+          -479046226871531500000,
+          -1.8622335295701215e+21,
+          480312100815785360000
+        ],
+        "momentumScale": 10786706769577.963,
+        "angularScale": 1.986014150650723e+21,
+        "barycentreKm": [
+          726005957.0488756,
+          -444211903.4399362,
+          -1000640879.308893
+        ],
+        "barycentreVelocityKmS": [
+          -20.113639577226806,
+          13.556299675728061,
+          32.55442933656507
+        ]
+      },
+      {
+        "energy": -13224857335.33219,
+        "energyScale": 26556705752.993168,
+        "momentum": [
+          -3.810328053077683e-8,
+          1.9300756548545905e-9,
+          3.7216523196548223e-8
+        ],
+        "angularMomentum": [
+          54890100744667850,
+          2089331176904245500,
+          -17381943934727272
+        ],
+        "momentumScale": 41922048500.43601,
+        "angularScale": 2090255589151868200,
+        "barycentreKm": [
+          565592.0329934384,
+          -21701.499051414303,
+          -823229.2795416374
+        ],
+        "barycentreVelocityKmS": [
+          -2.867268554258708e-19,
+          1.452380255824662e-20,
+          2.800540141789386e-19
+        ]
+      }
+    ],
+    "referenceInvariants": [
+      {
+        "energy": 431313878619006.6,
+        "energyScale": 438053261506263.2,
+        "momentum": [
+          -5342322901355.463,
+          3600647706607.9033,
+          8646683396982.132
+        ],
+        "angularMomentum": [
+          -479046226871531500000,
+          -1.8622335295701215e+21,
+          480312100815785360000
+        ],
+        "momentumScale": 10786706769577.963,
+        "angularScale": 1.986014150650723e+21,
+        "barycentreKm": [
+          726005957.0488756,
+          -444211903.4399362,
+          -1000640879.308893
+        ],
+        "barycentreVelocityKmS": [
+          -20.113639577226806,
+          13.556299675728061,
+          32.55442933656507
+        ]
+      },
+      {
+        "energy": -13224857335.33219,
+        "energyScale": 26556705752.993168,
+        "momentum": [
+          -3.810328053077683e-8,
+          1.9300756548545905e-9,
+          3.7216523196548223e-8
+        ],
+        "angularMomentum": [
+          54890100744667850,
+          2089331176904245500,
+          -17381943934727272
+        ],
+        "momentumScale": 41922048500.43601,
+        "angularScale": 2090255589151868200,
+        "barycentreKm": [
+          565592.0329934384,
+          -21701.499051414303,
+          -823229.2795416374
+        ],
+        "barycentreVelocityKmS": [
+          -2.867268554258708e-19,
+          1.452380255824662e-20,
+          2.800540141789386e-19
+        ]
+      }
+    ],
+    "elapsedOffsetSeconds": 0,
+    "finalInvariants": [
+      {
+        "energy": 431313878619009,
+        "energyScale": 438042699100597.6,
+        "momentum": [
+          -5342322901355.447,
+          3600647706607.836,
+          8646683396982.186
+        ],
+        "angularMomentum": [
+          -479046226871591400000,
+          -1.8622335295705975e+21,
+          480312100815976800000
+        ],
+        "momentumScale": 12863542245412.459,
+        "angularScale": 1.985904839782757e+21,
+        "barycentreKm": [
+          -543491281.4171966,
+          411410717.0250707,
+          1054072191.5866249
+        ],
+        "barycentreVelocityKmS": [
+          -20.113639577226746,
+          13.556299675727807,
+          32.55442933656528
+        ]
+      },
+      {
+        "energy": -13224857335.332186,
+        "energyScale": 25712361711.983597,
+        "momentum": [
+          0.000043807473048218526,
+          -0.0000016360374957002932,
+          -0.000029129998438293114
+        ],
+        "angularMomentum": [
+          54890100744667624,
+          2089331176904247800,
+          -17381943934727514
+        ],
+        "momentumScale": 41922048500.436005,
+        "angularScale": 2090255686758115800,
+        "barycentreKm": [
+          565592.0329934416,
+          -21701.499051415318,
+          -823229.279541652
+        ],
+        "barycentreVelocityKmS": [
+          3.2965085463241615e-16,
+          -1.2311167961563389e-17,
+          -2.1920298552839668e-16
+        ]
+      }
+    ],
+    "wallMs": 39666.700000047684,
+    "storedBytes": 260748640
+  }
+}

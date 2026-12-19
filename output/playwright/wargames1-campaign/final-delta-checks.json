@@ -1,0 +1,53 @@
+{
+  "sha256": "de1c954de91516af0ca8937009a8c859003a39fb6faab60126976cb016dd0fd3",
+  "passed": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Grounded campaign renders no fictional orbital upgrades",
+      "pass": true
+    },
+    {
+      "name": "Campaign hides unused authored tempo and ceasefire controls",
+      "pass": true
+    },
+    {
+      "name": "Speculative configuration commits at exactly hour zero",
+      "pass": true,
+      "detail": {
+        "time": 0,
+        "seed": 444,
+        "researchPace": 4,
+        "scifi": true
+      }
+    },
+    {
+      "name": "Research unlocks drive actual orbital upgrade visuals",
+      "pass": true,
+      "detail": {
+        "upgraded": 10
+      }
+    },
+    {
+      "name": "Reverse-engineered assets retain original faction ownership",
+      "pass": true
+    },
+    {
+      "name": "Orbital selection describes fictional protection from model state",
+      "pass": true
+    },
+    {
+      "name": "Grounded reset removes fictional tech and corresponding visual state",
+      "pass": true
+    },
+    {
+      "name": "Final320px state fits viewport",
+      "pass": true
+    },
+    {
+      "name": "Final changes produce no JavaScript errors",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

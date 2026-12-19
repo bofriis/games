@@ -1,0 +1,1 @@
+i want to make a simulation of how the wopr was playing simulations, like in war games movie, realistic, in 3d, html. save file in wargames1-openai-gpt6.1-xhigh.html

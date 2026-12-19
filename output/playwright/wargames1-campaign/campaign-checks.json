@@ -1,0 +1,133 @@
+{
+  "engine": "wargames1-openai-gpt6.1-xhigh.html",
+  "passed": 27,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "Continuous campaign continues past the old72h cutoff and does not force a permanent ceasefire",
+      "passed": true
+    },
+    {
+      "name": "Episodes stop at168h and preserve their residual state",
+      "passed": true
+    },
+    {
+      "name": "Same seed and inputs reproduce all decisions, states and resource accounts",
+      "passed": true
+    },
+    {
+      "name": "Campaign progression is independent of frame chunk size",
+      "passed": true
+    },
+    {
+      "name": "Factions spend for actual operations and defensive mitigation changes event severity",
+      "passed": true
+    },
+    {
+      "name": "Opening funds plus income equal expenditure, overflow and remaining budget",
+      "passed": true,
+      "detail": {
+        "days": 21,
+        "operations": 312,
+        "research": 74,
+        "maxAccountingError": 2.503952600818593e-10
+      }
+    },
+    {
+      "name": "A thirty-day run keeps all rolling collections within declared caps",
+      "passed": true,
+      "detail": {
+        "operations": 431,
+        "retainedIncidents": 277,
+        "events": 360,
+        "history": 337,
+        "research": 100
+      }
+    },
+    {
+      "name": "Every researched milestone requires an upfront debit and elapsed work",
+      "passed": true
+    },
+    {
+      "name": "Research effects improve defensive mitigation instead of merely changing labels",
+      "passed": true
+    },
+    {
+      "name": "Research focus respects prerequisites and does not spend on rejected requests",
+      "passed": true
+    },
+    {
+      "name": "Sci-fi research is absent unless explicitly enabled",
+      "passed": true
+    },
+    {
+      "name": "Enabled fictional reverse engineering remains prerequisite gated and visibly marked",
+      "passed": true
+    },
+    {
+      "name": "Taliban role never gains orbital or alien technology parity",
+      "passed": true
+    },
+    {
+      "name": "Satellite launches are funded, capped and consistent with renderer geometry",
+      "passed": true
+    },
+    {
+      "name": "Launch capacity rejects before charging additional funds",
+      "passed": true
+    },
+    {
+      "name": "Front pressure evolves and control changes preserve civilian country identity",
+      "passed": true
+    },
+    {
+      "name": "Temporary ceasefire pauses new operations then autonomous activity resumes",
+      "passed": true
+    },
+    {
+      "name": "Manual response allowances remain finite and replenish within daily limits",
+      "passed": true
+    },
+    {
+      "name": "Doctrine and focus action logs reproduce exactly when replayed at recorded boundaries",
+      "passed": true
+    },
+    {
+      "name": "Zero aggression and quiet baseline preserve services while research continues",
+      "passed": true
+    },
+    {
+      "name": "Extreme campaign conditions remain finite across a full week",
+      "passed": true
+    },
+    {
+      "name": "Continuous export describes retention, fictional scope and lifetime accounting",
+      "passed": true
+    },
+    {
+      "name": "Terminal episode boundary starts no new operation or funded project",
+      "passed": true
+    },
+    {
+      "name": "Structural recovery telemetry reflects immediate incident damage at the same snapshot",
+      "passed": true
+    },
+    {
+      "name": "Held exercise control incurs costs and can return to prior control",
+      "passed": true,
+      "detail": {
+        "captures": 13,
+        "restorations": 11,
+        "operations": 440
+      }
+    },
+    {
+      "name": "Cyber-only campaign restricts autonomous pressure to cyber and opens no ground fronts",
+      "passed": true
+    },
+    {
+      "name": "Retention preserves held fronts that still maintain and erode exercise control",
+      "passed": true
+    }
+  ]
+}

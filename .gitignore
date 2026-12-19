@@ -1,0 +1,9 @@
+# Local game dumps belong on the user's machine, not in the repository.
+*.smc
+*.sfc
+*.fig
+*.swc
+*.bsx
+*.gd3
+*.gd7
+*.dx2

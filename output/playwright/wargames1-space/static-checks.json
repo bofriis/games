@@ -1,0 +1,107 @@
+{
+  "target": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "htmlSHA256": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7",
+  "bytes": 1588008,
+  "passed": 24,
+  "total": 24,
+  "checks": [
+    {
+      "name": "Syntax: geopolitics-core",
+      "pass": true
+    },
+    {
+      "name": "Syntax: space-data-core",
+      "pass": true
+    },
+    {
+      "name": "Syntax: strategic-core",
+      "pass": true
+    },
+    {
+      "name": "Syntax: campaign-core",
+      "pass": true
+    },
+    {
+      "name": "Syntax: space-core",
+      "pass": true
+    },
+    {
+      "name": "Syntax: space-view",
+      "pass": true
+    },
+    {
+      "name": "Syntax: strategic-globe",
+      "pass": true
+    },
+    {
+      "name": "Syntax: application",
+      "pass": true
+    },
+    {
+      "name": "Preserved embedded asset earth-data",
+      "pass": true
+    },
+    {
+      "name": "Preserved embedded asset atmosphere-data",
+      "pass": true
+    },
+    {
+      "name": "Preserved embedded asset land-data",
+      "pass": true
+    },
+    {
+      "name": "Preserved embedded asset country-data",
+      "pass": true
+    },
+    {
+      "name": "Prior component unchanged campaign-core",
+      "pass": true
+    },
+    {
+      "name": "Prior component unchanged strategic-globe",
+      "pass": true
+    },
+    {
+      "name": "Original service algorithm unchanged beyond national metadata",
+      "pass": true
+    },
+    {
+      "name": "Prior26 economic observations and assumptions preserved",
+      "pass": true
+    },
+    {
+      "name": "India is added once with dated sourced macro data",
+      "pass": true
+    },
+    {
+      "name": "All27 countries have explicitly assumed space indices",
+      "pass": true
+    },
+    {
+      "name": "Country source references resolve",
+      "pass": true
+    },
+    {
+      "name": "Space findings cite included source records",
+      "pass": true
+    },
+    {
+      "name": "All baseline off-world human settlements are zero",
+      "pass": true
+    },
+    {
+      "name": "Static shell IDs are unique",
+      "pass": true
+    },
+    {
+      "name": "No assembly placeholders",
+      "pass": true
+    },
+    {
+      "name": "Offline runtime has no external script/style dependency",
+      "pass": true
+    }
+  ],
+  "allReferences": 77,
+  "spaceReferences": 28
+}

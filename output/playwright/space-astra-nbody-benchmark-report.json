@@ -1,0 +1,51 @@
+{
+  "sourceSha256": "07159746bab58e4d4a946a8e655f17dcb01fd1d49c43b2d0bd794cbe42ca0863",
+  "bodyCount": 37,
+  "shortWindow": {
+    "days": 30,
+    "steps": 10301,
+    "referenceSteps": 16356,
+    "phobosPositionDifferenceKm": 0.6795892387782467,
+    "phobosVelocityDifferenceKmS": 0.00015560931833573857,
+    "independentlyAuditedFrames": 10302,
+    "maxPositionErrorKm": 0.06687467270787516,
+    "maxVelocityErrorKmS": 0.00019998765431616174
+  },
+  "oneYear": {
+    "status": "completed",
+    "days": 365.256,
+    "steps": 125405,
+    "frames": 36620,
+    "wallMs": 17715.170374999998,
+    "storedBytes": 130367200,
+    "interpolation": {
+      "maximumPositionErrorKm": 0.06687903931077266,
+      "maximumVelocityErrorKmS": 0.00019999922027640654,
+      "checkedStates": 88786,
+      "positionToleranceKm": 0.1,
+      "velocityToleranceKmS": 0.0002,
+      "retainedFrames": 36620,
+      "skippedAcceptedSteps": 88786
+    },
+    "maximumDrift": [
+      {
+        "energy": 5.643668356404566e-14,
+        "momentum": 3.2129596114716634e-14,
+        "angularMomentum": 9.383828275140234e-14,
+        "barycentreKm": 0.00002416812163197445
+      },
+      {
+        "energy": 1.6101674749788155e-14,
+        "momentum": 7.402689304971242e-16,
+        "angularMomentum": 1.9223902275200596e-14,
+        "barycentreKm": 1.4655742204701486e-8
+      }
+    ],
+    "phobosBaseline": {
+      "minRadiusKm": 9236.488768695703,
+      "maxRadiusKm": 9521.065385906359,
+      "maxRelativeEnergyChange": 0.000002888511914057314
+    }
+  },
+  "limits": "Newtonian spherical point-mass gravity outside finite radii; no tides, relativity, radiation or post-contact dynamics. Numerical conservation is not ephemeris validation."
+}

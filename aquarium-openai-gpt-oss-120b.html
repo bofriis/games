@@ -7,51 +7,63 @@
     body { margin:0; overflow:hidden; background:#001e3d; }
 </style>
 
-<!-- Three.js core -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
-<!-- OrbitControls – mouse‑drag camera orbit (non‑module version) -->
-<script src="https://cdn.jsdelivr.net/npm/three@0.152/examples/js/controls/OrbitControls.js"></script>
-</head>
+<!-- -----------------------------------------------------------
+     3‑D Aquarium with swimming fish that hunt & eat food.
+     Uses Three.js r152 (ESM) and OrbitControls.
+     Save as “aquarium-openai-120b.html”.
+------------------------------------------------------------ -->
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.152/build/three.module.js"
+    }
+}
+</script>
+<script type="module">
 
-<body>
-<script>
-// ----------------------------------------------------------
-// 1️⃣ CONSTANTS & GLOBAL STATE
-// ----------------------------------------------------------
+// -------------------------------------------------------------------
+// IMPORTS
+// -------------------------------------------------------------------
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.152/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.152/examples/jsm/controls/OrbitControls.js';
+
+// -------------------------------------------------------------------
+// CONSTANTS & GLOBAL STATE
+// -------------------------------------------------------------------
 const AQUARIUM = {
     halfX:   20,               // X‑extent = –20 … +20
     halfY:   15,               // Y‑extent = –15 … +15 (vertical)
     halfZ:   20,               // Z‑extent = –20 … +20
-    surfaceY: 14                // a little below the top wall where food appears
+    surfaceY: 14                // y‑coordinate of the water surface where food appears
 };
 
 let scene, camera, renderer, controls, clock;
-const fishes = [];   // array of Fish objects
-const foods  = [];   // array of Meshes (food)
+const fishes = [];   // Fish objects
+const foods  = [];   // Food meshes
 
-// ----------------------------------------------------------
-// 2️⃣ INITIALISE THREE.js scene
-// ----------------------------------------------------------
-init();
-animate();
-
+// -------------------------------------------------------------------
+// INITIALISE THREE.js scene
+// -------------------------------------------------------------------
 function init() {
-    // ----- Scene & fog (gives depth and underwater vibe) -----
+
+    // ----- Scene & fog (underwater vibe) -----
     scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x001e3d, 0.03);
 
     // ----- Camera -----
     const aspect = window.innerWidth / window.innerHeight;
     camera = new THREE.PerspectiveCamera(60, aspect, 0.1, 500);
-    camera.position.set(30, 20, 30);   // a good initial view
+    camera.position.set(30, 20, 30);   // good initial view
 
     // ----- Renderer -----
     renderer = new THREE.WebGLRenderer({ antialias:true });
     renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setClearColor(0x001e3d);          // matches page background
     document.body.appendChild(renderer.domElement);
 
-    // ----- OrbitControls (mouse drag) -----
-    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    // ----- OrbitControls (mouse‑drag) -----
+    controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
 
@@ -61,7 +73,7 @@ function init() {
     dirLight.position.set(15, 30, 10);
     scene.add(dirLight);
 
-    // ----- Transparent aquarium box (inside faces only) -----
+    // ----- Transparent aquarium box (inner faces only) -----
     const boxGeom = new THREE.BoxGeometry(
         AQUARIUM.halfX * 2,
         AQUARIUM.halfY * 2,
@@ -71,7 +83,8 @@ function init() {
         color:      0x004488,
         transparent:true,
         opacity:    0.15,
-        side:       THREE.BackSide   // render interior, not exterior
+        side:       THREE.BackSide,   // render interior only
+        depthWrite: false             // <‑‑ crucial – don’t occlude fish inside
     });
     const aquariumBox = new THREE.Mesh(boxGeom, boxMat);
     scene.add(aquariumBox);
@@ -104,19 +117,20 @@ function init() {
     window.addEventListener('resize', onWindowResize);
 }
 
-// ----------------------------------------------------------
-// 3️⃣ WINDOW RESIZE
-// ----------------------------------------------------------
+// -------------------------------------------------------------------
+// WINDOW RESIZE
+// -------------------------------------------------------------------
 function onWindowResize() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
 }
 
-// ----------------------------------------------------------
-// 4️⃣ CLICK‑TO‑FEED (drop food at water surface)
-// ----------------------------------------------------------
+// -------------------------------------------------------------------
+// CLICK‑TO‑FEED (drop food at water surface)
+// -------------------------------------------------------------------
 function onPointerDown(event) {
+
     // Normalised device coordinates (-1 … +1)
     const rect = renderer.domElement.getBoundingClientRect();
     const ndcX = ((event.clientX - rect.left) / rect.width ) * 2 - 1;
@@ -126,15 +140,15 @@ function onPointerDown(event) {
     const raycaster = new THREE.Raycaster();
     raycaster.setFromCamera(mouse, camera);
 
-    // Plane that represents the water surface (y = AQUARIUM.surfaceY)
+    // Plane representing the water surface (y = AQUARIUM.surfaceY)
     const surfacePlane = new THREE.Plane(
-        new THREE.Vector3(0, 1, 0),            // normal pointing up
-        -AQUARIUM.surfaceY                     // constant = –surfaceY → y = surfaceY
+        new THREE.Vector3(0, 1, 0),          // normal up
+        -AQUARIUM.surfaceY                    // constant = –surfaceY → y = surfaceY
     );
 
     const intersectPoint = new THREE.Vector3();
     if (raycaster.ray.intersectPlane(surfacePlane, intersectPoint)) {
-        // Clamp to stay inside the aquarium walls
+        // Clamp to aquarium bounds
         intersectPoint.x = Math.max(-AQUARIUM.halfX, Math.min(AQUARIUM.halfX, intersectPoint.x));
         intersectPoint.y = AQUARIUM.surfaceY;
         intersectPoint.z = Math.max(-AQUARIUM.halfZ, Math.min(AQUARIUM.halfZ, intersectPoint.z));
@@ -145,23 +159,24 @@ function onPointerDown(event) {
     }
 }
 
-// ----------------------------------------------------------
-// 5️⃣ HELPER: random pastel‑ish colour for fish
-// ----------------------------------------------------------
+// -------------------------------------------------------------------
+// HELPER: random pastel‑ish colour for fish
+// -------------------------------------------------------------------
 function getRandomColor() {
+    // HSL works with Color#setStyle()
     return new THREE.Color(`hsl(${Math.random()*360},70%,50%)`);
 }
 
-// ----------------------------------------------------------
-// 6️⃣ FISH CLASS – geometry, movement & eating logic
-// ----------------------------------------------------------
+// -------------------------------------------------------------------
+// FISH CLASS – geometry, movement & eating logic
+// -------------------------------------------------------------------
 class Fish {
     constructor() {
+
         // ----- Geometry (simple body + head) -----
         const bodyGeom = new THREE.CylinderGeometry(0.2, 0.5, 1.6, 8);
         const headGeom = new THREE.SphereGeometry(0.35, 12, 12);
 
-        // ----- Material – each fish gets a unique hue -----
         const material = new THREE.MeshStandardMaterial({ color: getRandomColor() });
 
         this.body = new THREE.Mesh(bodyGeom, material);
@@ -211,6 +226,7 @@ class Fish {
 
     // Per‑frame update
     update(delta) {
+
         const perceptionRadiusSq = 120 * 120;   // fish “see” this far
 
         const {closest, minDistSq} = this.findClosestFood();
@@ -226,7 +242,7 @@ class Fish {
             steer.clampLength(0, 0.001);          // limit turning acceleration
             this.velocity.add(steer);
         } else {
-            // Wander a tiny bit when no food is nearby
+            // Slight wander when no food nearby
             this.velocity.x += (Math.random() - 0.5) * 0.0003;
             this.velocity.y += (Math.random() - 0.5) * 0.0003;
             this.velocity.z += (Math.random() - 0.5) * 0.0003;
@@ -236,7 +252,7 @@ class Fish {
         this.velocity.clampLength(0, this.maxSpeed);
 
         // ----- Move --------------------------------------------------------
-        this.mesh.position.addScaledVector(this.velocity, delta * 60); // convert sec → frames
+        this.mesh.position.addScaledVector(this.velocity, delta * 60); // sec → frames
 
         // ----- Bounce off aquarium walls ------------------------------------
         if (this.mesh.position.x < -AQUARIUM.halfX) { this.mesh.position.x = -AQUARIUM.halfX; this.velocity.x *= -1; }
@@ -260,7 +276,7 @@ class Fish {
             const idx = foods.indexOf(closest);
             if (idx !== -1) foods.splice(idx, 1);
 
-            // Keep the ecosystem alive – spawn a fresh piece of food
+            // Spawn a fresh piece of food so the ecosystem stays lively
             const newFood = createFood();
             foods.push(newFood);
             scene.add(newFood);
@@ -268,9 +284,9 @@ class Fish {
     }
 }
 
-// ----------------------------------------------------------
-// 7️⃣ FOOD CREATION (optionally at a given position)
-// ----------------------------------------------------------
+// -------------------------------------------------------------------
+// FOOD CREATION (optionally at a given position)
+// -------------------------------------------------------------------
 function createFood(position) {
     const geometry = new THREE.SphereGeometry(0.2, 8, 8);
     const material = new THREE.MeshStandardMaterial({ color: 0xffd700 });
@@ -298,9 +314,9 @@ function createFood(position) {
     return mesh;
 }
 
-// ----------------------------------------------------------
-// 8️⃣ MAIN ANIMATION LOOP
-// ----------------------------------------------------------
+// -------------------------------------------------------------------
+// MAIN ANIMATION LOOP
+// -------------------------------------------------------------------
 function animate() {
     requestAnimationFrame(animate);
     const delta = clock.getDelta();          // seconds since previous frame
@@ -318,6 +334,9 @@ function animate() {
     controls.update();                      // smooth camera motion
     renderer.render(scene, camera);
 }
+
+init();
+animate();
 </script>
 </body>
 </html>

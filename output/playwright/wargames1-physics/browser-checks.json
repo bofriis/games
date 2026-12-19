@@ -1,0 +1,201 @@
+{
+  "checks": [
+    {
+      "name": "Reduced motion starts at the actual release epoch, paused",
+      "pass": true
+    },
+    {
+      "name": "WebGL renderer, Earth imagery and coastline data initialize offline",
+      "pass": true
+    },
+    {
+      "name": "Physical km/s release speed is separate from playback time multiplier",
+      "pass": true
+    },
+    {
+      "name": "Default resolved run remains available for inspection",
+      "pass": true
+    },
+    {
+      "name": "Restart preserves seed and exact initial state",
+      "pass": true
+    },
+    {
+      "name": "Pause stops both numerical time and GPU drawing",
+      "pass": true
+    },
+    {
+      "name": "Track inspector cycles through released tracks",
+      "pass": true
+    },
+    {
+      "name": "Rendered 3D heads use propagated physical coordinates",
+      "pass": true
+    },
+    {
+      "name": "Clicking a visible 3D track selects telemetry",
+      "pass": true
+    },
+    {
+      "name": "Dragging changes the perspective orbit camera",
+      "pass": true
+    },
+    {
+      "name": "Wheel zoom is responsive",
+      "pass": true
+    },
+    {
+      "name": "Camera reset restores default framing",
+      "pass": true
+    },
+    {
+      "name": "Tactical rendering changes material and grid",
+      "pass": true
+    },
+    {
+      "name": "Natural Earth rendering can be restored",
+      "pass": true
+    },
+    {
+      "name": "New illumination uniform and real trajectory buffers produce no GL errors",
+      "pass": true
+    },
+    {
+      "name": "Changing release speed restarts with the new physical input",
+      "pass": true
+    },
+    {
+      "name": "Restart preserves a manually chosen response policy",
+      "pass": true
+    },
+    {
+      "name": "Vacuum mode reports calculated energy conservation",
+      "pass": true
+    },
+    {
+      "name": "Generic interceptor model can be disabled",
+      "pass": true
+    },
+    {
+      "name": "Seed is configurable and exported",
+      "pass": true
+    },
+    {
+      "name": "Browser runs real integration with live tracks",
+      "pass": true
+    },
+    {
+      "name": "Selected altitude telemetry matches physical state",
+      "pass": true
+    },
+    {
+      "name": "JSON download contains actual states, samples, events, assumptions and units",
+      "pass": true
+    },
+    {
+      "name": "Model / controls opens the equations and source references",
+      "pass": true
+    },
+    {
+      "name": "Model dialog suspends simulation advancement",
+      "pass": true
+    },
+    {
+      "name": "Model explains sourced equations and its actual scope",
+      "pass": true
+    },
+    {
+      "name": "Escape closes the model dialog",
+      "pass": true
+    },
+    {
+      "name": "GPU loss preserves integrated state, cycle 1",
+      "pass": true
+    },
+    {
+      "name": "GPU restoration rebuilds display without changing physics, cycle 1",
+      "pass": true
+    },
+    {
+      "name": "GPU loss preserves integrated state, cycle 2",
+      "pass": true
+    },
+    {
+      "name": "GPU restoration rebuilds display without changing physics, cycle 2",
+      "pass": true
+    },
+    {
+      "name": "Resolved browser run pauses and accounts for each primary object",
+      "pass": true
+    },
+    {
+      "name": "Measured detection triggers response; no forced movie conclusion",
+      "pass": true
+    },
+    {
+      "name": "No-launch baseline actually produces zero releases and contacts",
+      "pass": true
+    },
+    {
+      "name": "Run Again restarts a completed experiment with the same settings",
+      "pass": true
+    },
+    {
+      "name": "Tic-tac-toe keeps a separate minimax display",
+      "pass": true
+    },
+    {
+      "name": "Joshua performs actual minimax game-tree search",
+      "pass": true
+    },
+    {
+      "name": "Returning restores physics controls and the selected experiment",
+      "pass": true
+    },
+    {
+      "name": "WebAudio initializes after explicit sound gesture",
+      "pass": true
+    },
+    {
+      "name": "390 px layout has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "320 px layout has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "800 px layout has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Document has unique control identifiers",
+      "pass": true
+    },
+    {
+      "name": "A browser denying WebGL still initializes the real physics model",
+      "pass": true
+    },
+    {
+      "name": "1× advances physical seconds without the old hidden 180× scaling",
+      "pass": true
+    },
+    {
+      "name": "Software fallback resolves sensor outage from the same numerical model",
+      "pass": true
+    },
+    {
+      "name": "No JavaScript runtime errors across desktop, mobile, GPU recovery or fallback",
+      "pass": true
+    },
+    {
+      "name": "Simulation makes no network requests",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "requests": [
+    "file:///Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+    "file:///Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html"
+  ]
+}

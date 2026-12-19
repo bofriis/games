@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "blank",
+    "calls": 211,
+    "mean": 16.67095238095237,
+    "median": 16.69999999999999,
+    "max": 17.700000000000273,
+    "visibility": "visible"
+  },
+  {
+    "mode": "paused-app",
+    "calls": 203,
+    "mean": 17.326237623762367,
+    "median": 16.700000000000728,
+    "max": 150,
+    "visibility": "visible"
+  }
+]

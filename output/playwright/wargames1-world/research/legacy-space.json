@@ -1,0 +1,1736 @@
+{
+  "asOf": "2026-10-07",
+  "schema": "wopr-space-context-1.0",
+  "sources": [
+    {
+      "id": "space-us-commercial",
+      "title": "NASA management of the Commercial Crew Program",
+      "organization": "NASA Office of Inspector General",
+      "url": "https://oig.nasa.gov/audits/nasas-management-of-its-commercial-crew-program/",
+      "date": "2026-06-30",
+      "claim": "Crew Dragon received NASA certification in 2020 and flies crew to the ISS; the report distinguishes this from uncertified Starliner.",
+      "modelUse": "US ecosystem context: NASA procures service from commercial companies; contracting access is not state ownership of their entire fleet.",
+      "evidenceStatus": "demonstrated capability and official program assessment"
+    },
+    {
+      "id": "space-falcon-reuse",
+      "title": "Falcon 9",
+      "organization": "SpaceX",
+      "url": "https://www.spacex.com/vehicles/falcon-9/fairing",
+      "date": null,
+      "claim": "SpaceX describes Falcon 9 as an operational reusable two-stage launch vehicle. Reuse does not mean every stage and component is recovered.",
+      "modelUse": "Documented commercial reuse context; no extrapolation from Starship development into proven operational performance.",
+      "evidenceStatus": "manufacturer description of demonstrated capability"
+    },
+    {
+      "id": "space-us-mars",
+      "title": "25 years of continuous robotic Mars exploration",
+      "organization": "NASA Johnson Space Center",
+      "url": "https://www.nasa.gov/history/25-years-of-continuous-robotic-mars-exploration-from-pathfinder-to-perseverance/",
+      "date": "2022-09-13",
+      "claim": "NASA reviews its continuous robotic Mars exploration since 1997, including orbiters, landers and rovers.",
+      "modelUse": "Demonstrated US robotic deep-space experience, distinct from LEO crew transport. The historical review is not a current fleet count or evidence of a human settlement.",
+      "evidenceStatus": "historical demonstrated mission outcomes"
+    },
+    {
+      "id": "space-china-lunar",
+      "title": "Chang’e-6 collects lunar farside samples",
+      "organization": "China National Space Administration",
+      "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c10573136/content.html",
+      "date": "2024-06-28",
+      "claim": "CNSA reports 1,935.3 grams of lunar samples returned to Earth on 25 June 2024.",
+      "modelUse": "Demonstrated robotic sample-return context, not a lunar base or an industrial mine.",
+      "evidenceStatus": "official mission outcome",
+      "achievementDate": "2024-06-25"
+    },
+    {
+      "id": "space-china-mars",
+      "title": "Mars rover continues scientific mission",
+      "organization": "China National Space Administration",
+      "url": "https://www.cnsa.gov.cn/english/n6465719/c6812390/content.html",
+      "date": "2021-08-18",
+      "claim": "CNSA reported Zhurong had completed its planned three-month surface mission after the May 2021 Mars landing and rover deployment.",
+      "modelUse": "Demonstrated Chinese robotic Mars experience, not a human base, current rover health assessment or future sample-return achievement.",
+      "evidenceStatus": "official mission outcome",
+      "achievementDate": "2021-08-18"
+    },
+    {
+      "id": "space-russia-soyuz",
+      "title": "NASA astronaut Chris Williams and crewmates return from station",
+      "organization": "NASA",
+      "url": "https://www.nasa.gov/news-release/nasa-astronaut-chris-williams-crewmates-return-from-space-station/",
+      "date": "2026-07-26",
+      "claim": "The Soyuz MS-28 crew returned after 241 days, following its November 2025 launch.",
+      "modelUse": "Documented Russian crew transport and international ISS cooperation; not a claim about reusable boosters or current lunar operations.",
+      "evidenceStatus": "demonstrated mission outcome",
+      "achievementDate": "2026-07-26"
+    },
+    {
+      "id": "space-india-docking",
+      "title": "SpaDeX second docking and power transfer",
+      "organization": "Indian Space Research Organisation",
+      "url": "https://www.isro.gov.in/Spadex_Successful_demonstration_of_Second_Docking_and_Power_Transfer.html",
+      "date": "2025-04-21",
+      "claim": "ISRO demonstrated a second autonomous satellite docking on 20 April 2025 and bidirectional power transfer the following day.",
+      "modelUse": "Rendezvous and in-orbit support context; this does not establish a staffed station or routine crewed launch service.",
+      "evidenceStatus": "demonstrated technology test",
+      "achievementDate": "2025-04-21"
+    },
+    {
+      "id": "space-india-lunar",
+      "title": "Chandrayaan-3 mission updates",
+      "organization": "Indian Space Research Organisation",
+      "url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3.html",
+      "date": "2023-09-22",
+      "claim": "The mission log records a successful lunar soft landing on 23 August 2023 and rover deployment on 24 August.",
+      "modelUse": "Demonstrated robotic lunar access, with a national launcher; no initial inhabited lunar settlement.",
+      "evidenceStatus": "official mission outcome",
+      "achievementDate": "2023-08-23"
+    },
+    {
+      "id": "space-japan-slim",
+      "title": "Outcome of SLIM’s Moon landing",
+      "organization": "Japan Aerospace Exploration Agency",
+      "url": "https://global.jaxa.jp/press/2024/01/20240125-1_e.html",
+      "date": "2024-01-25",
+      "claim": "SLIM reached the lunar surface on 20 January 2024 and achieved its precision-landing objective despite an abnormal landing attitude and power limitations.",
+      "modelUse": "Robotic deep-space capability can coexist with mission constraints; success is not unlimited reliability.",
+      "evidenceStatus": "official mission outcome",
+      "achievementDate": "2024-01-20"
+    },
+    {
+      "id": "space-ariane6",
+      "title": "Ariane 6 takes flight for the second time",
+      "organization": "European Space Agency",
+      "url": "https://www.esa.int/Newsroom/Press_Releases/Ariane_6_takes_flight_for_the_second_time",
+      "date": "2025-03-06",
+      "claim": "Ariane 6 completed its first commercial flight on 6 March 2025. Arianespace operated it within a European program involving ESA, CNES and industry.",
+      "modelUse": "Attribute European launch access to a shared program and commercial operator, not a complete independent fleet for every member.",
+      "evidenceStatus": "demonstrated commercial mission",
+      "achievementDate": "2025-03-06"
+    },
+    {
+      "id": "space-esa-members",
+      "title": "ESA Member States and Cooperating States",
+      "organization": "European Space Agency",
+      "url": "https://www.esa.int/About_Us/Corporate_news/Member_States_Cooperating_States",
+      "date": null,
+      "claim": "ESA distinguishes full members, associate members and cooperation arrangements. It is separate from the EU; Canada participates under a cooperation agreement.",
+      "modelUse": "Partnership metadata. ESA access must not be counted as duplicated national launch capacity or an extra treasury.",
+      "evidenceStatus": "official institutional membership"
+    },
+    {
+      "id": "space-mars-transit",
+      "title": "Rendezvous with Mars",
+      "organization": "NASA Johnson Space Center",
+      "url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/rendezvous-with-mars/",
+      "date": "2020",
+      "claim": "A NASA mission analyst describes favorable Earth–Mars opportunities about every 26 months and conventional transit examples of roughly 180–260 days, sometimes longer.",
+      "modelUse": "Illustrative planning window and transit delays; not an ephemeris, exact next-launch date or universal minimum flight time.",
+      "evidenceStatus": "engineering planning discussion",
+      "recordedDate": "2020-02-04"
+    },
+    {
+      "id": "space-mars-habitat",
+      "title": "Humans to Mars",
+      "organization": "NASA",
+      "url": "https://www.nasa.gov/humans-in-space/humans-to-mars/",
+      "date": null,
+      "claim": "Mars habitation requires reliable power, oxygen, food, water recycling, communications and pressurized shelter. NASA describes these as technologies being developed for future human missions.",
+      "modelUse": "Gate hypothetical settlement on delivered cargo and functioning life support; no initial human Mars population.",
+      "evidenceStatus": "public development and mission-architecture context"
+    },
+    {
+      "id": "space-human-hazards",
+      "title": "Five hazards of human spaceflight",
+      "organization": "NASA Human Research Program",
+      "url": "https://www.nasa.gov/hrp/hazards/",
+      "date": null,
+      "claim": "NASA identifies radiation, isolation/confinement, distance from Earth, altered gravity and hostile/closed environments as human-spaceflight hazards.",
+      "modelUse": "Qualitative habitat and resilience constraints, without invented medical risk rates or casualty forecasts.",
+      "evidenceStatus": "documented engineering and human-research constraints"
+    },
+    {
+      "id": "space-lunar-resources",
+      "title": "NASA fosters lunar resource-seeking technologies",
+      "organization": "NASA",
+      "url": "https://www.nasa.gov/technology/nasa-fosters-development-of-lunar-resource-seeking-technologies/",
+      "date": "2026-05-04",
+      "claim": "NASA and Interlune are developing prospecting and extraction-related hardware for solar-wind volatiles including helium-3. Prototype and instrument progress does not establish commercial-scale lunar mining.",
+      "modelUse": "Separate prospecting, extraction, stored material, reactor readiness and usable power. Any operating mine is a future scenario asset.",
+      "evidenceStatus": "technology development, not demonstrated industrial production"
+    },
+    {
+      "id": "space-fusion-roadmap",
+      "title": "Fusion Science and Technology Roadmap",
+      "organization": "US Department of Energy",
+      "url": "https://www.energy.gov/fusion/office-fusion",
+      "date": "2026-06",
+      "claim": "DOE’s updated roadmap targets a future US fusion pilot plant in the mid-2030s and identifies remaining science, materials, technology and infrastructure gaps.",
+      "modelUse": "Fusion power remains a development premise; this general roadmap is not proof of a helium-3 power plant or the Pais design.",
+      "evidenceStatus": "development roadmap; target is not demonstrated delivery"
+    },
+    {
+      "id": "space-pais-inertia",
+      "title": "US10144532B2: Craft using an inertial mass reduction device",
+      "organization": "US patent publication; inventor Salvatore Cezar Pais; Navy assignee",
+      "url": "https://patentimages.storage.googleapis.com/de/4c/43/62c585ccc936cc/US10144532.pdf",
+      "date": "2018-12-04",
+      "claim": "The granted patent describes a claimed inertial-mass-reduction craft concept. The publication itself is not a flight-test result or evidence of working exotic propulsion.",
+      "modelUse": "Optional assume-true mobility premise only; effects and power requirements must remain authored scenario assumptions.",
+      "evidenceStatus": "patent claim; performance not demonstrated by the cited document",
+      "publicationNumber": "US10144532B2",
+      "publicationKind": "granted patent publication",
+      "bibliographicUrl": "https://patents.google.com/patent/US10144532B2/en"
+    },
+    {
+      "id": "space-pais-gravity",
+      "title": "US10322827B2: High frequency gravitational wave generator",
+      "organization": "US patent publication; inventor Salvatore Cezar Pais; Navy assignee",
+      "url": "https://patentimages.storage.googleapis.com/21/5a/a6/c9ad768eb3a443/US10322827.pdf",
+      "date": "2019-06-18",
+      "claim": "The granted patent describes a claimed high-frequency gravitational-wave generator. It does not establish a validated operational field-control system.",
+      "modelUse": "Optional assume-true field-system premise; do not infer measured propulsion or protection performance.",
+      "evidenceStatus": "patent claim; performance not demonstrated by the cited document",
+      "publicationNumber": "US10322827B2",
+      "publicationKind": "granted patent publication",
+      "bibliographicUrl": "https://patents.google.com/patent/US10322827B2/en"
+    },
+    {
+      "id": "space-pais-fusion",
+      "title": "US20190295733A1: Plasma Compression Fusion Device",
+      "organization": "US patent application publication; inventor Salvatore Pais; Navy assignee",
+      "url": "https://patentimages.storage.googleapis.com/1a/2e/a3/0df9bcb37c0593/US20190295733A1.pdf",
+      "date": "2019-09-26",
+      "claim": "This is a published patent application for a plasma-compression fusion concept, not a granted patent publication or a report of a demonstrated net-electric-power reactor.",
+      "modelUse": "Optional assume-true compact-power premise; it must not be presented as an existing Navy reactor.",
+      "evidenceStatus": "patent application claim; performance not demonstrated by the cited document",
+      "publicationNumber": "US20190295733A1",
+      "publicationKind": "published application",
+      "bibliographicUrl": "https://patents.google.com/patent/US20190295733A1/en"
+    },
+    {
+      "id": "space-aaro",
+      "title": "Historical Record Report, Volume I",
+      "organization": "All-domain Anomaly Resolution Office",
+      "url": "https://www.aaro.mil/Portals/136/PDFs/AARO_Historical_Record_Report_Vol_1_2024.pdf",
+      "date": "2024-03-08",
+      "claim": "AARO reports finding no empirical evidence for US government or private-company reverse engineering of extraterrestrial technology. This is the office’s public finding, not a claim that every UAP report is explained.",
+      "modelUse": "Distinguish public evidence from an explicitly selected assume-true alien-technology scenario.",
+      "evidenceStatus": "official public investigative finding"
+    },
+    {
+      "id": "space-gnss-orbits",
+      "title": "List of positioning satellites",
+      "organization": "Cabinet Office, Government of Japan",
+      "url": "https://qzss.go.jp/en/technical/satellites/",
+      "date": "2026-09-15",
+      "claim": "The official GNSS catalogue identifies GPS, GLONASS and Galileo MEO spacecraft; BeiDou includes MEO, GEO and IGSO; QZSS and NavIC use geosynchronous orbit types.",
+      "modelUse": "Explicit service-domain context, not a numerical fleet score. GEO is a coarse model bin that also includes inclined geosynchronous services; QZSS is not placed in MEO.",
+      "evidenceStatus": "official government technical catalogue"
+    },
+    {
+      "id": "space-us-geo",
+      "title": "NOAA satellites",
+      "organization": "US National Oceanic and Atmospheric Administration",
+      "url": "https://www.noaa.gov/satellites",
+      "date": null,
+      "claim": "NOAA operates environmental satellite services including the geostationary GOES system.",
+      "modelUse": "Anchor a US GEO civil-service role independently of deep-space exploration priors; no operational satellite count is imported.",
+      "evidenceStatus": "official provider description"
+    },
+    {
+      "id": "space-india-geo",
+      "title": "Communication satellites",
+      "organization": "Indian Space Research Organisation",
+      "url": "https://www.isro.gov.in/ISRO_EN/CommunicatioSatellitenNew.html",
+      "date": null,
+      "claim": "ISRO describes INSAT as a domestic communications satellite system operating in geostationary orbit.",
+      "modelUse": "Anchor India GEO communications explicitly, independently of its numerical launch or deep-space prior.",
+      "evidenceStatus": "official provider description"
+    },
+    {
+      "id": "space-galileo-owner",
+      "title": "Galileo programme",
+      "organization": "European Union Agency for the Space Programme",
+      "url": "https://www.euspa.europa.eu/eu-space-programme/galileo",
+      "date": null,
+      "claim": "Galileo is EU-owned, with EUSPA responsible for operational service management and ESA entrusted with system design and evolution.",
+      "modelUse": "Represent one shared European program; membership or access does not create a separate national constellation for every EU or ESA participant.",
+      "evidenceStatus": "official institutional attribution"
+    },
+    {
+      "id": "space-galileo-orbit",
+      "title": "What does Galileo consist of?",
+      "organization": "European Union Agency for the Space Programme",
+      "url": "https://www.euspa.europa.eu/eu-space-programme/galileo/faqs/what-does-galileo-consist",
+      "date": null,
+      "claim": "EUSPA describes the Galileo space segment as a constellation in medium Earth orbit.",
+      "modelUse": "Tag shared Galileo access as MEO, with no duplicate national hardware or added treasury.",
+      "evidenceStatus": "official system description"
+    },
+    {
+      "id": "space-iss-partners",
+      "title": "International Space Station cooperation",
+      "organization": "NASA",
+      "url": "https://www.nasa.gov/international-space-station/space-station-international-cooperation/",
+      "date": "2023-09-27",
+      "claim": "NASA identifies the US, Russia, Japan, Canada and participating ESA states as ISS partners; each partner manages its supplied hardware.",
+      "modelUse": "Document shared LEO participation while preserving the distinction between program access and ownership of the complete station.",
+      "evidenceStatus": "official institutional attribution"
+    },
+    {
+      "id": "space-china-leo",
+      "title": "Shenzhou-12 astronauts enter Tianhe",
+      "organization": "China Manned Space Agency",
+      "url": "https://en.cmse.gov.cn/news/202106/t20210616_48143.html",
+      "date": "2021-06-17",
+      "claim": "CMSA reported that three Shenzhou-12 astronauts entered the orbiting Tianhe core module following docking on 17 June 2021.",
+      "modelUse": "Demonstrated Chinese crewed orbital operations, separate from lunar or Mars achievements.",
+      "evidenceStatus": "official mission outcome",
+      "achievementDate": "2021-06-17"
+    },
+    {
+      "id": "space-russia-geo",
+      "title": "About Russian Satellite Communications Company",
+      "organization": "Russian Satellite Communications Company",
+      "url": "https://eng.rscc.ru/about/",
+      "date": null,
+      "claim": "RSCC describes its role as a Russian geostationary satellite communications operator.",
+      "modelUse": "Document a Russian GEO communications role separately from GLONASS MEO and Soyuz LEO; future satellite procurement is not an existing asset.",
+      "evidenceStatus": "operator institutional description"
+    }
+  ],
+  "findings": [
+    {
+      "id": "attribution",
+      "claim": "A country ecosystem may include a government agency, commercial providers and multinational programs. Access or funding does not establish exclusive national ownership.",
+      "evidenceStatus": "source-grounded institutional distinction",
+      "sourceIds": [
+        "space-us-commercial",
+        "space-ariane6",
+        "space-esa-members"
+      ]
+    },
+    {
+      "id": "lunar-he3-chain",
+      "claim": "Prospecting, extraction, separation, storage and fusion conversion are distinct steps. A helium-3 resource stock is not automatically electricity, revenue or proof of a working fusion reactor.",
+      "evidenceStatus": "engineering inference from development status",
+      "sourceIds": [
+        "space-lunar-resources",
+        "space-fusion-roadmap"
+      ]
+    },
+    {
+      "id": "mars-delays",
+      "claim": "Conventional Mars transfers are measured in months, with favorable opportunities roughly every 26 months. Any shortened duration in an exotic-propulsion mode is an explicit scenario premise.",
+      "evidenceStatus": "documented planning principle plus hypothetical-mode distinction",
+      "sourceIds": [
+        "space-mars-transit"
+      ]
+    },
+    {
+      "id": "settlement-dependencies",
+      "claim": "A future settlement requires delivery, power, shelter, life support and continuing maintenance. Current public missions and studies do not justify initializing a human lunar or Mars colony.",
+      "evidenceStatus": "model initialization choice consistent with reviewed public program evidence",
+      "sourceIds": [
+        "space-mars-habitat",
+        "space-human-hazards",
+        "space-lunar-resources"
+      ]
+    },
+    {
+      "id": "patent-versus-demo",
+      "claim": "Two Pais documents are granted patent publications and the plasma-compression document is an application publication. None of these documents is an operational demonstration of the claimed extraordinary capability.",
+      "evidenceStatus": "publication classification and evidence limitation",
+      "sourceIds": [
+        "space-pais-inertia",
+        "space-pais-gravity",
+        "space-pais-fusion"
+      ]
+    },
+    {
+      "id": "alien-premise",
+      "claim": "An assume-true alien/Navy-concept mode can change scenario rules without rewriting the evidence baseline. Public-source notes remain attached while the selected premise governs the counterfactual run.",
+      "evidenceStatus": "explicit fictional/counterfactual model design",
+      "sourceIds": [
+        "space-aaro",
+        "space-pais-inertia",
+        "space-pais-gravity",
+        "space-pais-fusion"
+      ]
+    },
+    {
+      "id": "dominance",
+      "claim": "Space dominance in this application is an authored composite of access, service continuity, industrial support and project progress. It is not a measured military ranking, territorial ownership or actual ability to deny space to another state.",
+      "evidenceStatus": "model definition",
+      "sourceIds": []
+    }
+  ],
+  "countries": [
+    {
+      "id": "usa",
+      "name": "United States",
+      "assumptions": {
+        "launch": 0.95,
+        "reusability": 0.95,
+        "industry": 0.95,
+        "deepSpace": 0.95,
+        "tracking": 0.95,
+        "infrastructure": 0.9
+      },
+      "launch": 0.95,
+      "reusability": 0.95,
+      "industry": 0.95,
+      "deepSpace": 0.95,
+      "tracking": 0.95,
+      "infrastructure": 0.9,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [
+        "space-us-commercial",
+        "space-falcon-reuse",
+        "space-us-mars",
+        "space-gnss-orbits",
+        "space-us-geo"
+      ],
+      "notes": [
+        "NASA robotic Mars exploration anchors deep-space experience separately from commercial LEO crew service. Commercially operated launch and crew service is not wholly state-owned. Future architecture is a plan, not installed capacity.",
+        "Commercial/ISS LEO service, GPS MEO navigation and NOAA GEO weather services; no fleet inventory or exclusive ownership of commercial capacity is inferred."
+      ],
+      "latestVerifiedAchievementInThisPack": {
+        "date": "2026-06-30",
+        "domain": "LEO crew transport",
+        "event": "NASA OIG documents certified Crew Dragon operations; this record is not deep-space evidence."
+      },
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo",
+        "meo",
+        "geo"
+      ],
+      "roleSourceIds": [
+        "space-us-commercial",
+        "space-gnss-orbits",
+        "space-us-geo"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-us-commercial",
+        "space-gnss-orbits",
+        "space-us-geo"
+      ],
+      "orbitalRoleNotes": [
+        "Commercial/ISS LEO service, GPS MEO navigation and NOAA GEO weather services; no fleet inventory or exclusive ownership of commercial capacity is inferred."
+      ],
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "china",
+      "name": "China",
+      "assumptions": {
+        "launch": 0.85,
+        "reusability": 0.3,
+        "industry": 0.85,
+        "deepSpace": 0.85,
+        "tracking": 0.85,
+        "infrastructure": 0.85
+      },
+      "launch": 0.85,
+      "reusability": 0.3,
+      "industry": 0.85,
+      "deepSpace": 0.85,
+      "tracking": 0.85,
+      "infrastructure": 0.85,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [
+        "space-china-lunar",
+        "space-china-mars",
+        "space-china-leo",
+        "space-gnss-orbits"
+      ],
+      "notes": [
+        "CNSA-documented lunar sample return and Tianwen-1 Mars operations anchor robotic deep-space experience. Reuse coefficient is an authored development prior, not a verified fleet share. Future sample-return or inhabited-base plans are not operational assets.",
+        "Crewed orbital experience plus BeiDou MEO and GEO/IGSO service roles; not a statement of exact current spacecraft numbers."
+      ],
+      "latestVerifiedAchievementInThisPack": {
+        "date": "2024-06-25",
+        "domain": "robotic lunar sample return",
+        "event": "Chang’e-6 samples returned to Earth."
+      },
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo",
+        "meo",
+        "geo"
+      ],
+      "roleSourceIds": [
+        "space-china-leo",
+        "space-gnss-orbits"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-china-leo",
+        "space-gnss-orbits"
+      ],
+      "orbitalRoleNotes": [
+        "Crewed orbital experience plus BeiDou MEO and GEO/IGSO service roles; not a statement of exact current spacecraft numbers."
+      ],
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "russia",
+      "name": "Russia",
+      "assumptions": {
+        "launch": 0.6,
+        "reusability": 0.1,
+        "industry": 0.65,
+        "deepSpace": 0.55,
+        "tracking": 0.75,
+        "infrastructure": 0.65
+      },
+      "launch": 0.6,
+      "reusability": 0.1,
+      "industry": 0.65,
+      "deepSpace": 0.55,
+      "tracking": 0.75,
+      "infrastructure": 0.65,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [
+        "space-russia-soyuz",
+        "space-gnss-orbits",
+        "space-russia-geo"
+      ],
+      "notes": [
+        "Russian Soyuz crew transport is demonstrated in LEO. The cited current achievement does not verify a present deep-space fleet. Soviet-era heritage is historical and does not establish current lunar installations; the deep-space coefficient is an explicit designer prior.",
+        "Soyuz LEO transport, GLONASS MEO navigation and RSCC GEO communications are separate domains; MEO does not depend on a deep-space coefficient."
+      ],
+      "latestVerifiedAchievementInThisPack": {
+        "date": "2026-07-26",
+        "domain": "LEO crew transport",
+        "event": "Soyuz MS-28 crew returned from the ISS."
+      },
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo",
+        "meo",
+        "geo"
+      ],
+      "roleSourceIds": [
+        "space-russia-soyuz",
+        "space-gnss-orbits",
+        "space-russia-geo"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-russia-soyuz",
+        "space-gnss-orbits",
+        "space-russia-geo"
+      ],
+      "orbitalRoleNotes": [
+        "Soyuz LEO transport, GLONASS MEO navigation and RSCC GEO communications are separate domains; MEO does not depend on a deep-space coefficient."
+      ],
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "iran",
+      "name": "Iran",
+      "assumptions": {
+        "launch": 0.25,
+        "reusability": 0.05,
+        "industry": 0.3,
+        "deepSpace": 0.1,
+        "tracking": 0.3,
+        "infrastructure": 0.25
+      },
+      "launch": 0.25,
+      "reusability": 0.05,
+      "industry": 0.3,
+      "deepSpace": 0.1,
+      "tracking": 0.3,
+      "infrastructure": 0.25,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [],
+      "notes": [
+        "Illustrative country program prior; this pack does not provide a comprehensive verified national launch or spacecraft inventory."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "dprk",
+      "name": "North Korea",
+      "assumptions": {
+        "launch": 0.15,
+        "reusability": 0.02,
+        "industry": 0.15,
+        "deepSpace": 0.05,
+        "tracking": 0.15,
+        "infrastructure": 0.15
+      },
+      "launch": 0.15,
+      "reusability": 0.02,
+      "industry": 0.15,
+      "deepSpace": 0.05,
+      "tracking": 0.15,
+      "infrastructure": 0.15,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [],
+      "notes": [
+        "Illustrative country program prior; this pack does not provide a comprehensive verified national launch or spacecraft inventory."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "taliban",
+      "name": "Afghanistan",
+      "assumptions": {
+        "launch": 0.01,
+        "reusability": 0.0,
+        "industry": 0.03,
+        "deepSpace": 0.01,
+        "tracking": 0.05,
+        "infrastructure": 0.02
+      },
+      "launch": 0.01,
+      "reusability": 0.0,
+      "industry": 0.03,
+      "deepSpace": 0.01,
+      "tracking": 0.05,
+      "infrastructure": 0.02,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [],
+      "notes": [
+        "Afghanistan/Taliban-authorities actor retained for compatibility. Minimal civilian-access scenario prior; no established orbital launch or deep-space program is asserted."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "ukraine",
+      "name": "Ukraine",
+      "assumptions": {
+        "launch": 0.1,
+        "reusability": 0.05,
+        "industry": 0.3,
+        "deepSpace": 0.15,
+        "tracking": 0.25,
+        "infrastructure": 0.15
+      },
+      "launch": 0.1,
+      "reusability": 0.05,
+      "industry": 0.3,
+      "deepSpace": 0.15,
+      "tracking": 0.25,
+      "infrastructure": 0.15,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [],
+      "notes": [
+        "Illustrative country program prior; this pack does not provide a comprehensive verified national launch or spacecraft inventory."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "denmark",
+      "name": "Denmark",
+      "assumptions": {
+        "launch": 0.15,
+        "reusability": 0.1,
+        "industry": 0.35,
+        "deepSpace": 0.2,
+        "tracking": 0.35,
+        "infrastructure": 0.25
+      },
+      "launch": 0.15,
+      "reusability": 0.1,
+      "industry": 0.35,
+      "deepSpace": 0.2,
+      "tracking": 0.35,
+      "infrastructure": 0.25,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-iss-partners",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "Shared ISS participation."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleNotes": [
+        "Shared ISS participation."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sweden",
+      "name": "Sweden",
+      "assumptions": {
+        "launch": 0.25,
+        "reusability": 0.1,
+        "industry": 0.5,
+        "deepSpace": 0.3,
+        "tracking": 0.45,
+        "infrastructure": 0.4
+      },
+      "launch": 0.25,
+      "reusability": 0.1,
+      "industry": 0.5,
+      "deepSpace": 0.3,
+      "tracking": 0.45,
+      "infrastructure": 0.4,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-iss-partners",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "Shared ISS participation."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleNotes": [
+        "Shared ISS participation."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "norway",
+      "name": "Norway",
+      "assumptions": {
+        "launch": 0.25,
+        "reusability": 0.1,
+        "industry": 0.4,
+        "deepSpace": 0.25,
+        "tracking": 0.55,
+        "infrastructure": 0.4
+      },
+      "launch": 0.25,
+      "reusability": 0.1,
+      "industry": 0.4,
+      "deepSpace": 0.25,
+      "tracking": 0.55,
+      "infrastructure": 0.4,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-iss-partners"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "Shared ISS participation."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleNotes": [
+        "Shared ISS participation."
+      ],
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "finland",
+      "name": "Finland",
+      "assumptions": {
+        "launch": 0.1,
+        "reusability": 0.05,
+        "industry": 0.4,
+        "deepSpace": 0.2,
+        "tracking": 0.4,
+        "infrastructure": 0.25
+      },
+      "launch": 0.1,
+      "reusability": 0.05,
+      "industry": 0.4,
+      "deepSpace": 0.2,
+      "tracking": 0.4,
+      "infrastructure": 0.25,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "No separately sourced national opening-orbit role is asserted by this compact pack. An empty list does not establish absence of satellites or service access; future paid deployments remain scenario assumptions."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [],
+      "roleSourceIds": [],
+      "orbitalRoleSourceIds": [],
+      "orbitalRoleNotes": [
+        "No separately sourced national opening-orbit role is asserted by this compact pack. An empty list does not establish absence of satellites or service access; future paid deployments remain scenario assumptions."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iceland",
+      "name": "Iceland",
+      "assumptions": {
+        "launch": 0.03,
+        "reusability": 0.02,
+        "industry": 0.15,
+        "deepSpace": 0.05,
+        "tracking": 0.2,
+        "infrastructure": 0.1
+      },
+      "launch": 0.03,
+      "reusability": 0.02,
+      "industry": 0.15,
+      "deepSpace": 0.05,
+      "tracking": 0.2,
+      "infrastructure": 0.1,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [],
+      "notes": [
+        "No ESA membership is assigned. Illustrative small civilian-access prior; no standing military, sovereign orbital launcher or inhabited off-world base is asserted."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "estonia",
+      "name": "Estonia",
+      "assumptions": {
+        "launch": 0.1,
+        "reusability": 0.05,
+        "industry": 0.25,
+        "deepSpace": 0.15,
+        "tracking": 0.25,
+        "infrastructure": 0.15
+      },
+      "launch": 0.1,
+      "reusability": 0.05,
+      "industry": 0.25,
+      "deepSpace": 0.15,
+      "tracking": 0.25,
+      "infrastructure": 0.15,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "No separately sourced national opening-orbit role is asserted by this compact pack. An empty list does not establish absence of satellites or service access; future paid deployments remain scenario assumptions."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [],
+      "roleSourceIds": [],
+      "orbitalRoleSourceIds": [],
+      "orbitalRoleNotes": [
+        "No separately sourced national opening-orbit role is asserted by this compact pack. An empty list does not establish absence of satellites or service access; future paid deployments remain scenario assumptions."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "latvia",
+      "name": "Latvia",
+      "assumptions": {
+        "launch": 0.05,
+        "reusability": 0.02,
+        "industry": 0.2,
+        "deepSpace": 0.1,
+        "tracking": 0.2,
+        "infrastructure": 0.1
+      },
+      "launch": 0.05,
+      "reusability": 0.02,
+      "industry": 0.2,
+      "deepSpace": 0.1,
+      "tracking": 0.2,
+      "infrastructure": 0.1,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "associate member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA associate member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "No separately sourced national opening-orbit role is asserted by this compact pack. An empty list does not establish absence of satellites or service access; future paid deployments remain scenario assumptions."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [],
+      "roleSourceIds": [],
+      "orbitalRoleSourceIds": [],
+      "orbitalRoleNotes": [
+        "No separately sourced national opening-orbit role is asserted by this compact pack. An empty list does not establish absence of satellites or service access; future paid deployments remain scenario assumptions."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lithuania",
+      "name": "Lithuania",
+      "assumptions": {
+        "launch": 0.05,
+        "reusability": 0.02,
+        "industry": 0.2,
+        "deepSpace": 0.1,
+        "tracking": 0.2,
+        "infrastructure": 0.1
+      },
+      "launch": 0.05,
+      "reusability": 0.02,
+      "industry": 0.2,
+      "deepSpace": 0.1,
+      "tracking": 0.2,
+      "infrastructure": 0.1,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "associate member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA associate member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "No separately sourced national opening-orbit role is asserted by this compact pack. An empty list does not establish absence of satellites or service access; future paid deployments remain scenario assumptions."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [],
+      "roleSourceIds": [],
+      "orbitalRoleSourceIds": [],
+      "orbitalRoleNotes": [
+        "No separately sourced national opening-orbit role is asserted by this compact pack. An empty list does not establish absence of satellites or service access; future paid deployments remain scenario assumptions."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk",
+      "name": "United Kingdom",
+      "assumptions": {
+        "launch": 0.3,
+        "reusability": 0.15,
+        "industry": 0.7,
+        "deepSpace": 0.55,
+        "tracking": 0.65,
+        "infrastructure": 0.55
+      },
+      "launch": 0.3,
+      "reusability": 0.15,
+      "industry": 0.7,
+      "deepSpace": 0.55,
+      "tracking": 0.65,
+      "infrastructure": 0.55,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-iss-partners"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "Shared ISS participation."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleNotes": [
+        "Shared ISS participation."
+      ],
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "france",
+      "name": "France",
+      "assumptions": {
+        "launch": 0.65,
+        "reusability": 0.15,
+        "industry": 0.8,
+        "deepSpace": 0.7,
+        "tracking": 0.75,
+        "infrastructure": 0.7
+      },
+      "launch": 0.65,
+      "reusability": 0.15,
+      "industry": 0.8,
+      "deepSpace": 0.7,
+      "tracking": 0.75,
+      "infrastructure": 0.7,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-iss-partners",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "Shared ISS participation."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleNotes": [
+        "Shared ISS participation."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "germany",
+      "name": "Germany",
+      "assumptions": {
+        "launch": 0.35,
+        "reusability": 0.15,
+        "industry": 0.8,
+        "deepSpace": 0.7,
+        "tracking": 0.7,
+        "infrastructure": 0.6
+      },
+      "launch": 0.35,
+      "reusability": 0.15,
+      "industry": 0.8,
+      "deepSpace": 0.7,
+      "tracking": 0.7,
+      "infrastructure": 0.6,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-iss-partners",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "Shared ISS participation."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleNotes": [
+        "Shared ISS participation."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poland",
+      "name": "Poland",
+      "assumptions": {
+        "launch": 0.15,
+        "reusability": 0.05,
+        "industry": 0.35,
+        "deepSpace": 0.2,
+        "tracking": 0.3,
+        "infrastructure": 0.25
+      },
+      "launch": 0.15,
+      "reusability": 0.05,
+      "industry": 0.35,
+      "deepSpace": 0.2,
+      "tracking": 0.3,
+      "infrastructure": 0.25,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "No separately sourced national opening-orbit role is asserted by this compact pack. An empty list does not establish absence of satellites or service access; future paid deployments remain scenario assumptions."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [],
+      "roleSourceIds": [],
+      "orbitalRoleSourceIds": [],
+      "orbitalRoleNotes": [
+        "No separately sourced national opening-orbit role is asserted by this compact pack. An empty list does not establish absence of satellites or service access; future paid deployments remain scenario assumptions."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "italy",
+      "name": "Italy",
+      "assumptions": {
+        "launch": 0.5,
+        "reusability": 0.1,
+        "industry": 0.7,
+        "deepSpace": 0.6,
+        "tracking": 0.65,
+        "infrastructure": 0.6
+      },
+      "launch": 0.5,
+      "reusability": 0.1,
+      "industry": 0.7,
+      "deepSpace": 0.6,
+      "tracking": 0.65,
+      "infrastructure": 0.6,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-iss-partners",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "Shared ISS participation."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleNotes": [
+        "Shared ISS participation."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spain",
+      "name": "Spain",
+      "assumptions": {
+        "launch": 0.25,
+        "reusability": 0.1,
+        "industry": 0.55,
+        "deepSpace": 0.45,
+        "tracking": 0.65,
+        "infrastructure": 0.45
+      },
+      "launch": 0.25,
+      "reusability": 0.1,
+      "industry": 0.55,
+      "deepSpace": 0.45,
+      "tracking": 0.65,
+      "infrastructure": 0.45,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-iss-partners",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "Shared ISS participation."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleNotes": [
+        "Shared ISS participation."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "assumptions": {
+        "launch": 0.2,
+        "reusability": 0.1,
+        "industry": 0.6,
+        "deepSpace": 0.45,
+        "tracking": 0.55,
+        "infrastructure": 0.4
+      },
+      "launch": 0.2,
+      "reusability": 0.1,
+      "industry": 0.6,
+      "deepSpace": 0.45,
+      "tracking": 0.55,
+      "infrastructure": 0.4,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "cooperating state",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-iss-partners"
+      ],
+      "notes": [
+        "ESA cooperating state; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "Shared ISS program participation. This compact list is not a complete national commercial-satellite inventory."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleNotes": [
+        "Shared ISS program participation. This compact list is not a complete national commercial-satellite inventory."
+      ],
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "japan",
+      "name": "Japan",
+      "assumptions": {
+        "launch": 0.55,
+        "reusability": 0.15,
+        "industry": 0.8,
+        "deepSpace": 0.8,
+        "tracking": 0.75,
+        "infrastructure": 0.65
+      },
+      "launch": 0.55,
+      "reusability": 0.15,
+      "industry": 0.8,
+      "deepSpace": 0.8,
+      "tracking": 0.75,
+      "infrastructure": 0.65,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [
+        "space-japan-slim",
+        "space-iss-partners",
+        "space-gnss-orbits"
+      ],
+      "notes": [
+        "JAXA robotic exploration achievement; the profile is not an assertion of existing human lunar access.",
+        "ISS participation and QZSS geosynchronous service roles. The coarse GEO display includes QZO/IGSO; QZSS is not MEO."
+      ],
+      "latestVerifiedAchievementInThisPack": {
+        "date": "2024-01-20",
+        "event": "SLIM lunar landing and precision-landing demonstration."
+      },
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo",
+        "geo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners",
+        "space-gnss-orbits"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners",
+        "space-gnss-orbits"
+      ],
+      "orbitalRoleNotes": [
+        "ISS participation and QZSS geosynchronous service roles. The coarse GEO display includes QZO/IGSO; QZSS is not MEO."
+      ],
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "southkorea",
+      "name": "South Korea",
+      "assumptions": {
+        "launch": 0.35,
+        "reusability": 0.1,
+        "industry": 0.65,
+        "deepSpace": 0.4,
+        "tracking": 0.45,
+        "infrastructure": 0.4
+      },
+      "launch": 0.35,
+      "reusability": 0.1,
+      "industry": 0.65,
+      "deepSpace": 0.4,
+      "tracking": 0.45,
+      "infrastructure": 0.4,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [],
+      "notes": [
+        "Illustrative country program prior; this pack does not provide a comprehensive verified national launch or spacecraft inventory."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "taiwan",
+      "name": "Taiwan",
+      "assumptions": {
+        "launch": 0.1,
+        "reusability": 0.05,
+        "industry": 0.5,
+        "deepSpace": 0.2,
+        "tracking": 0.35,
+        "infrastructure": 0.25
+      },
+      "launch": 0.1,
+      "reusability": 0.05,
+      "industry": 0.5,
+      "deepSpace": 0.2,
+      "tracking": 0.35,
+      "infrastructure": 0.25,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [],
+      "notes": [
+        "Illustrative country program prior; this pack does not provide a comprehensive verified national launch or spacecraft inventory."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "sharedOrbitalRoles": []
+    },
+    {
+      "id": "netherlands",
+      "name": "Netherlands",
+      "assumptions": {
+        "launch": 0.2,
+        "reusability": 0.1,
+        "industry": 0.55,
+        "deepSpace": 0.45,
+        "tracking": 0.55,
+        "infrastructure": 0.35
+      },
+      "launch": 0.2,
+      "reusability": 0.1,
+      "industry": 0.55,
+      "deepSpace": 0.45,
+      "tracking": 0.55,
+      "infrastructure": 0.35,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": "ESA",
+      "partnershipStatus": "full member",
+      "sourceIds": [
+        "space-esa-members",
+        "space-ariane6",
+        "space-iss-partners",
+        "space-galileo-owner",
+        "space-galileo-orbit"
+      ],
+      "notes": [
+        "ESA full member; launch access and program contributions are shared and contract-dependent. These coefficients are authored national-access assumptions, not duplicated ownership of ESA vehicles.",
+        "Shared ISS participation."
+      ],
+      "latestVerifiedAchievementInThisPack": null,
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo"
+      ],
+      "roleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-iss-partners"
+      ],
+      "orbitalRoleNotes": [
+        "Shared ISS participation."
+      ],
+      "sharedOrbitalRoles": [
+        {
+          "domain": "meo",
+          "program": "galileo",
+          "owner": "European Union",
+          "role": "shared EU-program participation/access; not independent national constellation",
+          "sourceIds": [
+            "space-galileo-owner",
+            "space-galileo-orbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "name": "India",
+      "assumptions": {
+        "launch": 0.6,
+        "reusability": 0.15,
+        "industry": 0.6,
+        "deepSpace": 0.65,
+        "tracking": 0.65,
+        "infrastructure": 0.55
+      },
+      "launch": 0.6,
+      "reusability": 0.15,
+      "industry": 0.6,
+      "deepSpace": 0.65,
+      "tracking": 0.65,
+      "infrastructure": 0.55,
+      "valueStatus": "designer prior, not measured ranking",
+      "evidenceStatus": "contextual achievements and institutional attribution; all numerical values are scenario assumptions",
+      "coalitionPartner": null,
+      "partnershipStatus": null,
+      "sourceIds": [
+        "space-india-docking",
+        "space-india-lunar",
+        "space-india-geo",
+        "space-gnss-orbits"
+      ],
+      "notes": [
+        "ISRO national launch and robotic lunar experience, plus demonstrated satellite docking; no initial crewed lunar base.",
+        "SpaDeX LEO operations and INSAT/NavIC GEO or inclined geosynchronous service roles; no sovereign MEO navigation constellation is initialized from this pack."
+      ],
+      "latestVerifiedAchievementInThisPack": {
+        "date": "2025-04-21",
+        "event": "SpaDeX power transfer demonstrated following second docking."
+      },
+      "initialHumanLunarSettlement": 0,
+      "initialHumanMarsSettlement": 0,
+      "orbitalRoles": [
+        "leo",
+        "geo"
+      ],
+      "roleSourceIds": [
+        "space-india-docking",
+        "space-india-geo",
+        "space-gnss-orbits"
+      ],
+      "orbitalRoleSourceIds": [
+        "space-india-docking",
+        "space-india-geo",
+        "space-gnss-orbits"
+      ],
+      "orbitalRoleNotes": [
+        "SpaDeX LEO operations and INSAT/NavIC GEO or inclined geosynchronous service roles; no sovereign MEO navigation constellation is initialized from this pack."
+      ],
+      "sharedOrbitalRoles": []
+    }
+  ],
+  "methodology": [
+    "All six 0–1 country coefficients are designer priors. Sources anchor selected achievements or institutional relationships, not numerical estimates, probabilities or rankings.",
+    "The listed achievement is the latest verified event included in this compact pack, not a claim that no later achievement exists. This is not a comprehensive global launch census.",
+    "Countries with no country-specific source IDs have explicitly illustrative priors and no national capability claim supplied by this source pack. Do not infer absence of capability from missing evidence.",
+    "ESA, NATO and the EU have different memberships. Shared ESA program capacity and funding must not be added repeatedly as if owned independently by every partner.",
+    "Commercial fleets are not automatically government fleets. Contractual access and cooperation are scenario conditions rather than total national ownership.",
+    "Grounded initialization contains no commercial lunar helium-3 mine, human Moon/Mars settlement, exotic field craft or proven Pais reactor. Future construction and assume-true modules create scenario assets.",
+    "A patent or patent application documents an invention claim. Patent grant, Navy assignment and a speculative paper are not empirical validation of extraordinary performance. No legal-status conclusion is needed for the simulation.",
+    "Do not treat unresolved UAP cases as demonstrated alien technology. AARO findings and the optional assume-true premise should remain separately visible.",
+    "If one campaign day equals one planning year, label both clocks. Terrestrial five-minute service recovery and decades of space development are deliberately compressed layers, not one physically calibrated timescale.",
+    "Mars windows and travel delays are planning approximations, not optimized trajectories. No real facilities, targeting, vulnerabilities, orbital-denial tactics or weapons engineering are supplied."
+  ],
+  "limits": [
+    "All six 0–1 country coefficients are designer priors. Sources anchor selected achievements or institutional relationships, not numerical estimates, probabilities or rankings.",
+    "The listed achievement is the latest verified event included in this compact pack, not a claim that no later achievement exists. This is not a comprehensive global launch census.",
+    "Countries with no country-specific source IDs have explicitly illustrative priors and no national capability claim supplied by this source pack. Do not infer absence of capability from missing evidence.",
+    "ESA, NATO and the EU have different memberships. Shared ESA program capacity and funding must not be added repeatedly as if owned independently by every partner.",
+    "Commercial fleets are not automatically government fleets. Contractual access and cooperation are scenario conditions rather than total national ownership.",
+    "Grounded initialization contains no commercial lunar helium-3 mine, human Moon/Mars settlement, exotic field craft or proven Pais reactor. Future construction and assume-true modules create scenario assets.",
+    "A patent or patent application documents an invention claim. Patent grant, Navy assignment and a speculative paper are not empirical validation of extraordinary performance. No legal-status conclusion is needed for the simulation.",
+    "Do not treat unresolved UAP cases as demonstrated alien technology. AARO findings and the optional assume-true premise should remain separately visible.",
+    "If one campaign day equals one planning year, label both clocks. Terrestrial five-minute service recovery and decades of space development are deliberately compressed layers, not one physically calibrated timescale.",
+    "Mars windows and travel delays are planning approximations, not optimized trajectories. No real facilities, targeting, vulnerabilities, orbital-denial tactics or weapons engineering are supplied."
+  ],
+  "definitions": {
+    "launch": "Scenario access to launch services, not actual annual launches or payload mass.",
+    "reusability": "Scenario reuse-enabled logistics maturity; not a measured recovered-stage share.",
+    "industry": "Scenario support from manufacturing, integration and supply chains.",
+    "deepSpace": "Scenario ability to sustain robotic exploration and future mission development.",
+    "tracking": "Scenario communications, navigation and observation support; no sensor locations or targeting capability.",
+    "infrastructure": "Scenario maturity of supporting Earth/orbital program services; not initial Moon/Mars bases."
+  },
+  "planningAnchors": {
+    "marsOpportunityMonths": 26,
+    "marsTransitDaysExample": [
+      180,
+      260
+    ],
+    "marsTransitNote": "Examples can be longer (up to about 300 days in the cited discussion); depends on mission architecture and opportunity.",
+    "marsSourceIds": [
+      "space-mars-transit"
+    ],
+    "initialHumanLunarSettlements": 0,
+    "initialHumanMarsSettlements": 0,
+    "commercialLunarHelium3PowerOperational": false,
+    "timeCompressionIsScenarioAssumption": true
+  }
+}

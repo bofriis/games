@@ -1,0 +1,112 @@
+{
+  "checks": 12,
+  "trail": {
+    "windowYears": 20,
+    "sampleIntervals": 480,
+    "spacingDays": 15.219000000000001,
+    "samplesPerMercuryOrbit": 5.780215520073592,
+    "angularStepDegrees": 62.28141472403378,
+    "circularChordSagittaKm": 8344726.307731021,
+    "circularChordSagittaFraction": 0.1441001167879069,
+    "dense128SagittaKm": 17441.176351579765
+  },
+  "precision": {
+    "mercuryPositionKm": 57909226.54152438,
+    "mercuryVelocityKmS": 47.4,
+    "positionLocalScaleKm": 0.006790922654152438,
+    "velocityLocalScaleMS": 0.00000484,
+    "playbackPositionThresholdM": 100,
+    "playbackVelocityThresholdMS": 0.2,
+    "coordinateEpsilonM": 0.000012858431328926919
+  },
+  "translation": {
+    "positionKm": 60000000,
+    "velocityKmS": 40,
+    "dt": 30,
+    "u": 0.13,
+    "requestedShiftKm": 1.3322676295501878e-8,
+    "representedShiftKm": 1.4901161193847656e-8,
+    "separatelyInterpolatedDeltaVMS": -2.3283064365386963e-7,
+    "differenceInterpolatedDeltaVMS": 0
+  },
+  "physicalScale": {
+    "massKg": 220000000000000,
+    "muKm3S2": 0.00001468346,
+    "massRatioToSun": 1.1063615790797083e-16,
+    "farDistanceAU": 66.84587122268447,
+    "directEarthAccelerationEstimateMS2": 1.5280253444064873e-22,
+    "tenDayDirectVelocityScaleMS": 1.3202138975672052e-16,
+    "tenDayDirectDisplacementScaleM": 5.7033240374903255e-11
+  },
+  "numerical": {
+    "bodyCount": 37,
+    "durationDays": 10,
+    "wallMs": 1675.6037919999999,
+    "runs": [
+      {
+        "steps": 3435,
+        "wallMs": 425.20020800000003,
+        "energyDrift": [
+          6.660238191957827e-15,
+          6.660238191957827e-15
+        ]
+      },
+      {
+        "steps": 3435,
+        "wallMs": 469.07075,
+        "energyDrift": [
+          6.6602381919577775e-15,
+          6.660238191957827e-15
+        ]
+      },
+      {
+        "steps": 5453,
+        "wallMs": 780.7667919999999,
+        "energyDrift": [
+          4.025418687447009e-15,
+          4.025418687447039e-15
+        ]
+      }
+    ],
+    "zeroMassMaximumShiftM": 0,
+    "farHalleyMaximumShiftM": 0,
+    "farHalleyMaximumDeltaVMS": 0,
+    "innerPlanets": [
+      {
+        "id": "mercury",
+        "referenceEndpointPositionDifferenceM": 0.00002732761344149934,
+        "referenceEndpointVelocityDifferenceMS": 8.328182451129083e-11,
+        "actualMinusControlDefault": {
+          "id": "mercury",
+          "shiftM": 0,
+          "deltaVMS": 0
+        },
+        "actualMinusControlTighter": {
+          "id": "mercury",
+          "shiftM": 0,
+          "deltaVMS": 0
+        }
+      },
+      {
+        "id": "earth",
+        "referenceEndpointPositionDifferenceM": 0.000241931250180652,
+        "referenceEndpointVelocityDifferenceMS": 2.16378341261438e-10,
+        "actualMinusControlDefault": {
+          "id": "earth",
+          "shiftM": 0,
+          "deltaVMS": 0
+        },
+        "actualMinusControlTighter": {
+          "id": "earth",
+          "shiftM": 0,
+          "deltaVMS": 0
+        }
+      }
+    ]
+  },
+  "formatted": {
+    "position": "0 m",
+    "velocity": "1.00e-8 m/s"
+  },
+  "limitations": "Far-Halley fixture is a controlled short numerical test, not the exact screenshot initial state. Local solver scales and playback thresholds are not global error bounds; correlated branch errors can cancel. Direct acceleration estimates omit indirect many-body sensitivity."
+}

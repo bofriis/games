@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-07",
+  "artifact": "wargames1-openai-gpt6.1-xhigh.html",
+  "bytes": 2840918,
+  "sha256": "89d1096293cd780486a8b914832dd1de6c7746c6b663a4ab6df7a9c2f4f4ccd8",
+  "scope": "Smaller Earth-globe satellites and smooth orbital presentation, with cached glyph/glow rendering for dense constellations.",
+  "previousArtifact": {
+    "file": "previous-world-version.html",
+    "sha256": "4afec38daba7f815431ebbfb5210c6822936e283246f95a831160ee700996153"
+  },
+  "changedComponents": [
+    "app.js",
+    "strategic-globe.js"
+  ],
+  "unchangedModel": "Static verification confirms all engine/data scripts and four embedded map/texture assets exactly match the prior world edition. Prior engine/data verification remains in ../wargames1-world/verification.json.",
+  "reports": [
+    {
+      "file": "static-checks.json",
+      "sha256": "cfc54b48b9ebabbbf324cf26d97f3b3566f3ef9320af9cbb7b52291e7e99299c",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "file": "smooth-checks.json",
+      "sha256": "0d6e09fc44dab99a43c1ee61f375b206512365d2789648fd63bb4878aa0e6252",
+      "scope": "Actual WebGL application: marker size, fractional orbital movement, pause/modal/replay, hit targets and mobile sizing.",
+      "browserBackend": "ANGLE Metal / actual GPU",
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "file": "profile-dense-metal.json",
+      "sha256": "340648c36c0b9894437192946e83e451a294546bfe275d74ea764fc7df4ce641",
+      "scope": "Paused renderer-only fixture with 120 cloned satellite records; actual hardware ANGLE Metal; final cached glyph implementation."
+    }
+  ],
+  "renderingEvidence": {
+    "denseSatellites": 120,
+    "isolatedRendererFramesIn3Point5Seconds": 212,
+    "medianFrameIntervalMs": 16.7,
+    "maximumFrameIntervalMs": 17.8,
+    "liveAppDistinctPresentationEpochsIn5Seconds": 271,
+    "liveAppFullGlobeFramesIn5Seconds": 6,
+    "note": "Measured locally on Chromium with ANGLE Metal. Renderer-only measurements exclude model stepping. Actual frame rate depends on hardware and scenario."
+  },
+  "experiments": {
+    "precacheArtifactSHA256": "bfd9eb8f3e7ba48c6f7e24d4e7dbc12a95f09feb4f09ebfca2c430806f9b5f58",
+    "reports": [
+      "swiftshader-checks.json",
+      "precache-smooth-checks.json",
+      "precache-profile-dense-metal.json",
+      "profile-dense-shadowless.json",
+      "profile-backends.json"
+    ],
+    "findings": "The initial software-GPU run failed two throughput checks. Hardware testing isolated dense-scene live shadowBlur as an additional bottleneck; glyph caching raised the 120-satellite renderer from 58 to 212 frames per 3.5 seconds."
+  },
+  "componentHashes": {
+    "app.js": "6afaa025ce806b11a27771ed5b7f9d25520ee9e3aa60d5ec52566b24c6e7b754",
+    "campaign-core.js": "4e81e9f1bea53173191abaa21737251e0e128e0975524cfd0a133db58f1d56b5",
+    "geopolitics-core.js": "74726d5e6784b8f37f4391e183c046c60e6b426e2f8afa08e88e0543223f7a21",
+    "geopolitics-data.json": "bc9281ada7603252c08a852be7ae19a5e58a50d3051b4672ba9268cb9b1f4c65",
+    "research-data.json": "996ea61b8c59e07d84f75abb817602b3b183f86b95363203966b76ba112fa9bf",
+    "shell.html": "8429d9e292ee274d8910c641e0327ab06a8ea9227ba1b62559ff20768e149651",
+    "space-core.js": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+    "space-data-core.js": "f8f691d71c9881b147a4a31cc894d44a261d0332f25e399b65eda47617f412ff",
+    "space-data.json": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9",
+    "space-view.js": "e504af5d5e8435d17c265fbd5ae80c5c001cd420205ef95a63e09c4301da2719",
+    "strategic-core.js": "ac8ae08d5e9f3f9a6bb6d0ca3d46d571db65b5c75e579d7a994845d8620d9799",
+    "strategic-globe.js": "2600c7af0c4dc255a72a51a0eb4a08d422d8f3b5ec9b0d8e60f638f931291c34",
+    "world-data.json": "18c78a6216f646ed073968d85f0ae98af1ef9a6c8143c6bf428de794ce23cb9d"
+  },
+  "rebuild": "python3 output/playwright/wargames1-world/assemble-world.py --components output/playwright/wargames1-smooth/components",
+  "screenshots": [
+    "smaller-satellites-1440.png",
+    "smaller-satellites-390.png",
+    "dense-tactical-120-satellites.png"
+  ],
+  "agentLog": "memory/runs/2026-10-07/satellite_review.md"
+}

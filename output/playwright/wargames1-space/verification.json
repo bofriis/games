@@ -1,0 +1,241 @@
+{
+  "date": "2026-10-07",
+  "artifact": "wargames1-openai-gpt6.1-xhigh.html",
+  "bytes": 1588008,
+  "htmlSHA256": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7",
+  "countries": 27,
+  "regionalAnchors": 41,
+  "references": {
+    "total": 77,
+    "space": 28
+  },
+  "executableScripts": {
+    "atmosphere-data": {
+      "rawSHA256": "9bf956be1e48a0c9c2fb5b1f03cfe616eb974952a2ca5bfbeae3f7295e08a211",
+      "trimmedSHA256": "9bf956be1e48a0c9c2fb5b1f03cfe616eb974952a2ca5bfbeae3f7295e08a211"
+    },
+    "earth-data": {
+      "rawSHA256": "d336933273bc636bd8622b02151e0cc50a74b501187717f6bd2fb5fe731c60d7",
+      "trimmedSHA256": "d336933273bc636bd8622b02151e0cc50a74b501187717f6bd2fb5fe731c60d7"
+    },
+    "geopolitics-core": {
+      "rawSHA256": "a1afb0f1911a7d1d8c5239b7122e7187d35c468df3f9549abc39124e193bffbf",
+      "trimmedSHA256": "a1afb0f1911a7d1d8c5239b7122e7187d35c468df3f9549abc39124e193bffbf"
+    },
+    "space-data-core": {
+      "rawSHA256": "e5376d499a72da4315670c822823c9a070407a58c3e76e5138de6fdac07d03b5",
+      "trimmedSHA256": "e5376d499a72da4315670c822823c9a070407a58c3e76e5138de6fdac07d03b5"
+    },
+    "strategic-core": {
+      "rawSHA256": "cdb5fd5dd79220eae29c6962c904da0b91fcd0a4649d6dabeb78e908120cef20",
+      "trimmedSHA256": "c58e372ff148a56fe53232426c7b1a4261d6926fc11b180fbe0a5546da566938"
+    },
+    "campaign-core": {
+      "rawSHA256": "c05304f3b4b9cd79af505c480f054865d8addad4797e3477f314298aeb6e6329",
+      "trimmedSHA256": "d009f4ad71bc30c3dcbb1f11b03ec5aba0d19ee054347bd6c562c2ab4cca84d1"
+    },
+    "space-core": {
+      "rawSHA256": "339e6b94b69c905e8d2118e142c6249404a0bda42f8003740e81a37549f86746",
+      "trimmedSHA256": "29b0f468334ca82678df1bf54f19d9005e23fdbc2cd991151573e99bd8887824"
+    },
+    "space-view": {
+      "rawSHA256": "e504af5d5e8435d17c265fbd5ae80c5c001cd420205ef95a63e09c4301da2719",
+      "trimmedSHA256": "ee947637bd34e70b25e35930b599da7656661ed63a1b694614a387a2ffb0d6d0"
+    },
+    "strategic-globe": {
+      "rawSHA256": "f8ac2ca3a3160c0667d83e9a59a2daf0df1c3e2bdd5a798cfed52c7c77b7f3a0",
+      "trimmedSHA256": "bbd6fe1d5c56ad9d515a53df136a53ea3b8ce93af5c2a001e6454346d32bcaf3"
+    },
+    "application": {
+      "rawSHA256": "9c7910a23e4ef4cfc32498c854b05514b71114314890b2b7a3027241fe6b19aa",
+      "trimmedSHA256": "70de85ca09facc706062b8d9dd6db32f58ac4a63e436b447e8e1f0eb16b0246f"
+    }
+  },
+  "reports": [
+    {
+      "report": "model-checks.json",
+      "runner": "verify-space-engine.cjs",
+      "passed": 28,
+      "total": 28,
+      "scope": "Final embedded engine; funding, prerequisites, orbital roles, long-run resource/cash conservation and arrival guards.",
+      "reportSHA256": "bddb8f92e32d446de87979935eed3b5c3b0dd89764bbf6d82215b042ac8c8e6b",
+      "provenance": {
+        "sources": {
+          "strategic": "cdb5fd5dd79220eae29c6962c904da0b91fcd0a4649d6dabeb78e908120cef20",
+          "campaign": "c05304f3b4b9cd79af505c480f054865d8addad4797e3477f314298aeb6e6329",
+          "space": "339e6b94b69c905e8d2118e142c6249404a0bda42f8003740e81a37549f86746"
+        }
+      }
+    },
+    {
+      "report": "space-independent-results.json",
+      "runner": "verify-space-independent.cjs",
+      "passed": 35,
+      "total": 35,
+      "scope": "Independent exact final engine/data inputs, including 100 planning years and speculative fuel conservation.",
+      "reportSHA256": "217d6005e6f8522053b6a05bc5eec0ae6e785c3246c4645194bcf69f1d33392a",
+      "provenance": {
+        "hashes": {
+          "data": {
+            "path": "/private/tmp/wopr-geopolitics-data.json",
+            "sha256": "014813da2b54fed40b094e8a2b332f30c72711a85f624ab55473b2d560868354"
+          },
+          "spaceData": {
+            "path": "/private/tmp/wopr-space-data.json",
+            "sha256": "609ba1296da5b8eb7a5c8691ef87f3ff2d193a543b1d42f18f27d8cd16733882"
+          },
+          "base": {
+            "path": "/private/tmp/wopr-multidomain-engine.js",
+            "sha256": "cdb5fd5dd79220eae29c6962c904da0b91fcd0a4649d6dabeb78e908120cef20"
+          },
+          "campaign": {
+            "path": "/private/tmp/wopr-campaign-engine.js",
+            "sha256": "c05304f3b4b9cd79af505c480f054865d8addad4797e3477f314298aeb6e6329"
+          },
+          "space": {
+            "path": "/private/tmp/wopr-space-engine.js",
+            "sha256": "339e6b94b69c905e8d2118e142c6249404a0bda42f8003740e81a37549f86746"
+          }
+        }
+      }
+    },
+    {
+      "report": "research/research-validation.json",
+      "runner": "research/wopr-build-space-data.py",
+      "passed": 21,
+      "total": 21,
+      "scope": "Country/source provenance and documented versus assumed capability distinctions.",
+      "reportSHA256": "b5e0af8f0bd1820eccb6fa7778aeb0ed78db989f28d9ea6b26be459eef5cfc7f",
+      "provenance": {
+        "hashes": {
+          "wopr-space-data.json": "609ba1296da5b8eb7a5c8691ef87f3ff2d193a543b1d42f18f27d8cd16733882",
+          "wopr-india-data.json": "0a590d95d803bb2303e793e26f0dbcc87043460ceca848a26c38bae9947ffd0a"
+        }
+      }
+    },
+    {
+      "report": "static-checks.json",
+      "runner": "verify-static.py",
+      "passed": 24,
+      "total": 24,
+      "scope": "Final artifact syntax, assembly, unique IDs, reference resolution and preserved prior code/assets/data.",
+      "reportSHA256": "24f819d8a14e80c74273686c6f856b27e644f8b5c570237cfc2917ebceb77bd7",
+      "provenance": {
+        "htmlSHA256": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7"
+      }
+    },
+    {
+      "report": "repeat-comparison-ui-checks.json",
+      "runner": "verify-repeat-comparison-ui.cjs",
+      "passed": 24,
+      "total": 24,
+      "scope": "Final actual HTML; repeat campaigns, nine independent matched comparisons, preserved live state and export provenance.",
+      "reportSHA256": "f30e2e81da93dcfc92e647d27ea0ec28416fd93f1c2dc80d743f07d0f1bb7de7",
+      "provenance": {
+        "loadedHTMLSha256": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7",
+        "currentFileSha256": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7"
+      }
+    },
+    {
+      "report": "final-delta-checks.json",
+      "runner": "verify-final-delta.cjs",
+      "passed": 8,
+      "total": 8,
+      "scope": "Final actual HTML; status, inspector cargo, arrival guard, paused idle, restart and mobile shortcut.",
+      "reportSHA256": "2382f43de80944d2a1ce176198e1f93a9cec2bf760283c6e8da3430e67d4c1b1",
+      "provenance": {
+        "htmlSHA256": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7"
+      }
+    },
+    {
+      "report": "renderer-final-delta-checks.json",
+      "runner": "verify-space-renderer-final-delta.cjs",
+      "passed": 11,
+      "total": 11,
+      "scope": "Final actual HTML; natural paid helium return, canvas/inspector precision, pause/restart and status.",
+      "reportSHA256": "0b7a214a8af69438046593a77dbbab1e43f8b5b9d96b8145ef95606a582e64ad",
+      "provenance": {
+        "initialHash": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7",
+        "finalHash": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7"
+      }
+    },
+    {
+      "report": "browser-checks.json",
+      "runner": "verify-browser.cjs",
+      "passed": 18,
+      "total": 18,
+      "scope": "Broad UI on e992dd\u2026 predecessor; final small deltas covered by final-delta suites.",
+      "reportSHA256": "0181d877c685a81bebffd73e475ab0e9e66ba687a08b68ac52064f42328628f2",
+      "provenance": {
+        "htmlSHA256": "e992dd3844c76e4357100ae90568f2d6f07c5676a2a04a17bfdbcf7e9d79f733"
+      }
+    },
+    {
+      "report": "renderer-integrated-checks.json",
+      "runner": "verify-space-renderer-integrated.cjs",
+      "passed": 30,
+      "total": 30,
+      "scope": "Broad integrated scene on e992dd\u2026 predecessor; exact hashes preserved in report.",
+      "reportSHA256": "cd4dbb9b9a8130f613a9394ce702f4e44a0c523d1dc08db8182d4e5fcf86fdf7",
+      "provenance": {
+        "initialHash": "e992dd3844c76e4357100ae90568f2d6f07c5676a2a04a17bfdbcf7e9d79f733",
+        "finalHash": "e992dd3844c76e4357100ae90568f2d6f07c5676a2a04a17bfdbcf7e9d79f733",
+        "componentHashes": {
+          "campaignEngine": "d009f4ad71bc30c3dcbb1f11b03ec5aba0d19ee054347bd6c562c2ab4cca84d1",
+          "spaceEngine": "4993b37e3864e6dc4e45b8934bbe67a23a7cbc9df8315a4eb834b57c1efb9aa3",
+          "renderer": "36d1f06a8d5992568557b3c55886c8f46ed863fad26bbbcc576664d5f15142cf"
+        }
+      }
+    },
+    {
+      "report": "renderer-checks.json",
+      "runner": "verify-space-renderer.cjs",
+      "passed": 32,
+      "total": 32,
+      "scope": "Renderer fixtures; geographic views, interaction and responsive presentation.",
+      "reportSHA256": "b8956509a58a7e27c878387b28fa433ba21bea4c38de57257c59119c229fc39b",
+      "provenance": {}
+    },
+    {
+      "report": "renderer-engine-checks.json",
+      "runner": "verify-space-renderer-engine.cjs",
+      "passed": 135,
+      "total": 135,
+      "scope": "Engine-produced scene geometry; component snapshot hashes preserved in report.",
+      "reportSHA256": "554d7c5d70829ebb233a9caf9d495c5561e709bd5a3f1fbd3824ca27aeb0bc77",
+      "provenance": {
+        "componentHashes": {
+          "space-engine": "4993b37e3864e6dc4e45b8934bbe67a23a7cbc9df8315a4eb834b57c1efb9aa3",
+          "space-view": "36d1f06a8d5992568557b3c55886c8f46ed863fad26bbbcc576664d5f15142cf"
+        }
+      }
+    },
+    {
+      "report": "renderer-return-checks.json",
+      "runner": "verify-space-return-geometry.cjs",
+      "passed": 11,
+      "total": 11,
+      "scope": "Natural paid lunar helium-return geometry and routes.",
+      "reportSHA256": "3ac0f07bea15756f4cf19450788ff653f52c4d6f7f99db5bbeecad8d9286bb25",
+      "provenance": {}
+    }
+  ],
+  "provenanceNote": "Broader predecessor suites are retained as scoped evidence, not relabeled final-file reruns. Final engine, static, independent reference, replay/comparison and targeted application/renderer checks cover the final artifact. Earlier *error.json/*failure.png files document corrected test-harness assumptions and are superseded by passing reports.",
+  "limitations": [
+    "Internal consistency and UI verification, not empirical validation of warfare or geopolitical predictions.",
+    "Country capacity priors, mission reliability, spending conversion, resource lots and accelerated planning are explicitly assumed.",
+    "Patents do not demonstrate claimed performance or alien origin; speculative physical premises apply only in selected hypothesis modes.",
+    "Planetary scene is a schematic 3D perspective projection; dimensions and routes are not physical navigation products."
+  ],
+  "screenshots": [
+    "integrated-final-return-canvas.png",
+    "integrated-final-return-inspector.png",
+    "integrated-future-moon-1440.png",
+    "integrated-future-moon-390.png",
+    "integrated-future-moon-320.png",
+    "integrated-future-mars.png",
+    "integrated-future-320.png",
+    "repeat-comparison-modal.png"
+  ],
+  "notes": "war-games.md documents current use; memory/2026-10-07.md records changes, assumptions, fixes and verification scope."
+}

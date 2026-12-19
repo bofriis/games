@@ -1,0 +1,90 @@
+{
+  "target": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "sha256": "312d4d8c70c0ebed9d01b922f4e5a05c96be94b8f2c43ca0dae9174d7b1df95f",
+  "size": 1393944,
+  "passed": 16,
+  "results": [
+    {
+      "name": "Executable syntax:  id=\"geopolitics-core\"",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Executable syntax:  id=\"strategic-core\"",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Executable syntax:  id=\"campaign-core\"",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Executable syntax:  id=\"strategic-globe\"",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Executable syntax: ",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Embedded geographic asset preserved: earth-data",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Embedded geographic asset preserved: atmosphere-data",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Embedded geographic asset preserved: land-data",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Embedded geographic asset preserved: country-data",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Static shell IDs unique",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "No unresolved assembly placeholders",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "No external runtime scripts or styles",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "26 national records without alliance duplication",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Every country reference source resolves",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Every numeric scenario prior is explicitly labelled",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Observed zero and unavailable data remain distinct",
+      "pass_": true,
+      "detail": null
+    }
+  ],
+  "references": 43,
+  "economicAndPolicyReferences": 30
+}

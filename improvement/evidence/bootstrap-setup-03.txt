@@ -1,0 +1,9 @@
+PASS: 20 required artifacts, all 19 runner and ledger links in optimize2.md
+PASS: role contracts, coordinator link, source provenance and refinement template
+PASS: 109 repository-local links and anchors across 23 Markdown files
+PASS: both JSONL logs, schema/example, all score calculations, evidence refs, and disproof routing
+PASS: candidate proof input matches source digest and HEAD; legacy prompt matches HEAD
+Traceback (most recent call last):
+  File "<stdin>", line 109, in <module>
+NameError: name 'required' is not defined
+Setup validation exit: 1

@@ -1,0 +1,1715 @@
+{
+  "checks": [
+    {
+      "name": "Custom .5 is an untargeted control, retaining the reproduced Mars miss",
+      "pass": true,
+      "evidence": {
+        "targeting": null,
+        "status": "completed",
+        "approach": {
+          "timeSeconds": 2636651.8567308113,
+          "distanceKm": 65096.722832860345,
+          "surfaceGapKm": 54707.222832860345,
+          "relativeSpeedKmS": 1565.5700649858882,
+          "radialSpeedKmS": 7.600020577064065e-7
+        }
+      }
+    },
+    {
+      "name": "actual closest approach is independent of the nominal two-body periapsis",
+      "pass": true,
+      "evidence": {
+        "actual": {
+          "timeSeconds": 2636651.8567308113,
+          "distanceKm": 65096.722832860345,
+          "surfaceGapKm": 54707.222832860345,
+          "relativeSpeedKmS": 1565.5700649858882,
+          "radialSpeedKmS": 7.600020577064065e-7
+        },
+        "nominalPeriapsisKm": 1694.75
+      }
+    },
+    {
+      "name": "completed miss is explicitly labelled as no target contact",
+      "pass": true,
+      "evidence": "No Mars–visitor contact occurred in the completed window. Closest computed surface gap: 54,707 km at T + 12.4 h."
+    },
+    {
+      "name": "Untargeted Mars miss: action identifies the actual event",
+      "pass": true,
+      "evidence": {
+        "selectedContact": false,
+        "text": "VIEW CLOSEST APPROACH",
+        "expectedTime": 2636651.8567308113
+      }
+    },
+    {
+      "name": "Untargeted Mars miss: explicit view pauses at the genuine physical event",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 2636651.8567308113,
+        "expectedTime": 2636651.8567308113,
+        "distanceKm": 65096.722588582765,
+        "expectedDistanceKm": 65096.722832860345,
+        "phase": "paused"
+      }
+    },
+    {
+      "name": "Untargeted Mars miss: event camera fits both physical radii outside controls",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "applied": true,
+          "generation": 6,
+          "timeSeconds": 2636651.8567308113,
+          "bodyIds": [
+            "mars",
+            "visitor"
+          ],
+          "visitorId": "white-dwarf",
+          "bodyRadiiKm": [
+            3389.5,
+            7000
+          ],
+          "bodyPositionsKm": [
+            [
+              -250256877.16244945,
+              7621375.387073936,
+              -113045726.34617162
+            ],
+            [
+              -250216242.65688768,
+              7622455.929172077,
+              -112994880.96606389
+            ]
+          ],
+          "centreKm": [
+            -250235433.04124495,
+            7621945.623512125,
+            -113018893.62165228
+          ],
+          "radiusKm": 37743.11129429138,
+          "distanceKm": 185340.2868115102,
+          "eyeDirection": [
+            -0.7811819733251766,
+            0,
+            0.6243033914306272
+          ],
+          "fov": 0.7504915783575618,
+          "fitHalfFov": 0.2342897046030698,
+          "viewportScale": {
+            "x": 0.5111111111111111,
+            "y": 0.60590625
+          },
+          "yaw": -0.896556848569711,
+          "pitch": 0,
+          "viewport": {
+            "canvas": {
+              "left": 0,
+              "top": 0,
+              "width": 1440,
+              "height": 1000
+            },
+            "centreX": 720,
+            "centreY": 500,
+            "left": 352,
+            "right": 1088,
+            "top": 197.046875,
+            "bottom": 802.953125,
+            "width": 736,
+            "height": 605.90625,
+            "scale": {
+              "x": 0.5111111111111111,
+              "y": 0.60590625
+            },
+            "blocked": false,
+            "obstacles": [
+              {
+                "selector": ".masthead",
+                "left": 22,
+                "right": 1418,
+                "top": 20,
+                "bottom": 62
+              },
+              {
+                "selector": ".body-rail",
+                "left": 22,
+                "right": 118,
+                "top": 94,
+                "bottom": 363
+              },
+              {
+                "selector": ".timeline",
+                "left": 340,
+                "right": 1100,
+                "top": 814.953125,
+                "bottom": 980
+              },
+              {
+                "selector": "#detailPanel",
+                "left": 1100,
+                "right": 1418,
+                "top": 82,
+                "bottom": 798.953125
+              },
+              {
+                "selector": "#encounterHud",
+                "left": 138,
+                "right": 398,
+                "top": 96,
+                "bottom": 192.640625
+              }
+            ]
+          },
+          "renderUnitsPerKm": 0.000053366748033168506,
+          "distanceRender": 9.891008386665048,
+          "targetRender": [
+            -13354.251304082929,
+            406.758451612483,
+            -6031.450818894192
+          ],
+          "eyeRender": [
+            -13361.9779815326,
+            406.758451612483,
+            -6025.275828813728
+          ]
+        },
+        "projected": [
+          {
+            "left": 461.0663721449239,
+            "right": 508.29185427327116,
+            "top": 480.6892679737374,
+            "bottom": 527.1240028530915
+          },
+          {
+            "left": 882.188612687462,
+            "right": 979.4501780604247,
+            "top": 448.5254176579069,
+            "bottom": 544.4748253121611
+          }
+        ],
+        "containsTargetKm": 37743.11129429387,
+        "containsVisitorKm": 37743.11129428889
+      }
+    },
+    {
+      "name": "live physical readout distinguishes surface gap and relative motion",
+      "pass": true,
+      "evidence": "Mars ↔ White dwarf: Surface gap 54,707 km · Closing at 0.0013 km/s · relative speed 1,565.57 km/s."
+    },
+    {
+      "name": "Surface strike completes a targeting prepass",
+      "pass": true,
+      "evidence": {
+        "targeting": {
+          "status": "planned",
+          "success": true,
+          "targetContact": true,
+          "plannedPositionKm": [
+            -351889293.2838829,
+            6755082.608459471,
+            -300032354.21044016
+          ],
+          "positionCorrectionKm": [
+            3869531.5082714087,
+            -66549.22879314957,
+            2855998.583015827
+          ],
+          "predictedContactTimeSeconds": 2573113.2573398133,
+          "evaluations": 17,
+          "iterations": 1,
+          "elapsedMs": 109.70000004768372,
+          "reducedBodyCount": 11,
+          "reducedBodyIds": [
+            "sun",
+            "mercury",
+            "venus",
+            "earth",
+            "mars",
+            "jupiter",
+            "saturn",
+            "uranus",
+            "neptune",
+            "moon",
+            "visitor"
+          ],
+          "collapsed": [
+            {
+              "parentId": "mars",
+              "bodyIds": [
+                "phobos",
+                "deimos"
+              ]
+            },
+            {
+              "parentId": "jupiter",
+              "bodyIds": [
+                "io",
+                "europa",
+                "ganymede",
+                "callisto"
+              ]
+            },
+            {
+              "parentId": "saturn",
+              "bodyIds": [
+                "mimas",
+                "enceladus",
+                "tethys",
+                "dione",
+                "rhea",
+                "titan",
+                "iapetus"
+              ]
+            },
+            {
+              "parentId": "uranus",
+              "bodyIds": [
+                "miranda",
+                "ariel",
+                "umbriel",
+                "titania",
+                "oberon"
+              ]
+            },
+            {
+              "parentId": "neptune",
+              "bodyIds": [
+                "proteus",
+                "triton"
+              ]
+            }
+          ],
+          "method": "Reduced coupled major-body shooting; finite-difference Newton correction of visitor initial position, fixed initial velocity",
+          "grazingRefinement": {
+            "goalPeriapsisKm": 9350.550000000001,
+            "initialPeriapsisKm": 4615.387590455967,
+            "finalPeriapsisKm": 9350.577849925987,
+            "evaluations": 12,
+            "iterations": 3,
+            "converged": true
+          },
+          "verified": true,
+          "requiresFullModelValidation": false,
+          "targetId": "mars",
+          "visitorId": "visitor",
+          "endpointDistanceKm": 10389.499999994365,
+          "predictedContact": {
+            "branch": "actual",
+            "pair": [
+              4,
+              10
+            ],
+            "contactDistanceKm": 10389.5,
+            "timeSeconds": 2573113.2573398133,
+            "ids": [
+              "mars",
+              "visitor"
+            ]
+          },
+          "targetApproach": {
+            "timeSeconds": 2573113.2573398133,
+            "distanceKm": 10389.5,
+            "surfaceGapKm": 0,
+            "relativeSpeedKmS": 3915.790697276633,
+            "radialSpeedKmS": -1238.42849836698
+          },
+          "reason": "Reduced model reached the selected target surface; full model verification is still required.",
+          "failure": null,
+          "fullModelOutcome": "target-contact"
+        },
+        "status": "contact"
+      }
+    },
+    {
+      "name": "targeting preserves all natural-body launch states",
+      "pass": true,
+      "evidence": {
+        "bodyCount": 37
+      }
+    },
+    {
+      "name": "targeted Mars run reaches the selected physical surface rather than claiming a nominal hit",
+      "pass": true,
+      "evidence": {
+        "collision": {
+          "branch": "actual",
+          "pair": [
+            4,
+            36
+          ],
+          "contactDistanceKm": 10389.5,
+          "timeSeconds": 2573113.257347044,
+          "ids": [
+            "mars",
+            "visitor"
+          ]
+        },
+        "approach": {
+          "timeSeconds": 2573113.257347044,
+          "distanceKm": 10389.5,
+          "surfaceGapKm": 0,
+          "relativeSpeedKmS": 3915.790856504084,
+          "radialSpeedKmS": -1238.4288894542103
+        },
+        "targeting": {
+          "status": "planned",
+          "success": true,
+          "targetContact": true,
+          "plannedPositionKm": [
+            -351889293.2838829,
+            6755082.608459471,
+            -300032354.21044016
+          ],
+          "positionCorrectionKm": [
+            3869531.5082714087,
+            -66549.22879314957,
+            2855998.583015827
+          ],
+          "predictedContactTimeSeconds": 2573113.2573398133,
+          "evaluations": 17,
+          "iterations": 1,
+          "elapsedMs": 109.70000004768372,
+          "reducedBodyCount": 11,
+          "reducedBodyIds": [
+            "sun",
+            "mercury",
+            "venus",
+            "earth",
+            "mars",
+            "jupiter",
+            "saturn",
+            "uranus",
+            "neptune",
+            "moon",
+            "visitor"
+          ],
+          "collapsed": [
+            {
+              "parentId": "mars",
+              "bodyIds": [
+                "phobos",
+                "deimos"
+              ]
+            },
+            {
+              "parentId": "jupiter",
+              "bodyIds": [
+                "io",
+                "europa",
+                "ganymede",
+                "callisto"
+              ]
+            },
+            {
+              "parentId": "saturn",
+              "bodyIds": [
+                "mimas",
+                "enceladus",
+                "tethys",
+                "dione",
+                "rhea",
+                "titan",
+                "iapetus"
+              ]
+            },
+            {
+              "parentId": "uranus",
+              "bodyIds": [
+                "miranda",
+                "ariel",
+                "umbriel",
+                "titania",
+                "oberon"
+              ]
+            },
+            {
+              "parentId": "neptune",
+              "bodyIds": [
+                "proteus",
+                "triton"
+              ]
+            }
+          ],
+          "method": "Reduced coupled major-body shooting; finite-difference Newton correction of visitor initial position, fixed initial velocity",
+          "grazingRefinement": {
+            "goalPeriapsisKm": 9350.550000000001,
+            "initialPeriapsisKm": 4615.387590455967,
+            "finalPeriapsisKm": 9350.577849925987,
+            "evaluations": 12,
+            "iterations": 3,
+            "converged": true
+          },
+          "verified": true,
+          "requiresFullModelValidation": false,
+          "targetId": "mars",
+          "visitorId": "visitor",
+          "endpointDistanceKm": 10389.499999994365,
+          "predictedContact": {
+            "branch": "actual",
+            "pair": [
+              4,
+              10
+            ],
+            "contactDistanceKm": 10389.5,
+            "timeSeconds": 2573113.2573398133,
+            "ids": [
+              "mars",
+              "visitor"
+            ]
+          },
+          "targetApproach": {
+            "timeSeconds": 2573113.2573398133,
+            "distanceKm": 10389.5,
+            "surfaceGapKm": 0,
+            "relativeSpeedKmS": 3915.790697276633,
+            "radialSpeedKmS": -1238.42849836698
+          },
+          "reason": "Reduced model reached the selected target surface; full model verification is still required.",
+          "failure": null,
+          "fullModelOutcome": "target-contact"
+        }
+      }
+    },
+    {
+      "name": "targeting is marked verified by actual full-model Mars contact",
+      "pass": true,
+      "evidence": {
+        "verified": true,
+        "fullModelOutcome": "target-contact",
+        "requiresFullModelValidation": false
+      }
+    },
+    {
+      "name": "computed contact is distinguished from contact already reached",
+      "pass": true,
+      "evidence": "Mars contact computed at T − 5.2 h. Playback has not reached contact; collision aftermath is not simulated."
+    },
+    {
+      "name": "Targeted Mars contact: action identifies the actual event",
+      "pass": true,
+      "evidence": {
+        "selectedContact": true,
+        "text": "VIEW CONTACT",
+        "expectedTime": 2573113.257347044
+      }
+    },
+    {
+      "name": "Targeted Mars contact: explicit view pauses at the genuine physical event",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 2573113.257347044,
+        "expectedTime": 2573113.257347044,
+        "distanceKm": 10389.50000000016,
+        "expectedDistanceKm": 10389.5,
+        "phase": "limited"
+      }
+    },
+    {
+      "name": "Targeted Mars contact: event camera fits both physical radii outside controls",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "applied": true,
+          "generation": 13,
+          "timeSeconds": 2573113.257347044,
+          "bodyIds": [
+            "mars",
+            "visitor"
+          ],
+          "visitorId": "white-dwarf",
+          "bodyRadiiKm": [
+            3389.5,
+            7000
+          ],
+          "bodyPositionsKm": [
+            [
+              -248917874.92900565,
+              7536535.766377595,
+              -114734773.16433203
+            ],
+            [
+              -248916974.2802722,
+              7537350.027114527,
+              -114724454.85431725
+            ]
+          ],
+          "centreKm": [
+            -248917268.11047402,
+            7537084.380378127,
+            -114727821.1290942
+          ],
+          "radiusKm": 10389.50000000008,
+          "distanceKm": 51018.39365636623,
+          "eyeDirection": [
+            -0.9962121678459672,
+            0,
+            0.08695583152174773
+          ],
+          "fov": 0.7504915783575618,
+          "fitHalfFov": 0.2342897046030698,
+          "viewportScale": {
+            "x": 0.5111111111111111,
+            "y": 0.60590625
+          },
+          "yaw": -1.4837305372892728,
+          "pitch": 0,
+          "viewport": {
+            "canvas": {
+              "left": 0,
+              "top": 0,
+              "width": 1440,
+              "height": 1000
+            },
+            "centreX": 720,
+            "centreY": 500,
+            "left": 352,
+            "right": 1088,
+            "top": 197.046875,
+            "bottom": 802.953125,
+            "width": 736,
+            "height": 605.90625,
+            "scale": {
+              "x": 0.5111111111111111,
+              "y": 0.60590625
+            },
+            "blocked": false,
+            "obstacles": [
+              {
+                "selector": ".masthead",
+                "left": 22,
+                "right": 1418,
+                "top": 20,
+                "bottom": 62
+              },
+              {
+                "selector": ".body-rail",
+                "left": 22,
+                "right": 118,
+                "top": 94,
+                "bottom": 363
+              },
+              {
+                "selector": ".timeline",
+                "left": 340,
+                "right": 1100,
+                "top": 814.953125,
+                "bottom": 980
+              },
+              {
+                "selector": "#detailPanel",
+                "left": 1100,
+                "right": 1418,
+                "top": 82,
+                "bottom": 798.953125
+              },
+              {
+                "selector": "#encounterHud",
+                "left": 138,
+                "right": 398,
+                "top": 96,
+                "bottom": 192.640625
+              }
+            ]
+          },
+          "renderUnitsPerKm": 0.000053366748033168506,
+          "distanceRender": 2.722685759316299,
+          "targetRender": [
+            -13283.905128356317,
+            402.22968303236945,
+            -6122.650722590796
+          ],
+          "eyeRender": [
+            -13286.617501038969,
+            402.22968303236945,
+            -6122.413969186622
+          ]
+        },
+        "projected": [
+          {
+            "left": 460.3008071917004,
+            "right": 630.9148618807001,
+            "top": 429.18839577799025,
+            "bottom": 598.2313693136981
+          },
+          {
+            "left": 629.4699482807329,
+            "right": 981.8970069954142,
+            "top": 317.4406151821464,
+            "bottom": 669.0873299074478
+          }
+        ],
+        "containsTargetKm": 10389.499999999696,
+        "containsVisitorKm": 10389.500000000464
+      }
+    },
+    {
+      "name": "contact outcome stops before unmodelled aftermath",
+      "pass": true,
+      "evidence": "White dwarf has reached Mars's surface. Stopped at first contact; collision aftermath is not simulated."
+    },
+    {
+      "name": "Mobile Mars contact: action identifies the actual event",
+      "pass": true,
+      "evidence": {
+        "selectedContact": true,
+        "text": "VIEW CONTACT",
+        "expectedTime": 2573113.257347044
+      }
+    },
+    {
+      "name": "Mobile Mars contact: explicit view pauses at the genuine physical event",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 2573113.257347044,
+        "expectedTime": 2573113.257347044,
+        "distanceKm": 10389.50000000016,
+        "expectedDistanceKm": 10389.5,
+        "phase": "limited"
+      }
+    },
+    {
+      "name": "Mobile Mars contact: event camera fits both physical radii outside controls",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "applied": true,
+          "generation": 13,
+          "timeSeconds": 2573113.257347044,
+          "bodyIds": [
+            "mars",
+            "visitor"
+          ],
+          "visitorId": "white-dwarf",
+          "bodyRadiiKm": [
+            3389.5,
+            7000
+          ],
+          "bodyPositionsKm": [
+            [
+              -248917874.92900565,
+              7536535.766377595,
+              -114734773.16433203
+            ],
+            [
+              -248916974.2802722,
+              7537350.027114527,
+              -114724454.85431725
+            ]
+          ],
+          "centreKm": [
+            -248917268.11047402,
+            7537084.380378127,
+            -114727821.1290942
+          ],
+          "radiusKm": 10389.50000000008,
+          "distanceKm": 70341.04481877708,
+          "eyeDirection": [
+            -0.9962121678459672,
+            0,
+            0.08695583152174773
+          ],
+          "fov": 0.7504915783575618,
+          "fitHalfFov": 0.16918604278801957,
+          "viewportScale": {
+            "x": 0.9384615384615385,
+            "y": 0.4507183056872038
+          },
+          "yaw": -1.4837305372892728,
+          "pitch": 0,
+          "viewport": {
+            "canvas": {
+              "left": 0,
+              "top": 0,
+              "width": 390,
+              "height": 844
+            },
+            "centreX": 195,
+            "centreY": 422,
+            "left": 12,
+            "right": 378,
+            "top": 231.796875,
+            "bottom": 612.203125,
+            "width": 366,
+            "height": 380.40625,
+            "scale": {
+              "x": 0.9384615384615385,
+              "y": 0.4507183056872038
+            },
+            "blocked": false,
+            "obstacles": [
+              {
+                "selector": ".masthead",
+                "left": 14,
+                "right": 376,
+                "top": 13,
+                "bottom": 49
+              },
+              {
+                "selector": ".body-rail",
+                "left": 14,
+                "right": 376,
+                "top": 65,
+                "bottom": 100
+              },
+              {
+                "selector": ".timeline",
+                "left": 10,
+                "right": 380,
+                "top": 624.203125,
+                "bottom": 834
+              },
+              {
+                "selector": "#encounterHud",
+                "left": 10,
+                "right": 265,
+                "top": 112,
+                "bottom": 200.640625
+              }
+            ]
+          },
+          "renderUnitsPerKm": 0.000053366748033168506,
+          "distanceRender": 3.7538728152334895,
+          "targetRender": [
+            -13283.905128356317,
+            402.22968303236945,
+            -6122.650722590796
+          ],
+          "eyeRender": [
+            -13287.644782131398,
+            402.22968303236945,
+            -6122.324301458721
+          ]
+        },
+        "projected": [
+          {
+            "left": 36.531878218260175,
+            "right": 140.40621545290435,
+            "top": 378.69052154310367,
+            "bottom": 482.0593920954671
+          },
+          {
+            "left": 139.7106258876432,
+            "right": 354.246962074428,
+            "top": 310.7695254968741,
+            "bottom": 525.0578234157474
+          }
+        ],
+        "containsTargetKm": 10389.499999999696,
+        "containsVisitorKm": 10389.500000000464
+      }
+    },
+    {
+      "name": "Mars plus asteroid Surface strike reaches the selected physical surface",
+      "pass": true,
+      "evidence": {
+        "targeting": {
+          "status": "planned",
+          "success": true,
+          "targetContact": true,
+          "plannedPositionKm": [
+            -229284386.98783228,
+            7499057.958077909,
+            -97492853.0471551
+          ],
+          "positionCorrectionKm": [
+            0,
+            0,
+            0
+          ],
+          "predictedContactTimeSeconds": 86006.75776406459,
+          "evaluations": 1,
+          "iterations": 0,
+          "elapsedMs": 6.300000071525574,
+          "reducedBodyCount": 11,
+          "reducedBodyIds": [
+            "sun",
+            "mercury",
+            "venus",
+            "earth",
+            "mars",
+            "jupiter",
+            "saturn",
+            "uranus",
+            "neptune",
+            "moon",
+            "visitor"
+          ],
+          "collapsed": [
+            {
+              "parentId": "mars",
+              "bodyIds": [
+                "phobos",
+                "deimos"
+              ]
+            },
+            {
+              "parentId": "jupiter",
+              "bodyIds": [
+                "io",
+                "europa",
+                "ganymede",
+                "callisto"
+              ]
+            },
+            {
+              "parentId": "saturn",
+              "bodyIds": [
+                "mimas",
+                "enceladus",
+                "tethys",
+                "dione",
+                "rhea",
+                "titan",
+                "iapetus"
+              ]
+            },
+            {
+              "parentId": "uranus",
+              "bodyIds": [
+                "miranda",
+                "ariel",
+                "umbriel",
+                "titania",
+                "oberon"
+              ]
+            },
+            {
+              "parentId": "neptune",
+              "bodyIds": [
+                "proteus",
+                "triton"
+              ]
+            }
+          ],
+          "method": "Reduced coupled major-body shooting; finite-difference Newton correction of visitor initial position, fixed initial velocity",
+          "grazingRefinement": null,
+          "verified": true,
+          "requiresFullModelValidation": false,
+          "targetId": "mars",
+          "visitorId": "visitor",
+          "endpointDistanceKm": 3389.670000012566,
+          "predictedContact": {
+            "branch": "actual",
+            "pair": [
+              4,
+              10
+            ],
+            "contactDistanceKm": 3389.67,
+            "timeSeconds": 86006.75776406459,
+            "ids": [
+              "mars",
+              "visitor"
+            ]
+          },
+          "targetApproach": {
+            "timeSeconds": 86006.75776406459,
+            "distanceKm": 3389.67,
+            "surfaceGapKm": 7.274736368856338e-14,
+            "relativeSpeedKmS": 7.751285129538482,
+            "radialSpeedKmS": -6.2268769452797965
+          },
+          "reason": "Reduced model reached the selected target surface; full model verification is still required.",
+          "failure": null,
+          "fullModelOutcome": "target-contact"
+        },
+        "collision": {
+          "branch": "actual",
+          "pair": [
+            4,
+            36
+          ],
+          "contactDistanceKm": 3389.67,
+          "timeSeconds": 86006.75780762691,
+          "ids": [
+            "mars",
+            "visitor"
+          ]
+        },
+        "approach": {
+          "timeSeconds": 86006.75780762691,
+          "distanceKm": 3389.67,
+          "surfaceGapKm": 7.274736368856338e-14,
+          "relativeSpeedKmS": 7.751270730743964,
+          "radialSpeedKmS": -6.226858795065122
+        }
+      }
+    },
+    {
+      "name": "Mars asteroid contact: action identifies the actual event",
+      "pass": true,
+      "evidence": {
+        "selectedContact": true,
+        "text": "VIEW CONTACT",
+        "expectedTime": 86006.75780762691
+      }
+    },
+    {
+      "name": "Mars asteroid contact: explicit view pauses at the genuine physical event",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 86006.75780762691,
+        "expectedTime": 86006.75780762691,
+        "distanceKm": 3389.670000016706,
+        "expectedDistanceKm": 3389.67,
+        "phase": "limited"
+      }
+    },
+    {
+      "name": "Mars asteroid contact: event camera fits both physical radii outside controls",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "applied": true,
+          "generation": 19,
+          "timeSeconds": 86006.75780762691,
+          "bodyIds": [
+            "mars",
+            "visitor"
+          ],
+          "visitorId": "apophis",
+          "bodyRadiiKm": [
+            3389.5,
+            0.17
+          ],
+          "bodyPositionsKm": [
+            [
+              -230170051.32769445,
+              7640710.245730417,
+              -95285630.37755655
+            ],
+            [
+              -230167202.2738026,
+              7639600.281830674,
+              -95287093.50255862
+            ]
+          ],
+          "centreKm": [
+            -230170051.18480763,
+            7640710.190063089,
+            -95285630.45093575
+          ],
+          "radiusKm": 3389.670000008353,
+          "distanceKm": 16645.22050393183,
+          "eyeDirection": [
+            0.24190517366592493,
+            0.9396833061631669,
+            -0.24182053484333937
+          ],
+          "fov": 0.7504915783575618,
+          "fitHalfFov": 0.2342897046030698,
+          "viewportScale": {
+            "x": 0.5111111111111111,
+            "y": 0.60590625
+          },
+          "yaw": 2.356019517433542,
+          "pitch": 1.2217032432798929,
+          "viewport": {
+            "canvas": {
+              "left": 0,
+              "top": 0,
+              "width": 1440,
+              "height": 1000
+            },
+            "centreX": 720,
+            "centreY": 500,
+            "left": 352,
+            "right": 1088,
+            "top": 197.046875,
+            "bottom": 802.953125,
+            "width": 736,
+            "height": 605.90625,
+            "scale": {
+              "x": 0.5111111111111111,
+              "y": 0.60590625
+            },
+            "blocked": false,
+            "obstacles": [
+              {
+                "selector": ".masthead",
+                "left": 22,
+                "right": 1418,
+                "top": 20,
+                "bottom": 62
+              },
+              {
+                "selector": ".body-rail",
+                "left": 22,
+                "right": 118,
+                "top": 94,
+                "bottom": 363
+              },
+              {
+                "selector": ".timeline",
+                "left": 340,
+                "right": 1100,
+                "top": 814.953125,
+                "bottom": 980
+              },
+              {
+                "selector": "#detailPanel",
+                "left": 1100,
+                "right": 1418,
+                "top": 82,
+                "bottom": 798.953125
+              },
+              {
+                "selector": "#encounterHud",
+                "left": 138,
+                "right": 398,
+                "top": 96,
+                "bottom": 192.640625
+              }
+            ]
+          },
+          "renderUnitsPerKm": 0.000053366748033168506,
+          "distanceRender": 0.88830128858986,
+          "targetRender": [
+            -12283.427126361126,
+            407.7598555075599,
+            -5085.084231456696
+          ],
+          "eyeRender": [
+            -12283.212241683643,
+            408.59457739929104,
+            -5085.299040949405
+          ]
+        },
+        "projected": [
+          {
+            "left": 455.9972991100341,
+            "right": 984.0105169209376,
+            "top": 235.98044341334577,
+            "bottom": 763.9936612481811
+          },
+          {
+            "left": 645.2990560717374,
+            "right": 645.3250284879463,
+            "top": 747.4358562543201,
+            "bottom": 747.4622719044357
+          }
+        ],
+        "containsTargetKm": 3389.670000004441,
+        "containsVisitorKm": 3389.670000012265
+      }
+    },
+    {
+      "name": "Mobile Mars asteroid contact: action identifies the actual event",
+      "pass": true,
+      "evidence": {
+        "selectedContact": true,
+        "text": "VIEW CONTACT",
+        "expectedTime": 86006.75780762691
+      }
+    },
+    {
+      "name": "Mobile Mars asteroid contact: explicit view pauses at the genuine physical event",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 86006.75780762691,
+        "expectedTime": 86006.75780762691,
+        "distanceKm": 3389.670000016706,
+        "expectedDistanceKm": 3389.67,
+        "phase": "limited"
+      }
+    },
+    {
+      "name": "Mobile Mars asteroid contact: event camera fits both physical radii outside controls",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "applied": true,
+          "generation": 19,
+          "timeSeconds": 86006.75780762691,
+          "bodyIds": [
+            "mars",
+            "visitor"
+          ],
+          "visitorId": "apophis",
+          "bodyRadiiKm": [
+            3389.5,
+            0.17
+          ],
+          "bodyPositionsKm": [
+            [
+              -230170051.32769445,
+              7640710.245730417,
+              -95285630.37755655
+            ],
+            [
+              -230167202.2738026,
+              7639600.281830674,
+              -95287093.50255862
+            ]
+          ],
+          "centreKm": [
+            -230170051.18480763,
+            7640710.190063089,
+            -95285630.45093575
+          ],
+          "radiusKm": 3389.670000008353,
+          "distanceKm": 22949.413291443267,
+          "eyeDirection": [
+            0.24190517366592493,
+            0.9396833061631669,
+            -0.24182053484333937
+          ],
+          "fov": 0.7504915783575618,
+          "fitHalfFov": 0.16918604278801957,
+          "viewportScale": {
+            "x": 0.9384615384615385,
+            "y": 0.4507183056872038
+          },
+          "yaw": 2.356019517433542,
+          "pitch": 1.2217032432798929,
+          "viewport": {
+            "canvas": {
+              "left": 0,
+              "top": 0,
+              "width": 390,
+              "height": 844
+            },
+            "centreX": 195,
+            "centreY": 422,
+            "left": 12,
+            "right": 378,
+            "top": 231.796875,
+            "bottom": 612.203125,
+            "width": 366,
+            "height": 380.40625,
+            "scale": {
+              "x": 0.9384615384615385,
+              "y": 0.4507183056872038
+            },
+            "blocked": false,
+            "obstacles": [
+              {
+                "selector": ".masthead",
+                "left": 14,
+                "right": 376,
+                "top": 13,
+                "bottom": 49
+              },
+              {
+                "selector": ".body-rail",
+                "left": 14,
+                "right": 376,
+                "top": 65,
+                "bottom": 100
+              },
+              {
+                "selector": ".timeline",
+                "left": 10,
+                "right": 380,
+                "top": 624.203125,
+                "bottom": 834
+              },
+              {
+                "selector": "#encounterHud",
+                "left": 10,
+                "right": 265,
+                "top": 112,
+                "bottom": 200.640625
+              }
+            ]
+          },
+          "renderUnitsPerKm": 0.000053366748033168506,
+          "distanceRender": 1.2247355566335012,
+          "targetRender": [
+            -12283.427126361126,
+            407.7598555075599,
+            -5085.084231456696
+          ],
+          "eyeRender": [
+            -12283.130856493604,
+            408.91071906459285,
+            -5085.380397664043
+          ]
+        },
+        "projected": [
+          {
+            "left": 35.02143168384873,
+            "right": 354.9832568019126,
+            "top": 262.0113207122672,
+            "bottom": 581.9731458378068
+          },
+          {
+            "left": 149.27155429629664,
+            "right": 149.28744039990139,
+            "top": 573.4688221431602,
+            "bottom": 573.4848516697232
+          }
+        ],
+        "containsTargetKm": 3389.670000004441,
+        "containsVisitorKm": 3389.670000012265
+      }
+    },
+    {
+      "name": "known earlier Deimos contact is honestly distinguished from selected Mars",
+      "pass": true,
+      "evidence": {
+        "collision": {
+          "branch": "actual",
+          "pair": [
+            17,
+            36
+          ],
+          "contactDistanceKm": 7006.2,
+          "timeSeconds": 86384.24675568874,
+          "ids": [
+            "deimos",
+            "visitor"
+          ]
+        },
+        "outcome": "Contact involving other bodies: Deimos / White dwarf. Calculation stops there; no Mars–visitor contact is recorded. Closest computed surface gap: 36,906 km at T − 15.8 s."
+      }
+    },
+    {
+      "name": "Earlier Deimos contact target closest: action identifies the actual event",
+      "pass": true,
+      "evidence": {
+        "selectedContact": false,
+        "text": "VIEW CLOSEST APPROACH",
+        "expectedTime": 86384.24675568874
+      }
+    },
+    {
+      "name": "Earlier Deimos contact target closest: explicit view pauses at the genuine physical event",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 86384.24675568874,
+        "expectedTime": 86384.24675568874,
+        "distanceKm": 47295.61510469546,
+        "expectedDistanceKm": 47295.615104707715,
+        "phase": "limited"
+      }
+    },
+    {
+      "name": "Earlier Deimos contact target closest: event camera fits both physical radii outside controls",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "applied": true,
+          "generation": 26,
+          "timeSeconds": 86384.24675568874,
+          "bodyIds": [
+            "mars",
+            "visitor"
+          ],
+          "visitorId": "white-dwarf",
+          "bodyRadiiKm": [
+            3389.5,
+            7000
+          ],
+          "bodyPositionsKm": [
+            [
+              -233036091.14899775,
+              7576858.610535705,
+              -98388310.77768311
+            ],
+            [
+              -233055509.75200555,
+              7570847.105047736,
+              -98431015.04991816
+            ]
+          ],
+          "centreKm": [
+            -233046541.64887705,
+            7573623.40163055,
+            -98411292.9145371
+          ],
+          "radiusKm": 28842.55755234773,
+          "distanceKm": 141633.47179961152,
+          "eyeDirection": [
+            0.24257974040197014,
+            0.9393249867513744,
+            -0.24253585056861837
+          ],
+          "fov": 0.7504915783575618,
+          "fitHalfFov": 0.2342897046030698,
+          "viewportScale": {
+            "x": 0.5111111111111111,
+            "y": 0.60590625
+          },
+          "yaw": 2.356104017253423,
+          "pitch": 1.2206571687143892,
+          "viewport": {
+            "canvas": {
+              "left": 0,
+              "top": 0,
+              "width": 1440,
+              "height": 1000
+            },
+            "centreX": 720,
+            "centreY": 500,
+            "left": 352,
+            "right": 1088,
+            "top": 197.046875,
+            "bottom": 802.953125,
+            "width": 736,
+            "height": 605.90625,
+            "scale": {
+              "x": 0.5111111111111111,
+              "y": 0.60590625
+            },
+            "blocked": false,
+            "obstacles": [
+              {
+                "selector": ".masthead",
+                "left": 22,
+                "right": 1418,
+                "top": 20,
+                "bottom": 62
+              },
+              {
+                "selector": ".body-rail",
+                "left": 22,
+                "right": 118,
+                "top": 94,
+                "bottom": 363
+              },
+              {
+                "selector": ".timeline",
+                "left": 340,
+                "right": 1100,
+                "top": 814.953125,
+                "bottom": 980
+              },
+              {
+                "selector": "#detailPanel",
+                "left": 1100,
+                "right": 1418,
+                "top": 82,
+                "bottom": 798.953125
+              },
+              {
+                "selector": "#encounterHud",
+                "left": 138,
+                "right": 398,
+                "top": 96,
+                "bottom": 192.640625
+              }
+            ]
+          },
+          "renderUnitsPerKm": 0.000053366748033168506,
+          "distanceRender": 7.558517802592745,
+          "targetRender": [
+            -12436.936068176932,
+            404.1796517729261,
+            -5251.890672588443
+          ],
+          "eyeRender": [
+            -12435.102524890555,
+            411.27955640770654,
+            -5253.723884132733
+          ]
+        },
+        "projected": [
+          {
+            "left": 477.1988016646245,
+            "right": 538.811089919698,
+            "top": 384.97498496907616,
+            "bottom": 445.88067878082313
+          },
+          {
+            "left": 838.8110467325353,
+            "right": 965.7183776185587,
+            "top": 509.7979898194278,
+            "bottom": 635.6254205420878
+          }
+        ],
+        "containsTargetKm": 28842.557552343715,
+        "containsVisitorKm": 28842.557552351747
+      }
+    },
+    {
+      "name": "Clear cancels the targeting prepass and prevents stale activation",
+      "pass": true,
+      "evidence": {
+        "beforePhase": "targeting",
+        "phase": "idle",
+        "generationBefore": 33,
+        "generation": 34
+      }
+    },
+    {
+      "name": "parameter edit cancels targeting and retains the new numeric value",
+      "pass": true,
+      "evidence": {
+        "beforePhase": "targeting",
+        "phase": "idle",
+        "speed": 71
+      }
+    },
+    {
+      "name": "Worker failure during targeting leaves a visible error and usable Retry",
+      "pass": true,
+      "evidence": {
+        "phase": "error",
+        "targeting": {
+          "status": "failed",
+          "evaluations": 0,
+          "reason": "N-body calculation failed: Injected targeting Worker failure",
+          "verified": false,
+          "requiresFullModelValidation": true,
+          "fullModelOutcome": "pending"
+        },
+        "error": "N-body calculation failed: Injected targeting Worker failure",
+        "button": "RETRY ENCOUNTER",
+        "state": "CALCULATION UNAVAILABLE"
+      }
+    },
+    {
+      "name": "Retry restarts targeting and recovers from a Worker error",
+      "pass": true,
+      "evidence": {
+        "targetingStatus": "planned",
+        "status": "contact",
+        "collision": {
+          "branch": "actual",
+          "pair": [
+            4,
+            36
+          ],
+          "contactDistanceKm": 10389.5,
+          "timeSeconds": 2573113.257347044,
+          "ids": [
+            "mars",
+            "visitor"
+          ]
+        }
+      }
+    },
+    {
+      "name": "streamed target approach retains the global minimum with global elapsed time",
+      "pass": true,
+      "evidence": {
+        "segments": 5,
+        "approach": {
+          "timeSeconds": 2636651.856730698,
+          "distanceKm": 65096.72283234492,
+          "surfaceGapKm": 54707.22283234492,
+          "relativeSpeedKmS": 1565.5700649990008,
+          "radialSpeedKmS": -4.408773969492889e-7
+        },
+        "winningChunk": {
+          "offsetSeconds": 2515960.1402397193,
+          "status": "step-limit",
+          "targetApproach": {
+            "timeSeconds": 120691.716490979,
+            "distanceKm": 65096.72283234492,
+            "surfaceGapKm": 54707.22283234492,
+            "relativeSpeedKmS": 1565.5700649990008,
+            "radialSpeedKmS": -4.408773969492889e-7
+          }
+        }
+      }
+    },
+    {
+      "name": "streamed approach also agrees with the independent one-shot physical result",
+      "pass": true,
+      "evidence": {
+        "stream": {
+          "timeSeconds": 2636651.856730698,
+          "distanceKm": 65096.72283234492,
+          "surfaceGapKm": 54707.22283234492,
+          "relativeSpeedKmS": 1565.5700649990008,
+          "radialSpeedKmS": -4.408773969492889e-7
+        },
+        "oneShot": {
+          "timeSeconds": 2636651.8567308113,
+          "distanceKm": 65096.722832860345,
+          "surfaceGapKm": 54707.222832860345,
+          "relativeSpeedKmS": 1565.5700649858882,
+          "radialSpeedKmS": 7.600020577064065e-7
+        }
+      }
+    },
+    {
+      "name": "event state has been evicted before explicit closest-view reconstruction",
+      "pass": true,
+      "evidence": [
+        {
+          "startSeconds": 0,
+          "endSeconds": 1258037.3934473272
+        },
+        {
+          "startSeconds": 4940535.626711881,
+          "endSeconds": 5184000
+        }
+      ]
+    },
+    {
+      "name": "Streamed cold closest-view: action identifies the actual event",
+      "pass": true,
+      "evidence": {
+        "selectedContact": false,
+        "text": "VIEW CLOSEST APPROACH",
+        "expectedTime": 2636651.856730698
+      }
+    },
+    {
+      "name": "Streamed cold closest-view: explicit view pauses at the genuine physical event",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 2636651.856730698,
+        "expectedTime": 2636651.856730698,
+        "distanceKm": 65096.72220702237,
+        "expectedDistanceKm": 65096.72283234492,
+        "phase": "paused"
+      }
+    },
+    {
+      "name": "Streamed cold closest-view: event camera fits both physical radii outside controls",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "applied": true,
+          "generation": 6,
+          "timeSeconds": 2636651.856730698,
+          "bodyIds": [
+            "mars",
+            "visitor"
+          ],
+          "visitorId": "white-dwarf",
+          "bodyRadiiKm": [
+            3389.5,
+            7000
+          ],
+          "bodyPositionsKm": [
+            [
+              -250256877.1621386,
+              7621375.387068904,
+              -113045726.3459416
+            ],
+            [
+              -250216242.65689114,
+              7622455.929172025,
+              -112994880.96607131
+            ]
+          ],
+          "centreKm": [
+            -250235433.04109338,
+            7621945.623509896,
+            -113018893.6215393
+          ],
+          "radiusKm": 37743.11110351118,
+          "distanceKm": 185340.28587467017,
+          "eyeDirection": [
+            -0.7811819742583576,
+            0,
+            0.6243033902629512
+          ],
+          "fov": 0.7504915783575618,
+          "fitHalfFov": 0.2342897046030698,
+          "viewportScale": {
+            "x": 0.5111111111111111,
+            "y": 0.60590625
+          },
+          "yaw": -0.8965568500644665,
+          "pitch": 0,
+          "viewport": {
+            "canvas": {
+              "left": 0,
+              "top": 0,
+              "width": 1440,
+              "height": 1000
+            },
+            "centreX": 720,
+            "centreY": 500,
+            "left": 352,
+            "right": 1088,
+            "top": 197.046875,
+            "bottom": 802.953125,
+            "width": 736,
+            "height": 605.90625,
+            "scale": {
+              "x": 0.5111111111111111,
+              "y": 0.60590625
+            },
+            "blocked": false,
+            "obstacles": [
+              {
+                "selector": ".masthead",
+                "left": 22,
+                "right": 1418,
+                "top": 20,
+                "bottom": 62
+              },
+              {
+                "selector": ".body-rail",
+                "left": 22,
+                "right": 118,
+                "top": 94,
+                "bottom": 363
+              },
+              {
+                "selector": ".timeline",
+                "left": 340,
+                "right": 1100,
+                "top": 814.953125,
+                "bottom": 980
+              },
+              {
+                "selector": "#detailPanel",
+                "left": 1100,
+                "right": 1418,
+                "top": 82,
+                "bottom": 798.953125
+              },
+              {
+                "selector": "#encounterHud",
+                "left": 138,
+                "right": 398,
+                "top": 96,
+                "bottom": 192.640625
+              }
+            ]
+          },
+          "renderUnitsPerKm": 0.000053366748033168506,
+          "distanceRender": 9.891008336668943,
+          "targetRender": [
+            -13354.25130407484,
+            406.758451612364,
+            -6031.450818888163
+          ],
+          "eyeRender": [
+            -13361.977981494685,
+            406.758451612364,
+            -6025.275828850461
+          ]
+        },
+        "projected": [
+          {
+            "left": 461.0663721431751,
+            "right": 508.2918545095271,
+            "top": 480.6892678953048,
+            "bottom": 527.1240030094541
+          },
+          {
+            "left": 882.1886122025885,
+            "right": 979.4501780648891,
+            "top": 448.5254173823923,
+            "bottom": 544.4748255223386
+          }
+        ],
+        "containsTargetKm": 37743.11110351326,
+        "containsVisitorKm": 37743.111103509116
+      }
+    },
+    {
+      "name": "loading event view preserves frontier, initial conditions and generation",
+      "pass": true,
+      "evidence": {
+        "frontier": 5184000,
+        "generation": 6
+      }
+    },
+    {
+      "name": "runner completed",
+      "pass": false,
+      "evidence": "TimeoutError: page.waitForFunction: Timeout 90000ms exceeded."
+    }
+  ],
+  "errors": []
+}

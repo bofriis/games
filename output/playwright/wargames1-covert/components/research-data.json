@@ -1,0 +1,1075 @@
+{
+  "asOf": "2026-10-07",
+  "sources": [
+    {
+      "id": "nato-washington",
+      "title": "Washington Summit Declaration",
+      "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration",
+      "organization": "NATO",
+      "date": "2024-07-10",
+      "claim": "NATO identifies Russian aggression as a central security concern, describes challenges from China, and states that Iran and DPRK supplied military support to Russia. It also addresses cyber, hybrid and space threats from state and non-state actors. These are attributed NATO assessments from 2024.",
+      "modelUse": "Separate named actors and different domains; do not convert this declaration into numerical probabilities or a single unified adversary."
+    },
+    {
+      "id": "nato-resilience",
+      "title": "Resilience, civil preparedness and Article 3",
+      "url": "https://nato.int/en/what-we-do/deterrence-and-defence/resilience-civil-preparedness-and-article-3",
+      "organization": "NATO",
+      "date": "2026-09-18",
+      "claim": "Civil preparedness covers government continuity, essential services and civilian support. Seven connected requirements include energy, communications, transport, food and water, mass-casualty capacity, population movement, and continuity of government. A disruption in one area can affect others.",
+      "modelUse": "Model connected service capacity, backups, continuity, recovery and civilian pressure instead of only projectile counts."
+    },
+    {
+      "id": "nato-cyber",
+      "title": "Cyber defence",
+      "url": "https://www.nato.int/en/what-we-do/deterrence-and-defence/cyber-defence",
+      "organization": "NATO",
+      "date": "2024-07-30",
+      "claim": "NATO treats cyberspace as an operational domain, supports prevention, detection, response and recovery, and describes political consultation. Significant cumulative cyber activity might lead to Article 5 consideration case by case.",
+      "modelUse": "Include cyber disruption and delayed attribution; represent escalation decisions as explicit scenario assumptions, never an automatic real-world rule."
+    },
+    {
+      "id": "cisa-dependencies",
+      "title": "Infrastructure Dependency Primer: Learn",
+      "url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/resilience-services/infrastructure-dependency-primer/learn",
+      "organization": "CISA",
+      "date": null,
+      "claim": "Infrastructure systems have dependencies; communications, energy, transportation and water are central examples. Electricity supports nearly all other infrastructure operations.",
+      "modelUse": "Use a directed, aggregate dependency graph and show the originating disruption separately from propagated loss of service."
+    },
+    {
+      "id": "cisa-resilience",
+      "title": "Infrastructure Dependency Primer: Implement",
+      "url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/resilience-services/infrastructure-dependency-primer/implement",
+      "organization": "CISA",
+      "date": null,
+      "claim": "Resilience measures include backup power, alternate providers, commodity reserves, continuity procedures, maintenance and recovery planning. Backup systems may themselves depend on other services, and workarounds have limits in duration.",
+      "modelUse": "Backup power and fuel are finite buffers; transport, staff and supplies limit repair. Compare preparedness policies using identical assumed incidents."
+    },
+    {
+      "id": "fema-lifelines",
+      "title": "Community Lifelines Toolkit 2.1",
+      "url": "https://www.fema.gov/sites/default/files/documents/fema_lifelines-toolkit-v2.1_2023.pdf",
+      "organization": "FEMA",
+      "date": "2023-07",
+      "claim": "The lifelines framework assesses safety, food/shelter, health, energy, communications, transportation, hazardous materials and water. It connects incident status, human impact, response actions, limiting factors and expected restoration.",
+      "modelUse": "Organize city/service telemetry around availability, unmet need, repair constraints and restoration rather than fabricated casualty predictions."
+    },
+    {
+      "id": "nist-response",
+      "title": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile (SP 800-61 Rev. 3)",
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=959417",
+      "organization": "NIST",
+      "date": "2025-04",
+      "claim": "Preparedness involves governance, identification and protection. Incident handling includes detection, prioritization, containment, eradication, restoration, reporting and communication. These functions are integrated, not a universal fixed sequence.",
+      "modelUse": "Abstract cyber events into concealed disruption, detection, containment and recovery, with configurable times and no exploit implementation."
+    },
+    {
+      "id": "icrc-urban",
+      "title": "Urban services during protracted armed conflict: A call for a better approach to assisting affected people",
+      "url": "https://www.icrc.org/en/document/urban-services-protracted-conflict-report",
+      "organization": "ICRC",
+      "date": "2015-10-06",
+      "claim": "Urban conflict causes both direct damage and cumulative degradation of interconnected essential services. The report emphasizes prolonged loss of electricity, water and sanitation and the resulting civilian consequences.",
+      "modelUse": "Track immediate damage separately from delayed service degradation; include cumulative disruption and restoration over days."
+    },
+    {
+      "id": "unama-authorities",
+      "title": "UNAMA press releases — Five years on, Afghanistan’s future depends on inclusive progress and sustained international engagement",
+      "url": "https://unama.unmissions.org/en/press-releases",
+      "organization": "UNAMA",
+      "date": "2026-08-13",
+      "claim": "UNAMA describes the Taliban as Afghanistan’s de facto authorities following their 2021 takeover. Its August 2026 statement calls for inclusive progress and sustained international engagement.",
+      "modelUse": "Keep Taliban as a distinct governing movement/de facto authority label and Afghanistan as the civilian geography; do not infer strategic arsenals or cyber parity."
+    },
+    {
+      "id": "un-afghanistan",
+      "title": "Noon briefing of 17 April 2026 — Afghanistan",
+      "url": "https://www.un.org/sg/en/content/highlight/2026-04-17.html",
+      "organization": "United Nations / OCHA briefing",
+      "date": "2026-04-17",
+      "claim": "OCHA reports that cross-border hostilities damaged civilian homes, health facilities and schools, while insecurity and access constraints obstructed humanitarian assistance.",
+      "modelUse": "Regional conflict affects civilian services and the capacity to deliver aid; nationality is not a proxy for hostility."
+    },
+    {
+      "title": "Satellite communications",
+      "url": "https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Satellite_communications",
+      "organization": "European Space Agency",
+      "date": null,
+      "claim": "Satellite services support communications, remote connectivity and emergency services, alongside terrestrial systems. Designs, orbits and service roles vary.",
+      "modelUse": "Give abstract communications satellites service-support effects and represent redundancy; do not imply every city depends equally or exclusively on satellites."
+    },
+    {
+      "title": "ESA’s Annual Space Environment Report, Issue 10.0",
+      "url": "https://www.sdo.esoc.esa.int/publications/Space_Environment_Report_I10R0_20260501.pdf",
+      "organization": "European Space Agency Space Debris Office",
+      "date": "2026-05-01",
+      "claim": "Orbital debris creates shared collision risks. Mitigation includes limiting debris release, preventing breakups and collisions, and post-mission disposal. Some environment assessments depend on modeling assumptions and incomplete observation.",
+      "modelUse": "Treat debris as a common burden affecting all factions, preserve consequences of losses and maintenance, and label the game’s risk/decay rates as invented rather than orbital predictions."
+    },
+    {
+      "title": "Technology Readiness Levels",
+      "url": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/technology-readiness-levels/",
+      "organization": "NASA",
+      "date": "2023-09-27",
+      "updated": "2026-06-25",
+      "claim": "NASA’s nine technology-readiness levels describe increasing maturity, from basic research through experimental validation, prototypes and successful operational demonstration. Readiness is assessed against evidence, not simply funding elapsed.",
+      "modelUse": "Separate funded research, maturation and deployment. The game’s unlock thresholds, costs and benefits are invented progression rules, not empirical TRL predictions."
+    },
+    {
+      "id": "wb-gdp",
+      "title": "GDP (current US$), 2024",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR/indicator/NY.GDP.MKTP.CD?format=json&date=2015:2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "Annual nominal output in current US dollars, drawn from national accounts.",
+      "modelUse": "Economic scale anchor; GDP is not government revenue or cash available for the campaign.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.MKTP.CD",
+      "additionalUrls": [
+        "https://api.worldbank.org/v2/country/NLD/indicator/NY.GDP.MKTP.CD?format=json&date=2015:2024&per_page=100&source=2"
+      ]
+    },
+    {
+      "id": "wb-population",
+      "title": "Population, total, 2024",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR/indicator/SP.POP.TOTL?format=json&date=2015:2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "Population includes residents regardless of citizenship; WDI uses mid-year estimates.",
+      "modelUse": "Population scale and service-demand context, not exposed-person counts.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL",
+      "additionalUrls": [
+        "https://api.worldbank.org/v2/country/NLD/indicator/SP.POP.TOTL?format=json&date=2015:2024&per_page=100&source=2"
+      ]
+    },
+    {
+      "id": "wb-rd",
+      "title": "Research and development expenditure (% of GDP)",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=2015:2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "Economy-wide R&D includes business, government, higher education and private nonprofit sectors.",
+      "modelUse": "Research ecosystem context. A political allocation is a separate scenario input, not all measured R&D under government control.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/GB.XPD.RSDV.GD.ZS",
+      "additionalUrls": [
+        "https://api.worldbank.org/v2/country/NLD/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=2015:2024&per_page=100&source=2"
+      ]
+    },
+    {
+      "id": "wb-military",
+      "title": "Military expenditure (% of GDP), 2024",
+      "organization": "World Bank, World Development Indicators / SIPRI",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2015:2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "SIPRI series as distributed by WDI. Military definitions and GDP denominator vintages can differ from NATO and current national publications.",
+      "modelUse": "Historical expenditure anchor, not a measured combat-power or threat score.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.XPND.GD.ZS",
+      "additionalUrls": [
+        "https://api.worldbank.org/v2/country/NLD/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2015:2024&per_page=100&source=2"
+      ]
+    },
+    {
+      "id": "wb-military-usd",
+      "title": "Military expenditure (current US$), 2024",
+      "organization": "World Bank, World Development Indicators / SIPRI",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR;NLD/indicator/MS.MIL.XPND.CD?format=json&date=2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "SIPRI expenditure data distributed by WDI, converted at current exchange rates. Values are sourced directly, not recomputed from a mismatched GDP series.",
+      "modelUse": "Military-spending scale; expenditure is not an operational inventory or proof of effectiveness.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.XPND.CD"
+    },
+    {
+      "id": "wb-renewable",
+      "title": "Renewable electricity output (% of total electricity output)",
+      "organization": "World Bank, World Development Indicators / IEA",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR;NLD/indicator/EG.ELC.RNEW.ZS?format=json&date=2015:2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "Renewable generation share includes hydro, wind, solar, biomass, geothermal and ocean energy; it excludes nuclear and does not measure the whole energy system.",
+      "modelUse": "Historical electricity-mix context; not a climate-policy, reliability, or energy-independence score.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.ELC.RNEW.ZS"
+    },
+    {
+      "id": "tw-gdp",
+      "title": "Statistical Yearbook 2024, Table 39: General situation of national income",
+      "organization": "Directorate-General of Budget, Accounting and Statistics, Taiwan",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/464/relfile/10924/232171/y039.pdf",
+      "date": "2025",
+      "claim": "2024 nominal GDP is US$796,904 million (NT$25,592,854 million).",
+      "modelUse": "2024 GDP scale. US-dollar millions are multiplied by one million."
+    },
+    {
+      "id": "tw-population",
+      "title": "December 2024 household-registration statistics",
+      "organization": "Ministry of the Interior, Department of Household Registration, Taiwan",
+      "url": "https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858?p=15",
+      "date": "2025-01-10",
+      "claim": "Registered population at the end of December 2024 was 23,400,220.",
+      "modelUse": "Population context. This year-end registration measure differs from the WDI mid-year convention."
+    },
+    {
+      "id": "tw-rd",
+      "title": "Statistical Yearbook 2024, Table 18: Summary of R&D expenditure",
+      "organization": "DGBAS and National Science and Technology Council, Taiwan",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/464/relfile/10924/232175/y018.pdf",
+      "date": "2025",
+      "claim": "2023 R&D expenditure was NT$937,306 million, equivalent to 3.97% of GDP in this yearbook vintage.",
+      "modelUse": "Verified published R&D ratio; later nominal totals are not silently substituted into this ratio."
+    },
+    {
+      "id": "sipri-2026",
+      "title": "SIPRI Military Expenditure Database, 1949–2025, version 1.2",
+      "organization": "Stockholm International Peace Research Institute",
+      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
+      "date": "2026",
+      "claim": "The 2024 Taiwan entry is US$15,232.751881853545 million and 1.9111311305882495% of GDP. It excludes military pensions and paramilitary spending; includes special procurement budgets.",
+      "modelUse": "Taiwan coverage absent from WDI. This 2026 SIPRI vintage differs from the SIPRI vintage distributed by the WDI endpoint."
+    },
+    {
+      "id": "sipri-methods",
+      "title": "SIPRI Military Expenditure: Sources and methods",
+      "organization": "Stockholm International Peace Research Institute",
+      "url": "https://www.sipri.org/databases/milex/sources-and-methods",
+      "date": null,
+      "claim": "Military expenditure is an input measure; spending alone does not establish capability. Current dollars use market exchange rates. Data may be revised and estimates vary in certainty.",
+      "modelUse": "Model limitation: money does not directly rank military effectiveness, readiness, or threat."
+    },
+    {
+      "id": "nato-members",
+      "title": "NATO member countries",
+      "organization": "NATO",
+      "url": "https://www.nato.int/nato-welcome/index.html",
+      "date": null,
+      "claim": "NATO has 32 member countries. Membership is distinct from bilateral cooperation, partner status and EU membership.",
+      "modelUse": "Alliance metadata checked at retrieval; membership does not guarantee a predetermined campaign response."
+    },
+    {
+      "id": "eu-members",
+      "title": "EU member countries",
+      "organization": "European Union",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+      "date": null,
+      "claim": "The European Union has 27 member countries. Norway, Iceland and the United Kingdom are not EU members.",
+      "modelUse": "EU metadata. Europe is a geographic aggregation, not an additional country budget."
+    },
+    {
+      "id": "iceland-no-army",
+      "title": "Iceland and NATO",
+      "organization": "NATO",
+      "url": "https://www.nato.int/en/about-us/nato-history/history-by-theme/my-country-and-nato/iceland-and-nato",
+      "date": null,
+      "claim": "Iceland is a NATO member without military forces.",
+      "modelUse": "A sourced zero military-expenditure value must not create a conventional army through a missing-data fallback."
+    },
+    {
+      "id": "stanford-2026-overview",
+      "title": "The 2026 AI Index Report",
+      "organization": "Stanford HAI",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "date": "2026",
+      "claim": "Leading US and Chinese models exchanged benchmark leadership during 2025; the reported frontier performance gap was small by March 2026. Leadership differs across metrics.",
+      "modelUse": "Keep frontier capability uncertain and time-varying; no permanent national victory bonus.",
+      "datePrecision": "year",
+      "dataPeriod": "2025–March 2026",
+      "kind": "research-report",
+      "originalReport": "https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf"
+    },
+    {
+      "id": "stanford-2026-rd",
+      "title": "AI Index 2026: Research and Development",
+      "organization": "Stanford HAI",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/research-and-development",
+      "date": "2026",
+      "claim": "The US produced 59 notable models in 2025 and China 35. China led publication and patent-grant volume; the US retained higher-impact patents. Leading-chip fabrication remains concentrated at TSMC.",
+      "modelUse": "Separate research, deployed tools, compute access, and semiconductor dependencies. Model counts and patents are not military effectiveness.",
+      "datePrecision": "year",
+      "dataPeriod": "2025",
+      "kind": "research-report"
+    },
+    {
+      "id": "stanford-2026-economy",
+      "title": "AI Index 2026: Economy",
+      "organization": "Stanford HAI",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+      "date": "2026",
+      "claim": "Reported 2025 private AI investment was $285.88 billion in the US, $12.41 billion in China, and $20.92 billion in Europe. Private funding understates Chinese public investment.",
+      "modelUse": "Use investment as a dated financial indicator, not total national AI spending or proportional combat capability. Europe is not the EU.",
+      "datePrecision": "year",
+      "dataPeriod": "2025",
+      "kind": "research-report"
+    },
+    {
+      "id": "iea-ai-2026",
+      "title": "Key Questions on Energy and AI: Executive Summary",
+      "organization": "International Energy Agency",
+      "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+      "date": "2026-04-16",
+      "claim": "Global data-centre electricity use reached 485 TWh in 2025. The report projects about 950 TWh in 2030 and identifies power, grid connections, equipment and chip supply as constraints.",
+      "modelUse": "AI availability depends on delivered electricity, grids, cooling and hardware. Include demand growth, flexible supply and efficiency; forecasts are not observed capacity.",
+      "kind": "research-report",
+      "dataPeriod": "2025 observed; 2030 projected"
+    },
+    {
+      "id": "eurostat-ai-2025",
+      "title": "20.0% of EU enterprises use AI technologies",
+      "organization": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+      "date": "2025-12-11",
+      "claim": "In 2025, 20.0% of covered EU enterprises used AI. Denmark reached 42.0%, Finland 37.8%, Sweden 35.0%, and Poland 8.4%.",
+      "modelUse": "Show member-state variation. Adoption measures use of technology, including imported tools; it does not measure sovereign frontier capability.",
+      "kind": "official-statistics",
+      "dataPeriod": "2025",
+      "population": "Enterprises with at least 10 persons employed in covered NACE sectors; excludes microenterprises and some sectors."
+    },
+    {
+      "id": "ec-gigafactories-2026",
+      "title": "EU launches AI Gigafactories call",
+      "organization": "European Commission",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/eu-launches-ai-gigafactories-call-boost-europes-computing-capacity-and-unlock-more-eu30-billion",
+      "date": "2026-07-30",
+      "claim": "The Commission opened a call for up to seven AI Gigafactories, with up to €10 billion public funding and at least €20 billion expected private investment, alongside a network of 19 AI Factories.",
+      "modelUse": "Represent investment pipelines and construction delays. Announced funding and calls do not equal installed usable compute.",
+      "kind": "stated-policy",
+      "updated": "2026-07-31"
+    },
+    {
+      "id": "ec-ai-act-2026",
+      "title": "AI Act: regulatory framework and implementation",
+      "organization": "European Commission",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "date": "2026-08-03",
+      "claim": "The EU framework uses risk-based obligations and includes oversight, documentation and robustness requirements for relevant systems. It accompanies investment and adoption policies.",
+      "modelUse": "Offer an adjustable assurance-versus-rollout trade-off. Do not assign an automatic EU innovation or military penalty; the simulator does not implement legal advice.",
+      "kind": "policy-explanation",
+      "dateKind": "last-updated"
+    },
+    {
+      "id": "us-ai-action-2025",
+      "title": "America’s AI Action Plan",
+      "organization": "White House",
+      "url": "https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/",
+      "date": "2025-07-23",
+      "claim": "The administration states an objective of US AI leadership, with innovation, infrastructure and international-security pillars, faster buildout and full-stack AI exports.",
+      "modelUse": "An attributed government strategy can inform an editable infrastructure/export policy preset. It is not evidence of achieved domination or a universal public motive.",
+      "kind": "stated-policy",
+      "originalReport": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf"
+    },
+    {
+      "id": "china-ai-plus-2025",
+      "title": "State Council AI Plus guideline",
+      "organization": "State Council of the People’s Republic of China",
+      "url": "https://www.gov.cn/zhengce/content/202508/content_7037861.htm",
+      "date": "2025-08-26",
+      "claim": "The guideline calls for AI diffusion across science, industry, consumption, public services, governance and cooperation, with stronger models, data, compute, open-source ecosystems and talent.",
+      "modelUse": "An attributed industrial-diffusion policy preset; announced penetration targets are ambitions, not achieved capabilities or proof of intentions toward other populations.",
+      "kind": "stated-policy",
+      "officialEnglishSummary": "https://english.www.gov.cn/policies/latestreleases/202508/27/content_WS68ae7976c6d0868f4e8f51a0.html",
+      "retrievalNote": "Original page was indexed but direct retrieval returned 403; content checked against the government-hosted English summary dated 2025-08-27."
+    },
+    {
+      "id": "ec-critical-medicines-2025",
+      "title": "Critical Medicines Alliance strategic report",
+      "organization": "European Commission / Critical Medicines Alliance",
+      "url": "https://health.ec.europa.eu/latest-updates/critical-medicines-alliance-report-recommends-priority-actions-strengthen-supply-medicines-eu-and-2025-02-28_en",
+      "date": "2025-02-28",
+      "claim": "The report identifies concentrated production of some active ingredients and raw materials, investment and competitiveness pressures, and a need for diversified supply and stronger manufacturing.",
+      "modelUse": "Track precursors, active pharmaceutical ingredients and finished medicines separately. Supplier exposure differs by product; do not assume China monopolises medicines.",
+      "kind": "policy-analysis",
+      "originalReport": "https://health.ec.europa.eu/document/download/3da9dfc0-c5e0-4583-a0f1-1652c7c18c3c_en?filename=hera_cma_strat-report_en.pdf"
+    },
+    {
+      "id": "iea-minerals-2026",
+      "title": "Global Critical Minerals Outlook 2026: Executive Summary",
+      "organization": "International Energy Agency",
+      "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary",
+      "date": "2026-07-16",
+      "claim": "Refining became more concentrated for most assessed minerals in 2025. Indonesia dominated recent nickel expansion; China dominated growth for several other key energy minerals.",
+      "modelUse": "Represent mineral-specific processing concentration, trade disruption, inventory, diversification and substitution delays. Refining is distinct from mining and final manufacturing.",
+      "kind": "research-report",
+      "dataPeriod": "2025–2026"
+    },
+    {
+      "id": "eurostat-renewables-2024",
+      "title": "Renewables accounted for 47.5% of EU electricity consumption",
+      "organization": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260114-1",
+      "date": "2026-01-14",
+      "claim": "Renewables represented 47.5% of gross EU electricity consumption in 2024. Member-state electricity systems differ substantially.",
+      "modelUse": "Keep generation mix separate from reliability. Delivered power depends on grids, storage, interconnection and dispatchable resources, not a fixed green-policy penalty.",
+      "kind": "official-statistics",
+      "dataPeriod": "2024"
+    },
+    {
+      "id": "nato-ai-2024",
+      "title": "Summary of NATO’s revised AI strategy",
+      "organization": "NATO",
+      "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/summary-of-natos-revised-artificial-intelligence-ai-strategy",
+      "date": "2024-07-10",
+      "claim": "The strategy emphasises responsible use, interoperability, data, talent, testing and adoption. Its principles include accountability, reliability, explainability and governability.",
+      "modelUse": "Model AI as uncertain decision support with human authority, training and integration requirements; NATO is an affiliation, not a pooled national economy.",
+      "kind": "stated-policy"
+    },
+    {
+      "id": "nato-digital-2026",
+      "title": "Alliance Digital Strategy",
+      "organization": "NATO",
+      "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2026/01/13/alliance-digital-strategy",
+      "date": "2026-01-13",
+      "claim": "The strategy calls for interoperable digital services, data access, AI-enabled capabilities, skills and adoption of suitable commercial technology.",
+      "modelUse": "Allied interoperability and shared services may help access, but do not erase national ownership, budgets, availability or supplier dependencies.",
+      "kind": "stated-policy"
+    },
+    {
+      "id": "ncsc-ai-cyber-2027",
+      "title": "Impact of AI on the cyber threat from now to 2027",
+      "organization": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027",
+      "date": "2025-05-07",
+      "claim": "The assessment expects AI to increase the pace and scale of existing cyber threats while also supporting defenders. Outcomes depend on expertise, data, resources and adoption.",
+      "modelUse": "Bounded abstract attack and defence modifiers with uncertainty; no operational exploit instructions, targeting advice or guaranteed outcomes.",
+      "kind": "assessment",
+      "dataPeriod": "Forecast to 2027",
+      "release": "https://www.ncsc.gov.uk/news/ai-to-2027-threat-assessment"
+    },
+    {
+      "id": "aaro-historical-2024",
+      "title": "Historical Record Report, Volume I",
+      "organization": "US Department of Defense / AARO",
+      "url": "https://media.defense.gov/2024/Mar/08/2003409233/-1/-1/0/DOPSR-2024-0263-AARO-HISTORICAL-RECORD-REPORT-VOLUME-1-2024.PDF",
+      "date": "2024-03-08",
+      "claim": "AARO’s public historical review reported no verifiable evidence that the US government or companies had reverse-engineered extraterrestrial technology.",
+      "modelUse": "No verified basis for an alien-technology advantage in any national baseline. Optional fictional research must be visibly labelled and separated from evidence.",
+      "kind": "official-review"
+    },
+    {
+      "id": "wb-india-gdp",
+      "title": "India — GDP (current US$)",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/NY.GDP.MKTP.CD?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "wb-india-population",
+      "title": "India — Population, total",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "wb-india-rd",
+      "title": "India — Research and development expenditure (% of GDP)",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "wb-india-military",
+      "title": "India — Military expenditure (% of GDP)",
+      "organization": "World Bank, World Development Indicators / SIPRI",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "wb-india-military-usd",
+      "title": "India — Military expenditure (current USD)",
+      "organization": "World Bank, World Development Indicators / SIPRI",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/MS.MIL.XPND.CD?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "wb-india-renewable",
+      "title": "India — Renewable electricity output (% of total electricity output)",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/IND/indicator/EG.ELC.RNEW.ZS?format=json&date=2015:2024&per_page=100&source=2",
+      "date": "2026-07-13",
+      "claim": "Official WDI observation with its own reference year and units; no missing-value imputation.",
+      "modelUse": "Historical national scale reference, not a capability ranking or spendable campaign budget."
+    },
+    {
+      "id": "space-us-commercial",
+      "title": "NASA management of the Commercial Crew Program",
+      "organization": "NASA Office of Inspector General",
+      "url": "https://oig.nasa.gov/audits/nasas-management-of-its-commercial-crew-program/",
+      "date": "2026-06-30",
+      "claim": "Crew Dragon received NASA certification in 2020 and flies crew to the ISS; the report distinguishes this from uncertified Starliner.",
+      "modelUse": "US ecosystem context: NASA procures service from commercial companies; contracting access is not state ownership of their entire fleet.",
+      "evidenceStatus": "demonstrated capability and official program assessment"
+    },
+    {
+      "id": "space-falcon-reuse",
+      "title": "Falcon 9",
+      "organization": "SpaceX",
+      "url": "https://www.spacex.com/vehicles/falcon-9/fairing",
+      "date": null,
+      "claim": "SpaceX describes Falcon 9 as an operational reusable two-stage launch vehicle. Reuse does not mean every stage and component is recovered.",
+      "modelUse": "Documented commercial reuse context; no extrapolation from Starship development into proven operational performance.",
+      "evidenceStatus": "manufacturer description of demonstrated capability"
+    },
+    {
+      "id": "space-us-mars",
+      "title": "25 years of continuous robotic Mars exploration",
+      "organization": "NASA Johnson Space Center",
+      "url": "https://www.nasa.gov/history/25-years-of-continuous-robotic-mars-exploration-from-pathfinder-to-perseverance/",
+      "date": "2022-09-13",
+      "claim": "NASA reviews its continuous robotic Mars exploration since 1997, including orbiters, landers and rovers.",
+      "modelUse": "Demonstrated US robotic deep-space experience, distinct from LEO crew transport. The historical review is not a current fleet count or evidence of a human settlement.",
+      "evidenceStatus": "historical demonstrated mission outcomes"
+    },
+    {
+      "id": "space-china-lunar",
+      "title": "Chang’e-6 collects lunar farside samples",
+      "organization": "China National Space Administration",
+      "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c10573136/content.html",
+      "date": "2024-06-28",
+      "claim": "CNSA reports 1,935.3 grams of lunar samples returned to Earth on 25 June 2024.",
+      "modelUse": "Demonstrated robotic sample-return context, not a lunar base or an industrial mine.",
+      "evidenceStatus": "official mission outcome",
+      "achievementDate": "2024-06-25"
+    },
+    {
+      "id": "space-china-mars",
+      "title": "Mars rover continues scientific mission",
+      "organization": "China National Space Administration",
+      "url": "https://www.cnsa.gov.cn/english/n6465719/c6812390/content.html",
+      "date": "2021-08-18",
+      "claim": "CNSA reported Zhurong had completed its planned three-month surface mission after the May 2021 Mars landing and rover deployment.",
+      "modelUse": "Demonstrated Chinese robotic Mars experience, not a human base, current rover health assessment or future sample-return achievement.",
+      "evidenceStatus": "official mission outcome",
+      "achievementDate": "2021-08-18"
+    },
+    {
+      "id": "space-russia-soyuz",
+      "title": "NASA astronaut Chris Williams and crewmates return from station",
+      "organization": "NASA",
+      "url": "https://www.nasa.gov/news-release/nasa-astronaut-chris-williams-crewmates-return-from-space-station/",
+      "date": "2026-07-26",
+      "claim": "The Soyuz MS-28 crew returned after 241 days, following its November 2025 launch.",
+      "modelUse": "Documented Russian crew transport and international ISS cooperation; not a claim about reusable boosters or current lunar operations.",
+      "evidenceStatus": "demonstrated mission outcome",
+      "achievementDate": "2026-07-26"
+    },
+    {
+      "id": "space-india-docking",
+      "title": "SpaDeX second docking and power transfer",
+      "organization": "Indian Space Research Organisation",
+      "url": "https://www.isro.gov.in/Spadex_Successful_demonstration_of_Second_Docking_and_Power_Transfer.html",
+      "date": "2025-04-21",
+      "claim": "ISRO demonstrated a second autonomous satellite docking on 20 April 2025 and bidirectional power transfer the following day.",
+      "modelUse": "Rendezvous and in-orbit support context; this does not establish a staffed station or routine crewed launch service.",
+      "evidenceStatus": "demonstrated technology test",
+      "achievementDate": "2025-04-21"
+    },
+    {
+      "id": "space-india-lunar",
+      "title": "Chandrayaan-3 mission updates",
+      "organization": "Indian Space Research Organisation",
+      "url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3.html",
+      "date": "2023-09-22",
+      "claim": "The mission log records a successful lunar soft landing on 23 August 2023 and rover deployment on 24 August.",
+      "modelUse": "Demonstrated robotic lunar access, with a national launcher; no initial inhabited lunar settlement.",
+      "evidenceStatus": "official mission outcome",
+      "achievementDate": "2023-08-23"
+    },
+    {
+      "id": "space-japan-slim",
+      "title": "Outcome of SLIM’s Moon landing",
+      "organization": "Japan Aerospace Exploration Agency",
+      "url": "https://global.jaxa.jp/press/2024/01/20240125-1_e.html",
+      "date": "2024-01-25",
+      "claim": "SLIM reached the lunar surface on 20 January 2024 and achieved its precision-landing objective despite an abnormal landing attitude and power limitations.",
+      "modelUse": "Robotic deep-space capability can coexist with mission constraints; success is not unlimited reliability.",
+      "evidenceStatus": "official mission outcome",
+      "achievementDate": "2024-01-20"
+    },
+    {
+      "id": "space-ariane6",
+      "title": "Ariane 6 takes flight for the second time",
+      "organization": "European Space Agency",
+      "url": "https://www.esa.int/Newsroom/Press_Releases/Ariane_6_takes_flight_for_the_second_time",
+      "date": "2025-03-06",
+      "claim": "Ariane 6 completed its first commercial flight on 6 March 2025. Arianespace operated it within a European program involving ESA, CNES and industry.",
+      "modelUse": "Attribute European launch access to a shared program and commercial operator, not a complete independent fleet for every member.",
+      "evidenceStatus": "demonstrated commercial mission",
+      "achievementDate": "2025-03-06"
+    },
+    {
+      "id": "space-esa-members",
+      "title": "ESA Member States and Cooperating States",
+      "organization": "European Space Agency",
+      "url": "https://www.esa.int/About_Us/Corporate_news/Member_States_Cooperating_States",
+      "date": null,
+      "claim": "ESA distinguishes full members, associate members and cooperation arrangements. It is separate from the EU; Canada participates under a cooperation agreement.",
+      "modelUse": "Partnership metadata. ESA access must not be counted as duplicated national launch capacity or an extra treasury.",
+      "evidenceStatus": "official institutional membership"
+    },
+    {
+      "id": "space-mars-transit",
+      "title": "Rendezvous with Mars",
+      "organization": "NASA Johnson Space Center",
+      "url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/rendezvous-with-mars/",
+      "date": "2020",
+      "claim": "A NASA mission analyst describes favorable Earth–Mars opportunities about every 26 months and conventional transit examples of roughly 180–260 days, sometimes longer.",
+      "modelUse": "Illustrative planning window and transit delays; not an ephemeris, exact next-launch date or universal minimum flight time.",
+      "evidenceStatus": "engineering planning discussion",
+      "recordedDate": "2020-02-04"
+    },
+    {
+      "id": "space-mars-habitat",
+      "title": "Humans to Mars",
+      "organization": "NASA",
+      "url": "https://www.nasa.gov/humans-in-space/humans-to-mars/",
+      "date": null,
+      "claim": "Mars habitation requires reliable power, oxygen, food, water recycling, communications and pressurized shelter. NASA describes these as technologies being developed for future human missions.",
+      "modelUse": "Gate hypothetical settlement on delivered cargo and functioning life support; no initial human Mars population.",
+      "evidenceStatus": "public development and mission-architecture context"
+    },
+    {
+      "id": "space-human-hazards",
+      "title": "Five hazards of human spaceflight",
+      "organization": "NASA Human Research Program",
+      "url": "https://www.nasa.gov/hrp/hazards/",
+      "date": null,
+      "claim": "NASA identifies radiation, isolation/confinement, distance from Earth, altered gravity and hostile/closed environments as human-spaceflight hazards.",
+      "modelUse": "Qualitative habitat and resilience constraints, without invented medical risk rates or casualty forecasts.",
+      "evidenceStatus": "documented engineering and human-research constraints"
+    },
+    {
+      "id": "space-lunar-resources",
+      "title": "NASA fosters lunar resource-seeking technologies",
+      "organization": "NASA",
+      "url": "https://www.nasa.gov/technology/nasa-fosters-development-of-lunar-resource-seeking-technologies/",
+      "date": "2026-05-04",
+      "claim": "NASA and Interlune are developing prospecting and extraction-related hardware for solar-wind volatiles including helium-3. Prototype and instrument progress does not establish commercial-scale lunar mining.",
+      "modelUse": "Separate prospecting, extraction, stored material, reactor readiness and usable power. Any operating mine is a future scenario asset.",
+      "evidenceStatus": "technology development, not demonstrated industrial production"
+    },
+    {
+      "id": "space-fusion-roadmap",
+      "title": "Fusion Science and Technology Roadmap",
+      "organization": "US Department of Energy",
+      "url": "https://www.energy.gov/fusion/office-fusion",
+      "date": "2026-06",
+      "claim": "DOE’s updated roadmap targets a future US fusion pilot plant in the mid-2030s and identifies remaining science, materials, technology and infrastructure gaps.",
+      "modelUse": "Fusion power remains a development premise; this general roadmap is not proof of a helium-3 power plant or the Pais design.",
+      "evidenceStatus": "development roadmap; target is not demonstrated delivery"
+    },
+    {
+      "id": "space-pais-inertia",
+      "title": "US10144532B2: Craft using an inertial mass reduction device",
+      "organization": "US patent publication; inventor Salvatore Cezar Pais; Navy assignee",
+      "url": "https://patentimages.storage.googleapis.com/de/4c/43/62c585ccc936cc/US10144532.pdf",
+      "date": "2018-12-04",
+      "claim": "The granted patent describes a claimed inertial-mass-reduction craft concept. The publication itself is not a flight-test result or evidence of working exotic propulsion.",
+      "modelUse": "Optional assume-true mobility premise only; effects and power requirements must remain authored scenario assumptions.",
+      "evidenceStatus": "patent claim; performance not demonstrated by the cited document",
+      "publicationNumber": "US10144532B2",
+      "publicationKind": "granted patent publication",
+      "bibliographicUrl": "https://patents.google.com/patent/US10144532B2/en"
+    },
+    {
+      "id": "space-pais-gravity",
+      "title": "US10322827B2: High frequency gravitational wave generator",
+      "organization": "US patent publication; inventor Salvatore Cezar Pais; Navy assignee",
+      "url": "https://patentimages.storage.googleapis.com/21/5a/a6/c9ad768eb3a443/US10322827.pdf",
+      "date": "2019-06-18",
+      "claim": "The granted patent describes a claimed high-frequency gravitational-wave generator. It does not establish a validated operational field-control system.",
+      "modelUse": "Optional assume-true field-system premise; do not infer measured propulsion or protection performance.",
+      "evidenceStatus": "patent claim; performance not demonstrated by the cited document",
+      "publicationNumber": "US10322827B2",
+      "publicationKind": "granted patent publication",
+      "bibliographicUrl": "https://patents.google.com/patent/US10322827B2/en"
+    },
+    {
+      "id": "space-pais-fusion",
+      "title": "US20190295733A1: Plasma Compression Fusion Device",
+      "organization": "US patent application publication; inventor Salvatore Pais; Navy assignee",
+      "url": "https://patentimages.storage.googleapis.com/1a/2e/a3/0df9bcb37c0593/US20190295733A1.pdf",
+      "date": "2019-09-26",
+      "claim": "This is a published patent application for a plasma-compression fusion concept, not a granted patent publication or a report of a demonstrated net-electric-power reactor.",
+      "modelUse": "Optional assume-true compact-power premise; it must not be presented as an existing Navy reactor.",
+      "evidenceStatus": "patent application claim; performance not demonstrated by the cited document",
+      "publicationNumber": "US20190295733A1",
+      "publicationKind": "published application",
+      "bibliographicUrl": "https://patents.google.com/patent/US20190295733A1/en"
+    },
+    {
+      "id": "space-aaro",
+      "title": "Historical Record Report, Volume I",
+      "organization": "All-domain Anomaly Resolution Office",
+      "url": "https://www.aaro.mil/Portals/136/PDFs/AARO_Historical_Record_Report_Vol_1_2024.pdf",
+      "date": "2024-03-08",
+      "claim": "AARO reports finding no empirical evidence for US government or private-company reverse engineering of extraterrestrial technology. This is the office’s public finding, not a claim that every UAP report is explained.",
+      "modelUse": "Distinguish public evidence from an explicitly selected assume-true alien-technology scenario.",
+      "evidenceStatus": "official public investigative finding"
+    },
+    {
+      "id": "space-gnss-orbits",
+      "title": "List of positioning satellites",
+      "organization": "Cabinet Office, Government of Japan",
+      "url": "https://qzss.go.jp/en/technical/satellites/",
+      "date": "2026-09-15",
+      "claim": "The official GNSS catalogue identifies GPS, GLONASS and Galileo MEO spacecraft; BeiDou includes MEO, GEO and IGSO; QZSS and NavIC use geosynchronous orbit types.",
+      "modelUse": "Explicit service-domain context, not a numerical fleet score. GEO is a coarse model bin that also includes inclined geosynchronous services; QZSS is not placed in MEO.",
+      "evidenceStatus": "official government technical catalogue"
+    },
+    {
+      "id": "space-us-geo",
+      "title": "NOAA satellites",
+      "organization": "US National Oceanic and Atmospheric Administration",
+      "url": "https://www.noaa.gov/satellites",
+      "date": null,
+      "claim": "NOAA operates environmental satellite services including the geostationary GOES system.",
+      "modelUse": "Anchor a US GEO civil-service role independently of deep-space exploration priors; no operational satellite count is imported.",
+      "evidenceStatus": "official provider description"
+    },
+    {
+      "id": "space-india-geo",
+      "title": "Communication satellites",
+      "organization": "Indian Space Research Organisation",
+      "url": "https://www.isro.gov.in/ISRO_EN/CommunicatioSatellitenNew.html",
+      "date": null,
+      "claim": "ISRO describes INSAT as a domestic communications satellite system operating in geostationary orbit.",
+      "modelUse": "Anchor India GEO communications explicitly, independently of its numerical launch or deep-space prior.",
+      "evidenceStatus": "official provider description"
+    },
+    {
+      "id": "space-galileo-owner",
+      "title": "Galileo programme",
+      "organization": "European Union Agency for the Space Programme",
+      "url": "https://www.euspa.europa.eu/eu-space-programme/galileo",
+      "date": null,
+      "claim": "Galileo is EU-owned, with EUSPA responsible for operational service management and ESA entrusted with system design and evolution.",
+      "modelUse": "Represent one shared European program; membership or access does not create a separate national constellation for every EU or ESA participant.",
+      "evidenceStatus": "official institutional attribution"
+    },
+    {
+      "id": "space-galileo-orbit",
+      "title": "What does Galileo consist of?",
+      "organization": "European Union Agency for the Space Programme",
+      "url": "https://www.euspa.europa.eu/eu-space-programme/galileo/faqs/what-does-galileo-consist",
+      "date": null,
+      "claim": "EUSPA describes the Galileo space segment as a constellation in medium Earth orbit.",
+      "modelUse": "Tag shared Galileo access as MEO, with no duplicate national hardware or added treasury.",
+      "evidenceStatus": "official system description"
+    },
+    {
+      "id": "space-iss-partners",
+      "title": "International Space Station cooperation",
+      "organization": "NASA",
+      "url": "https://www.nasa.gov/international-space-station/space-station-international-cooperation/",
+      "date": "2023-09-27",
+      "claim": "NASA identifies the US, Russia, Japan, Canada and participating ESA states as ISS partners; each partner manages its supplied hardware.",
+      "modelUse": "Document shared LEO participation while preserving the distinction between program access and ownership of the complete station.",
+      "evidenceStatus": "official institutional attribution"
+    },
+    {
+      "id": "space-china-leo",
+      "title": "Shenzhou-12 astronauts enter Tianhe",
+      "organization": "China Manned Space Agency",
+      "url": "https://en.cmse.gov.cn/news/202106/t20210616_48143.html",
+      "date": "2021-06-17",
+      "claim": "CMSA reported that three Shenzhou-12 astronauts entered the orbiting Tianhe core module following docking on 17 June 2021.",
+      "modelUse": "Demonstrated Chinese crewed orbital operations, separate from lunar or Mars achievements.",
+      "evidenceStatus": "official mission outcome",
+      "achievementDate": "2021-06-17"
+    },
+    {
+      "id": "space-russia-geo",
+      "title": "About Russian Satellite Communications Company",
+      "organization": "Russian Satellite Communications Company",
+      "url": "https://eng.rscc.ru/about/",
+      "date": null,
+      "claim": "RSCC describes its role as a Russian geostationary satellite communications operator.",
+      "modelUse": "Document a Russian GEO communications role separately from GLONASS MEO and Soyuz LEO; future satellite procurement is not an existing asset.",
+      "evidenceStatus": "operator institutional description"
+    },
+    {
+      "id": "covert_europol_2026",
+      "organization": "Europol",
+      "title": "European Union Terrorism Situation and Trend Report 2026 (covering 2025)",
+      "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/EU-TE-SAT-2026.pdf",
+      "date": "2026-07-13",
+      "retrieved": "2026-10-07",
+      "claim": "EU Member States reported 45 terrorist attacks in 2025: 22 completed, 20 foiled and 3 failed. Categories included jihadist, right-wing, left-wing/anarchist and other or unspecified terrorism.",
+      "modelUse": "Separate incident outcomes and motivations; do not infer sponsorship from ideology or treat all reported attempts as completed attacks.",
+      "locator": "Report pp. 18–19, 47–48"
+    },
+    {
+      "id": "covert_treasury_foxtrot_2025",
+      "organization": "U.S. Department of the Treasury / OFAC",
+      "title": "Treasury Sanctions Swedish Gang and Leader Serving Iranian Regime",
+      "url": "https://home.treasury.gov/news/press-releases/sb0047",
+      "date": "2025-03-12",
+      "retrieved": "2026-10-07",
+      "claim": "Treasury attributed a January 2024 Foxtrot Network attack in Sweden to Iranian sponsorship and described Iran's use of criminal proxies abroad.",
+      "modelUse": "Context for a distinct state-linked criminal-proxy category, with attribution explicitly labelled an official assessment; no inference that all European terrorism is Iran-directed."
+    },
+    {
+      "id": "covert_treasury_iran_support_2023",
+      "organization": "U.S. Department of the Treasury / OFAC",
+      "title": "Treasury Targets Additional Sources of Support and Financing to Hamas",
+      "url": "https://home.treasury.gov/news/press-releases/jy1845",
+      "date": "2023-10-27",
+      "retrieved": "2026-10-07",
+      "claim": "Treasury describes Iranian financial and other support for Hamas, Palestinian Islamic Jihad and Hezbollah in its sanctions announcement.",
+      "modelUse": "Dated public context for Iranian support relationships; the source does not establish that Iran ordered every action by a supported group. Synthetic budgets and incident rates are assumptions."
+    },
+    {
+      "id": "covert_joint_iran_threats_2025",
+      "organization": "Fourteen governments; published by UK Foreign, Commonwealth & Development Office",
+      "title": "Statement on state threats from Iranian intelligence services: 31 July 2025",
+      "url": "https://www.gov.uk/government/news/statement-on-state-threats-from-iranian-intelligence-services-31-july-2025",
+      "date": "2025-07-31",
+      "retrieved": "2026-10-07",
+      "claim": "Fourteen governments, including Denmark, Finland and Sweden, condemned Iranian intelligence threats in Europe and North America and assessed increasing cooperation with criminal organisations.",
+      "modelUse": "Official multinational assessment supporting international defensive cooperation and attribution uncertainty; no blanket claim about a religion, population or every incident."
+    },
+    {
+      "id": "covert_911_commission_2004",
+      "organization": "National Commission on Terrorist Attacks Upon the United States",
+      "title": "The 9/11 Commission Report — Executive Summary",
+      "url": "https://911commission.gov/report/911Report_Exec.htm",
+      "date": "2004-07-22",
+      "retrieved": "2026-10-07",
+      "claim": "The Commission attributes the September 11, 2001 attacks to al-Qaeda and describes failures of intelligence coordination and preparedness.",
+      "modelUse": "Historical context for a rare, severe civilian-disruption scenario and coordinated emergency response, without reproducing operational methods."
+    },
+    {
+      "id": "covert_911_iran_finding_2004",
+      "organization": "National Commission on Terrorist Attacks Upon the United States",
+      "title": "The 9/11 Commission Report — Chapter 7, Iran and Hezbollah finding",
+      "url": "https://911commission.gov/report/911Report_Ch7.htm",
+      "date": "2004-07-22",
+      "retrieved": "2026-10-07",
+      "claim": "The Commission found evidence of Iranian facilitation of al-Qaeda transit, but no evidence Iran or Hezbollah knew of the planning for the eventual 9/11 attack; it called for further investigation.",
+      "modelUse": "Preserve the distinction between support relationships and knowledge or command of a specific attack. Do not label 9/11 an Iranian-directed operation.",
+      "locator": "Section 7.3, Assistance from Hezbollah and Iran to al Qaeda"
+    },
+    {
+      "id": "covert_oecd_israel_ai_2025",
+      "organization": "OECD",
+      "title": "OECD Economic Surveys: Israel 2025 — Reaping the benefits of AI",
+      "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-israel-2025_d6dd02bc-en/full-report/reaping-the-benefits-of-ai_83fe6ccd.html",
+      "date": "2025-04-02",
+      "retrieved": "2026-10-07",
+      "claim": "The OECD describes Israel's substantial AI-related business activity while identifying computing infrastructure and specialist human-capital constraints.",
+      "modelUse": "Israeli technology-sector context only. Civilian AI activity is not a measured score of military, surveillance or counterterrorism effectiveness. Existing dated economic values remain unchanged."
+    }
+  ],
+  "actorNotes": [
+    {
+      "id": "nato",
+      "name": "NATO",
+      "type": "Defensive alliance of member states",
+      "context": "Represent member countries separately from alliance-level coordination. Consultation and collective response are political decisions, not automatic damage thresholds.",
+      "sourceUrls": [
+        "https://nato.int/en/what-we-do/deterrence-and-defence/resilience-civil-preparedness-and-article-3",
+        "https://www.nato.int/en/what-we-do/deterrence-and-defence/cyber-defence"
+      ]
+    },
+    {
+      "id": "russia",
+      "name": "Russia",
+      "type": "State",
+      "context": "Named in NATO’s 2024 declaration in relation to aggression against Ukraine and Euro-Atlantic security. Scenario actions are hypothetical, not forecasts.",
+      "sourceUrls": [
+        "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+      ]
+    },
+    {
+      "id": "china",
+      "name": "China",
+      "type": "State",
+      "context": "NATO’s 2024 declaration describes strategic challenges and concern over China–Russia relations. Do not collapse China and Russia into one actor.",
+      "sourceUrls": [
+        "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+      ]
+    },
+    {
+      "id": "iran",
+      "name": "Iran",
+      "type": "State",
+      "context": "NATO’s 2024 declaration describes destabilizing actions and military support to Russia. This does not establish a numerical attack likelihood or a nuclear arsenal.",
+      "sourceUrls": [
+        "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+      ]
+    },
+    {
+      "id": "dprk",
+      "name": "North Korea (DPRK)",
+      "type": "State",
+      "context": "NATO’s 2024 declaration addresses DPRK military support to Russia and proliferation concerns. Keep its scenario inputs distinct from other states.",
+      "sourceUrls": [
+        "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/washington-summit-declaration"
+      ]
+    },
+    {
+      "id": "taliban",
+      "name": "Taliban",
+      "type": "Governing movement / de facto authorities in Afghanistan",
+      "context": "Separate the Taliban actor label from Afghanistan’s population. These sources do not substantiate strategic nuclear or equivalent global cyber capability; regional security and humanitarian scenarios are appropriate.",
+      "sourceUrls": [
+        "https://unama.unmissions.org/en/press-releases",
+        "https://www.un.org/sg/en/content/highlight/2026-04-17.html"
+      ]
+    },
+    {
+      "id": "unknown",
+      "name": "Unattributed / non-state incident",
+      "type": "Unknown actor or non-state group",
+      "context": "An observed outage does not establish hostile origin or state responsibility. Keep origin, claimed attribution and model ground truth distinct.",
+      "sourceUrls": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=959417"
+      ]
+    }
+  ],
+  "limits": [
+    "Conceptual relationships are source-grounded; every numerical coupling, incident severity, delay, resource level and recovery time is an explicit illustrative scenario assumption unless separately calibrated.",
+    "No sourced statistical probability of conflict, actor ranking, attack success, casualty count or country resilience score is established by these references.",
+    "A named-actor scenario is a hypothetical tabletop exercise; its event list is not a report of actual operations or an intelligence forecast.",
+    "City markers denote aggregate metropolitan service demand. They are not maps of actual facilities, networks, weapon targets, vulnerabilities or operational plans.",
+    "Cyber and information effects are abstractions of availability, integrity, detection delay and coordination; no exploit, access mechanism, malware or attack execution is modeled.",
+    "Escalation is an explicit scenario rule or user decision. NATO collective defence cannot be predicted from a service outage alone.",
+    "Countries and civilian populations remain distinct from governments, armed forces and other organizations. Taliban is not interchangeable with Afghanistan or with a nuclear-armed state.",
+    "A category inventory can cover major domains without claiming every attack type or military-grade completeness. Physical damage, dependency losses and information uncertainty need separate state variables.",
+    "No chemical/biological agent behavior, weaponized dispersal, nuclear yield-to-damage computation or precise civilian casualty forecasting is supported by this model.",
+    "Dates describe the reference publication or page update; asOf is the research date. Source links may require internet, but the simulator should run offline."
+  ],
+  "campaignContext": "Documented concepts: satellite-dependent services, orbital debris as a shared risk, and development maturity assessed through evidence. All campaign faction budgets, R&D pacing, unlock effects, satellite strengths, invasion/control mechanics and risk rates are fictional game assumptions. Optional alien artifacts and reverse-engineered alien technology are science-fiction lore with no factual claim or source support. Enabling that mode changes the game rules; it does not reveal a classified or documented real-world program.",
+  "geopoliticsAsOf": "2026-10-07",
+  "covertContext": {
+    "schemaVersion": 1,
+    "reviewed": "2026-10-07",
+    "scope": "Dated public context for synthetic state-linked and autonomous violent-extremist incidents; not live intelligence or calibrated probabilities.",
+    "sources": [
+      {
+        "id": "covert_europol_2026",
+        "organization": "Europol",
+        "title": "European Union Terrorism Situation and Trend Report 2026 (covering 2025)",
+        "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/EU-TE-SAT-2026.pdf",
+        "date": "2026-07-13",
+        "retrieved": "2026-10-07",
+        "claim": "EU Member States reported 45 terrorist attacks in 2025: 22 completed, 20 foiled and 3 failed. Categories included jihadist, right-wing, left-wing/anarchist and other or unspecified terrorism.",
+        "modelUse": "Separate incident outcomes and motivations; do not infer sponsorship from ideology or treat all reported attempts as completed attacks.",
+        "locator": "Report pp. 18–19, 47–48"
+      },
+      {
+        "id": "covert_treasury_foxtrot_2025",
+        "organization": "U.S. Department of the Treasury / OFAC",
+        "title": "Treasury Sanctions Swedish Gang and Leader Serving Iranian Regime",
+        "url": "https://home.treasury.gov/news/press-releases/sb0047",
+        "date": "2025-03-12",
+        "retrieved": "2026-10-07",
+        "claim": "Treasury attributed a January 2024 Foxtrot Network attack in Sweden to Iranian sponsorship and described Iran's use of criminal proxies abroad.",
+        "modelUse": "Context for a distinct state-linked criminal-proxy category, with attribution explicitly labelled an official assessment; no inference that all European terrorism is Iran-directed."
+      },
+      {
+        "id": "covert_treasury_iran_support_2023",
+        "organization": "U.S. Department of the Treasury / OFAC",
+        "title": "Treasury Targets Additional Sources of Support and Financing to Hamas",
+        "url": "https://home.treasury.gov/news/press-releases/jy1845",
+        "date": "2023-10-27",
+        "retrieved": "2026-10-07",
+        "claim": "Treasury describes Iranian financial and other support for Hamas, Palestinian Islamic Jihad and Hezbollah in its sanctions announcement.",
+        "modelUse": "Dated public context for Iranian support relationships; the source does not establish that Iran ordered every action by a supported group. Synthetic budgets and incident rates are assumptions."
+      },
+      {
+        "id": "covert_joint_iran_threats_2025",
+        "organization": "Fourteen governments; published by UK Foreign, Commonwealth & Development Office",
+        "title": "Statement on state threats from Iranian intelligence services: 31 July 2025",
+        "url": "https://www.gov.uk/government/news/statement-on-state-threats-from-iranian-intelligence-services-31-july-2025",
+        "date": "2025-07-31",
+        "retrieved": "2026-10-07",
+        "claim": "Fourteen governments, including Denmark, Finland and Sweden, condemned Iranian intelligence threats in Europe and North America and assessed increasing cooperation with criminal organisations.",
+        "modelUse": "Official multinational assessment supporting international defensive cooperation and attribution uncertainty; no blanket claim about a religion, population or every incident."
+      },
+      {
+        "id": "covert_911_commission_2004",
+        "organization": "National Commission on Terrorist Attacks Upon the United States",
+        "title": "The 9/11 Commission Report — Executive Summary",
+        "url": "https://911commission.gov/report/911Report_Exec.htm",
+        "date": "2004-07-22",
+        "retrieved": "2026-10-07",
+        "claim": "The Commission attributes the September 11, 2001 attacks to al-Qaeda and describes failures of intelligence coordination and preparedness.",
+        "modelUse": "Historical context for a rare, severe civilian-disruption scenario and coordinated emergency response, without reproducing operational methods."
+      },
+      {
+        "id": "covert_911_iran_finding_2004",
+        "organization": "National Commission on Terrorist Attacks Upon the United States",
+        "title": "The 9/11 Commission Report — Chapter 7, Iran and Hezbollah finding",
+        "url": "https://911commission.gov/report/911Report_Ch7.htm",
+        "date": "2004-07-22",
+        "retrieved": "2026-10-07",
+        "claim": "The Commission found evidence of Iranian facilitation of al-Qaeda transit, but no evidence Iran or Hezbollah knew of the planning for the eventual 9/11 attack; it called for further investigation.",
+        "modelUse": "Preserve the distinction between support relationships and knowledge or command of a specific attack. Do not label 9/11 an Iranian-directed operation.",
+        "locator": "Section 7.3, Assistance from Hezbollah and Iran to al Qaeda"
+      },
+      {
+        "id": "covert_oecd_israel_ai_2025",
+        "organization": "OECD",
+        "title": "OECD Economic Surveys: Israel 2025 — Reaping the benefits of AI",
+        "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-israel-2025_d6dd02bc-en/full-report/reaping-the-benefits-of-ai_83fe6ccd.html",
+        "date": "2025-04-02",
+        "retrieved": "2026-10-07",
+        "claim": "The OECD describes Israel's substantial AI-related business activity while identifying computing infrastructure and specialist human-capital constraints.",
+        "modelUse": "Israeli technology-sector context only. Civilian AI activity is not a measured score of military, surveillance or counterterrorism effectiveness. Existing dated economic values remain unchanged."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Iranian support to Hamas, Palestinian Islamic Jihad and Hezbollah, and Iranian use of overseas criminal proxies, are described in dated official assessments. Sponsorship and direct command of a particular incident are separate questions.",
+        "evidenceStatus": "Attributed official assessments / sanctions findings",
+        "sourceIds": [
+          "covert_treasury_iran_support_2023",
+          "covert_treasury_foxtrot_2025",
+          "covert_joint_iran_threats_2025"
+        ],
+        "modelUse": "Represent sponsor, network and incident attribution separately. All simulated networks, budgets, locations and outcomes remain scenario assumptions."
+      },
+      {
+        "claim": "Europol's 2026 report covers 2025: 45 reported attacks included 22 completed, 20 foiled and 3 failed. Ideology counts were 24 jihadist, 12 left-wing/anarchist, 5 right-wing and 4 other/unspecified.",
+        "evidenceStatus": "Reported EU Member State statistics for 2025",
+        "sourceIds": [
+          "covert_europol_2026"
+        ],
+        "modelUse": "Keep prevention, failure and completed incidents distinct. These EU counts neither calibrate global simulated frequency nor establish a state sponsor."
+      },
+      {
+        "claim": "The 9/11 Commission identified al-Qaeda as responsible. Its Iran-related finding distinguishes transit facilitation from foreknowledge of the attack plan.",
+        "evidenceStatus": "Historical commission findings (2004)",
+        "sourceIds": [
+          "covert_911_commission_2004",
+          "covert_911_iran_finding_2004"
+        ],
+        "modelUse": "A rare catastrophic disruption is a fictional stress test, not a replay, forecast, or automatic attribution to Iran."
+      },
+      {
+        "claim": "Israel has a substantial civilian AI ecosystem with documented infrastructure and skills constraints. Its existing World Bank economic reference and Israeli Space Agency context remain available in the country profile.",
+        "evidenceStatus": "Dated OECD economic analysis plus existing public references",
+        "sourceIds": [
+          "covert_oecd_israel_ai_2025",
+          "world-space-israel"
+        ],
+        "modelUse": "Make Israel visible in the regional scenario and country controls; retain authored capability priors as assumptions rather than presenting invented military-effectiveness measurements."
+      },
+      {
+        "claim": "Violent-extremist organisations, state intelligence services and criminal proxies are distinct actors. Religious identity of a population does not establish violent intent or sponsorship.",
+        "evidenceStatus": "Model scope and attribution rule",
+        "sourceIds": [
+          "covert_europol_2026",
+          "covert_joint_iran_threats_2025"
+        ],
+        "modelUse": "Motivation is descriptive context, not a population-level risk multiplier. Keep uncertain and unattributed incidents possible, with civilian protection, investigation and recovery as model responses."
+      }
+    ]
+  }
+}

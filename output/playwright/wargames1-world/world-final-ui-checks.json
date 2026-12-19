@@ -1,0 +1,329 @@
+{
+  "artifact": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "sha256": "c2861e6183d65c687b89d0be1abeed1da5886b0e18cfd70d2390be723b9d3391",
+  "checks": [
+    {
+      "name": "actual default WebGL renderer with embedded Earth texture",
+      "passed": true,
+      "detail": {
+        "renderer": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 7,
+          "yaw": -0.5777046805418239,
+          "pitch": 1.2037534105675638,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333,
+          "satellites": 12,
+          "fronts": 7,
+          "defenseFlashes": 8,
+          "selectedAssetId": null
+        },
+        "loadMilliseconds": 9297
+      }
+    },
+    {
+      "name": "197 full economic and space programs",
+      "passed": true,
+      "detail": {
+        "countryCount": 197,
+        "economies": 197,
+        "spacePriors": 197,
+        "factions": 197,
+        "spacePrograms": 197
+      }
+    },
+    {
+      "name": "atlas counts derive final roster",
+      "passed": true,
+      "detail": {
+        "counts": "197ECONOMIES52TERRITORIES266REGIONS",
+        "regions": 266
+      }
+    },
+    {
+      "name": "all global anchor geometry finite",
+      "passed": true,
+      "detail": {
+        "regions": 266
+      }
+    },
+    {
+      "name": "North Pole WebGL pin centered and visible",
+      "passed": true,
+      "detail": {
+        "node": {
+          "id": "north_pole",
+          "availability": 0.9995647078950266,
+          "metricLabel": "100%",
+          "metricKind": "service-availability",
+          "metricValue": 100,
+          "metricKnown": true,
+          "screen": {
+            "x": 428,
+            "y": 306,
+            "z": 1.013,
+            "q": [
+              0,
+              0,
+              1.013
+            ]
+          },
+          "visible": true,
+          "selected": true
+        },
+        "renderer": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 9,
+          "yaw": 0,
+          "pitch": 1.5707963267948966,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333,
+          "satellites": 12,
+          "fronts": 7,
+          "defenseFlashes": 8,
+          "selectedAssetId": null
+        },
+        "ledger": "No national treasury"
+      }
+    },
+    {
+      "name": "South Pole WebGL pin centered and visible",
+      "passed": true,
+      "detail": {
+        "node": {
+          "id": "south_pole",
+          "availability": 0.9999005433029673,
+          "metricLabel": "100%",
+          "metricKind": "service-availability",
+          "metricValue": 100,
+          "metricKnown": true,
+          "screen": {
+            "x": 428,
+            "y": 306,
+            "z": 1.013,
+            "q": [
+              0,
+              0,
+              1.013
+            ]
+          },
+          "visible": true,
+          "selected": true
+        },
+        "renderer": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 11,
+          "yaw": 0,
+          "pitch": -1.5707963267948966,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333,
+          "satellites": 12,
+          "fronts": 7,
+          "defenseFlashes": 8,
+          "selectedAssetId": null
+        },
+        "ledger": "No national treasury"
+      }
+    },
+    {
+      "name": "Greenland WebGL pin centered and visible",
+      "passed": true,
+      "detail": {
+        "node": {
+          "id": "territory_grl",
+          "availability": 0.9982406944642506,
+          "metricLabel": "100%",
+          "metricKind": "service-availability",
+          "metricValue": 100,
+          "metricKnown": true,
+          "screen": {
+            "x": 428,
+            "y": 306,
+            "z": 1.013,
+            "q": [
+              0,
+              0,
+              1.013
+            ]
+          },
+          "visible": true,
+          "selected": true
+        },
+        "renderer": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 13,
+          "yaw": 0.9027087237409952,
+          "pitch": 1.1202151457830325,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333,
+          "satellites": 12,
+          "fronts": 7,
+          "defenseFlashes": 8,
+          "selectedAssetId": null
+        },
+        "ledger": "Denmark / shared parent ledger"
+      }
+    },
+    {
+      "name": "WebGL poles have AI N/A",
+      "passed": true
+    },
+    {
+      "name": "Brazil national/space/globe selection synchronized",
+      "passed": true,
+      "detail": {
+        "id": "bra",
+        "name": "Brazil",
+        "space": "Brazil",
+        "spaceSelect": "bra",
+        "selected": "bra",
+        "finite": true
+      }
+    },
+    {
+      "name": "Nigeria national/space/globe selection synchronized",
+      "passed": true,
+      "detail": {
+        "id": "nga",
+        "name": "Nigeria",
+        "space": "Nigeria",
+        "spaceSelect": "nga",
+        "selected": "nga",
+        "finite": true
+      }
+    },
+    {
+      "name": "Indonesia national/space/globe selection synchronized",
+      "passed": true,
+      "detail": {
+        "id": "idn",
+        "name": "Indonesia",
+        "space": "Indonesia",
+        "spaceSelect": "idn",
+        "selected": "idn",
+        "finite": true
+      }
+    },
+    {
+      "name": "Mexico national/space/globe selection synchronized",
+      "passed": true,
+      "detail": {
+        "id": "mex",
+        "name": "Mexico",
+        "space": "Mexico",
+        "spaceSelect": "mex",
+        "selected": "mex",
+        "finite": true
+      }
+    },
+    {
+      "name": "New Zealand national/space/globe selection synchronized",
+      "passed": true,
+      "detail": {
+        "id": "nzl",
+        "name": "New Zealand",
+        "space": "New Zealand",
+        "spaceSelect": "nzl",
+        "selected": "nzl",
+        "finite": true
+      }
+    },
+    {
+      "name": "Holy See national/space/globe selection synchronized",
+      "passed": true,
+      "detail": {
+        "id": "vat",
+        "name": "Holy See / Vatican City",
+        "space": "Holy See / Vatican City",
+        "spaceSelect": "vat",
+        "selected": "vat",
+        "finite": true
+      }
+    },
+    {
+      "name": "197 inspectable economic reference rows",
+      "passed": true,
+      "detail": 197
+    },
+    {
+      "name": "economic evidence continent search",
+      "passed": true,
+      "detail": 54
+    },
+    {
+      "name": "small island economy discoverable in evidence",
+      "passed": true
+    },
+    {
+      "name": "197 inspectable space evidence rows",
+      "passed": true
+    },
+    {
+      "name": "space evidence includes every Oceania economy",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "name": "orbital country search",
+      "passed": true
+    },
+    {
+      "name": "South American economic roster filter",
+      "passed": true
+    },
+    {
+      "name": "197-country campaign advances and remains responsive",
+      "passed": false,
+      "detail": {
+        "before": 12,
+        "time": 27.75,
+        "paused": true,
+        "renderer": "webgl",
+        "wallMilliseconds": 12786,
+        "pauseMilliseconds": 10114
+      }
+    },
+    {
+      "name": "390px current UI has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "320px current UI has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "standalone has no network dependency",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no WebGL/browser exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "passed": 25,
+  "failed": 1,
+  "errors": [],
+  "network": []
+}

@@ -1,0 +1,223 @@
+{
+  "target": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "sha256": "1f73533c54e544c87b5fc2a7c6ac02859bc9acf17bea1cf815cb3020945e3835",
+  "date": "2026-10-07T02:23:07.670Z",
+  "passed": 41,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Default is living continuous campaign with computed twelve-hour start",
+      "pass": true
+    },
+    {
+      "name": "Warm start and autonomous random state reproduce exactly",
+      "pass": true
+    },
+    {
+      "name": "Six faction cards and ten research branches exist",
+      "pass": true
+    },
+    {
+      "name": "Live campaign has funded operations research and orbital assets",
+      "pass": true
+    },
+    {
+      "name": "Science fiction is off and locked by default",
+      "pass": true
+    },
+    {
+      "name": "Director doctrine and research priorities become recorded actions",
+      "pass": true
+    },
+    {
+      "name": "Director and civil-response actions replay exactly",
+      "pass": true
+    },
+    {
+      "name": "Rewind restores original doctrine and retains future branch",
+      "pass": true
+    },
+    {
+      "name": "A new director decision replaces future actions",
+      "pass": true
+    },
+    {
+      "name": "New campaign branch is reproducible",
+      "pass": true
+    },
+    {
+      "name": "Local faction cannot select global orbital research",
+      "pass": true
+    },
+    {
+      "name": "Continuous mode progresses beyond previous72-hour horizon",
+      "pass": true
+    },
+    {
+      "name": "Week-scale reference remains deterministic",
+      "pass": true
+    },
+    {
+      "name": "Campaign truce starts immediately with twelve-hour expiry",
+      "pass": true
+    },
+    {
+      "name": "Truce prevents new autonomous operations",
+      "pass": true
+    },
+    {
+      "name": "Operations resume after finite truce",
+      "pass": true
+    },
+    {
+      "name": "Cancelled campaign settings do not leak into restart",
+      "pass": true
+    },
+    {
+      "name": "Speculative mode applies via a fresh seeded campaign",
+      "pass": true,
+      "detail": {
+        "time": 0,
+        "scifi": true,
+        "seed": 444,
+        "researchPace": 4
+      }
+    },
+    {
+      "name": "Accelerated R&D develops explicit fictional branches after prerequisites",
+      "pass": true,
+      "detail": [
+        {
+          "id": "nato",
+          "anomaly": 1,
+          "materials": 1
+        },
+        {
+          "id": "russia",
+          "anomaly": 1,
+          "materials": 1
+        },
+        {
+          "id": "china",
+          "anomaly": 1,
+          "materials": 1
+        },
+        {
+          "id": "iran",
+          "anomaly": 1,
+          "materials": 1
+        },
+        {
+          "id": "dprk",
+          "anomaly": 1,
+          "materials": 1
+        },
+        {
+          "id": "taliban",
+          "anomaly": 0,
+          "materials": 0
+        }
+      ]
+    },
+    {
+      "name": "Fictional technology state reproduces from configuration",
+      "pass": true
+    },
+    {
+      "name": "Deep dive distinguishes alien fiction and includes13primary sources",
+      "pass": true
+    },
+    {
+      "name": "Repeat mode archives and starts a new scenario automatically",
+      "pass": true,
+      "detail": {
+        "run": 5,
+        "time": 0.16666666666666666,
+        "archives": 1
+      }
+    },
+    {
+      "name": "Repeated campaign changes seed and scenario",
+      "pass": true
+    },
+    {
+      "name": "Completed archive retains actual final metrics",
+      "pass": true
+    },
+    {
+      "name": "Campaign comparison terminates despite endless-capable engine",
+      "pass": true
+    },
+    {
+      "name": "Campaign comparison preserves live state",
+      "pass": true
+    },
+    {
+      "name": "Export records campaign R&D balances replay and source provenance",
+      "pass": true
+    },
+    {
+      "name": "Comparison export has nine matched seeds and72h windows",
+      "pass": true
+    },
+    {
+      "name": "Legacy72-hour authored exercises remain accessible",
+      "pass": true
+    },
+    {
+      "name": "Authored exercise completes without auto-loop",
+      "pass": true
+    },
+    {
+      "name": "Legacy exercise remains exactly reproducible",
+      "pass": true
+    },
+    {
+      "name": "Turning science fiction off resets its state and effects",
+      "pass": true
+    },
+    {
+      "name": "Quiet campaign is a genuine no-attack baseline",
+      "pass": true
+    },
+    {
+      "name": "New-seed control starts a different reproducible campaign",
+      "pass": true
+    },
+    {
+      "name": "New seed matches independent model",
+      "pass": true
+    },
+    {
+      "name": "Desktop has no horizontal page overflow",
+      "pass": true
+    },
+    {
+      "name": "390px layout fits viewport",
+      "pass": true
+    },
+    {
+      "name": "Mobile campaign configuration fits modal",
+      "pass": true
+    },
+    {
+      "name": "320px layout fits viewport",
+      "pass": true
+    },
+    {
+      "name": "No JavaScript errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Offline simulation has no runtime web requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "configurationFollowup": {
+    "sha256": "de1c954de91516af0ca8937009a8c859003a39fb6faab60126976cb016dd0fd3",
+    "date": "2026-10-07T02:25:29.710Z",
+    "note": "Repeated only configuration assertion, reading snapshot synchronously at submit. Prior arbitrary <1h assertion read after a delayed pause click while simulation was intentionally running; production configuration logic unchanged."
+  }
+}

@@ -1,0 +1,4640 @@
+{
+  "asOf": "2026-10-07",
+  "baselineYear": 2024,
+  "countries": [
+    {
+      "id": "usa",
+      "iso3": "USA",
+      "name": "United States",
+      "alliances": [
+        "nato"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 29298013000000,
+      "gdpYear": 2024,
+      "population": 340003797,
+      "populationYear": 2024,
+      "rdPct": 3.44716,
+      "rdYear": 2023,
+      "militaryPct": 3.41921653228044,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 997309000000,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 20.2733089261925,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 3.44716,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "stanford-2026-overview",
+        "stanford-2026-rd",
+        "stanford-2026-economy",
+        "us-ai-action-2025"
+      ],
+      "sources": [
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.88,
+        "importReliance": 0.32,
+        "energySecurity": 0.76,
+        "chipAccess": 0.8,
+        "cloudAccess": 0.92,
+        "medicineImportReliance": 0.58,
+        "tradeOpenness": 0.76,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "technology_leadership",
+      "groups": [],
+      "nonMilitary": false,
+      "politicalContext": "Published US AI strategy emphasizes infrastructure, innovation and exports. The technology-leadership allocation is a scenario interpretation; it is not the actual federal budget or a claim that every US decision seeks domination.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [
+        {
+          "metric": "notableModels",
+          "value": 59,
+          "unit": "models",
+          "period": 2025,
+          "scope": "US-associated notable models",
+          "sourceId": "stanford-2026-rd"
+        },
+        {
+          "metric": "privateAIInvestment",
+          "value": 285.88,
+          "unit": "billion USD",
+          "period": 2025,
+          "scope": "US private investment; not all public AI spending",
+          "sourceId": "stanford-2026-economy"
+        }
+      ],
+      "policySourceIds": [
+        "stanford-2026-overview",
+        "stanford-2026-rd",
+        "stanford-2026-economy",
+        "us-ai-action-2025"
+      ]
+    },
+    {
+      "id": "china",
+      "iso3": "CHN",
+      "name": "China",
+      "alliances": [],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 18729668435848,
+      "gdpYear": 2024,
+      "population": 1408975000,
+      "populationYear": 2024,
+      "rdPct": 2.57729,
+      "rdYear": 2023,
+      "militaryPct": 1.71129740345228,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 313658330217.176,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 28.427997926748,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 2.57729,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "stanford-2026-overview",
+        "stanford-2026-rd",
+        "stanford-2026-economy",
+        "china-ai-plus-2025"
+      ],
+      "sources": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.85,
+        "importReliance": 0.38,
+        "energySecurity": 0.77,
+        "chipAccess": 0.67,
+        "cloudAccess": 0.86,
+        "medicineImportReliance": 0.28,
+        "tradeOpenness": 0.48,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "industrial_autonomy",
+      "groups": [],
+      "nonMilitary": false,
+      "politicalContext": "Published AI Plus policy emphasizes industrial diffusion and domestic capability. The industrial-autonomy preset represents a scenario priority; product-specific trade dependencies are separate from claims about intent.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [
+        {
+          "metric": "notableModels",
+          "value": 35,
+          "unit": "models",
+          "period": 2025,
+          "scope": "China-associated notable models",
+          "sourceId": "stanford-2026-rd"
+        },
+        {
+          "metric": "privateAIInvestment",
+          "value": 12.41,
+          "unit": "billion USD",
+          "period": 2025,
+          "scope": "China private investment; public funding not fully represented",
+          "sourceId": "stanford-2026-economy"
+        }
+      ],
+      "policySourceIds": [
+        "stanford-2026-overview",
+        "stanford-2026-rd",
+        "stanford-2026-economy",
+        "china-ai-plus-2025"
+      ]
+    },
+    {
+      "id": "russia",
+      "iso3": "RUS",
+      "name": "Russia",
+      "alliances": [],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 2186462268813.08,
+      "gdpYear": 2024,
+      "population": 143669648,
+      "populationYear": 2024,
+      "rdPct": 0.93706,
+      "rdYear": 2024,
+      "militaryPct": 7.05233864500366,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 148967275140.483,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 19.1544751840582,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 0.93706,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "sources": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.42,
+        "importReliance": 0.62,
+        "energySecurity": 0.74,
+        "chipAccess": 0.39,
+        "cloudAccess": 0.5,
+        "medicineImportReliance": 0.58,
+        "tradeOpenness": 0.48,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "territorial_defense",
+      "groups": [
+        "europe"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "The territorial-defense allocation and modeled technology-access constraints are scenario assumptions. Economic inputs do not establish actual readiness, covert capability or the outcome of technology competition.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "iran",
+      "iso3": "IRN",
+      "name": "Iran",
+      "alliances": [],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 475252089215.416,
+      "gdpYear": 2024,
+      "population": 91567738,
+      "populationYear": 2024,
+      "rdPct": 0.72665,
+      "rdYear": 2021,
+      "militaryPct": 2.01043175751636,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 7891903306.81818,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 4.23813256684958,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 0.72665,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "sources": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.23,
+        "importReliance": 0.74,
+        "energySecurity": 0.53,
+        "chipAccess": 0.3,
+        "cloudAccess": 0.37,
+        "medicineImportReliance": 0.65,
+        "tradeOpenness": 0.48,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "regime_security",
+      "groups": [],
+      "nonMilitary": false,
+      "politicalContext": "A regime-security allocation is a scenario interpretation, not a numerical judgment about religion or citizens. Economic observations are separated from assumptions about governing priorities and technology access.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "dprk",
+      "iso3": "PRK",
+      "name": "North Korea",
+      "alliances": [],
+      "fieldSourceIds": {
+        "population": [
+          "wb-population"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "No comparable GDP, R&D or military-spending observation is available in the selected public series. Null means unknown, not zero or negligible capability.",
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": null,
+      "gdpYear": null,
+      "population": 26498823,
+      "populationYear": 2024,
+      "rdPct": null,
+      "rdYear": null,
+      "militaryPct": null,
+      "militaryYear": null,
+      "militaryExpenditureUsd": null,
+      "militaryUsdYear": null,
+      "renewableElectricityPct": 63.0792789980882,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": null,
+      "militaryPctYear": null,
+      "militaryStatus": "unavailable",
+      "sourceIds": [
+        "wb-population",
+        "wb-renewable"
+      ],
+      "sources": [
+        "wb-population",
+        "wb-renewable"
+      ],
+      "missingFlags": [
+        "gdpUsd",
+        "rdPct",
+        "militaryPct",
+        "militaryExpenditureUsd"
+      ],
+      "missing": [
+        "gdpUsd",
+        "rdPct",
+        "militaryPct",
+        "militaryExpenditureUsd"
+      ],
+      "assumptions": {
+        "sovereignAI": 0.12,
+        "importReliance": 0.79,
+        "energySecurity": 0.31,
+        "chipAccess": 0.23,
+        "cloudAccess": 0.23,
+        "medicineImportReliance": 0.73,
+        "tradeOpenness": 0.48,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "regime_security",
+      "groups": [],
+      "nonMilitary": false,
+      "politicalContext": "Comparable GDP and military expenditure are unavailable in these sources. The model uses visibly labelled fallback assumptions for campaign continuity, not invented national economic facts.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "taliban",
+      "iso3": "AFG",
+      "name": "Afghanistan",
+      "alliances": [],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "These GDP and population statistics describe Afghanistan, not Taliban organization income or command over the entire national economy. Pre-2021 military figures are not a valid post-2021 baseline.",
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 17778508875.7396,
+      "gdpYear": 2024,
+      "population": 42647492,
+      "populationYear": 2024,
+      "rdPct": null,
+      "rdYear": null,
+      "militaryPct": null,
+      "militaryYear": null,
+      "militaryExpenditureUsd": null,
+      "militaryUsdYear": null,
+      "renewableElectricityPct": 78.2344746063241,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "actorLabel": "Taliban authorities (Afghanistan)",
+      "rdPercentGDP": null,
+      "militaryPctYear": null,
+      "militaryStatus": "unavailable",
+      "sourceIds": [
+        "wb-gdp",
+        "wb-population",
+        "wb-renewable"
+      ],
+      "sources": [
+        "wb-gdp",
+        "wb-population",
+        "wb-renewable"
+      ],
+      "missingFlags": [
+        "rdPct",
+        "militaryPct",
+        "militaryExpenditureUsd"
+      ],
+      "missing": [
+        "rdPct",
+        "militaryPct",
+        "militaryExpenditureUsd"
+      ],
+      "assumptions": {
+        "sovereignAI": 0.05,
+        "importReliance": 0.9,
+        "energySecurity": 0.25,
+        "chipAccess": 0.2,
+        "cloudAccess": 0.22,
+        "medicineImportReliance": 0.86,
+        "tradeOpenness": 0.48,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "regime_security",
+      "groups": [],
+      "nonMilitary": false,
+      "politicalContext": "Afghanistan’s economic series does not measure the Taliban authorities’ discretionary funds. Post-2021 military spending is unavailable here. Regime-security and local-access priorities are editable scenario assumptions, with no religion-based combat multiplier.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "ukraine",
+      "iso3": "UKR",
+      "name": "Ukraine",
+      "alliances": [],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 190833835445.1,
+      "gdpYear": 2024,
+      "population": 37860221,
+      "populationYear": 2024,
+      "rdPct": 0.36988,
+      "rdYear": 2024,
+      "militaryPct": 34.4815297701892,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 64704990025.4782,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 12.0136593335613,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 0.36988,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "sources": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.35,
+        "importReliance": 0.76,
+        "energySecurity": 0.43,
+        "chipAccess": 0.53,
+        "cloudAccess": 0.62,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.48,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "territorial_defense",
+      "groups": [
+        "europe"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "The territorial-defense preset prioritizes defense and resilience in this scenario. Economic and spending references retain their historical years; future outcomes, external support and mobilization are not forecasts.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "denmark",
+      "iso3": "DNK",
+      "name": "Denmark",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 424524722037.047,
+      "gdpYear": 2024,
+      "population": 5976992,
+      "populationYear": 2024,
+      "rdPct": 3.04841,
+      "rdYear": 2023,
+      "militaryPct": 2.41617454160591,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 9958899778.69112,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 78.958880484115,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 3.04841,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "eurostat-ai-2025",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.43,
+        "importReliance": 0.65,
+        "energySecurity": 0.78,
+        "chipAccess": 0.76,
+        "cloudAccess": 0.83,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "energy_transition",
+      "groups": [
+        "europe",
+        "nordic"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "The scenario starts with energy-transition priorities. Denmark’s measured enterprise AI adoption is shown separately from assumed sovereign and military AI capacity. You can change this allocation.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [
+        {
+          "metric": "enterpriseAIAdoption",
+          "value": 42.0,
+          "unit": "percent",
+          "period": 2025,
+          "scope": "Enterprises with at least 10 persons employed in covered sectors",
+          "sourceId": "eurostat-ai-2025"
+        }
+      ],
+      "policySourceIds": [
+        "eurostat-ai-2025",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "sweden",
+      "iso3": "SWE",
+      "name": "Sweden",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 604827393488.582,
+      "gdpYear": 2024,
+      "population": 10569709,
+      "populationYear": 2024,
+      "rdPct": 3.59978,
+      "rdYear": 2023,
+      "militaryPct": 1.99771738810168,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 12040289402.7522,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 67.3919370423404,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 3.59978,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "eurostat-ai-2025",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.52,
+        "importReliance": 0.6,
+        "energySecurity": 0.8,
+        "chipAccess": 0.77,
+        "cloudAccess": 0.82,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "technology_leadership",
+      "groups": [
+        "europe",
+        "nordic"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "The scenario starts with technology-leadership priorities. Enterprise AI adoption and economy-wide research are separate observations; neither directly measures battlefield capability.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [
+        {
+          "metric": "enterpriseAIAdoption",
+          "value": 35.0,
+          "unit": "percent",
+          "period": 2025,
+          "scope": "Enterprises with at least 10 persons employed in covered sectors",
+          "sourceId": "eurostat-ai-2025"
+        }
+      ],
+      "policySourceIds": [
+        "eurostat-ai-2025",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "norway",
+      "iso3": "NOR",
+      "name": "Norway",
+      "alliances": [
+        "nato"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 500886328034.123,
+      "gdpYear": 2024,
+      "population": 5572279,
+      "populationYear": 2024,
+      "rdPct": 1.85142,
+      "rdYear": 2023,
+      "militaryPct": 2.09124111193175,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 10435320375.7091,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 99.1038297387318,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 1.85142,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "sources": [
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.42,
+        "importReliance": 0.66,
+        "energySecurity": 0.84,
+        "chipAccess": 0.75,
+        "cloudAccess": 0.81,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "energy_transition",
+      "groups": [
+        "europe",
+        "nordic"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "Energy-transition spending is an editable scenario choice. Hydro-inclusive renewable electricity history does not by itself measure present grid reliability or energy exports.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "finland",
+      "iso3": "FIN",
+      "name": "Finland",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 298729432711.719,
+      "gdpYear": 2024,
+      "population": 5619911,
+      "populationYear": 2024,
+      "rdPct": 3.0938,
+      "rdYear": 2023,
+      "militaryPct": 2.29979173712597,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 6987848067.30834,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 52.9302986606029,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 3.0938,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "eurostat-ai-2025",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.49,
+        "importReliance": 0.6,
+        "energySecurity": 0.78,
+        "chipAccess": 0.75,
+        "cloudAccess": 0.8,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "territorial_defense",
+      "groups": [
+        "europe",
+        "nordic"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "The scenario starts with territorial-defense priorities. High reported business AI use is not copied into a military readiness score. EU and NATO membership remain affiliations.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [
+        {
+          "metric": "enterpriseAIAdoption",
+          "value": 37.8,
+          "unit": "percent",
+          "period": 2025,
+          "scope": "Enterprises with at least 10 persons employed in covered sectors",
+          "sourceId": "eurostat-ai-2025"
+        }
+      ],
+      "policySourceIds": [
+        "eurostat-ai-2025",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "iceland",
+      "iso3": "ISL",
+      "name": "Iceland",
+      "alliances": [
+        "nato"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "No military forces. WDI reports zero military US$ expenditure and no military share of GDP; zero is not missing. Coastguard, civilian protection and alliance cooperation are separate from a conventional army.",
+        "Renewable-electricity generation share is historical (2016), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 33186621855.0053,
+      "gdpYear": 2024,
+      "population": 386506,
+      "populationYear": 2024,
+      "rdPct": 2.64005,
+      "rdYear": 2023,
+      "militaryPct": null,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 0,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 99.9936388140162,
+      "renewableElectricityYear": 2016,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "noStandingMilitary": true,
+      "rdPercentGDP": 2.64005,
+      "militaryPctYear": null,
+      "militaryStatus": "zero: no military forces",
+      "sourceIds": [
+        "iceland-no-army",
+        "nato-members",
+        "wb-gdp",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "sources": [
+        "iceland-no-army",
+        "nato-members",
+        "wb-gdp",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [
+        "militaryPct"
+      ],
+      "missing": [
+        "militaryPct"
+      ],
+      "assumptions": {
+        "sovereignAI": 0.24,
+        "importReliance": 0.78,
+        "energySecurity": 0.84,
+        "chipAccess": 0.64,
+        "cloudAccess": 0.7,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "civil_resilience",
+      "groups": [
+        "europe",
+        "nordic"
+      ],
+      "nonMilitary": true,
+      "politicalContext": "Iceland is represented through civil resilience and information/defensive capabilities. Its sourced military expenditure is zero, distinct from missing data; the model does not assign it a standing invasion force.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "estonia",
+      "iso3": "EST",
+      "name": "Estonia",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 43130419829.35,
+      "gdpYear": 2024,
+      "population": 1372341,
+      "populationYear": 2024,
+      "rdPct": 1.83878,
+      "rdYear": 2023,
+      "militaryPct": 3.37400221824601,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 1441919732.77431,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 39.9573847862299,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 1.83878,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.36,
+        "importReliance": 0.72,
+        "energySecurity": 0.67,
+        "chipAccess": 0.65,
+        "cloudAccess": 0.73,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "technology_leadership",
+      "groups": [
+        "europe",
+        "baltic"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial technology leadership agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": [
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "latvia",
+      "iso3": "LVA",
+      "name": "Latvia",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 44001275012.6141,
+      "gdpYear": 2024,
+      "population": 1866124,
+      "populationYear": 2024,
+      "rdPct": 0.8236,
+      "rdYear": 2023,
+      "militaryPct": 3.25799154535171,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 1425694079.36724,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 63.5961341087923,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 0.8236,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.27,
+        "importReliance": 0.77,
+        "energySecurity": 0.63,
+        "chipAccess": 0.61,
+        "cloudAccess": 0.65,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "territorial_defense",
+      "groups": [
+        "europe",
+        "baltic"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial territorial defense agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": [
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "lithuania",
+      "iso3": "LTU",
+      "name": "Lithuania",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 85503938573.5664,
+      "gdpYear": 2024,
+      "population": 2888278,
+      "populationYear": 2024,
+      "rdPct": 1.04977,
+      "rdYear": 2023,
+      "militaryPct": 3.11817486440289,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 2627474141.71702,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 65.6144151240646,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 1.04977,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.31,
+        "importReliance": 0.74,
+        "energySecurity": 0.65,
+        "chipAccess": 0.64,
+        "cloudAccess": 0.69,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "territorial_defense",
+      "groups": [
+        "europe",
+        "baltic"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial territorial defense agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": [
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "uk",
+      "iso3": "GBR",
+      "name": "United Kingdom",
+      "alliances": [
+        "nato"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 3695539513534.15,
+      "gdpYear": 2024,
+      "population": 69281000,
+      "populationYear": 2024,
+      "rdPct": 2.67614,
+      "rdYear": 2023,
+      "militaryPct": 2.2786177901127,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 81763173069.6744,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 40.1999760236135,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 2.67614,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "sources": [
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.67,
+        "importReliance": 0.55,
+        "energySecurity": 0.7,
+        "chipAccess": 0.75,
+        "cloudAccess": 0.84,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "technology_leadership",
+      "groups": [
+        "europe"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial technology leadership agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "france",
+      "iso3": "FRA",
+      "name": "France",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 3160442622465.08,
+      "gdpYear": 2024,
+      "population": 68551653,
+      "populationYear": 2024,
+      "rdPct": 2.17832,
+      "rdYear": 2023,
+      "militaryPct": 2.05257687860637,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 64675015306.1997,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 22.8038733642766,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 2.17832,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.63,
+        "importReliance": 0.52,
+        "energySecurity": 0.78,
+        "chipAccess": 0.76,
+        "cloudAccess": 0.8,
+        "medicineImportReliance": 0.52,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "industrial_autonomy",
+      "groups": [
+        "europe"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial industrial autonomy agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": [
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "germany",
+      "iso3": "DEU",
+      "name": "Germany",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 4685592577804.69,
+      "gdpYear": 2024,
+      "population": 83516593,
+      "populationYear": 2024,
+      "rdPct": 3.1539,
+      "rdYear": 2023,
+      "militaryPct": 1.89190377205494,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 88458476389.5109,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 39.8305665158005,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 3.1539,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.59,
+        "importReliance": 0.58,
+        "energySecurity": 0.71,
+        "chipAccess": 0.78,
+        "cloudAccess": 0.81,
+        "medicineImportReliance": 0.51,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "industrial_autonomy",
+      "groups": [
+        "europe"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial industrial autonomy agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": [
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "poland",
+      "iso3": "POL",
+      "name": "Poland",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 917767106146.761,
+      "gdpYear": 2024,
+      "population": 36559233,
+      "populationYear": 2024,
+      "rdPct": 1.55525,
+      "rdYear": 2023,
+      "militaryPct": 4.15439387975356,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 38000728652.37,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 17.4599985525884,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 1.55525,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "eurostat-ai-2025",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.38,
+        "importReliance": 0.7,
+        "energySecurity": 0.65,
+        "chipAccess": 0.63,
+        "cloudAccess": 0.69,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "territorial_defense",
+      "groups": [
+        "europe"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial territorial defense agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [
+        {
+          "metric": "enterpriseAIAdoption",
+          "value": 8.4,
+          "unit": "percent",
+          "period": 2025,
+          "scope": "Enterprises with at least 10 persons employed in covered sectors",
+          "sourceId": "eurostat-ai-2025"
+        }
+      ],
+      "policySourceIds": [
+        "eurostat-ai-2025",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "italy",
+      "iso3": "ITA",
+      "name": "Italy",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 2383435562458.12,
+      "gdpYear": 2024,
+      "population": 58952704,
+      "populationYear": 2024,
+      "rdPct": 1.37935,
+      "rdYear": 2023,
+      "militaryPct": 1.60924561245844,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 37964578316.9022,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 40.9735703240403,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 1.37935,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.43,
+        "importReliance": 0.68,
+        "energySecurity": 0.66,
+        "chipAccess": 0.7,
+        "cloudAccess": 0.73,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "industrial_autonomy",
+      "groups": [
+        "europe"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial industrial autonomy agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": [
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "spain",
+      "iso3": "ESP",
+      "name": "Spain",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 1725671652742.19,
+      "gdpYear": 2024,
+      "population": 48848840,
+      "populationYear": 2024,
+      "rdPct": 1.49362,
+      "rdYear": 2023,
+      "militaryPct": 1.43210737406914,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 24615397928.7413,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 47.0149136749395,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 1.49362,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.42,
+        "importReliance": 0.68,
+        "energySecurity": 0.73,
+        "chipAccess": 0.71,
+        "cloudAccess": 0.75,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "energy_transition",
+      "groups": [
+        "europe"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial energy transition agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": [
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    },
+    {
+      "id": "canada",
+      "iso3": "CAN",
+      "name": "Canada",
+      "alliances": [
+        "nato"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 2270076189683.46,
+      "gdpYear": 2024,
+      "population": 41262329,
+      "populationYear": 2024,
+      "rdPct": 1.7908,
+      "rdYear": 2024,
+      "militaryPct": 1.31303419578919,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 29346897810.219,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 67.0163805768966,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 1.7908,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "sources": [
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.62,
+        "importReliance": 0.56,
+        "energySecurity": 0.79,
+        "chipAccess": 0.76,
+        "cloudAccess": 0.84,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "civil_resilience",
+      "groups": [],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial civil resilience agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "japan",
+      "iso3": "JPN",
+      "name": "Japan",
+      "alliances": [],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 4190008188358.57,
+      "gdpYear": 2024,
+      "population": 123975371,
+      "populationYear": 2024,
+      "rdPct": 3.44125,
+      "rdYear": 2023,
+      "militaryPct": 1.37139689580634,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 55273904316.7083,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 21.1036678422205,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 3.44125,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "sources": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.6,
+        "importReliance": 0.59,
+        "energySecurity": 0.66,
+        "chipAccess": 0.85,
+        "cloudAccess": 0.82,
+        "medicineImportReliance": 0.49,
+        "tradeOpenness": 0.76,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "industrial_autonomy",
+      "groups": [],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial industrial autonomy agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "southkorea",
+      "iso3": "KOR",
+      "name": "South Korea",
+      "alliances": [],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 1875388209406.8,
+      "gdpYear": 2024,
+      "population": 51751065,
+      "populationYear": 2024,
+      "rdPct": 4.94352,
+      "rdYear": 2023,
+      "militaryPct": 2.56205259386748,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 47571318596.7228,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 6.58834768589831,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 4.94352,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "sources": [
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.64,
+        "importReliance": 0.54,
+        "energySecurity": 0.67,
+        "chipAccess": 0.88,
+        "cloudAccess": 0.84,
+        "medicineImportReliance": 0.46,
+        "tradeOpenness": 0.76,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "technology_leadership",
+      "groups": [],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial technology leadership agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "taiwan",
+      "iso3": "TWN",
+      "name": "Taiwan",
+      "alliances": [],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "tw-gdp"
+        ],
+        "population": [
+          "tw-population"
+        ],
+        "rdPct": [
+          "tw-rd"
+        ],
+        "militaryPct": [
+          "sipri-2026"
+        ],
+        "militaryExpenditureUsd": [
+          "sipri-2026"
+        ]
+      },
+      "notes": [
+        "Taiwan population is year-end registered population; WDI observations elsewhere are mid-year estimates.",
+        "Military spending uses the 2026 SIPRI workbook vintage; other countries use the SIPRI series distributed by WDI. Taiwan excludes pensions and paramilitary spending.",
+        "R&D uses the verified 2023 published ratio, rather than combining newer numerator and GDP vintages."
+      ],
+      "gdpUsd": 796904000000,
+      "gdpYear": 2024,
+      "population": 23400220,
+      "populationYear": 2024,
+      "rdPct": 3.97,
+      "rdYear": 2023,
+      "militaryPct": 1.9111311305882495,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 15232751881.853546,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": null,
+      "renewableElectricityYear": null,
+      "populationBasis": "Year-end registered population",
+      "rdPercentGDP": 3.97,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "sipri-2026",
+        "tw-gdp",
+        "tw-population",
+        "tw-rd"
+      ],
+      "sources": [
+        "sipri-2026",
+        "tw-gdp",
+        "tw-population",
+        "tw-rd"
+      ],
+      "missingFlags": [
+        "renewableElectricityPct"
+      ],
+      "missing": [
+        "renewableElectricityPct"
+      ],
+      "assumptions": {
+        "sovereignAI": 0.52,
+        "importReliance": 0.62,
+        "energySecurity": 0.57,
+        "chipAccess": 0.91,
+        "cloudAccess": 0.75,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.58,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "territorial_defense",
+      "groups": [],
+      "nonMilitary": false,
+      "politicalContext": "This country has its own economic inputs and spending decisions. The initial territorial defense agenda is an editable scenario interpretation, not an observed government budget. EU rules, national implementation and security priorities are distinct.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": []
+    },
+    {
+      "id": "netherlands",
+      "iso3": "NLD",
+      "name": "Netherlands",
+      "alliances": [
+        "nato",
+        "eu"
+      ],
+      "fieldSourceIds": {
+        "gdpUsd": [
+          "wb-gdp"
+        ],
+        "population": [
+          "wb-population"
+        ],
+        "rdPct": [
+          "wb-rd"
+        ],
+        "militaryPct": [
+          "wb-military"
+        ],
+        "militaryExpenditureUsd": [
+          "wb-military-usd"
+        ],
+        "renewableElectricityPct": [
+          "wb-renewable"
+        ]
+      },
+      "notes": [
+        "Renewable-electricity generation share is historical (2021), not a current political-policy or resilience measure."
+      ],
+      "gdpUsd": 1213936238063.28,
+      "gdpYear": 2024,
+      "population": 17993485,
+      "populationYear": 2024,
+      "rdPct": 2.26719,
+      "rdYear": 2023,
+      "militaryPct": 1.91642541759119,
+      "militaryYear": 2024,
+      "militaryExpenditureUsd": 23179211260.1708,
+      "militaryUsdYear": 2024,
+      "renewableElectricityPct": 33.1271998035524,
+      "renewableElectricityYear": 2021,
+      "populationBasis": "WDI mid-year resident-population estimate",
+      "rdPercentGDP": 2.26719,
+      "militaryPctYear": 2024,
+      "militaryStatus": "SIPRI reported/estimated expenditure; estimate status varies",
+      "sourceIds": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable",
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ],
+      "sources": [
+        "eu-members",
+        "nato-members",
+        "wb-gdp",
+        "wb-military",
+        "wb-military-usd",
+        "wb-population",
+        "wb-rd",
+        "wb-renewable"
+      ],
+      "missingFlags": [],
+      "missing": [],
+      "assumptions": {
+        "sovereignAI": 0.53,
+        "importReliance": 0.59,
+        "energySecurity": 0.73,
+        "chipAccess": 0.87,
+        "cloudAccess": 0.85,
+        "medicineImportReliance": 0.62,
+        "tradeOpenness": 0.76,
+        "assurance": 0.68,
+        "budgetEnvelopePct": 20
+      },
+      "assumptionStatus": "Designer-selected initial scenario indices, not measured percentages, classified capability assessments, or calibrated combat forecasts. Sources motivate dimensions; they do not establish these numeric values.",
+      "assumptionRanges": {
+        "sovereignAI": [
+          0,
+          1
+        ],
+        "importReliance": [
+          0,
+          1
+        ],
+        "energySecurity": [
+          0,
+          1
+        ],
+        "chipAccess": [
+          0,
+          1
+        ],
+        "cloudAccess": [
+          0,
+          1
+        ],
+        "medicineImportReliance": [
+          0,
+          1
+        ],
+        "tradeOpenness": [
+          0,
+          1
+        ],
+        "assurance": [
+          0,
+          1
+        ],
+        "budgetEnvelopePct": [
+          0,
+          100
+        ]
+      },
+      "defaultAgenda": "technology_leadership",
+      "groups": [
+        "europe"
+      ],
+      "nonMilitary": false,
+      "politicalContext": "The technology-leadership preset represents an editable scenario emphasis on knowledge and industry. Semiconductor supply chains span equipment, fabrication, packaging and design; access is not a simple country monopoly.",
+      "politicalContextStatus": "Attributed strategy where explicitly described; otherwise model-author scenario interpretation.",
+      "aiMeasures": [],
+      "policySourceIds": [
+        "ec-gigafactories-2026",
+        "ec-ai-act-2026"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wb-gdp",
+      "title": "GDP (current US$), 2024",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR/indicator/NY.GDP.MKTP.CD?format=json&date=2015:2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "Annual nominal output in current US dollars, drawn from national accounts.",
+      "modelUse": "Economic scale anchor; GDP is not government revenue or cash available for the campaign.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.MKTP.CD",
+      "additionalUrls": [
+        "https://api.worldbank.org/v2/country/NLD/indicator/NY.GDP.MKTP.CD?format=json&date=2015:2024&per_page=100&source=2"
+      ]
+    },
+    {
+      "id": "wb-population",
+      "title": "Population, total, 2024",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR/indicator/SP.POP.TOTL?format=json&date=2015:2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "Population includes residents regardless of citizenship; WDI uses mid-year estimates.",
+      "modelUse": "Population scale and service-demand context, not exposed-person counts.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL",
+      "additionalUrls": [
+        "https://api.worldbank.org/v2/country/NLD/indicator/SP.POP.TOTL?format=json&date=2015:2024&per_page=100&source=2"
+      ]
+    },
+    {
+      "id": "wb-rd",
+      "title": "Research and development expenditure (% of GDP)",
+      "organization": "World Bank, World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=2015:2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "Economy-wide R&D includes business, government, higher education and private nonprofit sectors.",
+      "modelUse": "Research ecosystem context. A political allocation is a separate scenario input, not all measured R&D under government control.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/GB.XPD.RSDV.GD.ZS",
+      "additionalUrls": [
+        "https://api.worldbank.org/v2/country/NLD/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=2015:2024&per_page=100&source=2"
+      ]
+    },
+    {
+      "id": "wb-military",
+      "title": "Military expenditure (% of GDP), 2024",
+      "organization": "World Bank, World Development Indicators / SIPRI",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2015:2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "SIPRI series as distributed by WDI. Military definitions and GDP denominator vintages can differ from NATO and current national publications.",
+      "modelUse": "Historical expenditure anchor, not a measured combat-power or threat score.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.XPND.GD.ZS",
+      "additionalUrls": [
+        "https://api.worldbank.org/v2/country/NLD/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2015:2024&per_page=100&source=2"
+      ]
+    },
+    {
+      "id": "wb-military-usd",
+      "title": "Military expenditure (current US$), 2024",
+      "organization": "World Bank, World Development Indicators / SIPRI",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR;NLD/indicator/MS.MIL.XPND.CD?format=json&date=2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "SIPRI expenditure data distributed by WDI, converted at current exchange rates. Values are sourced directly, not recomputed from a mismatched GDP series.",
+      "modelUse": "Military-spending scale; expenditure is not an operational inventory or proof of effectiveness.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.XPND.CD"
+    },
+    {
+      "id": "wb-renewable",
+      "title": "Renewable electricity output (% of total electricity output)",
+      "organization": "World Bank, World Development Indicators / IEA",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;RUS;IRN;PRK;AFG;UKR;DNK;SWE;NOR;FIN;ISL;EST;LVA;LTU;GBR;FRA;DEU;POL;ITA;ESP;CAN;JPN;KOR;NLD/indicator/EG.ELC.RNEW.ZS?format=json&date=2015:2024&per_page=5000&source=2",
+      "date": "2026-07-13",
+      "claim": "Renewable generation share includes hydro, wind, solar, biomass, geothermal and ocean energy; it excludes nuclear and does not measure the whole energy system.",
+      "modelUse": "Historical electricity-mix context; not a climate-policy, reliability, or energy-independence score.",
+      "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.ELC.RNEW.ZS"
+    },
+    {
+      "id": "tw-gdp",
+      "title": "Statistical Yearbook 2024, Table 39: General situation of national income",
+      "organization": "Directorate-General of Budget, Accounting and Statistics, Taiwan",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/464/relfile/10924/232171/y039.pdf",
+      "date": "2025",
+      "claim": "2024 nominal GDP is US$796,904 million (NT$25,592,854 million).",
+      "modelUse": "2024 GDP scale. US-dollar millions are multiplied by one million."
+    },
+    {
+      "id": "tw-population",
+      "title": "December 2024 household-registration statistics",
+      "organization": "Ministry of the Interior, Department of Household Registration, Taiwan",
+      "url": "https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858?p=15",
+      "date": "2025-01-10",
+      "claim": "Registered population at the end of December 2024 was 23,400,220.",
+      "modelUse": "Population context. This year-end registration measure differs from the WDI mid-year convention."
+    },
+    {
+      "id": "tw-rd",
+      "title": "Statistical Yearbook 2024, Table 18: Summary of R&D expenditure",
+      "organization": "DGBAS and National Science and Technology Council, Taiwan",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/464/relfile/10924/232175/y018.pdf",
+      "date": "2025",
+      "claim": "2023 R&D expenditure was NT$937,306 million, equivalent to 3.97% of GDP in this yearbook vintage.",
+      "modelUse": "Verified published R&D ratio; later nominal totals are not silently substituted into this ratio."
+    },
+    {
+      "id": "sipri-2026",
+      "title": "SIPRI Military Expenditure Database, 1949–2025, version 1.2",
+      "organization": "Stockholm International Peace Research Institute",
+      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
+      "date": "2026",
+      "claim": "The 2024 Taiwan entry is US$15,232.751881853545 million and 1.9111311305882495% of GDP. It excludes military pensions and paramilitary spending; includes special procurement budgets.",
+      "modelUse": "Taiwan coverage absent from WDI. This 2026 SIPRI vintage differs from the SIPRI vintage distributed by the WDI endpoint."
+    },
+    {
+      "id": "sipri-methods",
+      "title": "SIPRI Military Expenditure: Sources and methods",
+      "organization": "Stockholm International Peace Research Institute",
+      "url": "https://www.sipri.org/databases/milex/sources-and-methods",
+      "date": null,
+      "claim": "Military expenditure is an input measure; spending alone does not establish capability. Current dollars use market exchange rates. Data may be revised and estimates vary in certainty.",
+      "modelUse": "Model limitation: money does not directly rank military effectiveness, readiness, or threat."
+    },
+    {
+      "id": "nato-members",
+      "title": "NATO member countries",
+      "organization": "NATO",
+      "url": "https://www.nato.int/nato-welcome/index.html",
+      "date": null,
+      "claim": "NATO has 32 member countries. Membership is distinct from bilateral cooperation, partner status and EU membership.",
+      "modelUse": "Alliance metadata checked at retrieval; membership does not guarantee a predetermined campaign response."
+    },
+    {
+      "id": "eu-members",
+      "title": "EU member countries",
+      "organization": "European Union",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+      "date": null,
+      "claim": "The European Union has 27 member countries. Norway, Iceland and the United Kingdom are not EU members.",
+      "modelUse": "EU metadata. Europe is a geographic aggregation, not an additional country budget."
+    },
+    {
+      "id": "iceland-no-army",
+      "title": "Iceland and NATO",
+      "organization": "NATO",
+      "url": "https://www.nato.int/en/about-us/nato-history/history-by-theme/my-country-and-nato/iceland-and-nato",
+      "date": null,
+      "claim": "Iceland is a NATO member without military forces.",
+      "modelUse": "A sourced zero military-expenditure value must not create a conventional army through a missing-data fallback."
+    },
+    {
+      "id": "stanford-2026-overview",
+      "title": "The 2026 AI Index Report",
+      "organization": "Stanford HAI",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "date": "2026",
+      "claim": "Leading US and Chinese models exchanged benchmark leadership during 2025; the reported frontier performance gap was small by March 2026. Leadership differs across metrics.",
+      "modelUse": "Keep frontier capability uncertain and time-varying; no permanent national victory bonus.",
+      "datePrecision": "year",
+      "dataPeriod": "2025–March 2026",
+      "kind": "research-report",
+      "originalReport": "https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf"
+    },
+    {
+      "id": "stanford-2026-rd",
+      "title": "AI Index 2026: Research and Development",
+      "organization": "Stanford HAI",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/research-and-development",
+      "date": "2026",
+      "claim": "The US produced 59 notable models in 2025 and China 35. China led publication and patent-grant volume; the US retained higher-impact patents. Leading-chip fabrication remains concentrated at TSMC.",
+      "modelUse": "Separate research, deployed tools, compute access, and semiconductor dependencies. Model counts and patents are not military effectiveness.",
+      "datePrecision": "year",
+      "dataPeriod": "2025",
+      "kind": "research-report"
+    },
+    {
+      "id": "stanford-2026-economy",
+      "title": "AI Index 2026: Economy",
+      "organization": "Stanford HAI",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+      "date": "2026",
+      "claim": "Reported 2025 private AI investment was $285.88 billion in the US, $12.41 billion in China, and $20.92 billion in Europe. Private funding understates Chinese public investment.",
+      "modelUse": "Use investment as a dated financial indicator, not total national AI spending or proportional combat capability. Europe is not the EU.",
+      "datePrecision": "year",
+      "dataPeriod": "2025",
+      "kind": "research-report"
+    },
+    {
+      "id": "iea-ai-2026",
+      "title": "Key Questions on Energy and AI: Executive Summary",
+      "organization": "International Energy Agency",
+      "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+      "date": "2026-04-16",
+      "claim": "Global data-centre electricity use reached 485 TWh in 2025. The report projects about 950 TWh in 2030 and identifies power, grid connections, equipment and chip supply as constraints.",
+      "modelUse": "AI availability depends on delivered electricity, grids, cooling and hardware. Include demand growth, flexible supply and efficiency; forecasts are not observed capacity.",
+      "kind": "research-report",
+      "dataPeriod": "2025 observed; 2030 projected"
+    },
+    {
+      "id": "eurostat-ai-2025",
+      "title": "20.0% of EU enterprises use AI technologies",
+      "organization": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+      "date": "2025-12-11",
+      "claim": "In 2025, 20.0% of covered EU enterprises used AI. Denmark reached 42.0%, Finland 37.8%, Sweden 35.0%, and Poland 8.4%.",
+      "modelUse": "Show member-state variation. Adoption measures use of technology, including imported tools; it does not measure sovereign frontier capability.",
+      "kind": "official-statistics",
+      "dataPeriod": "2025",
+      "population": "Enterprises with at least 10 persons employed in covered NACE sectors; excludes microenterprises and some sectors."
+    },
+    {
+      "id": "ec-gigafactories-2026",
+      "title": "EU launches AI Gigafactories call",
+      "organization": "European Commission",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/eu-launches-ai-gigafactories-call-boost-europes-computing-capacity-and-unlock-more-eu30-billion",
+      "date": "2026-07-30",
+      "claim": "The Commission opened a call for up to seven AI Gigafactories, with up to €10 billion public funding and at least €20 billion expected private investment, alongside a network of 19 AI Factories.",
+      "modelUse": "Represent investment pipelines and construction delays. Announced funding and calls do not equal installed usable compute.",
+      "kind": "stated-policy",
+      "updated": "2026-07-31"
+    },
+    {
+      "id": "ec-ai-act-2026",
+      "title": "AI Act: regulatory framework and implementation",
+      "organization": "European Commission",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "date": "2026-08-03",
+      "claim": "The EU framework uses risk-based obligations and includes oversight, documentation and robustness requirements for relevant systems. It accompanies investment and adoption policies.",
+      "modelUse": "Offer an adjustable assurance-versus-rollout trade-off. Do not assign an automatic EU innovation or military penalty; the simulator does not implement legal advice.",
+      "kind": "policy-explanation",
+      "dateKind": "last-updated"
+    },
+    {
+      "id": "us-ai-action-2025",
+      "title": "America’s AI Action Plan",
+      "organization": "White House",
+      "url": "https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/",
+      "date": "2025-07-23",
+      "claim": "The administration states an objective of US AI leadership, with innovation, infrastructure and international-security pillars, faster buildout and full-stack AI exports.",
+      "modelUse": "An attributed government strategy can inform an editable infrastructure/export policy preset. It is not evidence of achieved domination or a universal public motive.",
+      "kind": "stated-policy",
+      "originalReport": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf"
+    },
+    {
+      "id": "china-ai-plus-2025",
+      "title": "State Council AI Plus guideline",
+      "organization": "State Council of the People’s Republic of China",
+      "url": "https://www.gov.cn/zhengce/content/202508/content_7037861.htm",
+      "date": "2025-08-26",
+      "claim": "The guideline calls for AI diffusion across science, industry, consumption, public services, governance and cooperation, with stronger models, data, compute, open-source ecosystems and talent.",
+      "modelUse": "An attributed industrial-diffusion policy preset; announced penetration targets are ambitions, not achieved capabilities or proof of intentions toward other populations.",
+      "kind": "stated-policy",
+      "officialEnglishSummary": "https://english.www.gov.cn/policies/latestreleases/202508/27/content_WS68ae7976c6d0868f4e8f51a0.html",
+      "retrievalNote": "Original page was indexed but direct retrieval returned 403; content checked against the government-hosted English summary dated 2025-08-27."
+    },
+    {
+      "id": "ec-critical-medicines-2025",
+      "title": "Critical Medicines Alliance strategic report",
+      "organization": "European Commission / Critical Medicines Alliance",
+      "url": "https://health.ec.europa.eu/latest-updates/critical-medicines-alliance-report-recommends-priority-actions-strengthen-supply-medicines-eu-and-2025-02-28_en",
+      "date": "2025-02-28",
+      "claim": "The report identifies concentrated production of some active ingredients and raw materials, investment and competitiveness pressures, and a need for diversified supply and stronger manufacturing.",
+      "modelUse": "Track precursors, active pharmaceutical ingredients and finished medicines separately. Supplier exposure differs by product; do not assume China monopolises medicines.",
+      "kind": "policy-analysis",
+      "originalReport": "https://health.ec.europa.eu/document/download/3da9dfc0-c5e0-4583-a0f1-1652c7c18c3c_en?filename=hera_cma_strat-report_en.pdf"
+    },
+    {
+      "id": "iea-minerals-2026",
+      "title": "Global Critical Minerals Outlook 2026: Executive Summary",
+      "organization": "International Energy Agency",
+      "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary",
+      "date": "2026-07-16",
+      "claim": "Refining became more concentrated for most assessed minerals in 2025. Indonesia dominated recent nickel expansion; China dominated growth for several other key energy minerals.",
+      "modelUse": "Represent mineral-specific processing concentration, trade disruption, inventory, diversification and substitution delays. Refining is distinct from mining and final manufacturing.",
+      "kind": "research-report",
+      "dataPeriod": "2025–2026"
+    },
+    {
+      "id": "eurostat-renewables-2024",
+      "title": "Renewables accounted for 47.5% of EU electricity consumption",
+      "organization": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260114-1",
+      "date": "2026-01-14",
+      "claim": "Renewables represented 47.5% of gross EU electricity consumption in 2024. Member-state electricity systems differ substantially.",
+      "modelUse": "Keep generation mix separate from reliability. Delivered power depends on grids, storage, interconnection and dispatchable resources, not a fixed green-policy penalty.",
+      "kind": "official-statistics",
+      "dataPeriod": "2024"
+    },
+    {
+      "id": "nato-ai-2024",
+      "title": "Summary of NATO’s revised AI strategy",
+      "organization": "NATO",
+      "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/summary-of-natos-revised-artificial-intelligence-ai-strategy",
+      "date": "2024-07-10",
+      "claim": "The strategy emphasises responsible use, interoperability, data, talent, testing and adoption. Its principles include accountability, reliability, explainability and governability.",
+      "modelUse": "Model AI as uncertain decision support with human authority, training and integration requirements; NATO is an affiliation, not a pooled national economy.",
+      "kind": "stated-policy"
+    },
+    {
+      "id": "nato-digital-2026",
+      "title": "Alliance Digital Strategy",
+      "organization": "NATO",
+      "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2026/01/13/alliance-digital-strategy",
+      "date": "2026-01-13",
+      "claim": "The strategy calls for interoperable digital services, data access, AI-enabled capabilities, skills and adoption of suitable commercial technology.",
+      "modelUse": "Allied interoperability and shared services may help access, but do not erase national ownership, budgets, availability or supplier dependencies.",
+      "kind": "stated-policy"
+    },
+    {
+      "id": "ncsc-ai-cyber-2027",
+      "title": "Impact of AI on the cyber threat from now to 2027",
+      "organization": "UK National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027",
+      "date": "2025-05-07",
+      "claim": "The assessment expects AI to increase the pace and scale of existing cyber threats while also supporting defenders. Outcomes depend on expertise, data, resources and adoption.",
+      "modelUse": "Bounded abstract attack and defence modifiers with uncertainty; no operational exploit instructions, targeting advice or guaranteed outcomes.",
+      "kind": "assessment",
+      "dataPeriod": "Forecast to 2027",
+      "release": "https://www.ncsc.gov.uk/news/ai-to-2027-threat-assessment"
+    },
+    {
+      "id": "aaro-historical-2024",
+      "title": "Historical Record Report, Volume I",
+      "organization": "US Department of Defense / AARO",
+      "url": "https://media.defense.gov/2024/Mar/08/2003409233/-1/-1/0/DOPSR-2024-0263-AARO-HISTORICAL-RECORD-REPORT-VOLUME-1-2024.PDF",
+      "date": "2024-03-08",
+      "claim": "AARO’s public historical review reported no verifiable evidence that the US government or companies had reverse-engineered extraterrestrial technology.",
+      "modelUse": "No verified basis for an alien-technology advantage in any national baseline. Optional fictional research must be visibly labelled and separated from evidence.",
+      "kind": "official-review"
+    }
+  ],
+  "units": {
+    "gdpUsd": "current US dollars per calendar year",
+    "population": "persons",
+    "rdPct": "percent of GDP, 0–100",
+    "rdPercentGDP": "alias of rdPct",
+    "militaryPct": "percent of GDP, 0–100",
+    "militaryExpenditureUsd": "current US dollars per calendar year",
+    "renewableElectricityPct": "percent of total electricity generation, 0–100",
+    "capabilityIndices": "dimensionless 0..1 scenario priors; not measured percentages",
+    "allocations": "percent of assumed strategic envelope, sum=100",
+    "annualBudgetUsd": "GDP × assumed budgetEnvelopePct; scenario appropriation, not actual government budget"
+  },
+  "methodology": [
+    "GDP, population and military inputs use a 2024 comparison baseline. R&D and renewable-electricity shares use the latest non-null observation no later than 2024 from the selected release; each value retains its own year.",
+    "World Bank WDI source 2 is queried through its official API. Taiwan uses official Taiwanese statistics and SIPRI because it is absent from the selected WDI coverage. Netherlands uses equivalent individual-country requests.",
+    "GDP is national annual output, not a treasury or spendable military budget. Government revenue, discretionary fiscal capacity, accumulated stocks, sanctions and purchasing-power differences are not measured here.",
+    "Economy-wide R&D includes privately financed and performed research. R&D is not AI-specific and does not measure current AI leadership, deployment quality or government control.",
+    "Military spending is an input, not an empirical capability score. Reported and estimated observations include different confidence levels. NATO and SIPRI definitions can differ; do not combine their figures as identical series.",
+    "Direct SIPRI/WDI military dollar observations are retained. Recomputing them as WDI GDP × military percent can create a different result because denominators, exchange rates and release vintages differ.",
+    "Nulls remain null. No DPRK GDP or post-2021 Afghan military spending is invented. Iceland military expenditure is a sourced zero and must remain distinct from missing data.",
+    "Europe and NATO are aggregations of members, not additional treasuries. Aggregate each national budget once; membership itself does not specify automatic military decisions.",
+    "All policy allocation shares, AI-domain strengths, future capability changes, growth/damage multipliers and campaign outcomes are scenario assumptions, not measurements inferred directly from these macro indicators.",
+    "Renewable electricity share measures generation mix, including hydro and excluding nuclear. It does not imply clean-energy share across all fuels, grid resilience, or a political ideology.",
+    "2024 values are a historical baseline retrieved in October 2026; they are not claims about 2026 spending, population, or capability. Source revisions can change historical values."
+  ],
+  "aiEvidence": {
+    "schemaVersion": 1,
+    "asOf": "2026-10-07",
+    "title": "WOPR AI, policy and dependency evidence pack",
+    "sources": [
+      {
+        "id": "stanford-2026-overview",
+        "title": "The 2026 AI Index Report",
+        "organization": "Stanford HAI",
+        "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+        "date": "2026",
+        "claim": "Leading US and Chinese models exchanged benchmark leadership during 2025; the reported frontier performance gap was small by March 2026. Leadership differs across metrics.",
+        "modelUse": "Keep frontier capability uncertain and time-varying; no permanent national victory bonus.",
+        "datePrecision": "year",
+        "dataPeriod": "2025–March 2026",
+        "kind": "research-report",
+        "originalReport": "https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf"
+      },
+      {
+        "id": "stanford-2026-rd",
+        "title": "AI Index 2026: Research and Development",
+        "organization": "Stanford HAI",
+        "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/research-and-development",
+        "date": "2026",
+        "claim": "The US produced 59 notable models in 2025 and China 35. China led publication and patent-grant volume; the US retained higher-impact patents. Leading-chip fabrication remains concentrated at TSMC.",
+        "modelUse": "Separate research, deployed tools, compute access, and semiconductor dependencies. Model counts and patents are not military effectiveness.",
+        "datePrecision": "year",
+        "dataPeriod": "2025",
+        "kind": "research-report"
+      },
+      {
+        "id": "stanford-2026-economy",
+        "title": "AI Index 2026: Economy",
+        "organization": "Stanford HAI",
+        "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+        "date": "2026",
+        "claim": "Reported 2025 private AI investment was $285.88 billion in the US, $12.41 billion in China, and $20.92 billion in Europe. Private funding understates Chinese public investment.",
+        "modelUse": "Use investment as a dated financial indicator, not total national AI spending or proportional combat capability. Europe is not the EU.",
+        "datePrecision": "year",
+        "dataPeriod": "2025",
+        "kind": "research-report"
+      },
+      {
+        "id": "iea-ai-2026",
+        "title": "Key Questions on Energy and AI: Executive Summary",
+        "organization": "International Energy Agency",
+        "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+        "date": "2026-04-16",
+        "claim": "Global data-centre electricity use reached 485 TWh in 2025. The report projects about 950 TWh in 2030 and identifies power, grid connections, equipment and chip supply as constraints.",
+        "modelUse": "AI availability depends on delivered electricity, grids, cooling and hardware. Include demand growth, flexible supply and efficiency; forecasts are not observed capacity.",
+        "kind": "research-report",
+        "dataPeriod": "2025 observed; 2030 projected"
+      },
+      {
+        "id": "eurostat-ai-2025",
+        "title": "20.0% of EU enterprises use AI technologies",
+        "organization": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+        "date": "2025-12-11",
+        "claim": "In 2025, 20.0% of covered EU enterprises used AI. Denmark reached 42.0%, Finland 37.8%, Sweden 35.0%, and Poland 8.4%.",
+        "modelUse": "Show member-state variation. Adoption measures use of technology, including imported tools; it does not measure sovereign frontier capability.",
+        "kind": "official-statistics",
+        "dataPeriod": "2025",
+        "population": "Enterprises with at least 10 persons employed in covered NACE sectors; excludes microenterprises and some sectors."
+      },
+      {
+        "id": "ec-gigafactories-2026",
+        "title": "EU launches AI Gigafactories call",
+        "organization": "European Commission",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/eu-launches-ai-gigafactories-call-boost-europes-computing-capacity-and-unlock-more-eu30-billion",
+        "date": "2026-07-30",
+        "claim": "The Commission opened a call for up to seven AI Gigafactories, with up to €10 billion public funding and at least €20 billion expected private investment, alongside a network of 19 AI Factories.",
+        "modelUse": "Represent investment pipelines and construction delays. Announced funding and calls do not equal installed usable compute.",
+        "kind": "stated-policy",
+        "updated": "2026-07-31"
+      },
+      {
+        "id": "ec-ai-act-2026",
+        "title": "AI Act: regulatory framework and implementation",
+        "organization": "European Commission",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+        "date": "2026-08-03",
+        "claim": "The EU framework uses risk-based obligations and includes oversight, documentation and robustness requirements for relevant systems. It accompanies investment and adoption policies.",
+        "modelUse": "Offer an adjustable assurance-versus-rollout trade-off. Do not assign an automatic EU innovation or military penalty; the simulator does not implement legal advice.",
+        "kind": "policy-explanation",
+        "dateKind": "last-updated"
+      },
+      {
+        "id": "us-ai-action-2025",
+        "title": "America’s AI Action Plan",
+        "organization": "White House",
+        "url": "https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/",
+        "date": "2025-07-23",
+        "claim": "The administration states an objective of US AI leadership, with innovation, infrastructure and international-security pillars, faster buildout and full-stack AI exports.",
+        "modelUse": "An attributed government strategy can inform an editable infrastructure/export policy preset. It is not evidence of achieved domination or a universal public motive.",
+        "kind": "stated-policy",
+        "originalReport": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf"
+      },
+      {
+        "id": "china-ai-plus-2025",
+        "title": "State Council AI Plus guideline",
+        "organization": "State Council of the People’s Republic of China",
+        "url": "https://www.gov.cn/zhengce/content/202508/content_7037861.htm",
+        "date": "2025-08-26",
+        "claim": "The guideline calls for AI diffusion across science, industry, consumption, public services, governance and cooperation, with stronger models, data, compute, open-source ecosystems and talent.",
+        "modelUse": "An attributed industrial-diffusion policy preset; announced penetration targets are ambitions, not achieved capabilities or proof of intentions toward other populations.",
+        "kind": "stated-policy",
+        "officialEnglishSummary": "https://english.www.gov.cn/policies/latestreleases/202508/27/content_WS68ae7976c6d0868f4e8f51a0.html",
+        "retrievalNote": "Original page was indexed but direct retrieval returned 403; content checked against the government-hosted English summary dated 2025-08-27."
+      },
+      {
+        "id": "ec-critical-medicines-2025",
+        "title": "Critical Medicines Alliance strategic report",
+        "organization": "European Commission / Critical Medicines Alliance",
+        "url": "https://health.ec.europa.eu/latest-updates/critical-medicines-alliance-report-recommends-priority-actions-strengthen-supply-medicines-eu-and-2025-02-28_en",
+        "date": "2025-02-28",
+        "claim": "The report identifies concentrated production of some active ingredients and raw materials, investment and competitiveness pressures, and a need for diversified supply and stronger manufacturing.",
+        "modelUse": "Track precursors, active pharmaceutical ingredients and finished medicines separately. Supplier exposure differs by product; do not assume China monopolises medicines.",
+        "kind": "policy-analysis",
+        "originalReport": "https://health.ec.europa.eu/document/download/3da9dfc0-c5e0-4583-a0f1-1652c7c18c3c_en?filename=hera_cma_strat-report_en.pdf"
+      },
+      {
+        "id": "iea-minerals-2026",
+        "title": "Global Critical Minerals Outlook 2026: Executive Summary",
+        "organization": "International Energy Agency",
+        "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary",
+        "date": "2026-07-16",
+        "claim": "Refining became more concentrated for most assessed minerals in 2025. Indonesia dominated recent nickel expansion; China dominated growth for several other key energy minerals.",
+        "modelUse": "Represent mineral-specific processing concentration, trade disruption, inventory, diversification and substitution delays. Refining is distinct from mining and final manufacturing.",
+        "kind": "research-report",
+        "dataPeriod": "2025–2026"
+      },
+      {
+        "id": "eurostat-renewables-2024",
+        "title": "Renewables accounted for 47.5% of EU electricity consumption",
+        "organization": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260114-1",
+        "date": "2026-01-14",
+        "claim": "Renewables represented 47.5% of gross EU electricity consumption in 2024. Member-state electricity systems differ substantially.",
+        "modelUse": "Keep generation mix separate from reliability. Delivered power depends on grids, storage, interconnection and dispatchable resources, not a fixed green-policy penalty.",
+        "kind": "official-statistics",
+        "dataPeriod": "2024"
+      },
+      {
+        "id": "nato-ai-2024",
+        "title": "Summary of NATO’s revised AI strategy",
+        "organization": "NATO",
+        "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/summary-of-natos-revised-artificial-intelligence-ai-strategy",
+        "date": "2024-07-10",
+        "claim": "The strategy emphasises responsible use, interoperability, data, talent, testing and adoption. Its principles include accountability, reliability, explainability and governability.",
+        "modelUse": "Model AI as uncertain decision support with human authority, training and integration requirements; NATO is an affiliation, not a pooled national economy.",
+        "kind": "stated-policy"
+      },
+      {
+        "id": "nato-digital-2026",
+        "title": "Alliance Digital Strategy",
+        "organization": "NATO",
+        "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2026/01/13/alliance-digital-strategy",
+        "date": "2026-01-13",
+        "claim": "The strategy calls for interoperable digital services, data access, AI-enabled capabilities, skills and adoption of suitable commercial technology.",
+        "modelUse": "Allied interoperability and shared services may help access, but do not erase national ownership, budgets, availability or supplier dependencies.",
+        "kind": "stated-policy"
+      },
+      {
+        "id": "ncsc-ai-cyber-2027",
+        "title": "Impact of AI on the cyber threat from now to 2027",
+        "organization": "UK National Cyber Security Centre",
+        "url": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027",
+        "date": "2025-05-07",
+        "claim": "The assessment expects AI to increase the pace and scale of existing cyber threats while also supporting defenders. Outcomes depend on expertise, data, resources and adoption.",
+        "modelUse": "Bounded abstract attack and defence modifiers with uncertainty; no operational exploit instructions, targeting advice or guaranteed outcomes.",
+        "kind": "assessment",
+        "dataPeriod": "Forecast to 2027",
+        "release": "https://www.ncsc.gov.uk/news/ai-to-2027-threat-assessment"
+      },
+      {
+        "id": "aaro-historical-2024",
+        "title": "Historical Record Report, Volume I",
+        "organization": "US Department of Defense / AARO",
+        "url": "https://media.defense.gov/2024/Mar/08/2003409233/-1/-1/0/DOPSR-2024-0263-AARO-HISTORICAL-RECORD-REPORT-VOLUME-1-2024.PDF",
+        "date": "2024-03-08",
+        "claim": "AARO’s public historical review reported no verifiable evidence that the US government or companies had reverse-engineered extraterrestrial technology.",
+        "modelUse": "No verified basis for an alien-technology advantage in any national baseline. Optional fictional research must be visibly labelled and separated from evidence.",
+        "kind": "official-review"
+      }
+    ],
+    "findings": [
+      {
+        "id": "frontier-contested",
+        "type": "measured",
+        "claim": "Frontier AI leadership is contested; model performance, research volume, money and deployment are different dimensions.",
+        "sourceIds": [
+          "stanford-2026-overview",
+          "stanford-2026-rd"
+        ]
+      },
+      {
+        "id": "investment-scope",
+        "type": "measured",
+        "claim": "Private-investment comparisons exclude substantial public funding and do not describe total national capabilities.",
+        "sourceIds": [
+          "stanford-2026-economy"
+        ]
+      },
+      {
+        "id": "eu-heterogeneity",
+        "type": "measured",
+        "claim": "EU adoption varies by country, business size and sector; the EU aggregate cannot be assigned to each member.",
+        "sourceIds": [
+          "eurostat-ai-2025"
+        ]
+      },
+      {
+        "id": "announcements-not-assets",
+        "type": "stated-policy",
+        "claim": "Announced factories, spending and diffusion targets require implementation before they add usable capacity.",
+        "sourceIds": [
+          "ec-gigafactories-2026",
+          "china-ai-plus-2025"
+        ]
+      },
+      {
+        "id": "stated-strategy",
+        "type": "stated-policy",
+        "claim": "US export leadership, Chinese industrial diffusion and EU capacity-plus-assurance are attributed policy priorities, not immutable national character.",
+        "sourceIds": [
+          "us-ai-action-2025",
+          "china-ai-plus-2025",
+          "ec-gigafactories-2026",
+          "ec-ai-act-2026"
+        ]
+      },
+      {
+        "id": "physical-dependencies",
+        "type": "measured",
+        "claim": "Advanced AI depends on internationally connected hardware supply and delivered electricity.",
+        "sourceIds": [
+          "stanford-2026-rd",
+          "iea-ai-2026"
+        ]
+      },
+      {
+        "id": "supply-chain-scope",
+        "type": "measured",
+        "claim": "Minerals and medicines require product- and production-stage-specific dependencies rather than a single country monopoly assumption.",
+        "sourceIds": [
+          "iea-minerals-2026",
+          "ec-critical-medicines-2025"
+        ]
+      },
+      {
+        "id": "assurance-tradeoff",
+        "type": "model-assumption",
+        "claim": "Testing and oversight may slow initial deployment while reducing some failure and recovery costs; direction and size are scenario assumptions.",
+        "sourceIds": [
+          "ec-ai-act-2026",
+          "nato-ai-2024"
+        ]
+      },
+      {
+        "id": "bounded-ai-support",
+        "type": "model-assumption",
+        "claim": "AI can influence detection, coordination, research and resource efficiency, but every simulated attack and defence remains uncertain.",
+        "sourceIds": [
+          "ncsc-ai-cyber-2027",
+          "nato-ai-2024"
+        ]
+      },
+      {
+        "id": "green-reliability",
+        "type": "model-assumption",
+        "claim": "Energy security is delivered power and system flexibility, not an inverse score for renewable penetration.",
+        "sourceIds": [
+          "iea-ai-2026",
+          "eurostat-renewables-2024"
+        ]
+      },
+      {
+        "id": "identity-not-aggression",
+        "type": "model-assumption",
+        "claim": "Population religion, ethnicity or nationality must not mechanically determine aggression. Represent named leadership goals, institutions, resources and scenario decisions separately.",
+        "sourceIds": []
+      },
+      {
+        "id": "fiction-separate",
+        "type": "evidence-boundary",
+        "claim": "No verified alien technology is assigned to a country. Any such capability is an explicitly fictional optional scenario.",
+        "sourceIds": [
+          "aaro-historical-2024"
+        ]
+      }
+    ],
+    "anchors": {
+      "usa": {
+        "name": "United States",
+        "kind": "country",
+        "actorIds": [
+          "usa"
+        ],
+        "claims": [
+          "frontier-contested",
+          "investment-scope",
+          "physical-dependencies",
+          "stated-strategy"
+        ],
+        "sourceIds": [
+          "stanford-2026-overview",
+          "stanford-2026-rd",
+          "stanford-2026-economy",
+          "us-ai-action-2025"
+        ],
+        "measures": [
+          {
+            "metric": "notableModels",
+            "value": 59,
+            "unit": "models",
+            "period": 2025,
+            "scope": "US-associated notable models",
+            "sourceId": "stanford-2026-rd"
+          },
+          {
+            "metric": "privateAIInvestment",
+            "value": 285.88,
+            "unit": "billion USD",
+            "period": 2025,
+            "scope": "US private investment; not all public AI spending",
+            "sourceId": "stanford-2026-economy"
+          }
+        ],
+        "initialIndices": {
+          "sovereignAI": 0.88,
+          "importReliance": 0.32,
+          "energySecurity": 0.76,
+          "chipAccess": 0.8,
+          "cloudAccess": 0.92,
+          "talent": 0.88
+        },
+        "indexStatus": "Illustrative, editable dimensionless scenario priors; not measured national capability, forecasts, percentages, FLOP, GPU inventories or calibrated combat effectiveness."
+      },
+      "china": {
+        "name": "China",
+        "kind": "country",
+        "actorIds": [
+          "china"
+        ],
+        "claims": [
+          "frontier-contested",
+          "investment-scope",
+          "physical-dependencies",
+          "stated-strategy"
+        ],
+        "sourceIds": [
+          "stanford-2026-overview",
+          "stanford-2026-rd",
+          "stanford-2026-economy",
+          "china-ai-plus-2025"
+        ],
+        "measures": [
+          {
+            "metric": "notableModels",
+            "value": 35,
+            "unit": "models",
+            "period": 2025,
+            "scope": "China-associated notable models",
+            "sourceId": "stanford-2026-rd"
+          },
+          {
+            "metric": "privateAIInvestment",
+            "value": 12.41,
+            "unit": "billion USD",
+            "period": 2025,
+            "scope": "China private investment; public funding not fully represented",
+            "sourceId": "stanford-2026-economy"
+          }
+        ],
+        "initialIndices": {
+          "sovereignAI": 0.85,
+          "importReliance": 0.38,
+          "energySecurity": 0.77,
+          "chipAccess": 0.67,
+          "cloudAccess": 0.86,
+          "talent": 0.87
+        },
+        "indexStatus": "Illustrative, editable dimensionless scenario priors; not measured national capability, forecasts, percentages, FLOP, GPU inventories or calibrated combat effectiveness."
+      },
+      "eu": {
+        "name": "European Union",
+        "kind": "affiliation-only",
+        "actorIds": [],
+        "membershipTag": "EU",
+        "memberActorIds": [
+          "austria",
+          "belgium",
+          "bulgaria",
+          "croatia",
+          "cyprus",
+          "czechia",
+          "denmark",
+          "estonia",
+          "finland",
+          "france",
+          "germany",
+          "greece",
+          "hungary",
+          "ireland",
+          "italy",
+          "latvia",
+          "lithuania",
+          "luxembourg",
+          "malta",
+          "netherlands",
+          "poland",
+          "portugal",
+          "romania",
+          "slovakia",
+          "slovenia",
+          "spain",
+          "sweden"
+        ],
+        "claims": [
+          "eu-heterogeneity",
+          "announcements-not-assets",
+          "assurance-tradeoff"
+        ],
+        "sourceIds": [
+          "eurostat-ai-2025",
+          "ec-gigafactories-2026",
+          "ec-ai-act-2026"
+        ],
+        "measures": [
+          {
+            "metric": "enterpriseAIAdoption",
+            "value": 20.0,
+            "unit": "percent",
+            "period": 2025,
+            "scope": "EU enterprises with at least 10 persons employed in covered sectors",
+            "sourceId": "eurostat-ai-2025"
+          }
+        ],
+        "initialIndices": {},
+        "indexStatus": "No EU actor or pooled AI ledger. Country priors must be supplied individually; neither a uniform EU penalty nor a single member-state average is factual.",
+        "illustrativeMemberTemplate": {
+          "sovereignAI": 0.6,
+          "importReliance": 0.55,
+          "energySecurity": 0.73,
+          "chipAccess": 0.75,
+          "cloudAccess": 0.82,
+          "talent": 0.76
+        },
+        "templateStatus": "Illustrative, editable dimensionless scenario priors; not measured national capability, forecasts, percentages, FLOP, GPU inventories or calibrated combat effectiveness."
+      },
+      "europe_investment_comparator": {
+        "name": "Europe (report region)",
+        "kind": "statistical-region-only",
+        "actorIds": [],
+        "sourceIds": [
+          "stanford-2026-economy"
+        ],
+        "measures": [
+          {
+            "metric": "privateAIInvestment",
+            "value": 20.92,
+            "unit": "billion USD",
+            "period": 2025,
+            "scope": "Europe as defined in AI Index; not the EU aggregate",
+            "sourceId": "stanford-2026-economy"
+          }
+        ],
+        "initialIndices": {},
+        "indexStatus": "Display-only statistical comparator; never a national ledger."
+      }
+    },
+    "countryEvidence": {
+      "denmark": {
+        "actorId": "denmark",
+        "kind": "measured-adoption-only",
+        "sourceIds": [
+          "eurostat-ai-2025"
+        ],
+        "measures": [
+          {
+            "metric": "enterpriseAIAdoption",
+            "value": 42.0,
+            "unit": "percent",
+            "period": 2025,
+            "scope": "Enterprises with at least 10 persons employed in covered sectors",
+            "sourceId": "eurostat-ai-2025"
+          }
+        ],
+        "doNotInfer": "Do not copy business adoption into sovereign AI, military readiness or reliability."
+      },
+      "finland": {
+        "actorId": "finland",
+        "kind": "measured-adoption-only",
+        "sourceIds": [
+          "eurostat-ai-2025"
+        ],
+        "measures": [
+          {
+            "metric": "enterpriseAIAdoption",
+            "value": 37.8,
+            "unit": "percent",
+            "period": 2025,
+            "scope": "Enterprises with at least 10 persons employed in covered sectors",
+            "sourceId": "eurostat-ai-2025"
+          }
+        ],
+        "doNotInfer": "Do not copy business adoption into sovereign AI, military readiness or reliability."
+      },
+      "sweden": {
+        "actorId": "sweden",
+        "kind": "measured-adoption-only",
+        "sourceIds": [
+          "eurostat-ai-2025"
+        ],
+        "measures": [
+          {
+            "metric": "enterpriseAIAdoption",
+            "value": 35.0,
+            "unit": "percent",
+            "period": 2025,
+            "scope": "Enterprises with at least 10 persons employed in covered sectors",
+            "sourceId": "eurostat-ai-2025"
+          }
+        ],
+        "doNotInfer": "Do not copy business adoption into sovereign AI, military readiness or reliability."
+      },
+      "poland": {
+        "actorId": "poland",
+        "kind": "measured-adoption-only",
+        "sourceIds": [
+          "eurostat-ai-2025"
+        ],
+        "measures": [
+          {
+            "metric": "enterpriseAIAdoption",
+            "value": 8.4,
+            "unit": "percent",
+            "period": 2025,
+            "scope": "Enterprises with at least 10 persons employed in covered sectors",
+            "sourceId": "eurostat-ai-2025"
+          }
+        ],
+        "doNotInfer": "Do not copy business adoption into sovereign AI, military readiness or reliability."
+      }
+    },
+    "policyPresets": [
+      {
+        "id": "infrastructure_export",
+        "name": "Infrastructure and export leadership",
+        "referenceActors": [
+          "usa"
+        ],
+        "sourceIds": [
+          "us-ai-action-2025"
+        ],
+        "assurance": 0.5,
+        "domesticPreference": 0.6,
+        "tradeOpenness": 0.8,
+        "weights": {
+          "compute": 0.3,
+          "energy": 0.22,
+          "talent": 0.18,
+          "adoption": 0.2,
+          "assurance": 0.1
+        },
+        "description": "Build capacity and scale exports; supplier exposure and infrastructure costs remain.",
+        "numericStatus": "Designer-selected scenario weights, not extracted government budget shares or measured policy effects.",
+        "editableForAnyCountry": true
+      },
+      {
+        "id": "industrial_diffusion",
+        "name": "Industrial diffusion and domestic capacity",
+        "referenceActors": [
+          "china"
+        ],
+        "sourceIds": [
+          "china-ai-plus-2025"
+        ],
+        "assurance": 0.58,
+        "domesticPreference": 0.76,
+        "tradeOpenness": 0.62,
+        "weights": {
+          "compute": 0.24,
+          "energy": 0.18,
+          "talent": 0.18,
+          "adoption": 0.28,
+          "assurance": 0.12
+        },
+        "description": "Spread useful AI across production and services while developing domestic capability.",
+        "numericStatus": "Designer-selected scenario weights, not extracted government budget shares or measured policy effects.",
+        "editableForAnyCountry": true
+      },
+      {
+        "id": "capacity_assurance",
+        "name": "Sovereign capacity and assurance",
+        "referenceActors": [],
+        "referenceAffiliations": [
+          "EU"
+        ],
+        "sourceIds": [
+          "ec-gigafactories-2026",
+          "ec-ai-act-2026"
+        ],
+        "assurance": 0.8,
+        "domesticPreference": 0.65,
+        "tradeOpenness": 0.75,
+        "weights": {
+          "compute": 0.24,
+          "energy": 0.18,
+          "talent": 0.2,
+          "adoption": 0.18,
+          "assurance": 0.2
+        },
+        "description": "Combine compute investment, skills and assessed deployment; assurance may add time and resilience.",
+        "numericStatus": "Designer-selected scenario weights, not extracted government budget shares or measured policy effects.",
+        "editableForAnyCountry": true
+      },
+      {
+        "id": "diversified_resilience",
+        "name": "Diversified resilient stack",
+        "referenceActors": [],
+        "sourceIds": [
+          "iea-ai-2026",
+          "nato-ai-2024"
+        ],
+        "assurance": 0.76,
+        "domesticPreference": 0.5,
+        "tradeOpenness": 0.82,
+        "weights": {
+          "compute": 0.18,
+          "energy": 0.27,
+          "talent": 0.18,
+          "adoption": 0.17,
+          "assurance": 0.2
+        },
+        "description": "Prioritise recoverability, power continuity and multiple suppliers.",
+        "numericStatus": "Designer-selected scenario weights, not extracted government budget shares or measured policy effects.",
+        "editableForAnyCountry": true
+      },
+      {
+        "id": "rapid_adoption",
+        "name": "Rapid adoption of available tools",
+        "referenceActors": [],
+        "sourceIds": [
+          "eurostat-ai-2025",
+          "ncsc-ai-cyber-2027"
+        ],
+        "assurance": 0.4,
+        "domesticPreference": 0.35,
+        "tradeOpenness": 0.9,
+        "weights": {
+          "compute": 0.14,
+          "energy": 0.14,
+          "talent": 0.2,
+          "adoption": 0.42,
+          "assurance": 0.1
+        },
+        "description": "Deploy available local and imported tools quickly; integration errors and supplier access remain constraints.",
+        "numericStatus": "Designer-selected scenario weights, not extracted government budget shares or measured policy effects.",
+        "editableForAnyCountry": true
+      }
+    ],
+    "supplyChains": [
+      {
+        "id": "advanced_chips",
+        "name": "Advanced computing hardware",
+        "stages": [
+          "design",
+          "fabrication",
+          "packaging",
+          "memory",
+          "equipment"
+        ],
+        "supplierGroups": [
+          "United States",
+          "Taiwan",
+          "South Korea",
+          "Japan",
+          "European countries",
+          "China",
+          "other"
+        ],
+        "sourceIds": [
+          "stanford-2026-rd"
+        ],
+        "modelUse": "Represent hardware delivery and replacement limits separately from access to existing chips and cloud services. Supplier groups are illustrative, not quantified market shares."
+      },
+      {
+        "id": "cloud_models",
+        "name": "Cloud and model services",
+        "stages": [
+          "hosted inference",
+          "licensed models",
+          "local deployment",
+          "connectivity"
+        ],
+        "supplierGroups": [
+          "domestic providers",
+          "US-based providers",
+          "China-based providers",
+          "European providers",
+          "other"
+        ],
+        "sourceIds": [
+          "stanford-2026-rd",
+          "nato-digital-2026"
+        ],
+        "modelUse": "Imported access can improve adoption while creating access, network, currency and supplier concentration exposure. A downloaded deployable model need not stop when its origin country disconnects."
+      },
+      {
+        "id": "medicine",
+        "name": "Medicine production",
+        "stages": [
+          "chemical precursors",
+          "active pharmaceutical ingredients",
+          "formulation and finishing",
+          "distribution"
+        ],
+        "supplierGroups": [
+          "China",
+          "India",
+          "European countries",
+          "United States",
+          "other"
+        ],
+        "sourceIds": [
+          "ec-critical-medicines-2025"
+        ],
+        "modelUse": "Dependencies are product-specific. Generic, patented and biologic medicines have different chains. Track inventory, approved substitutes, financing and shipping. No blanket Chinese medicine monopoly or unverified import share."
+      },
+      {
+        "id": "energy_materials",
+        "name": "Energy and technology minerals",
+        "stages": [
+          "mining",
+          "refining",
+          "component manufacture",
+          "assembly",
+          "recycling"
+        ],
+        "supplierGroups": [
+          "China",
+          "Indonesia",
+          "other mining countries",
+          "other refiners and manufacturers"
+        ],
+        "sourceIds": [
+          "iea-minerals-2026"
+        ],
+        "modelUse": "Separate concentration at each stage, stocks and substitution delays. The listed groups do not encode shares or claim all green technology is Chinese."
+      },
+      {
+        "id": "delivered_energy",
+        "name": "Delivered electricity",
+        "stages": [
+          "generation",
+          "grid delivery",
+          "storage and flexibility",
+          "backup"
+        ],
+        "supplierGroups": [
+          "domestic generation",
+          "interconnected neighbours",
+          "fuel suppliers",
+          "equipment suppliers"
+        ],
+        "sourceIds": [
+          "iea-ai-2026",
+          "eurostat-renewables-2024"
+        ],
+        "modelUse": "Renewable share, imported fuel exposure, grid reliability and firm power are distinct. All technologies incur capital, maintenance and replacement constraints."
+      }
+    ],
+    "modelGuidance": {
+      "status": "Dimensionless educational scenario model; no calibrated prediction of real conflicts.",
+      "indices": {
+        "sovereignAI": "Domestic ability to develop, adapt, operate and maintain AI; distinct from access to the best imported model.",
+        "importReliance": "Fraction-like scenario index for exposure to foreign AI tooling and hardware; not an observed import percentage.",
+        "energySecurity": "Continuity of power actually delivered to modeled services, independent of energy source branding.",
+        "chipAccess": "Ability to obtain and replace suitable computing hardware; existing inventories should decay with a lag.",
+        "cloudAccess": "Access to useful hosted or locally deployed compute and models after connectivity and supplier constraints.",
+        "talent": "Training, integration and maintenance skill; spending does not instantly create expertise.",
+        "medicineImportReliance": "Optional product-aggregated scenario dependence; not a national factual statistic without a specific product basket.",
+        "tradeOpenness": "Editable access and diversification posture, not a moral or political score.",
+        "assurance": "Editable testing, validation and governance effort, 0..1; may cost time and reduce some error/recovery costs."
+      },
+      "effects": [
+        "Investment increases capacity only after build, training and integration delays; money is not immediate usable compute.",
+        "Usable AI support combines available compute, delivered power, trained people, reliable data and connectivity. Avoid treating any one national rank as a universal multiplier.",
+        "Track domestic capacity and imported tooling separately. Permit substitution, local operation, stocks and diversification; do not zero every imported model on a border closure.",
+        "Defence support may improve anomaly detection, prioritisation and restoration coordination. Attack support may alter abstract campaign tempo or success probability. Both remain bounded, probabilistic and subject to countermeasures.",
+        "Couple AI support to service outages and resources without a runaway positive-feedback collapse. Cap effects, include diminishing returns and recovery paths.",
+        "Assurance is an adjustable rollout/reliability trade-off, not a country-specific fixed debuff. No empirical elasticity is claimed.",
+        "Model human decisions and leadership objectives separately from religion, ethnicity and nationality. Governance, ideology and disputed territory require explicit actor-specific context and dated provenance.",
+        "Preserve country ownership and budgets. NATO and EU membership permit optional cooperation relationships, not duplicate pooled economies.",
+        "Keep claims, observed measures, government targets, scenario priors and forecast outputs visibly distinguishable."
+      ],
+      "uncertainty": {
+        "indexRange": [
+          0,
+          1
+        ],
+        "recommendedSensitivityDelta": 0.2,
+        "interpretation": "Sensitivity delta is an experiment setting, not a statistical confidence interval.",
+        "calibration": "No empirical calibration of combat multipliers, assurance effects or national dimensionless priors."
+      },
+      "sciFi": {
+        "defaultEnabled": false,
+        "nationalBaselineBonus": 0,
+        "label": "FICTIONAL: speculative technology",
+        "eligibility": "Any actor satisfying scenario research rules; never attributed to a real country as verified capability.",
+        "sourceIds": [
+          "aaro-historical-2024"
+        ]
+      },
+      "integration": {
+        "actorAliases": {
+          "us": "usa",
+          "united_states": "usa"
+        },
+        "euIsActor": false,
+        "natoIsActor": false,
+        "policySelection": "Any country can use any preset; referenceActors describe source context only.",
+        "noFixedEUAssurancePenalty": true
+      }
+    },
+    "globalMeasures": [
+      {
+        "metric": "dataCentreElectricity",
+        "value": 485,
+        "unit": "TWh",
+        "period": 2025,
+        "scope": "Global data-centre electricity demand, not AI alone",
+        "sourceId": "iea-ai-2026",
+        "status": "observed estimate"
+      },
+      {
+        "metric": "dataCentreElectricity",
+        "value": 950,
+        "unit": "TWh",
+        "period": 2030,
+        "scope": "Global data-centre electricity demand",
+        "sourceId": "iea-ai-2026",
+        "status": "IEA projection"
+      },
+      {
+        "metric": "renewableElectricityShare",
+        "value": 47.5,
+        "unit": "percent",
+        "period": 2024,
+        "scope": "EU gross electricity consumption",
+        "sourceId": "eurostat-renewables-2024"
+      }
+    ],
+    "qualityNotes": [
+      "The latest available evidence has different observation years. Display the period beside each number.",
+      "Country model priors are invented normalized inputs informed only qualitatively by the literature; no source supplies those scores.",
+      "US/China model benchmarks, investment totals and Eurostat adoption have different denominators and cannot be combined as if commensurate.",
+      "Private funding omits government funding. Europe and the EU are distinct scopes.",
+      "No unsupported physical compute inventories, classified military capability estimates, real infrastructure facility coordinates or offensive procedures are included."
+    ]
+  },
+  "assumptions": [
+    "GDP and observed military/R&D inputs retain their source year and scope. Campaign credits compress relative capacity and time rather than represent observed dollars spent in battle.",
+    "NATO and EU are affiliations; national resources are counted once. Alignment beyond treaty membership is an explicit scenario assumption.",
+    "Five strategic allocation shares describe an assumed annual envelope, not government-wide fiscal accounts or measured national spending allocations.",
+    "AI influence is configurable, bounded and constrained by imported access, delivered power, services, funded development and policy. No inevitable AI-dominant outcome is claimed.",
+    "All unmeasured capability, trade, cloud, chip, medicine and policy indices are scenario priors. A proxy is not a verified national capability measurement.",
+    "Historical renewable electricity share is not a reliability or ideology score. Energy investment supports resilience irrespective of the political label of generation.",
+    "No country receives a verified alien-technology advantage. The optional beneficiary selector creates a fictional what-if research advantage only."
+  ],
+  "rosterCount": 26
+}

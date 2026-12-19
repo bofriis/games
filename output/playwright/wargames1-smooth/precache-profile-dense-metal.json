@@ -1,0 +1,22 @@
+[
+  {
+    "mode": "metal",
+    "cpuCanvas": false,
+    "frames": 58,
+    "median": 66.60000000000036,
+    "max": 83.40000000000055,
+    "meanAnimateMs": 0.7189655165220129,
+    "renderer": "webgl",
+    "satellites": 120,
+    "context": {
+      "alpha": true,
+      "colorSpace": "srgb",
+      "colorType": "unorm8",
+      "desynchronized": false,
+      "toneMapping": {
+        "mode": "standard"
+      },
+      "willReadFrequently": false
+    }
+  }
+]

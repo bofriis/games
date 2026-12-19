@@ -1,0 +1,24 @@
+{
+  "file": "space-openai-6.0-astra-ultra.html",
+  "sha256": "2a5935254c7e4052e1f6364afc2e5202cfe90ac938695a62edd532ac6bd27ffb",
+  "parsedScripts": 9,
+  "matching": {
+    "encounterTrailSource": true,
+    "encounterDifferenceSource": true,
+    "nbodyEngineSource": true,
+    "impactPlannerSource": true,
+    "climateModelSource": true,
+    "output/playwright/space-astra-stream-adapter-source.js": true,
+    "output/playwright/space-astra-encounter-outcome-ui-source.js": true,
+    "output/playwright/space-astra-climate-bridge-source.js": true,
+    "output/playwright/space-astra-climate-ui-source.js": true,
+    "output/playwright/space-astra-climate-ui-styles.css": true
+  },
+  "uniqueIds": 164,
+  "literalDOMRefs": 144,
+  "unresolved": [],
+  "originalSHA256": "0411406054c0dbf092acdad12011dc3ba8ede968aa80ea917061fec17f30ce3e",
+  "engineSHA256": "f745d4fea21bf5c9ea5e5ac0d0836a79fe7c0ec0a2bb54182eb80698d25cab79",
+  "plannerSHA256": "d7b609f4b8e14a5d0fe1f9621a6456b2261f1ecaf1d8b682a4d59dc508852410",
+  "climateModelSHA256": "a184059cdef0060e4219060725e75614605d11a4fa8216094b641285387083ad"
+}

@@ -1,0 +1,119 @@
+{
+  "sourceHash": "0d882dad9b87c71246b3e2d0a83efccf2cc6c6d1b306d34ba3a5db440937874c",
+  "fixture": "Saved real T0=2027-03-07T23:27 ±10y natural states; exact packaged local launch helpers with Earth target and selected catalogue visitor",
+  "cases": [
+    {
+      "visitor": "chicxulub",
+      "plan": {
+        "status": "target-contact-predicted",
+        "success": true,
+        "targetContact": true,
+        "plannedPositionKm": [
+          5191290567.282228,
+          -2125647568.0811887,
+          -14560869635.866089
+        ],
+        "positionCorrectionKm": [
+          2326226767.1074553,
+          -29119006.1387733,
+          -9390437284.359991
+        ],
+        "predictedContactTimeSeconds": 315580994.2217508,
+        "evaluations": 21,
+        "iterations": 5,
+        "elapsedMs": 22296.513417000002,
+        "reducedBodyCount": 11,
+        "reducedBodyIds": [
+          "sun",
+          "mercury",
+          "venus",
+          "earth",
+          "mars",
+          "jupiter",
+          "saturn",
+          "uranus",
+          "neptune",
+          "moon",
+          "visitor"
+        ],
+        "collapsed": [
+          {
+            "parentId": "mars",
+            "bodyIds": [
+              "phobos",
+              "deimos"
+            ]
+          },
+          {
+            "parentId": "jupiter",
+            "bodyIds": [
+              "io",
+              "europa",
+              "ganymede",
+              "callisto"
+            ]
+          },
+          {
+            "parentId": "saturn",
+            "bodyIds": [
+              "mimas",
+              "enceladus",
+              "tethys",
+              "dione",
+              "rhea",
+              "titan",
+              "iapetus"
+            ]
+          },
+          {
+            "parentId": "uranus",
+            "bodyIds": [
+              "miranda",
+              "ariel",
+              "umbriel",
+              "titania",
+              "oberon"
+            ]
+          },
+          {
+            "parentId": "neptune",
+            "bodyIds": [
+              "proteus",
+              "triton"
+            ]
+          }
+        ],
+        "method": "Reduced coupled major-body shooting; finite-difference Newton correction of visitor initial position, fixed initial velocity",
+        "grazingRefinement": null,
+        "verified": false,
+        "requiresFullModelValidation": true,
+        "targetId": "earth",
+        "visitorId": "visitor",
+        "endpointDistanceKm": 6376.508399999823,
+        "predictedContact": {
+          "branch": "actual",
+          "pair": [
+            3,
+            10
+          ],
+          "contactDistanceKm": 6376.5084,
+          "timeSeconds": 315580994.2217508,
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "targetApproach": {
+          "timeSeconds": 315580994.2217508,
+          "distanceKm": 6376.5084,
+          "surfaceGapKm": 0,
+          "relativeSpeedKmS": 37.244984144750404,
+          "radialSpeedKmS": -37.242528720075235
+        },
+        "reason": "Reduced model reached the selected target surface; full model verification is still required.",
+        "failure": null
+      },
+      "plannerWallMs": 22296.766875
+    }
+  ]
+}

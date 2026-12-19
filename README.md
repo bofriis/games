@@ -1,6 +1,6 @@
 # Browser Games
 
-This repository contains 51 standalone browser games and interactive demos. Clone the repository and open any linked HTML file in a modern browser; no build step is required.
+This repository contains 52 standalone browser games and interactive demos, plus a local SNES ROM loader. Clone the repository and open any linked HTML file in a modern browser; no build step is required.
 
 ## Aquarium and Ocean
 
@@ -16,9 +16,9 @@ This repository contains 51 standalone browser games and interactive demos. Clon
 - [OpenAI 5.4 Mini - low](aquarium-openai-5.4-mini-low.html)
 - [OpenAI 5.4 Mini - optimized](aquarium-openai-5.4-mini-low-optimized.html)
 - [OpenAI 5.4 Mini - optimized alternate](aquarium-openai.5.4-mini-low-optimized.html)
-- [OpenAI 5.4 - extra high](aquarium-openai-5.4xhigh.html)
+- [OpenAI 5.4 - extra high](aquarium-openai-5.4-xhigh.html)
 - [OpenAI 5.5 - low](aquarium-openai-5.5-low.html)
-- [OpenAI 5.5 - ultra](aquarium-openai.5.5-ultra.html)
+- [OpenAI 5.5 - ultra](aquarium-openai-5.5-ultra.html)
 - [OpenAI 5.6 Sol - ultra](aquarium-openai-5.6sol-ultra.html)
 - [OpenAI GPT-OSS 120B](aquarium-openai-gpt-oss-120b.html)
 - [Spark - medium](aquarium-spark-medium.html)
@@ -48,6 +48,10 @@ This repository contains 51 standalone browser games and interactive demos. Clon
 - [TRON - OpenAI 5.5 extra high](tron-openai-5.5-extrahigh.html)
 - [TRON 3D](tron-3d-openai-5.5-extrahigh.html)
 
+## Emulation
+
+- [SNES ROM Loader](prince-of-persia-snes.html)
+
 ## Racing and Vehicles
 
 - [Retro Racing](racer.html)
@@ -67,3 +71,4 @@ This repository contains 51 standalone browser games and interactive demos. Clon
 - [Bacteria Culture Simulation](bacteria.html)
 - [Bacteria Fluorescence Lab](bacteria-claude.html)
 - [Battery Simulation](bateria.html)
+- [Viva Primoria 3D](primoria-openai-6.2sol-xhigh.html) — offline artificial-life ocean for WebGL 2. Drag in Orbit mode to rotate and tilt, switch to Move to pan, and pinch or scroll to zoom. Top restores the overhead view.

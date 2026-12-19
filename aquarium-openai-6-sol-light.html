@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarium</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow: hidden; font: 14px system-ui, sans-serif; color: #163d3c; background: #dcece8; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  header { position: fixed; top: 28px; left: 32px; pointer-events: none; }
+  h1 { margin: 0 0 6px; font-size: 26px; font-weight: 600; letter-spacing: 0; }
+  .status { color: #486b65; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .live { display: inline-block; width: 7px; height: 7px; background: #24846b; border-radius: 50%; margin-right: 7px; }
+  footer { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px; background: #f9fcfaf0; border: 1px solid #bed2ca; border-radius: 8px; box-shadow: 0 6px 28px #153b3612; max-width: calc(100% - 24px); }
+  button { height: 42px; min-width: 42px; padding: 0 12px; border: 0; border-radius: 5px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  button:hover { background: #e4eee9; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #c65c41; outline-offset: 3px; }
+  button:disabled { opacity: .4; cursor: default; }
+  #feed { background: #1e6557; color: white; white-space: nowrap; padding: 0 18px; }
+  #feed:hover { background: #164f43; }
+  .icon { font-size: 20px; padding: 0; }
+  .divider { height: 24px; width: 1px; background: #d1ded7; }
+  label { display: flex; align-items: center; gap: 6px; padding: 0 7px; white-space: nowrap; font-size: 12px; }
+  input { accent-color: #1e6557; width: 16px; height: 16px; }
+  #message { position: fixed; top: 45%; left: 50%; transform: translate(-50%, -50%); max-width: 300px; text-align: center; line-height: 1.6; }
+  @media (max-width: 480px) { header { top: 20px; left: 20px; } footer { bottom: 16px; gap: 3px; padding: 6px; } #feed { padding: 0 12px; } label { padding: 0 3px; } }
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<header><h1>Aquarium</h1><div class="status"><span class="live"></span>14 fish <span aria-hidden="true">&middot;</span> <span id="eaten">0</span> meals <span aria-hidden="true">&middot;</span> <span id="pellets">0</span> pellets</div></header>
+<div id="message" role="status">Opening aquarium&hellip;</div>
+<footer aria-label="Aquarium controls">
+  <button id="feed" disabled>+ Feed</button>
+  <button id="pause" class="icon" title="Pause" aria-label="Pause" aria-pressed="false" disabled>&#9208;</button>
+  <button id="view" class="icon" title="Reset camera" aria-label="Reset camera" disabled>&#8634;</button>
+  <span class="divider"></span>
+  <label><input id="auto" type="checkbox" checked disabled>Auto feed</label>
+</footer>
+<script type="module">
+try {
+  const THREE = await import('three');
+  const { OrbitControls } = await import('https://cdn.jsdelivr.net/npm/three@0.155.0/examples/jsm/controls/OrbitControls.js');
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#dcece8');
+  scene.fog = new THREE.Fog('#dcece8', 140, 240);
+  const camera = new THREE.PerspectiveCamera(39, innerWidth / innerHeight, .1, 180);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.3;
+  renderer.domElement.setAttribute('aria-label', '3D aquarium with swimming fish');
+  document.body.prepend(renderer.domElement);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.minDistance = 22;
+  controls.maxDistance = 140;
+  controls.minPolarAngle = .35;
+  controls.maxPolarAngle = Math.PI / 2.05;
+  function resetView() {
+    const distance = Math.max(46, 44 / camera.aspect);
+    camera.position.set(distance * .57, distance * .43 + 5, distance * .83);
+    controls.target.set(0, 6, 0);
+    controls.update();
+  }
+  resetView();
+  scene.add(new THREE.HemisphereLight(0xe9fffa, 0x436352, 2));
+  const light = new THREE.DirectionalLight(0xfff4dc, 3);
+  light.position.set(-15, 30, 18);
+  light.castShadow = true;
+  light.shadow.mapSize.set(2048, 2048);
+  Object.assign(light.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22 });
+  light.shadow.bias = -.001;
+  scene.add(light);
+  const fill = new THREE.DirectionalLight(0xa0e9f1, 1.5);
+  fill.position.set(15, 8, -15);
+  scene.add(fill);
+  const material = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: .6, ...extra });
+  const sphere = new THREE.SphereGeometry(1, 20, 12);
+  function mesh(geometry, mat, parent, position = [0, 0, 0], scale = [1, 1, 1]) {
+    const object = new THREE.Mesh(geometry, mat);
+    object.position.set(...position);
+    object.scale.set(...scale);
+    parent.add(object);
+    return object;
+  }
+  const floor = mesh(new THREE.PlaneGeometry(300, 300), material('#c7dbd4'), scene, [0, -1.2, 0]);
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  const base = mesh(new THREE.BoxGeometry(25, .7, 15), material('#294d48'), scene, [0, -.65, 0]);
+  base.castShadow = true;
+  const gravel = mesh(new THREE.BoxGeometry(24, .7, 14), material('#738a7a'), scene, [0, -.1, 0]);
+  gravel.receiveShadow = true;
+  const glass = new THREE.MeshPhysicalMaterial({ color: '#a0e9dd', transparent: true, opacity: .075, roughness: .1, depthWrite: false, side: THREE.DoubleSide });
+  mesh(new THREE.BoxGeometry(24, 14, 14), glass, scene, [0, 7, 0]);
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(24, 14, 14)), new THREE.LineBasicMaterial({ color: '#6ea79b', transparent: true, opacity: .48 }));
+  edges.position.y = 7;
+  scene.add(edges);
+  const water = mesh(new THREE.PlaneGeometry(24, 14, 12, 8), new THREE.MeshPhysicalMaterial({ color: '#b3f1e2', transparent: true, opacity: .15, roughness: .25, metalness: .2, side: THREE.DoubleSide, depthWrite: false }), scene, [0, 13.65, 0]);
+  water.rotation.x = -Math.PI / 2;
+  const rockMat = material('#657e74');
+  const pebbleGeometry = new THREE.IcosahedronGeometry(1, 1);
+  for (let i = 0; i < 95; i++) {
+    const s = .08 + Math.random() * .21;
+    mesh(pebbleGeometry, rockMat, scene, [(Math.random() - .5) * 23, .3, (Math.random() - .5) * 13], [s * 1.5, s * .55, s]);
+  }
+  for (const [x, z, size] of [[-7, 2, 1.6], [-8, 3, 1], [7, -3, 1.9], [8, -2, 1]]) {
+    const rock = mesh(pebbleGeometry, rockMat, scene, [x, .7, z], [size, size * .8, size * .85]);
+    rock.rotation.set(.2, x, .3);
+    rock.castShadow = true;
+  }
+  const plants = [];
+  const leafMats = ['#287b57', '#459267', '#77a964'].map(c => material(c, { side: THREE.DoubleSide }));
+  for (let i = 0; i < 18; i++) {
+    const plant = new THREE.Group();
+    plant.position.set(-10.5 + Math.random() * 21, .25, -5.5 + Math.random() * 2.5);
+    scene.add(plant);
+    const height = 2 + Math.random() * 4.3;
+    for (let j = 0; j < 5; j++) {
+      const leaf = mesh(sphere, leafMats[i % 3], plant, [(j - 2) * .26, height * (.3 + j * .1), 0], [.16, height * .45, .07]);
+      leaf.rotation.z = (j - 2) * .22;
+    }
+    plants.push(plant);
+  }
+  const fish = [];
+  const colors = ['#ed8356', '#e7ba49', '#54acbd', '#dd777e'];
+  const eyeWhite = material('#faf7e9');
+  const pupil = material('#172d30', { roughness: .2 });
+  const forward = new THREE.Vector3(1, 0, 0);
+  const targetQuat = new THREE.Quaternion();
+  const direction = new THREE.Vector3();
+  const cone = new THREE.ConeGeometry(1, 1, 3);
+  for (let i = 0; i < 14; i++) {
+    const group = new THREE.Group();
+    scene.add(group);
+    const mat = material(colors[i % colors.length], { roughness: .4 });
+    const finMat = material(colors[i % colors.length], { side: THREE.DoubleSide, roughness: .7 });
+    const body = mesh(sphere, mat, group, [0, 0, 0], [.85, .42, .27]);
+    body.castShadow = true;
+    const tail = mesh(cone, finMat, group, [-.94, 0, 0], [.47, .6, .13]);
+    tail.rotation.z = -Math.PI / 2;
+    const dorsal = mesh(cone, finMat, group, [-.1, .42, 0], [.35, .45, .06]);
+    dorsal.rotation.z = .25;
+    for (const side of [-1, 1]) {
+      mesh(sphere, eyeWhite, group, [.53, .12, side * .23], [.12, .13, .055]);
+      mesh(sphere, pupil, group, [.565, .12, side * .274], [.055, .065, .024]);
+      const fin = mesh(sphere, finMat, group, [-.12, -.16, side * .31], [.23, .065, .24]);
+      fin.rotation.y = side * .45;
+    }
+    const scale = .72 + Math.random() * .38;
+    group.scale.setScalar(scale);
+    group.position.set((Math.random() - .5) * 17, 3 + Math.random() * 8, (Math.random() - .5) * 9);
+    fish.push({ group, tail, phase: Math.random() * 6.28, goal: new THREE.Vector3(), timer: 0, cooldown: 0, speed: 2 + Math.random() * 1.2 });
+  }
+  const foods = [];
+  const foodGeometry = new THREE.SphereGeometry(.12, 8, 6);
+  const foodMaterial = material('#9b4a24');
+  let eaten = 0, paused = false, time = 0, autoTimer = 0;
+  const eatenText = document.getElementById('eaten');
+  const pelletText = document.getElementById('pellets');
+  const feedButton = document.getElementById('feed');
+  const auto = document.getElementById('auto');
+  function updateCount() { pelletText.textContent = foods.length; }
+  function feed() {
+    if (paused) return;
+    const centerX = (Math.random() - .5) * 12;
+    for (let i = 0; i < 10 && foods.length < 80; i++) {
+      const pellet = mesh(foodGeometry, foodMaterial, scene, [centerX + (Math.random() - .5) * 3, 12.8 + Math.random() * .5, (Math.random() - .5) * 5]);
+      foods.push({ mesh: pellet, age: 0 });
+    }
+    updateCount();
+  }
+  function removeFood(index) {
+    scene.remove(foods[index].mesh);
+    foods.splice(index, 1);
+    updateCount();
+  }
+  const bubbles = [];
+  const bubbleMat = new THREE.MeshPhysicalMaterial({ color: '#d1fff6', transparent: true, opacity: .4, roughness: .05, metalness: .2 });
+  for (let i = 0; i < 24; i++) {
+    const bubble = mesh(sphere, bubbleMat, scene, [9 + Math.random() * .6, Math.random() * 13, -4.5], [.05, .05, .05]);
+    bubble.scale.setScalar(.035 + Math.random() * .055);
+    bubbles.push(bubble);
+  }
+  feedButton.onclick = feed;
+  const pauseButton = document.getElementById('pause');
+  pauseButton.onclick = () => {
+    paused = !paused;
+    pauseButton.innerHTML = paused ? '&#9654;' : '&#9208;';
+    pauseButton.title = paused ? 'Resume' : 'Pause';
+    pauseButton.setAttribute('aria-label', pauseButton.title);
+    pauseButton.setAttribute('aria-pressed', String(paused));
+    feedButton.disabled = paused;
+  };
+  document.getElementById('view').onclick = resetView;
+  window.addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    resetView();
+  });
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), .05);
+    if (!paused && !document.hidden) {
+      time += dt;
+      autoTimer += dt;
+      if (autoTimer > 10) { if (auto.checked && foods.length < 20) feed(); autoTimer = 0; }
+      for (let i = foods.length - 1; i >= 0; i--) {
+        const food = foods[i];
+        food.age += dt;
+        food.mesh.position.y = Math.max(.55, food.mesh.position.y - dt * .45);
+        if (food.age > 45) removeFood(i);
+      }
+      for (const f of fish) {
+        f.timer -= dt;
+        f.cooldown = Math.max(0, f.cooldown - dt);
+        let nearest = -1, distance = Infinity;
+        if (f.cooldown === 0) for (let i = 0; i < foods.length; i++) {
+          const d = f.group.position.distanceToSquared(foods[i].mesh.position);
+          if (d < distance) { distance = d; nearest = i; }
+        }
+        if (nearest >= 0) {
+          f.goal.copy(foods[nearest].mesh.position);
+          if (distance < .6) {
+            removeFood(nearest);
+            eatenText.textContent = ++eaten;
+            f.cooldown = 1.8;
+            f.timer = 0;
+          }
+        } else if (f.timer <= 0 || f.group.position.distanceToSquared(f.goal) < 1) {
+          f.goal.set((Math.random() - .5) * 20, 1.4 + Math.random() * 10.8, (Math.random() - .5) * 11);
+          f.timer = 3 + Math.random() * 5;
+        }
+        direction.subVectors(f.goal, f.group.position);
+        const length = direction.length();
+        if (length > .01) {
+          direction.divideScalar(length);
+          targetQuat.setFromUnitVectors(forward, direction);
+          f.group.quaternion.slerp(targetQuat, 1 - Math.exp(-dt * 3.5));
+          f.group.position.addScaledVector(direction, Math.min(length, dt * f.speed * (nearest >= 0 ? 1.65 : 1)));
+        }
+        f.tail.rotation.y = Math.sin(time * 12 + f.phase) * .35;
+      }
+      plants.forEach((plant, i) => { plant.rotation.z = Math.sin(time * .7 + i) * .035; });
+      bubbles.forEach((bubble, i) => {
+        bubble.position.y += dt * (1 + i * .015);
+        bubble.position.x = 9 + Math.sin(time * 1.5 + i) * .18;
+        if (bubble.position.y > 13.5) bubble.position.y = .4;
+      });
+      const positions = water.geometry.attributes.position;
+      for (let i = 0; i < positions.count; i++) positions.setZ(i, Math.sin(positions.getX(i) * .65 + time) * .035 + Math.cos(positions.getY(i) + time) * .025);
+      positions.needsUpdate = true;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  document.getElementById('message').hidden = true;
+  document.querySelectorAll('button, input').forEach(control => { control.disabled = false; });
+  animate();
+} catch (error) {
+  console.error(error);
+  document.getElementById('message').textContent = 'Aquarium could not open. Check your internet connection and enable WebGL, then reload.';
+}
+</script>
+</body>
+</html>

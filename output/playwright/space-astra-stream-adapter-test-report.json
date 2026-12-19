@@ -1,0 +1,89 @@
+{
+  "sourceSHA256": "a649c90a5e0ea723697907c3e35dc577f9f52ae8253cb4fef55a1d4e74dd8e04",
+  "trailSourceSHA256": "cbbb4cab9fb6c256ceeb3d3f4d39a3f3a3e0f60c93045128133b041525771874",
+  "checks": 126,
+  "cases": 20,
+  "passed": true,
+  "outcomes": [
+    {
+      "name": "small scheduling contract",
+      "passed": true
+    },
+    {
+      "name": "pace selection changes displayed approach motion",
+      "passed": true
+    },
+    {
+      "name": "jitter and prolonged worker stall",
+      "passed": true
+    },
+    {
+      "name": "pause drains at most an already dispatched job",
+      "passed": true
+    },
+    {
+      "name": "hidden first result bootstraps safely",
+      "passed": true
+    },
+    {
+      "name": "contiguous loaded frontier excludes gaps",
+      "passed": true
+    },
+    {
+      "name": "terminal contact neither accelerates nor overshoots",
+      "passed": true
+    },
+    {
+      "name": "terminal first slice can play from rest",
+      "passed": true
+    },
+    {
+      "name": "contact exactly at requested end stays a contact outcome",
+      "passed": true
+    },
+    {
+      "name": "cache-count backpressure preserves unread pages",
+      "passed": true
+    },
+    {
+      "name": "sparse90-day checkpoints and bounded paths",
+      "passed": true
+    },
+    {
+      "name": "cold seek, exact branch replay and stable frontier",
+      "passed": true
+    },
+    {
+      "name": "rapid seek supersedes stale reconstruction",
+      "passed": true
+    },
+    {
+      "name": "replay restarts from the first exact checkpoint",
+      "passed": true
+    },
+    {
+      "name": "paired thermal state follows live handoff and activation",
+      "passed": true
+    },
+    {
+      "name": "thermal90-day checkpoints and byte accounting",
+      "passed": true
+    },
+    {
+      "name": "later cold seek carries temperatures through partial seek resumes",
+      "passed": true
+    },
+    {
+      "name": "thermal replay obeys backpressure without mutating future history",
+      "passed": true
+    },
+    {
+      "name": "displayed trails cross cached pages before pruning without future leakage",
+      "passed": true
+    },
+    {
+      "name": "cold seek rebuilds only the matching local trail",
+      "passed": true
+    }
+  ]
+}

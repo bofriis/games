@@ -1,0 +1,95 @@
+{
+  "pointBase": [
+    240,
+    178,
+    104,
+    241
+  ],
+  "pointFront": [
+    255,
+    255,
+    255,
+    255
+  ],
+  "pointBehind": [
+    240,
+    178,
+    104,
+    241
+  ],
+  "pointDiagnostics": {
+    "throughTimeSeconds": 1,
+    "bodyCount": 1,
+    "pointCount": 1,
+    "maxPointsPerBody": 256,
+    "allocatedBytes": 8192,
+    "resetCount": 0,
+    "meshCount": 1,
+    "markerCount": 1,
+    "eventCount": 0,
+    "thermalCount": 1,
+    "thermalRadiusKm": 1,
+    "thermalRadiusPx": 0.015003750937734433,
+    "thermalDepthTested": true,
+    "screenEnergyGlow": false,
+    "opticalPointCount": 1,
+    "opticalFluxWm2": 0.011488251304113512,
+    "opticalPointRadiusPx": 3,
+    "thermalOccluded": false,
+    "limits": {
+      "bodies": 64,
+      "trailPoints": 256,
+      "events": 16,
+      "markerDiameterCssPx": 4
+    }
+  },
+  "opticalVisible": true,
+  "opticalOccluded": true,
+  "base": [
+    2,
+    6,
+    13,
+    255
+  ],
+  "behind": [
+    2,
+    6,
+    13,
+    255
+  ],
+  "front": [
+    242,
+    153,
+    64,
+    255
+  ],
+  "error": 0,
+  "resolvedDiagnostics": {
+    "throughTimeSeconds": 1,
+    "bodyCount": 1,
+    "pointCount": 1,
+    "maxPointsPerBody": 256,
+    "allocatedBytes": 8192,
+    "resetCount": 0,
+    "meshCount": 1,
+    "markerCount": 0,
+    "eventCount": 0,
+    "thermalCount": 1,
+    "thermalRadiusKm": 1,
+    "thermalRadiusPx": 20,
+    "thermalDepthTested": true,
+    "screenEnergyGlow": false,
+    "opticalPointCount": 0,
+    "opticalFluxWm2": 0,
+    "opticalPointRadiusPx": 0,
+    "thermalOccluded": false,
+    "limits": {
+      "bodies": 64,
+      "trailPoints": 256,
+      "events": 16,
+      "markerDiameterCssPx": 4
+    }
+  },
+  "occluded": true,
+  "visible": true
+}

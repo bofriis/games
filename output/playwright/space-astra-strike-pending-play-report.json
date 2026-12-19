@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "name": "atomic pending event seek remains requested after Play from the completed end",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "time": 5184000,
+          "pending": 2636651.856730698,
+          "playing": false
+        },
+        "after": {
+          "time": 5184000,
+          "pending": 2636651.856730698,
+          "playing": true,
+          "eventCamera": null
+        },
+        "wanted": 2636651.856730698,
+        "frontier": 5184000
+      }
+    },
+    {
+      "name": "loaded event resumes physical playback without stale automatic camera or pause",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 2644751.856730698,
+        "wanted": 2636651.856730698,
+        "phase": "running",
+        "eventCamera": null
+      }
+    },
+    {
+      "name": "atomic pending Play test has no browser errors",
+      "pass": true,
+      "evidence": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,91 @@
+{
+  "created": "2026-10-07T09:16:33.043Z",
+  "checks": [
+    {
+      "name": "Natural funded return mission exists without state injection",
+      "pass": true,
+      "detail": {
+        "hour": 92.66666666666666,
+        "year": 2045.3055555555557
+      }
+    },
+    {
+      "name": "overview returns route from Moon to Earth with exact progress",
+      "pass": true,
+      "detail": {
+        "id": "SPACE-MISSION-172",
+        "progress": 0.21701388889161263
+      }
+    },
+    {
+      "name": "overview mission retains actual paid resource payload",
+      "pass": true,
+      "detail": {
+        "payload": {
+          "helium3": 0.08250195312500003,
+          "water": 0,
+          "supplies": 0
+        },
+        "paidCredits": 5.448
+      }
+    },
+    {
+      "name": "overview return geometry finite",
+      "pass": true
+    },
+    {
+      "name": "earth returns route from Moon to Earth with exact progress",
+      "pass": true,
+      "detail": {
+        "id": "SPACE-MISSION-172",
+        "progress": 0.21701388889161263
+      }
+    },
+    {
+      "name": "earth mission retains actual paid resource payload",
+      "pass": true,
+      "detail": {
+        "payload": {
+          "helium3": 0.08250195312500003,
+          "water": 0,
+          "supplies": 0
+        },
+        "paidCredits": 5.448
+      }
+    },
+    {
+      "name": "earth return geometry finite",
+      "pass": true
+    },
+    {
+      "name": "moon returns route from Moon to Earth with exact progress",
+      "pass": true,
+      "detail": {
+        "id": "SPACE-MISSION-172",
+        "progress": 0.21701388889161263
+      }
+    },
+    {
+      "name": "moon mission retains actual paid resource payload",
+      "pass": true,
+      "detail": {
+        "payload": {
+          "helium3": 0.08250195312500003,
+          "water": 0,
+          "supplies": 0
+        },
+        "paidCredits": 5.448
+      }
+    },
+    {
+      "name": "moon return geometry finite",
+      "pass": true
+    },
+    {
+      "name": "No asset fabricated by return route",
+      "pass": true
+    }
+  ],
+  "passed": 11,
+  "failed": 0
+}

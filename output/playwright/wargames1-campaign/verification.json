@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-07T02:28:05.348159+00:00",
+  "file": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "bytes": 1195663,
+  "sha256": "de1c954de91516af0ca8937009a8c859003a39fb6faab60126976cb016dd0fd3",
+  "suites": {
+    "campaign-checks": {
+      "passed": 27,
+      "failed": 0,
+      "report": "campaign-checks.json"
+    },
+    "renderer-checks": {
+      "passed": 31,
+      "failed": 0,
+      "report": "renderer-checks.json"
+    },
+    "browser-checks": {
+      "passed": 41,
+      "failed": 0,
+      "report": "browser-checks.json"
+    },
+    "final-delta-checks": {
+      "passed": 9,
+      "failed": 0,
+      "report": "final-delta-checks.json"
+    },
+    "static-checks": {
+      "passed": 13,
+      "failed": 0,
+      "report": "static-checks.json"
+    }
+  },
+  "passed": 121,
+  "failed": 0,
+  "additionalReview": [
+    "independent-draft-checks.json: eleven checks of corrected campaign draft, including 2,000 simulated hours",
+    "heldfront-independent-check.json: final embedded held-front retention regression",
+    "renderer-fictional-upgrade-checks.json: researched and grounded actual-engine visual comparisons"
+  ],
+  "provenance": "Campaign engine hash remains unchanged after embedded model validation. Full renderer/browser suites ran before the final small fictional-upgrade visual/detail addition; final-delta-checks verifies that final embedded addition and its grounded reset. Configuration assertion follow-up reads state synchronously at submit rather than after simulation playback. Static checks verify final hash and unchanged original service core/assets.",
+  "screenshots": [
+    "desktop-final.png",
+    "mobile-final.png",
+    "speculative-campaign.png",
+    "orbital-upgrade-detail.png",
+    "mobile-configuration.png"
+  ],
+  "runners": [
+    "verify-campaign.cjs",
+    "verify-browser.cjs",
+    "verify-independent.cjs",
+    "verify-final-delta.cjs"
+  ],
+  "previousVersion": "previous-multidomain-version.html"
+}

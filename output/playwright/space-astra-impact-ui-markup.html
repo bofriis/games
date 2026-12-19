@@ -1,0 +1,39 @@
+<div class="impact-launch">
+  <button class="small-button primary impact-launch-button" id="encounterImpactRun" type="button">Simulate impact on Earth</button>
+  <p class="encounter-disclosure" id="encounterImpactIntent">Plans a surface intercept with the selected moving target, then plays the impact sequence.</p>
+</div>
+
+<section class="impact-panel" id="impactPanel" aria-labelledby="impactHeading" hidden>
+  <div class="section-heading"><h3 id="impactHeading">Impact outcome</h3><span>Energy-based illustration</span></div>
+  <p class="impact-verdict" id="impactVerdict"></p>
+  <dl class="impact-metrics">
+    <div><dt>Impactor mass</dt><dd id="impactMass">—</dd></div>
+    <div><dt>Contact speed</dt><dd id="impactSpeed">—</dd></div>
+    <div><dt>Collision energy · centre of mass</dt><dd id="impactEnergy">—</dd></div>
+    <div><dt>TNT equivalent</dt><dd id="impactTNT">—</dd></div>
+    <div><dt>Coupled energy / binding benchmark</dt><dd id="impactBinding">—</dd></div>
+    <div><dt>Impact angle · above horizontal</dt><dd id="impactAngle">—</dd></div>
+  </dl>
+  <p class="encounter-disclosure" id="impactConsequence"></p>
+  <div class="impact-actions">
+    <button class="small-button" id="impactPlay" type="button">Pause impact</button>
+    <button class="small-button" id="impactReplay" type="button">Replay impact</button>
+    <button class="small-button" id="impactFocus" type="button">View impact</button>
+    <button class="small-button" id="impactApproach" type="button">Replay approach</button>
+  </div>
+  <label class="impact-time-label" for="impactProgress">Impact sequence <span id="impactClock">Contact + 0 s</span></label>
+  <input id="impactProgress" type="range" min="0" max="1" step="any" value="0" aria-label="Impact sequence time">
+  <p class="encounter-disclosure">Time is compressed. The orbital simulation is held at first contact while this target-centred illustration shows damage and debris. It is not a fluid, atmospheric or long-term debris simulation.</p>
+  <details class="encounter-settings">
+    <summary>Energy model &amp; limits</summary>
+    <p class="encounter-disclosure">Collision energy is ½ μv², using reduced mass μ = Mm/(M+m) and the actual relative contact speed. The target's binding benchmark is 3GM²/(5R), for a uniform sphere. A chosen 25% coupling, reduced for grazing incidence, drives the visual regime. Crossing that benchmark makes disruption plausible in this illustration; it does not predict an exact breakup threshold.</p>
+    <p class="encounter-disclosure" id="impactModelLimits"></p>
+    <p class="encounter-disclosure">A Chicxulub-class impact can cause global environmental devastation without unbinding Earth. Cratering, fire and dust are schematic; atmospheric entry, ocean depth, geology, ozone chemistry and biological survival are not resolved.</p>
+    <p class="encounter-disclosure" id="impactSources"></p>
+  </details>
+</section>
+
+<div class="impact-hud-controls" id="impactHudControls" hidden>
+  <span id="impactHudClock">Contact + 0 s</span>
+  <div><button type="button" id="impactHudPlay">Pause</button><button type="button" id="impactHudReplay">Replay impact</button><button type="button" id="impactHudDetails">Impact details ↗</button></div>
+</div>

@@ -1,0 +1,9 @@
+{
+  "sourceHash": "e3aeaf25913dbd4cdc30a5951cd2a33161a220c69fd5a80d97cba2fa5be95aac",
+  "passed": true,
+  "result": {
+    "before": "visible",
+    "during": "hidden",
+    "after": "visible"
+  }
+}

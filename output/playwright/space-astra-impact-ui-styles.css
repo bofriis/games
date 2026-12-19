@@ -1,0 +1,23 @@
+    .impact-launch { margin:14px 0; padding:12px; border:1px solid rgba(239,169,98,.45); border-radius:11px; background:linear-gradient(120deg,rgba(202,108,52,.12),rgba(21,27,40,.45)); }
+    .impact-launch-button { width:100%; min-height:43px; color:#ffdab0; border-color:rgba(239,169,98,.55); }
+    .impact-launch .encounter-disclosure { margin:8px 0 0; }
+    .impact-panel { margin:14px 0; padding:13px; border:1px solid rgba(239,169,98,.45); border-radius:12px; background:rgba(29,21,21,.7); }
+    .impact-panel .section-heading h3 { font-size:12px; }
+    .impact-panel .section-heading span { color:var(--gold); font-size:9px; }
+    .impact-verdict { color:#ffd3a0; font-size:15px; font-weight:650; line-height:1.4; }
+    .impact-metrics { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin:14px 0; }
+    .impact-metrics div { min-width:0; }
+    .impact-metrics dt { color:var(--muted); font-size:9px; line-height:1.4; }
+    .impact-metrics dd { margin:3px 0 0; color:var(--ink); font-size:12px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+    .impact-actions { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:12px 0; }
+    .impact-actions button { min-height:35px; padding:7px 6px; font-size:9px; }
+    .impact-time-label { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:9px; margin:12px 0 5px; }
+    #impactProgress { width:100%; accent-color:#f6b465; }
+    .impact-panel a { color:var(--cyan); }
+    .impact-hud-controls { margin-top:9px; padding-top:8px; border-top:1px solid var(--line); }
+    .impact-hud-controls > span { font-size:10px; color:var(--gold); font-variant-numeric:tabular-nums; }
+    .impact-hud-controls > div { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+    .impact-hud-controls button { min-height:27px; padding:4px 7px; border:1px solid var(--line-strong); border-radius:6px; background:rgba(255,255,255,.04); color:var(--ink); font:inherit; font-size:9px; cursor:pointer; pointer-events:auto; }
+    .impact-hud-controls button:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
+    .impact-active #encounterHudClimate, .impact-active #encounterClimateOpen { display:none; }
+    @media(max-width:760px) { .impact-panel { padding:10px; } .impact-launch { padding:10px; } }

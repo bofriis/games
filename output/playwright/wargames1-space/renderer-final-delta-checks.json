@@ -1,0 +1,115 @@
+{
+  "date": "2026-10-07T09:24:59.951Z",
+  "initialHash": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7",
+  "finalHash": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7",
+  "rendererHash": "ee947637bd34e70b25e35930b599da7656661ed63a1b694614a387a2ffb0d6d0",
+  "checks": [
+    {
+      "name": "Final embedded renderer matches delivered payload precision module",
+      "pass": true,
+      "detail": {
+        "embedded": "ee947637bd34e70b25e35930b599da7656661ed63a1b694614a387a2ffb0d6d0",
+        "module": "ee947637bd34e70b25e35930b599da7656661ed63a1b694614a387a2ffb0d6d0"
+      }
+    },
+    {
+      "name": "Current engine naturally schedules a funded Moon to Earth return",
+      "pass": true,
+      "detail": {
+        "hour": 92.66666666666666,
+        "id": "SPACE-MISSION-182"
+      }
+    },
+    {
+      "name": "Actual app replay contains the same funded cargo return",
+      "pass": true,
+      "detail": {
+        "id": "SPACE-MISSION-182",
+        "actor": "china",
+        "name": "China / helium return",
+        "kind": "helium_return",
+        "from": "moon",
+        "to": "earth",
+        "phase": "transit",
+        "status": "en route",
+        "departureYear": 2045.2881944444443,
+        "arrivalYear": 2045.3681944444443,
+        "progress": 0.4340277777803831,
+        "paidCredits": 5.448,
+        "createdYear": 2045.2881944444443,
+        "hypothetical": false,
+        "reliabilityAssumption": 0.9645351229002767,
+        "scenarioOutcomeSample": 0.33031008252874017,
+        "reliabilityStatus": "Designer-authored seeded outcome; not measured launch or landing reliability",
+        "assetType": null,
+        "payload": {
+          "helium3": 0.08250195312500003,
+          "water": 0,
+          "supplies": 0
+        },
+        "health": 0.8981068544300617
+      }
+    },
+    {
+      "name": "Selected canvas cargo preserves nonzero sub-unit lots",
+      "pass": true,
+      "detail": {
+        "cargoLabel": "MODEL PAYLOAD · HELIUM3 0.083",
+        "expected": "0.083",
+        "payload": 0.08250195312500003
+      }
+    },
+    {
+      "name": "Natural return has a real selectable canvas hit target",
+      "pass": true,
+      "detail": {
+        "kind": "mission",
+        "id": "SPACE-MISSION-182",
+        "actor": "china",
+        "x": 546.6724489415311,
+        "y": 145.32565978982495,
+        "radius": null,
+        "width": 154.3,
+        "height": 58
+      }
+    },
+    {
+      "name": "Inspector shows exact cargo as dimensionless resource lots",
+      "pass": true,
+      "detail": {
+        "expected": "0.083",
+        "inspector": "SPACE PLANNING 2045.32\nAssume true: secret space program\nChina\n\nThis asset or mission belongs to the selected long-term scenario. Its state changes with funded development, logistics and the selected assumption set.\n\nname: China / helium return\nkind: helium_return\nfrom: moon\nto: earth\nstatus: en route\ndepartureYear: 2045.288\narrivalYear: 2045.368\nprogress: 0.434\npaidCredits: 5.448\ncreatedYear: 2045.288\nhypothetical: false\nreliabilityAssumption: 0.965\nscenarioOutcomeSample: 0.33\nreliabilityStatus: Designer-authored seeded outcome; not measured launch or landing reliability\nhealth: 0.898\nCARGO / DIMENSIONLESS RESOURCE LOTS\nhelium3: 0.083 lots\nwater: 0.000 lots\nsupplies: 0.000 lots\nSCENARIO STATE / SCHEMATIC GEOMETRY\nSpace development uses the explicit planning clock. Numerical capacities, projected facilities and speculative technology are model assumptions; published references are available in Research & Claims."
+      }
+    },
+    {
+      "name": "Final paused app has no space frame or geometry churn",
+      "pass": true,
+      "detail": {
+        "frames": 14
+      }
+    },
+    {
+      "name": "Global campaign status names active space hypothesis",
+      "pass": true
+    },
+    {
+      "name": "Restart clears renderer selection despite reused model IDs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No JavaScript errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "No external requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "errors": [],
+  "requests": []
+}

@@ -1,0 +1,302 @@
+{
+  "target": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "sha256": "7331fca76618e0a84ad4daef3fe7ee71732852e09f156e587c66257860bd4628",
+  "createdAt": "2026-10-07T14:19:44.067Z",
+  "checks": [
+    {
+      "name": "new scenarios and covert domain initialized",
+      "passed": true,
+      "detail": {
+        "scenarioCount": 19,
+        "domains": [
+          "cyber",
+          "kinetic",
+          "air",
+          "maritime",
+          "ground",
+          "electronic",
+          "information",
+          "space",
+          "sabotage",
+          "terror",
+          "cbrn"
+        ]
+      }
+    },
+    {
+      "name": "smaller smooth satellite path preserved",
+      "passed": true,
+      "detail": {
+        "renderer": "webgl",
+        "error": "",
+        "textureReady": true,
+        "atmosphereReady": true,
+        "frames": 7,
+        "satelliteFrames": 7,
+        "satelliteTime": 12,
+        "satelliteMarkerScale": 0.5,
+        "yaw": -0.5777046805418239,
+        "pitch": 1.2037534105675638,
+        "zoom": 1,
+        "view": "earth",
+        "rotating": false,
+        "countryRings": 333,
+        "satellites": 12,
+        "fronts": 7,
+        "covertRegions": 6,
+        "defenseFlashes": 8,
+        "selectedAssetId": null
+      }
+    },
+    {
+      "name": "Israel quick focus uses the existing country and economy",
+      "passed": true,
+      "detail": {
+        "selected": "capital_isr",
+        "actor": "isr"
+      }
+    },
+    {
+      "name": "Iran quick focus selects Iranian regional services",
+      "passed": true,
+      "detail": {
+        "selected": "tehran",
+        "actor": "iran"
+      }
+    },
+    {
+      "name": "Israel–Iran scenario shortcut enables evolving networks",
+      "passed": true,
+      "detail": {
+        "scenario": 16,
+        "networkCount": 4
+      }
+    },
+    {
+      "name": "network search provides a bounded empty state",
+      "passed": true
+    },
+    {
+      "name": "network rendering is bounded and explicit about assumptions",
+      "passed": true
+    },
+    {
+      "name": "network selection focuses its civilian region",
+      "passed": true,
+      "detail": {
+        "selected": "capital_isr",
+        "expected": "capital_isr"
+      }
+    },
+    {
+      "name": "network detail separates sponsor context, funding and incident attribution",
+      "passed": true
+    },
+    {
+      "name": "defensive policy is applied and recorded",
+      "passed": true,
+      "detail": {
+        "policy": "intelligence",
+        "lastAction": {
+          "time": 12,
+          "kind": "covert-policy",
+          "region": "capital_isr",
+          "covertPolicy": "intelligence"
+        }
+      }
+    },
+    {
+      "name": "defensive disruption consumes shared finite resources and records action",
+      "passed": true,
+      "detail": {
+        "before": 4,
+        "after": 3,
+        "lastAction": {
+          "time": 12,
+          "kind": "covert-disrupt",
+          "region": "capital_isr"
+        }
+      }
+    },
+    {
+      "name": "funding interdiction is a paid recorded defensive action",
+      "passed": true,
+      "detail": {
+        "before": 3,
+        "after": 2,
+        "lastAction": {
+          "time": 12,
+          "kind": "covert-freeze",
+          "region": "capital_isr"
+        }
+      }
+    },
+    {
+      "name": "rewind reconstructs opening policy and network state",
+      "passed": true
+    },
+    {
+      "name": "covert policy and interventions replay exactly through seek",
+      "passed": true,
+      "detail": {
+        "actions": [
+          {
+            "time": 12,
+            "kind": "covert-policy",
+            "region": "capital_isr",
+            "covertPolicy": "intelligence"
+          },
+          {
+            "time": 12,
+            "kind": "covert-disrupt",
+            "region": "capital_isr"
+          },
+          {
+            "time": 12,
+            "kind": "covert-freeze",
+            "region": "capital_isr"
+          }
+        ]
+      }
+    },
+    {
+      "name": "new defensive choice after rewind creates a new branch",
+      "passed": true,
+      "detail": {
+        "actions": [
+          {
+            "time": 0,
+            "kind": "covert-policy",
+            "region": "capital_isr",
+            "covertPolicy": "civil"
+          }
+        ]
+      }
+    },
+    {
+      "name": "evidence dialog preserves dated official attribution and alternative causes",
+      "passed": true,
+      "detail": {
+        "sourceLinks": 7
+      }
+    },
+    {
+      "name": "living scenario accumulates abstract non-state incident consequences",
+      "passed": true,
+      "detail": {
+        "total": 7,
+        "networks": 4
+      }
+    },
+    {
+      "name": "covert consequence detail names the hypothetical network without false state attribution",
+      "passed": true,
+      "detail": {
+        "network": "Unidentified role C"
+      }
+    },
+    {
+      "name": "download preserves actions, configuration and sourced context",
+      "passed": true,
+      "detail": {
+        "schema": "wopr-space-1.0",
+        "actions": [
+          {
+            "time": 0,
+            "kind": "covert-policy",
+            "region": "capital_isr",
+            "covertPolicy": "civil"
+          }
+        ]
+      }
+    },
+    {
+      "name": "disabled covert input clearly disables intensity",
+      "passed": true
+    },
+    {
+      "name": "cancelled setup leaves committed covert configuration unchanged",
+      "passed": true
+    },
+    {
+      "name": "committed disable restarts with no active networks",
+      "passed": true,
+      "detail": {
+        "enabled": false,
+        "networks": 0
+      }
+    },
+    {
+      "name": "restart clears prior run defensive feedback",
+      "passed": true
+    },
+    {
+      "name": "Europe shortcut enables its distinct hypothetical scenario",
+      "passed": true
+    },
+    {
+      "name": "global shortcut enables its distinct hypothetical scenario",
+      "passed": true
+    },
+    {
+      "name": "authored exercise keeps autonomous covert controls safely disabled",
+      "passed": true,
+      "detail": {
+        "mode": "exercise",
+        "covert": null
+      }
+    },
+    {
+      "name": "authored lifetime counter reflects actual started covert injects",
+      "passed": true,
+      "detail": {
+        "started": 3,
+        "label": "3 simulated incidents / lifetime"
+      }
+    },
+    {
+      "name": "390px covert layout has no horizontal overflow and keeps satellite layer",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "scroll": 390,
+        "panel": {
+          "x": 12,
+          "y": 13.5,
+          "width": 366,
+          "height": 1292.0625,
+          "top": 13.5,
+          "right": 378,
+          "bottom": 1305.5625,
+          "left": 12
+        },
+        "satellite": {
+          "x": 13,
+          "y": -2012.5,
+          "width": 364,
+          "height": 473,
+          "top": -2012.5,
+          "right": 377,
+          "bottom": -1539.5,
+          "left": 13
+        }
+      }
+    },
+    {
+      "name": "320px covert layout stays within viewport",
+      "passed": true
+    },
+    {
+      "name": "offline execution has no browser exceptions or external runtime requests",
+      "passed": true,
+      "detail": {
+        "errors": [],
+        "requests": []
+      }
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "passed": 30,
+  "total": 30
+}

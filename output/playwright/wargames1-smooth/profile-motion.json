@@ -1,0 +1,147 @@
+[
+  {
+    "mode": "software",
+    "costs": {
+      "WoprGlobe.animate": {
+        "calls": 21,
+        "total": 3.2999999970197678,
+        "max": 0.5
+      },
+      "RAF.frame": {
+        "calls": 18,
+        "total": 427.0000000298023,
+        "max": 176.29999999701977
+      },
+      "WoprGlobe.buildGeometry": {
+        "calls": 3,
+        "total": 44.3999999910593,
+        "max": 20.799999997019768
+      },
+      "WoprGlobe.drawSoftware": {
+        "calls": 3,
+        "total": 29.99999998509884,
+        "max": 14.099999994039536
+      },
+      "WoprGlobe.drawOverlay": {
+        "calls": 3,
+        "total": 3.7000000029802322,
+        "max": 1.5
+      },
+      "WoprGlobe.repaint": {
+        "calls": 3,
+        "total": 79.19999998807907,
+        "max": 30.299999997019768
+      },
+      "WoprGlobe.render": {
+        "calls": 3,
+        "total": 79.19999998807907,
+        "max": 30.299999997019768
+      },
+      "WoprSpace.tick": {
+        "calls": 2,
+        "total": 27.299999982118607,
+        "max": 15.699999988079071
+      },
+      "WoprSpace.snapshot": {
+        "calls": 2,
+        "total": 78.30000001192093,
+        "max": 41.70000000298023
+      },
+      "WoprSpaceView.render": {
+        "calls": 2,
+        "total": 31.5,
+        "max": 18.5
+      }
+    },
+    "state": {
+      "renderer": "software",
+      "error": "",
+      "textureReady": false,
+      "atmosphereReady": false,
+      "frames": 8,
+      "satelliteFrames": 16,
+      "satelliteTime": 12.136108333333333,
+      "satelliteMarkerScale": 0.5,
+      "yaw": -0.5777046805418239,
+      "pitch": 1.2037534105675638,
+      "zoom": 1,
+      "view": "earth",
+      "rotating": false,
+      "countryRings": 333,
+      "satellites": 12,
+      "fronts": 7,
+      "defenseFlashes": 8,
+      "selectedAssetId": null
+    }
+  },
+  {
+    "mode": "webgl",
+    "costs": {
+      "WoprGlobe.animate": {
+        "calls": 48,
+        "total": 5,
+        "max": 0.4000000059604645
+      },
+      "RAF.frame": {
+        "calls": 44,
+        "total": 531.2000001072884,
+        "max": 165.59999999403954
+      },
+      "WoprGlobe.buildGeometry": {
+        "calls": 4,
+        "total": 50.19999998807907,
+        "max": 16.099999994039536
+      },
+      "WoprGlobe.drawOverlay": {
+        "calls": 4,
+        "total": 4.4000000059604645,
+        "max": 1.2999999970197678
+      },
+      "WoprGlobe.repaint": {
+        "calls": 4,
+        "total": 115.40000000596046,
+        "max": 32.79999999701977
+      },
+      "WoprGlobe.render": {
+        "calls": 4,
+        "total": 115.40000000596046,
+        "max": 32.79999999701977
+      },
+      "WoprSpace.tick": {
+        "calls": 3,
+        "total": 40.099999979138374,
+        "max": 16.69999998807907
+      },
+      "WoprSpace.snapshot": {
+        "calls": 3,
+        "total": 98.29999999701977,
+        "max": 34.70000000298023
+      },
+      "WoprSpaceView.render": {
+        "calls": 3,
+        "total": 33.400000005960464,
+        "max": 11.799999997019768
+      }
+    },
+    "state": {
+      "renderer": "webgl",
+      "error": "",
+      "textureReady": true,
+      "atmosphereReady": true,
+      "frames": 11,
+      "satelliteFrames": 24,
+      "satelliteTime": 12.226424999999999,
+      "satelliteMarkerScale": 0.5,
+      "yaw": -0.5777046805418239,
+      "pitch": 1.2037534105675638,
+      "zoom": 1,
+      "view": "earth",
+      "rotating": false,
+      "countryRings": 333,
+      "satellites": 12,
+      "fronts": 7,
+      "defenseFlashes": 8,
+      "selectedAssetId": null
+    }
+  }
+]

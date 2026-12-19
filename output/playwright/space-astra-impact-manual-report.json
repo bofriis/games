@@ -1,0 +1,3016 @@
+{
+  "checks": [
+    {
+      "name": "saved file visibly contains the new impact action and correct manual Surface strike settings",
+      "pass": true,
+      "evidence": {
+        "sourceHash": "851efc90559ac802a6a4bf85569da58e01bb3cb2b6df65e00a579f305e1c8990",
+        "configuration": {
+          "visitorId": "chicxulub",
+          "targetId": "earth",
+          "phase": "idle",
+          "visible": false,
+          "progress": 0,
+          "horizonDays": 1,
+          "cameraMode": "system",
+          "visualScale": 1,
+          "visualScaleMode": "1",
+          "speedInfinityKmS": 20,
+          "periapsisRadii": 0.5,
+          "inclinationDeg": 20,
+          "headingDeg": 45,
+          "conic": {
+            "muKm3S2": 398600.4356465396,
+            "periapsisKm": 3185.5042,
+            "semiAxisKm": 996.501089116349,
+            "eccentricity": 4.19668913038997,
+            "impactParameterKm": 4061.545742397474,
+            "contactDistanceKm": 6376.5084,
+            "collision": true,
+            "peakSpeedKmS": 22.913348413085338,
+            "deflectionRadians": 0.481195244622748,
+            "timeScaleSeconds": 49.82505445581745,
+            "startTime": -86400,
+            "endTime": 86400,
+            "incomingDirection": [
+              -0.47683208227930607,
+              0.3321685079054658,
+              0.8138152417256866
+            ],
+            "speedInfinityKmS": 20,
+            "nominalContactTimeSeconds": -245.42456641570305,
+            "initialBoundaryKm": 1733705.9699505745,
+            "exitFocusingRatio": 0.0011495618131196236
+          },
+          "position": [
+            4306.820807662691,
+            -31.16702593549178,
+            -6713.819965090937
+          ],
+          "physicalPositionKm": [
+            80702328.06739348,
+            -584015.8354059882,
+            -125805304.0990649
+          ],
+          "responseModel": "All-to-all coupled Newtonian dynamics; moving Sun and visitor; paired visitor-free control",
+          "nbody": {
+            "generation": 4,
+            "computing": false,
+            "phase": "idle",
+            "progress": 0,
+            "status": "idle",
+            "requestedSeconds": 172800,
+            "referenceOffsetSeconds": 86400,
+            "encounterTimeSeconds": -86400,
+            "startEpochDay": 9818.5,
+            "referenceEpochDay": 9819.5,
+            "currentEpochDay": 9819.5,
+            "reachedSeconds": 0,
+            "timeSeconds": 0,
+            "workerProgress": 0,
+            "bodyIds": [],
+            "initialBodies": [],
+            "currentBodies": {},
+            "conservation": null,
+            "steps": 0,
+            "frames": 0,
+            "collision": null,
+            "targetApproach": null,
+            "targeting": null,
+            "eventCamera": null,
+            "impact": null,
+            "impactError": null,
+            "renderUnitsPerKm": 0.000053366748033168506,
+            "streaming": null,
+            "climate": {
+              "ready": false,
+              "timeSeconds": 0,
+              "signedTimeSeconds": -86400,
+              "seeking": false,
+              "visitorRadiation": {
+                "luminositySolar": 0,
+                "known": true,
+                "description": "Visitor luminosity is assumed negligible; reflected light, intrinsic heat and impact heating are omitted."
+              },
+              "planets": [],
+              "earth": null,
+              "model": {
+                "name": "Fixed-atmosphere temperature proxies and a 50 m Earth mixed-layer energy balance",
+                "solarConstantWm2": 1361,
+                "stefanBoltzmannWm2K4": 5.670374419e-8,
+                "earthInitialK": 288.15,
+                "earthHeatCapacityJm2K": 145186125,
+                "earthEffectiveEmissivity": 0.6144925226767308,
+                "initialization": "Both Earth branches start at 15 °C at T−H; earlier heating is not included.",
+                "planetTemperatureMeaning": "Calibrated mean proxy if current heating persisted; gas giants refer to the 1 bar atmosphere.",
+                "ozone": "Not simulated; stellar UV spectrum, atmospheric chemistry and shielding are absent.",
+                "limits": "Fixed albedo, greenhouse and internal heat; no ice, cloud, water-vapour or atmospheric-loss feedback, weather, tides, impact aftermath or survival probability.",
+                "strongFluxUpper": 2,
+                "strongFluxLower": 0.25
+              }
+            },
+            "requestedEpochDay": null,
+            "forceModel": "all-to-all Newtonian point masses; finite-radius contact stop; no softening",
+            "error": ""
+          }
+        },
+        "actionText": "Simulate impact on Earth"
+      }
+    },
+    {
+      "name": "ordinary Run starts targeting and physical motion without premature effects",
+      "pass": true,
+      "evidence": {
+        "targeting": {
+          "status": "planned",
+          "success": true,
+          "targetContact": true,
+          "plannedPositionKm": [
+            82897686.37950891,
+            -583848.8690135082,
+            -124406395.61635388
+          ],
+          "positionCorrectionKm": [
+            0,
+            0,
+            0
+          ],
+          "predictedContactTimeSeconds": 86163.84405364169,
+          "evaluations": 1,
+          "iterations": 0,
+          "elapsedMs": 6.300000071525574,
+          "reducedBodyCount": 11,
+          "reducedBodyIds": [
+            "sun",
+            "mercury",
+            "venus",
+            "earth",
+            "mars",
+            "jupiter",
+            "saturn",
+            "uranus",
+            "neptune",
+            "moon",
+            "visitor"
+          ],
+          "collapsed": [
+            {
+              "parentId": "mars",
+              "bodyIds": [
+                "phobos",
+                "deimos"
+              ]
+            },
+            {
+              "parentId": "jupiter",
+              "bodyIds": [
+                "io",
+                "europa",
+                "ganymede",
+                "callisto"
+              ]
+            },
+            {
+              "parentId": "saturn",
+              "bodyIds": [
+                "mimas",
+                "enceladus",
+                "tethys",
+                "dione",
+                "rhea",
+                "titan",
+                "iapetus"
+              ]
+            },
+            {
+              "parentId": "uranus",
+              "bodyIds": [
+                "miranda",
+                "ariel",
+                "umbriel",
+                "titania",
+                "oberon"
+              ]
+            },
+            {
+              "parentId": "neptune",
+              "bodyIds": [
+                "proteus",
+                "triton"
+              ]
+            }
+          ],
+          "method": "Reduced coupled major-body shooting; finite-difference Newton correction of visitor initial position, fixed initial velocity",
+          "grazingRefinement": null,
+          "verified": false,
+          "requiresFullModelValidation": true,
+          "targetId": "earth",
+          "visitorId": "visitor",
+          "endpointDistanceKm": 6376.508400000027,
+          "predictedContact": {
+            "branch": "actual",
+            "pair": [
+              3,
+              10
+            ],
+            "contactDistanceKm": 6376.5084,
+            "timeSeconds": 86163.84405364169,
+            "ids": [
+              "earth",
+              "visitor"
+            ]
+          },
+          "targetApproach": {
+            "timeSeconds": 86163.84405364169,
+            "distanceKm": 6376.5084,
+            "surfaceGapKm": 0,
+            "relativeSpeedKmS": 22.91008528107664,
+            "radialSpeedKmS": -19.2189627937352
+          },
+          "reason": "Reduced model reached the selected target surface; full model verification is still required.",
+          "failure": null,
+          "fullModelOutcome": "pending"
+        },
+        "timeSeconds": 140.2136637205622
+      }
+    },
+    {
+      "name": "ordinary Run reaches actual Earth contact and automatically starts the impact HUD",
+      "pass": true,
+      "evidence": {
+        "wallSeconds": 21.982,
+        "collision": {
+          "branch": "actual",
+          "pair": [
+            3,
+            36
+          ],
+          "contactDistanceKm": 6376.5084,
+          "timeSeconds": 86163.84406695314,
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "separationKm": 6376.508399990308,
+        "impactMode": "surface-impact",
+        "playing": true
+      }
+    },
+    {
+      "name": "surface aftermath is rendered with Earth retained and projectile removed",
+      "pass": true,
+      "evidence": {
+        "seconds": 10.837135927759892,
+        "particles": 174,
+        "hideTarget": false,
+        "hideVisitor": true
+      }
+    },
+    {
+      "name": "manual ordinary-Run reproduction has no runtime or console errors",
+      "pass": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "evidence": {
+    "sourceHash": "851efc90559ac802a6a4bf85569da58e01bb3cb2b6df65e00a579f305e1c8990",
+    "referenceUtc": "2026-11-20T00:00:00Z",
+    "assumption": "Screenshot date supplied without time; midnight UTC selected.",
+    "contact": {
+      "generation": 5,
+      "computing": false,
+      "phase": "limited",
+      "progress": 0.4986333568689418,
+      "status": "contact",
+      "requestedSeconds": 172800,
+      "referenceOffsetSeconds": 86400,
+      "encounterTimeSeconds": -236.155933046859,
+      "startEpochDay": 9818.5,
+      "referenceEpochDay": 9819.5,
+      "currentEpochDay": 9819.497266713737,
+      "reachedSeconds": 86163.84406695314,
+      "timeSeconds": 86163.84406695314,
+      "workerProgress": 0.4986333568689418,
+      "bodyIds": [
+        "sun",
+        "mercury",
+        "venus",
+        "earth",
+        "mars",
+        "jupiter",
+        "saturn",
+        "uranus",
+        "neptune",
+        "pluto",
+        "ceres",
+        "vesta",
+        "pallas",
+        "eros",
+        "bennu",
+        "moon",
+        "phobos",
+        "deimos",
+        "io",
+        "europa",
+        "ganymede",
+        "callisto",
+        "mimas",
+        "enceladus",
+        "tethys",
+        "dione",
+        "rhea",
+        "titan",
+        "iapetus",
+        "miranda",
+        "ariel",
+        "umbriel",
+        "titania",
+        "oberon",
+        "proteus",
+        "triton",
+        "visitor"
+      ],
+      "initialBodies": [
+        {
+          "id": "sun",
+          "name": "Sun",
+          "muKm3S2": 132712440041.27942,
+          "radiusKm": 695700,
+          "positionKm": [
+            0,
+            0,
+            0
+          ],
+          "velocityKmS": [
+            0.010165668743352186,
+            -0.00022191596962811043,
+            -0.005087911520789538
+          ],
+          "parentIndex": -1
+        },
+        {
+          "id": "mercury",
+          "name": "Mercury",
+          "muKm3S2": 22031.868551,
+          "radiusKm": 2439.4,
+          "positionKm": [
+            -31288522.575316492,
+            5941864.201135805,
+            -37592140.679540135
+          ],
+          "velocityKmS": [
+            -47.285986856497445,
+            1.9482164547522502,
+            29.23194380582197
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "venus",
+          "name": "Venus",
+          "muKm3S2": 324858.592,
+          "radiusKm": 6051.8,
+          "positionKm": [
+            33614321.60286938,
+            -531650.2972956009,
+            -102463156.60481633
+          ],
+          "velocityKmS": [
+            -33.382382953563585,
+            2.0742673104058613,
+            -10.75522554291845
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "earth",
+          "name": "Earth",
+          "muKm3S2": 398600.435507,
+          "radiusKm": 6371.0084,
+          "positionKm": [
+            82067570.71687143,
+            -7637.012002438098,
+            -122997628.68292378
+          ],
+          "velocityKmS": [
+            -25.256165356138517,
+            -0.0022142798169786575,
+            -16.415466362083073
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "mars",
+          "name": "Mars",
+          "muKm3S2": 42828.37362,
+          "radiusKm": 3389.5,
+          "positionKm": [
+            -78103784.58463931,
+            6696651.529898308,
+            -228157508.91322246
+          ],
+          "velocityKmS": [
+            -21.997849082046535,
+            0.41813440659223117,
+            5.782777722945816
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "jupiter",
+          "name": "Jupiter",
+          "muKm3S2": 126686531.9,
+          "radiusKm": 69911,
+          "positionKm": [
+            -563242011.7961496,
+            10265722.409550982,
+            -562258775.8369737
+          ],
+          "velocityKmS": [
+            -9.38714483929813,
+            0.24602138598918413,
+            8.63985357386739
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "saturn",
+          "name": "Saturn",
+          "muKm3S2": 37931206.23,
+          "radiusKm": 58232,
+          "positionKm": [
+            1374311259.8084753,
+            -60011700.07477612,
+            -306028429.0628761
+          ],
+          "velocityKmS": [
+            -2.6119837145348703,
+            -0.059863231169449825,
+            -9.409942915141157
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "uranus",
+          "name": "Uranus",
+          "muKm3S2": 5793951.3,
+          "radiusKm": 25362,
+          "positionKm": [
+            1309740612.2998266,
+            -7347654.474891781,
+            -2594395817.384571
+          ],
+          "velocityKmS": [
+            -6.118705275326894,
+            0.08901038746713254,
+            -2.75667268364275
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "neptune",
+          "name": "Neptune",
+          "muKm3S2": 6835099.97,
+          "radiusKm": 24622,
+          "positionKm": [
+            4462302943.220483,
+            -107546039.81068113,
+            -228885539.69501895
+          ],
+          "velocityKmS": [
+            -0.30469408328542086,
+            -0.10549814221112343,
+            -5.465465570644257
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "pluto",
+          "name": "Pluto",
+          "muKm3S2": 869.3,
+          "radiusKm": 1188.3,
+          "positionKm": [
+            2976303602.6438284,
+            -390945681.02351344,
+            4396960845.984033
+          ],
+          "velocityKmS": [
+            4.66550004923316,
+            -1.5448312878183086,
+            -1.8382856282823081
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "ceres",
+          "name": "Ceres",
+          "muKm3S2": 62.62888864440993,
+          "radiusKm": 469.7,
+          "positionKm": [
+            -367230174.69815737,
+            64063433.40429321,
+            114721700.07492527
+          ],
+          "velocityKmS": [
+            4.516959186845631,
+            -1.409518064432729,
+            18.366521876660265
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "vesta",
+          "name": "Vesta",
+          "muKm3S2": 17.288232879171513,
+          "radiusKm": 262.7,
+          "positionKm": [
+            167569726.22121716,
+            -30664741.76402507,
+            -344040059.71256465
+          ],
+          "velocityKmS": [
+            -15.68046481885416,
+            1.664883186289684,
+            -8.159555609914387
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "pallas",
+          "name": "Pallas",
+          "muKm3S2": 13.665878145967422,
+          "radiusKm": 256,
+          "positionKm": [
+            -191528808.69781137,
+            -134247057.8278908,
+            -217453353.30857322
+          ],
+          "velocityKmS": [
+            -18.117283648505534,
+            8.668857795673869,
+            10.346720723738466
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "eros",
+          "name": "Eros",
+          "muKm3S2": 0.0004463,
+          "radiusKm": 8.42,
+          "positionKm": [
+            217585887.39936894,
+            19057044.748693433,
+            141452390.2967903
+          ],
+          "velocityKmS": [
+            8.682318734724765,
+            3.31742699507922,
+            -18.036009213480494
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "bennu",
+          "name": "Bennu",
+          "muKm3S2": 4.892e-9,
+          "radiusKm": 0.246,
+          "positionKm": [
+            133595814.63922526,
+            -11857082.643243928,
+            107514457.21975912
+          ],
+          "velocityKmS": [
+            12.624304609993716,
+            2.5184197580219623,
+            -24.317404747452017
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "moon",
+          "name": "Moon",
+          "muKm3S2": 4902.800118,
+          "radiusKm": 1737.4,
+          "positionKm": [
+            82441530.72887616,
+            3315.4006761634846,
+            -122886819.80797093
+          ],
+          "velocityKmS": [
+            -25.037454761756578,
+            0.0785758396020632,
+            -17.393571801460205
+          ],
+          "parentIndex": 3
+        },
+        {
+          "id": "phobos",
+          "name": "Phobos",
+          "muKm3S2": 0.0007087,
+          "radiusKm": 11.08,
+          "positionKm": [
+            -78100422.51694359,
+            6698253.225698161,
+            -228165972.94465104
+          ],
+          "velocityKmS": [
+            -23.815242386219676,
+            -0.390981675292251,
+            4.923084699809423
+          ],
+          "parentIndex": 4
+        },
+        {
+          "id": "deimos",
+          "name": "Deimos",
+          "muKm3S2": 0.0000962,
+          "radiusKm": 6.2,
+          "positionKm": [
+            -78112771.76757121,
+            6692528.367121467,
+            -228178777.1530231
+          ],
+          "velocityKmS": [
+            -23.12396969879938,
+            -0.06501403422713979,
+            6.352547975028639
+          ],
+          "parentIndex": 4
+        },
+        {
+          "id": "io",
+          "name": "Io",
+          "muKm3S2": 5959.91547,
+          "radiusKm": 1821.49,
+          "positionKm": [
+            -563133017.5596135,
+            10271391.097696684,
+            -562667993.9789627
+          ],
+          "velocityKmS": [
+            -26.048566545967155,
+            -0.662943353800087,
+            4.196031154223286
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "europa",
+          "name": "Europa",
+          "muKm3S2": 3202.7121,
+          "radiusKm": 1560.8,
+          "positionKm": [
+            -563768841.2044182,
+            10238458.11500002,
+            -561840452.4723238
+          ],
+          "velocityKmS": [
+            -0.8000081187605554,
+            0.823373308499345,
+            19.297331696581583
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "ganymede",
+          "name": "Ganymede",
+          "muKm3S2": 9887.83275,
+          "radiusKm": 2631.2,
+          "positionKm": [
+            -564307154.1167828,
+            10204103.448148943,
+            -562160704.7410487
+          ],
+          "velocityKmS": [
+            -8.404182614776655,
+            0.31625214002454166,
+            19.4647410172375
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "callisto",
+          "name": "Callisto",
+          "muKm3S2": 7179.2834,
+          "radiusKm": 2410.3,
+          "positionKm": [
+            -561652912.3106046,
+            10357300.72543809,
+            -561229055.2980222
+          ],
+          "velocityKmS": [
+            -4.988000869137899,
+            0.5209553923694208,
+            1.7880825927402986
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "mimas",
+          "name": "Mimas",
+          "muKm3S2": 2.50349,
+          "radiusKm": 198.2,
+          "positionKm": [
+            1374183716.1650097,
+            -60073663.90098436,
+            -306145650.38028973
+          ],
+          "velocityKmS": [
+            -10.487465304958386,
+            -4.434659723799134,
+            1.8727162851387895
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "enceladus",
+          "name": "Enceladus",
+          "muKm3S2": 7.21037,
+          "radiusKm": 252.1,
+          "positionKm": [
+            1374508654.2000387,
+            -59912299.19959075,
+            -306117200.11087584
+          ],
+          "velocityKmS": [
+            -6.767396726745278,
+            -2.1501135152345516,
+            -21.148773768797433
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "tethys",
+          "name": "Tethys",
+          "muKm3S2": 41.21353,
+          "radiusKm": 531.1,
+          "positionKm": [
+            1374488803.839083,
+            -59927309.904191844,
+            -305808935.6727134
+          ],
+          "velocityKmS": [
+            4.997647036851816,
+            3.627369688090213,
+            -16.984088323212596
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "dione",
+          "name": "Dione",
+          "muKm3S2": 73.11607,
+          "radiusKm": 561.4,
+          "positionKm": [
+            1374172189.4124928,
+            -60081543.86652163,
+            -305683723.01795715
+          ],
+          "velocityKmS": [
+            5.532825943461148,
+            4.0389904814810365,
+            -5.286248556484729
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "rhea",
+          "name": "Rhea",
+          "muKm3S2": 153.94175,
+          "radiusKm": 763.5,
+          "positionKm": [
+            1374362666.8764422,
+            -59982299.318116724,
+            -305504479.59813887
+          ],
+          "velocityKmS": [
+            4.919916241447912,
+            3.72009766684421,
+            -10.353267211254963
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "titan",
+          "name": "Titan",
+          "muKm3S2": 8978.1371,
+          "radiusKm": 2574.76,
+          "positionKm": [
+            1374970728.4648616,
+            -59671812.64192256,
+            -305076078.2593834
+          ],
+          "velocityKmS": [
+            1.4403422150246574,
+            1.9835560859781918,
+            -12.758081931836166
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "iapetus",
+          "name": "Iapetus",
+          "muKm3S2": 120.51511,
+          "radiusKm": 734.3,
+          "positionKm": [
+            1373615911.5724206,
+            -60688306.17339196,
+            -309539637.1083446
+          ],
+          "velocityKmS": [
+            -4.905738657412804,
+            -2.1284593135826415,
+            -8.61158246778711
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "miranda",
+          "name": "Miranda",
+          "muKm3S2": 4.3,
+          "radiusKm": 235.8,
+          "positionKm": [
+            1309716491.3497193,
+            -7220699.584213812,
+            -2594399817.424713
+          ],
+          "velocityKmS": [
+            -5.732395596794313,
+            -0.04010035992013286,
+            -9.406442676865
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "ariel",
+          "name": "Ariel",
+          "muKm3S2": 83.5,
+          "radiusKm": 578.9,
+          "positionKm": [
+            1309743436.997841,
+            -7368206.086769132,
+            -2594205918.432977
+          ],
+          "velocityKmS": [
+            -6.862330728746916,
+            5.510730569419042,
+            -2.164348661083622
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "umbriel",
+          "name": "Umbriel",
+          "muKm3S2": 85.1,
+          "radiusKm": 584.7,
+          "positionKm": [
+            1309744742.0836747,
+            -7374224.725149116,
+            -2594130219.183595
+          ],
+          "velocityKmS": [
+            -6.750111715329885,
+            4.67238452920671,
+            -2.281252864382461
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "titania",
+          "name": "Titania",
+          "muKm3S2": 226.9,
+          "radiusKm": 788.9,
+          "positionKm": [
+            1309749766.2733865,
+            -7410399.5880680205,
+            -2593964270.547212
+          ],
+          "velocityKmS": [
+            -6.604904980921529,
+            3.662303097152101,
+            -2.2228920972681174
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "oberon",
+          "name": "Oberon",
+          "muKm3S2": 205.3,
+          "radiusKm": 761.4,
+          "positionKm": [
+            1309796185.6175153,
+            -7755792.595159284,
+            -2593983414.2859073
+          ],
+          "velocityKmS": [
+            -6.417020427030445,
+            2.3034135292804123,
+            -0.5289768187381586
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "proteus",
+          "name": "Proteus",
+          "muKm3S2": 2.58342,
+          "radiusKm": 208,
+          "positionKm": [
+            4462217581.435276,
+            -107592175.31932352,
+            -228952030.9147729
+          ],
+          "velocityKmS": [
+            -4.104739500235002,
+            -2.144945336073279,
+            0.8217439463246985
+          ],
+          "parentIndex": 8
+        },
+        {
+          "id": "triton",
+          "name": "Triton",
+          "muKm3S2": 1428.49546,
+          "radiusKm": 1352.6,
+          "positionKm": [
+            4462400433.850972,
+            -107462957.63502471,
+            -229216367.25907
+          ],
+          "velocityKmS": [
+            3.871008898799001,
+            0.22513343058067056,
+            -4.151906623054226
+          ],
+          "parentIndex": 8
+        },
+        {
+          "id": "visitor",
+          "name": "Chicxulub-class impactor",
+          "muKm3S2": 0.0001395395901,
+          "radiusKm": 5.5,
+          "positionKm": [
+            82897686.37950891,
+            -583848.8690135082,
+            -124406395.61635388
+          ],
+          "velocityKmS": [
+            -34.798298279483355,
+            6.644974360614427,
+            -0.129816016549249
+          ],
+          "parentIndex": -1
+        }
+      ],
+      "currentBodies": {
+        "sun": {
+          "positionKm": [
+            875.505211678878,
+            -19.1109474833192,
+            -439.11944229061794
+          ],
+          "velocityKmS": [
+            0.010156177390730202,
+            -0.00022167911116233868,
+            -0.005104742099242216
+          ],
+          "baselinePositionKm": [
+            875.5052116788661,
+            -19.110947483319126,
+            -439.1194422905975
+          ],
+          "baselineVelocityKmS": [
+            0.01015617739072992,
+            -0.00022167911116233733,
+            -0.005104742099241745
+          ],
+          "displayedRenderPosition": [
+            0.04672286603339254,
+            -0.0010198891190174115,
+            -0.023434376633188887
+          ],
+          "shiftKm": 2.369093785642197e-11,
+          "deltaVMS": 5.493402829331022e-13
+        },
+        "mercury": {
+          "positionKm": [
+            -35230394.352328785,
+            6085387.343866639,
+            -34924209.31502118
+          ],
+          "velocityKmS": [
+            -44.17191166671856,
+            1.384975948336617,
+            32.62904999939128
+          ],
+          "baselinePositionKm": [
+            -35230394.352328785,
+            6085387.343866639,
+            -34924209.31502118
+          ],
+          "baselineVelocityKmS": [
+            -44.171911666718565,
+            1.384975948336617,
+            32.62904999939128
+          ],
+          "displayedRenderPosition": [
+            -1880.131578509893,
+            324.7573330643635,
+            -1863.7914787723716
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 7.105427357601002e-12
+        },
+        "venus": {
+          "positionKm": [
+            30725137.336324334,
+            -352737.97189481574,
+            -103349491.30840825
+          ],
+          "velocityKmS": [
+            -33.67581420078776,
+            2.0783009186498878,
+            -9.816591194657143
+          ],
+          "baselinePositionKm": [
+            30725137.336324334,
+            -352737.97189481574,
+            -103349491.30840825
+          ],
+          "baselineVelocityKmS": [
+            -33.67581420078776,
+            2.0783009186498878,
+            -9.816591194657141
+          ],
+          "displayedRenderPosition": [
+            1639.700662512119,
+            -18.824478467841505,
+            -5515.426262011962
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 1.7763568394002505e-12
+        },
+        "earth": {
+          "positionKm": [
+            79879121.30971056,
+            -7822.510471287628,
+            -124393204.27109088
+          ],
+          "velocityKmS": [
+            -25.539937033275393,
+            -0.002082495455547522,
+            -15.977296221349773
+          ],
+          "baselinePositionKm": [
+            79879121.30970979,
+            -7822.510470763075,
+            -124393204.27108976
+          ],
+          "baselineVelocityKmS": [
+            -25.539937034031844,
+            -0.0020824951047716507,
+            -15.977296220695667
+          ],
+          "displayedRenderPosition": [
+            4262.888940046225,
+            -0.41746194530802905,
+            -6638.4607893737675
+          ],
+          "shiftKm": 0.0000014575888470272752,
+          "deltaVMS": 0.000001059771896441483
+        },
+        "mars": {
+          "positionKm": [
+            -79996443.92132813,
+            6732444.357132626,
+            -227651248.6954232
+          ],
+          "velocityKmS": [
+            -21.933549554487847,
+            0.4126708859115979,
+            5.968204365572349
+          ],
+          "baselinePositionKm": [
+            -79996443.92132813,
+            6732444.357132626,
+            -227651248.6954232
+          ],
+          "baselineVelocityKmS": [
+            -21.933549554487847,
+            0.4126708859115979,
+            5.968204365572349
+          ],
+          "displayedRenderPosition": [
+            -4269.150066299013,
+            359.28866165442395,
+            -12149.00682856483
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "jupiter": {
+          "positionKm": [
+            -564050388.6608155,
+            10286905.401904553,
+            -561513802.6786274
+          ],
+          "velocityKmS": [
+            -9.37642129932192,
+            0.24567913936399288,
+            8.65346413806646
+          ],
+          "baselinePositionKm": [
+            -564050388.6608155,
+            10286905.401904553,
+            -561513802.6786274
+          ],
+          "baselineVelocityKmS": [
+            -9.37642129932192,
+            0.24567913936399288,
+            8.65346413806646
+          ],
+          "displayedRenderPosition": [
+            -30101.534969672506,
+            548.9786886244802,
+            -29966.165624696605
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "saturn": {
+          "positionKm": [
+            1374085976.0137136,
+            -60016838.97293734,
+            -306839153.4878313
+          ],
+          "velocityKmS": [
+            -2.6171888343190988,
+            -0.05940697733179838,
+            -9.408314888253152
+          ],
+          "baselinePositionKm": [
+            1374085976.0137136,
+            -60016838.97293734,
+            -306839153.4878313
+          ],
+          "baselineVelocityKmS": [
+            -2.6171888343190988,
+            -0.05940697733179838,
+            -9.408314888253152
+          ],
+          "displayedRenderPosition": [
+            73330.50005783427,
+            -3202.9035232159945,
+            -16375.00779089581
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "uranus": {
+          "positionKm": [
+            1309213374.1106224,
+            -7339979.497519391,
+            -2594633275.830653
+          ],
+          "velocityKmS": [
+            -6.119340188144323,
+            0.08919453037825713,
+            -2.755188072671124
+          ],
+          "baselinePositionKm": [
+            1309213374.1106224,
+            -7339979.497519391,
+            -2594633275.830653
+          ],
+          "baselineVelocityKmS": [
+            -6.119340188144323,
+            0.08919453037825713,
+            -2.755188072671124
+          ],
+          "displayedRenderPosition": [
+            69868.46025781597,
+            -391.7108364127401,
+            -138467.14026972908
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "neptune": {
+          "positionKm": [
+            4462276688.783109,
+            -107555119.38745162,
+            -229356495.20897242
+          ],
+          "velocityKmS": [
+            -0.30459403835594306,
+            -0.10526007337867282,
+            -5.466041667239273
+          ],
+          "baselinePositionKm": [
+            4462276688.783109,
+            -107555119.38745162,
+            -229356495.20897242
+          ],
+          "baselineVelocityKmS": [
+            -0.30459403835594306,
+            -0.10526007337867282,
+            -5.466041667239273
+          ],
+          "displayedRenderPosition": [
+            238137.19570456963,
+            -5739.8669560274875,
+            -12240.010289587852
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "pluto": {
+          "positionKm": [
+            2976705590.3369365,
+            -391078788.3480102,
+            4396802437.856859
+          ],
+          "velocityKmS": [
+            4.665274299007831,
+            -1.5448016290540754,
+            -1.8386191956155746
+          ],
+          "baselinePositionKm": [
+            2976705590.3369365,
+            -391078788.3480102,
+            4396802437.856859
+          ],
+          "baselineVelocityKmS": [
+            4.665274299007831,
+            -1.5448016290540754,
+            -1.8386191956155746
+          ],
+          "displayedRenderPosition": [
+            158857.0972084354,
+            -20870.603158885096,
+            234643.04785272802
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "ceres": {
+          "positionKm": [
+            -366837928.9044327,
+            63941452.3561888,
+            116303272.55801915
+          ],
+          "velocityKmS": [
+            4.587670329764843,
+            -1.4218510785831828,
+            18.3442449356838
+          ],
+          "baselinePositionKm": [
+            -366837928.9044327,
+            63941452.3561888,
+            116303272.55801915
+          ],
+          "baselineVelocityKmS": [
+            4.587670329764842,
+            -1.4218510785831828,
+            18.3442449356838
+          ],
+          "displayedRenderPosition": [
+            -19576.947320852243,
+            3412.347376767576,
+            6206.7274420367285
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 8.881784197001252e-13
+        },
+        "vesta": {
+          "positionKm": [
+            166217181.43945962,
+            -30521022.426948562,
+            -344740121.2767398
+          ],
+          "velocityKmS": [
+            -15.714206123986548,
+            1.6710663743173857,
+            -8.089966797907245
+          ],
+          "baselinePositionKm": [
+            166217181.43945962,
+            -30521022.426948562,
+            -344740121.2767398
+          ],
+          "baselineVelocityKmS": [
+            -15.714206123986548,
+            1.6710663743173857,
+            -8.089966797907245
+          ],
+          "displayedRenderPosition": [
+            8870.470440663094,
+            -1628.807713573649,
+            -18397.659189099726
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "pallas": {
+          "positionKm": [
+            -193086960.07683006,
+            -133498088.66333482,
+            -216558556.94125584
+          ],
+          "velocityKmS": [
+            -18.049801088438766,
+            8.715863890118696,
+            10.422873179421112
+          ],
+          "baselinePositionKm": [
+            -193086960.07683006,
+            -133498088.66333482,
+            -216558556.94125584
+          ],
+          "baselineVelocityKmS": [
+            -18.049801088438766,
+            8.715863890118696,
+            10.422873179421112
+          ],
+          "displayedRenderPosition": [
+            -10304.423146910656,
+            -7124.358860605778,
+            -11557.025942710576
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "eros": {
+          "positionKm": [
+            218327894.33348554,
+            19342351.13803991,
+            139894394.8829012
+          ],
+          "velocityKmS": [
+            8.540708770718949,
+            3.3049528326446116,
+            -18.127411310939678
+          ],
+          "baselinePositionKm": [
+            218327894.33348554,
+            19342351.13803991,
+            139894394.8829012
+          ],
+          "baselineVelocityKmS": [
+            8.540708770718949,
+            3.3049528326446116,
+            -18.127411310939678
+          ],
+          "displayedRenderPosition": [
+            11651.44972550736,
+            1032.238379552846,
+            7465.708922968365
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "bennu": {
+          "positionKm": [
+            134670543.54029018,
+            -11638939.678072171,
+            105408786.40248685
+          ],
+          "velocityKmS": [
+            12.321034248051259,
+            2.5449808087253594,
+            -24.55811160599562
+          ],
+          "baselinePositionKm": [
+            134670543.54029018,
+            -11638939.678072171,
+            105408786.40248685
+          ],
+          "baselineVelocityKmS": [
+            12.321034248051259,
+            2.5449808087253594,
+            -24.55811160599562
+          ],
+          "displayedRenderPosition": [
+            7186.9289646045145,
+            -621.1323611729249,
+            5625.324144423594
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "moon": {
+          "positionKm": [
+            80262211.51766782,
+            9750.257819068282,
+            -124368839.80209404
+          ],
+          "velocityKmS": [
+            -25.54931381415722,
+            0.07006560242125538,
+            -16.99743551440553
+          ],
+          "baselinePositionKm": [
+            80262211.51766795,
+            9750.257819305365,
+            -124368839.80209352
+          ],
+          "baselineVelocityKmS": [
+            -25.54931381414055,
+            0.07006560243043246,
+            -16.997435514383238
+          ],
+          "displayedRenderPosition": [
+            4283.333218648253,
+            0.520339552288648,
+            -6637.160536895851
+          ],
+          "shiftKm": 5.883866177703974e-7,
+          "deltaVMS": 2.9309991934602637e-8
+        },
+        "phobos": {
+          "positionKm": [
+            -79999696.19485685,
+            6731069.481814428,
+            -227659790.9469223
+          ],
+          "velocityKmS": [
+            -23.761632403147733,
+            -0.4187443358271654,
+            6.785136029653561
+          ],
+          "baselinePositionKm": [
+            -79999696.19485685,
+            6731069.481814428,
+            -227659790.9469223
+          ],
+          "baselineVelocityKmS": [
+            -23.761632403147733,
+            -0.4187443358271654,
+            6.785136029653561
+          ],
+          "displayedRenderPosition": [
+            -4269.323629560955,
+            359.2152890297407,
+            -12149.46270074822
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "deimos": {
+          "positionKm": [
+            -79979740.60169972,
+            6739544.221221128,
+            -227666113.55122867
+          ],
+          "velocityKmS": [
+            -22.714975318266692,
+            0.06249514066765319,
+            4.923179487177171
+          ],
+          "baselinePositionKm": [
+            -79979740.60169972,
+            6739544.221221128,
+            -227666113.55122867
+          ],
+          "baselineVelocityKmS": [
+            -22.714975318266692,
+            0.06249514066765319,
+            4.923179487177171
+          ],
+          "displayedRenderPosition": [
+            -4268.258664449086,
+            359.6675583123048,
+            -12149.80011757915
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "io": {
+          "positionKm": [
+            -563992816.4574001,
+            10290300.500300232,
+            -561096804.337471
+          ],
+          "velocityKmS": [
+            7.810807713679424,
+            1.1789374861629853,
+            6.300891540516838
+          ],
+          "baselinePositionKm": [
+            -563992816.4574001,
+            10290300.500300232,
+            -561096804.337471
+          ],
+          "baselineVelocityKmS": [
+            7.810807713679424,
+            1.1789374861629853,
+            6.300891540516838
+          ],
+          "displayedRenderPosition": [
+            -30098.462528399123,
+            549.1598739851103,
+            -29943.911779293863
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "europa": {
+          "positionKm": [
+            -563539413.1924759,
+            10319667.059998004,
+            -561089026.8909818
+          ],
+          "velocityKmS": [
+            -0.5436426521371721,
+            0.6749136959291326,
+            -2.0240911543454856
+          ],
+          "baselinePositionKm": [
+            -563539413.1924759,
+            10319667.059998004,
+            -561089026.8909818
+          ],
+          "baselineVelocityKmS": [
+            -0.5436426521371721,
+            0.6749136959291326,
+            -2.0240911543454856
+          ],
+          "displayedRenderPosition": [
+            -30074.2658706025,
+            550.7270717771023,
+            -29943.496722266733
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "ganymede": {
+          "positionKm": [
+            -564659321.5950897,
+            10252688.659673424,
+            -560632492.9382656
+          ],
+          "velocityKmS": [
+            -0.45455263790360156,
+            0.7703835518588578,
+            14.835198733961947
+          ],
+          "baselinePositionKm": [
+            -564659321.5950897,
+            10252688.659673424,
+            -560632492.9382656
+          ],
+          "baselineVelocityKmS": [
+            -0.45455263790360156,
+            0.7703835518588578,
+            14.835198733961947
+          ],
+          "displayedRenderPosition": [
+            -30134.031740145016,
+            547.1526523633157,
+            -29919.13298984354
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "callisto": {
+          "positionKm": [
+            -562199385.1531559,
+            10395379.375763778,
+            -561131265.3750801
+          ],
+          "velocityKmS": [
+            -7.768637899169392,
+            0.35826933971574065,
+            0.6545717645235103
+          ],
+          "baselinePositionKm": [
+            -562199385.1531559,
+            10395379.375763778,
+            -561131265.3750801
+          ],
+          "baselineVelocityKmS": [
+            -7.768637899169392,
+            0.35826933971574065,
+            0.6545717645235103
+          ],
+          "displayedRenderPosition": [
+            -30002.752931870727,
+            554.767591855582,
+            -29945.75085280491
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "mimas": {
+          "positionKm": [
+            1373932364.1758897,
+            -60093781.91137015,
+            -306902209.274458
+          ],
+          "velocityKmS": [
+            -6.744356865500011,
+            -2.58225491255501,
+            4.275302391385318
+          ],
+          "baselinePositionKm": [
+            1373932364.1758897,
+            -60093781.91137015,
+            -306902209.274458
+          ],
+          "baselineVelocityKmS": [
+            -6.744356865500011,
+            -2.58225491255501,
+            4.275302391385318
+          ],
+          "displayedRenderPosition": [
+            73322.30229359021,
+            -3207.0097176242703,
+            -16378.37287317275
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "enceladus": {
+          "positionKm": [
+            1374131103.690633,
+            -59994156.32750376,
+            -306607207.76189286
+          ],
+          "velocityKmS": [
+            8.434481190834093,
+            5.505450415346739,
+            -12.12677090732636
+          ],
+          "baselinePositionKm": [
+            1374131103.690633,
+            -59994156.32750376,
+            -306607207.76189286
+          ],
+          "baselineVelocityKmS": [
+            8.434481190834093,
+            5.505450415346739,
+            -12.12677090732636
+          ],
+          "displayedRenderPosition": [
+            73332.90837519776,
+            -3201.693024192415,
+            -16362.629601782282
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "tethys": {
+          "positionKm": [
+            1373876983.116309,
+            -60116488.07662003,
+            -307022407.65718883
+          ],
+          "velocityKmS": [
+            -8.938990713763884,
+            -3.1333438457280107,
+            -0.5251954129957589
+          ],
+          "baselinePositionKm": [
+            1373876983.116309,
+            -60116488.07662003,
+            -307022407.65718883
+          ],
+          "baselineVelocityKmS": [
+            -8.938990713763884,
+            -3.1333438457280107,
+            -0.5251954129957589
+          ],
+          "displayedRenderPosition": [
+            73319.34678653776,
+            -3208.2214718239597,
+            -16384.787469977942
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "dione": {
+          "positionKm": [
+            1374409405.4363046,
+            -59854166.97411616,
+            -306946107.3775496
+          ],
+          "velocityKmS": [
+            -5.1661668567590615,
+            -1.3450374499552071,
+            -19.019197815938305
+          ],
+          "baselinePositionKm": [
+            1374409405.4363046,
+            -59854166.97411616,
+            -306946107.3775496
+          ],
+          "baselineVelocityKmS": [
+            -5.1661668567590615,
+            -1.3450374499552071,
+            -19.019197815938305
+          ],
+          "displayedRenderPosition": [
+            73347.7604343362,
+            -3194.222247642853,
+            -16380.715572179573
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "rhea": {
+          "positionKm": [
+            1374555984.921048,
+            -59780295.83830282,
+            -306800194.57393956
+          ],
+          "velocityKmS": [
+            -2.036174858688471,
+            0.17528775125305526,
+            -17.859673787214504
+          ],
+          "baselinePositionKm": [
+            1374555984.921048,
+            -59780295.83830282,
+            -306800194.57393956
+          ],
+          "baselineVelocityKmS": [
+            -2.036174858688471,
+            0.17528775125305526,
+            -17.859673787214504
+          ],
+          "displayedRenderPosition": [
+            73355.58290476534,
+            -3190.2799853509787,
+            -16372.928680354504
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "titan": {
+          "positionKm": [
+            1375033974.1972532,
+            -59532032.25302917,
+            -306242208.0696729
+          ],
+          "velocityKmS": [
+            -0.05215909203303202,
+            1.2209511008977418,
+            -14.19316705931491
+          ],
+          "baselinePositionKm": [
+            1375033974.1972532,
+            -59532032.25302917,
+            -306242208.0696729
+          ],
+          "baselineVelocityKmS": [
+            -0.05215909203303202,
+            1.2209511008977418,
+            -14.19316705931491
+          ],
+          "displayedRenderPosition": [
+            73381.09163803114,
+            -3177.0309651498683,
+            -16343.150755175395
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "iapetus": {
+          "positionKm": [
+            1373195186.4082785,
+            -60869551.14076812,
+            -310271444.63178307
+          ],
+          "velocityKmS": [
+            -4.857794566379209,
+            -2.076573576717632,
+            -8.375860771228005
+          ],
+          "baselinePositionKm": [
+            1373195186.4082785,
+            -60869551.14076812,
+            -310271444.63178307
+          ],
+          "baselineVelocityKmS": [
+            -4.857794566379209,
+            -2.076573576717632,
+            -8.375860771228005
+          ],
+          "displayedRenderPosition": [
+            73282.96151341045,
+            -3248.409998621437,
+            -16558.17800755156
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "miranda": {
+          "positionKm": [
+            1309210093.8848503,
+            -7358689.67042444,
+            -2594506976.7490344
+          ],
+          "velocityKmS": [
+            -7.427484813674072,
+            6.629814186826443,
+            -1.7573495505522339
+          ],
+          "baselinePositionKm": [
+            1309210093.8848503,
+            -7358689.67042444,
+            -2594506976.7490344
+          ],
+          "baselineVelocityKmS": [
+            -7.427484813674072,
+            6.629814186826443,
+            -1.7573495505522339
+          ],
+          "displayedRenderPosition": [
+            69868.2852028337,
+            -392.7093374958209,
+            -138460.4000984635
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "ariel": {
+          "positionKm": [
+            1309195528.7135034,
+            -7209903.798841689,
+            -2594771357.405174
+          ],
+          "velocityKmS": [
+            -5.576035447715657,
+            -3.8727652038201974,
+            -6.557685969507034
+          ],
+          "baselinePositionKm": [
+            1309195528.7135034,
+            -7209903.798841689,
+            -2594771357.405174
+          ],
+          "baselineVelocityKmS": [
+            -5.576035447715657,
+            -3.8727652038201974,
+            -6.557685969507034
+          ],
+          "displayedRenderPosition": [
+            69867.50790700436,
+            -384.7691193761688,
+            -138474.50923432453
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "umbriel": {
+          "positionKm": [
+            1309177557.459824,
+            -7079758.045327693,
+            -2594588220.361409
+          ],
+          "velocityKmS": [
+            -6.2327882238901084,
+            0.8533585881023399,
+            -7.34941444671781
+          ],
+          "baselinePositionKm": [
+            1309177557.459824,
+            -7079758.045327693,
+            -2594588220.361409
+          ],
+          "baselineVelocityKmS": [
+            -6.2327882238901084,
+            0.8533585881023399,
+            -7.34941444671781
+          ],
+          "displayedRenderPosition": [
+            69866.54883963741,
+            -377.82366374080055,
+            -138464.7358058544
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "titania": {
+          "positionKm": [
+            1309181888.640968,
+            -7105171.924856209,
+            -2594266648.840075
+          ],
+          "velocityKmS": [
+            -6.535408200848889,
+            3.1221101215860143,
+            -4.729201443005348
+          ],
+          "baselinePositionKm": [
+            1309181888.640968,
+            -7105171.924856209,
+            -2594266648.840075
+          ],
+          "baselineVelocityKmS": [
+            -6.535408200848889,
+            3.1221101215860143,
+            -4.729201443005348
+          ],
+          "displayedRenderPosition": [
+            69866.77998069022,
+            -379.1799198461442,
+            -138447.5745795007
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "oberon": {
+          "positionKm": [
+            1309238234.6905122,
+            -7520604.010116676,
+            -2594079821.0737004
+          ],
+          "velocityKmS": [
+            -6.520962649561918,
+            3.0597836551732795,
+            -1.7684636022373543
+          ],
+          "baselinePositionKm": [
+            1309238234.6905122,
+            -7520604.010116676,
+            -2594079821.0737004
+          ],
+          "baselineVelocityKmS": [
+            -6.520962649561918,
+            3.0597836551732795,
+            -1.7684636022373543
+          ],
+          "displayedRenderPosition": [
+            69869.7869861189,
+            -401.3501792651333,
+            -138437.604189167
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "proteus": {
+          "positionKm": [
+            4462249460.35406,
+            -107569980.39132965,
+            -229469933.30480662
+          ],
+          "velocityKmS": [
+            -6.78047133159038,
+            -3.5943545436620634,
+            -3.455501962786621
+          ],
+          "baselinePositionKm": [
+            4462249460.35406,
+            -107569980.39132965,
+            -229469933.30480662
+          ],
+          "baselineVelocityKmS": [
+            -6.78047133159038,
+            -3.5943545436620634,
+            -3.455501962786621
+          ],
+          "displayedRenderPosition": [
+            238135.74261185728,
+            -5740.660039476966,
+            -12246.064111865597
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "triton": {
+          "positionKm": [
+            4462619217.883706,
+            -107491563.9316792,
+            -229423509.45424503
+          ],
+          "velocityKmS": [
+            0.6581408369340819,
+            -0.8453616732050935,
+            -1.2474784225691653
+          ],
+          "baselinePositionKm": [
+            4462619217.883706,
+            -107491563.9316792,
+            -229423509.45424503
+          ],
+          "baselineVelocityKmS": [
+            0.6581408369340819,
+            -0.8453616732050935,
+            -1.2474784225691653
+          ],
+          "displayedRenderPosition": [
+            238155.47536877525,
+            -5736.475208033148,
+            -12243.586621929948
+          ],
+          "shiftKm": 0,
+          "deltaVMS": 0
+        },
+        "visitor": {
+          "positionKm": [
+            79884745.9015439,
+            -9727.174026077759,
+            -124395527.21810417
+          ],
+          "velocityKmS": [
+            -37.24170127408629,
+            7.6483322441882615,
+            2.172423125275877
+          ],
+          "baselinePositionKm": [
+            79899331.23276009,
+            -11292.334376624942,
+            -124417581.06336142
+          ],
+          "baselineVelocityKmS": [
+            -34.798298279483355,
+            6.644974360614427,
+            -0.129816016549249
+          ],
+          "displayedRenderPosition": [
+            4263.189106221384,
+            -0.519107645324473,
+            -6638.58475750172
+          ],
+          "shiftKm": 26486.859085962224,
+          "deltaVMS": 3503.8907378393014
+        }
+      },
+      "conservation": {
+        "method": "Dormand–Prince 5(4), coupled Newtonian gravity, paired visitor-free baseline",
+        "acceptedSteps": 498,
+        "rejectedSteps": 20,
+        "forceEvaluations": 3268,
+        "maxAcceptedScaledError": 0.9931124646580912,
+        "relativeTolerance": 1e-10,
+        "positionToleranceKm": 0.001,
+        "velocityToleranceKmS": 1e-10,
+        "maximumDrift": [
+          {
+            "energy": 3.2251641050345633e-15,
+            "momentum": 8.958513544680997e-17,
+            "angularMomentum": 1.3474315915354613e-15,
+            "barycentreKm": 2.5752382839698925e-9
+          },
+          {
+            "energy": 2.9319673682272034e-15,
+            "momentum": 9.667563610304996e-17,
+            "angularMomentum": 1.3475351435802228e-15,
+            "barycentreKm": 2.565701851246056e-9
+          }
+        ],
+        "interpolation": {
+          "maximumPositionErrorKm": 0.03209504068260916,
+          "maximumVelocityErrorKmS": 0.00015919549756567374,
+          "checkedStates": 328,
+          "positionToleranceKm": 0.1,
+          "velocityToleranceKmS": 0.0002,
+          "retainedFrames": 330,
+          "skippedAcceptedSteps": 328
+        },
+        "initialInvariants": [
+          {
+            "energy": -13222523499.418362,
+            "energyScale": 26021416929.682285,
+            "momentum": [
+              -0.004854437495148456,
+              0.0009272506881625543,
+              -0.000018212302625798527
+            ],
+            "angularMomentum": [
+              54907497300661870,
+              2089931955220158000,
+              -17384803937866794
+            ],
+            "momentumScale": 41918349273.413185,
+            "angularScale": 2090854790676627200,
+            "barycentreKm": [
+              142303.8331673524,
+              -13198.776989978795,
+              -749068.448884513
+            ],
+            "barycentreVelocityKmS": [
+              -3.652960003591006e-14,
+              6.9775533839816414e-15,
+              -1.3704741925676585e-16
+            ]
+          },
+          {
+            "energy": -13222523499.381998,
+            "energyScale": 26021416929.558353,
+            "momentum": [
+              0.0000013027829481870867,
+              1.3689657407667255e-8,
+              -9.782888810150325e-8
+            ],
+            "angularMomentum": [
+              54907497300546504,
+              2089931955219552300,
+              -17384803937940824
+            ],
+            "momentumScale": 41918349273.35552,
+            "angularScale": 2090854790676006400,
+            "barycentreKm": [
+              142303.8331672655,
+              -13198.776989978194,
+              -749068.4488843831
+            ],
+            "barycentreVelocityKmS": [
+              9.803430382704452e-18,
+              1.0301455322691833e-19,
+              -7.361615342410399e-19
+            ]
+          }
+        ],
+        "referenceInvariants": [
+          {
+            "energy": -13222523499.418362,
+            "energyScale": 26021416929.682285,
+            "momentum": [
+              -0.004854437495148456,
+              0.0009272506881625543,
+              -0.000018212302625798527
+            ],
+            "angularMomentum": [
+              54907497300661870,
+              2089931955220158000,
+              -17384803937866794
+            ],
+            "momentumScale": 41918349273.413185,
+            "angularScale": 2090854790676627200,
+            "barycentreKm": [
+              142303.8331673524,
+              -13198.776989978795,
+              -749068.448884513
+            ],
+            "barycentreVelocityKmS": [
+              -3.652960003591006e-14,
+              6.9775533839816414e-15,
+              -1.3704741925676585e-16
+            ]
+          },
+          {
+            "energy": -13222523499.381998,
+            "energyScale": 26021416929.558353,
+            "momentum": [
+              0.0000013027829481870867,
+              1.3689657407667255e-8,
+              -9.782888810150325e-8
+            ],
+            "angularMomentum": [
+              54907497300546504,
+              2089931955219552300,
+              -17384803937940824
+            ],
+            "momentumScale": 41918349273.35552,
+            "angularScale": 2090854790676006400,
+            "barycentreKm": [
+              142303.8331672655,
+              -13198.776989978194,
+              -749068.4488843831
+            ],
+            "barycentreVelocityKmS": [
+              9.803430382704452e-18,
+              1.0301455322691833e-19,
+              -7.361615342410399e-19
+            ]
+          }
+        ],
+        "elapsedOffsetSeconds": 0,
+        "finalInvariants": [
+          {
+            "energy": -13222523499.418371,
+            "energyScale": 26019581062.236023,
+            "momentum": [
+              -0.004854081305262379,
+              0.0009272213649612734,
+              -0.000021435838121955343
+            ],
+            "angularMomentum": [
+              54907497300661860,
+              2089931955220156200,
+              -17384803937866852
+            ],
+            "momentumScale": 41918349273.4132,
+            "angularScale": 2090872067460095000,
+            "barycentreKm": [
+              142303.83316734832,
+              -13198.7769899782,
+              -749068.4488845109
+            ],
+            "barycentreVelocityKmS": [
+              -3.6526919710107485e-14,
+              6.977332727146399e-15,
+              -1.6130449589929173e-16
+            ]
+          },
+          {
+            "energy": -13222523499.382008,
+            "energyScale": 26019581062.102013,
+            "momentum": [
+              0.0000036609292237699265,
+              1.76225967152277e-8,
+              -0.0000012891725873487303
+            ],
+            "angularMomentum": [
+              54907497300546480,
+              2089931955219550200,
+              -17384803937940882
+            ],
+            "momentumScale": 41918349273.35554,
+            "angularScale": 2090872067459470000,
+            "barycentreKm": [
+              142303.8331672645,
+              -13198.776989978203,
+              -749068.4488843809
+            ],
+            "barycentreVelocityKmS": [
+              2.754846064816836e-17,
+              1.3260988739576392e-19,
+              -9.701012535473653e-18
+            ]
+          }
+        ],
+        "wallMs": 129.39999973773956,
+        "storedBytes": 64080
+      },
+      "steps": 498,
+      "frames": 6,
+      "collision": {
+        "branch": "actual",
+        "pair": [
+          3,
+          36
+        ],
+        "contactDistanceKm": 6376.5084,
+        "timeSeconds": 86163.84406695314,
+        "ids": [
+          "earth",
+          "visitor"
+        ]
+      },
+      "targetApproach": {
+        "timeSeconds": 86163.84406695314,
+        "distanceKm": 6376.508400000001,
+        "surfaceGapKm": 9.094947017729282e-13,
+        "relativeSpeedKmS": 22.910094814237613,
+        "radialSpeedKmS": -19.218974143686854
+      },
+      "targeting": {
+        "status": "planned",
+        "success": true,
+        "targetContact": true,
+        "plannedPositionKm": [
+          82897686.37950891,
+          -583848.8690135082,
+          -124406395.61635388
+        ],
+        "positionCorrectionKm": [
+          0,
+          0,
+          0
+        ],
+        "predictedContactTimeSeconds": 86163.84405364169,
+        "evaluations": 1,
+        "iterations": 0,
+        "elapsedMs": 6.300000071525574,
+        "reducedBodyCount": 11,
+        "reducedBodyIds": [
+          "sun",
+          "mercury",
+          "venus",
+          "earth",
+          "mars",
+          "jupiter",
+          "saturn",
+          "uranus",
+          "neptune",
+          "moon",
+          "visitor"
+        ],
+        "collapsed": [
+          {
+            "parentId": "mars",
+            "bodyIds": [
+              "phobos",
+              "deimos"
+            ]
+          },
+          {
+            "parentId": "jupiter",
+            "bodyIds": [
+              "io",
+              "europa",
+              "ganymede",
+              "callisto"
+            ]
+          },
+          {
+            "parentId": "saturn",
+            "bodyIds": [
+              "mimas",
+              "enceladus",
+              "tethys",
+              "dione",
+              "rhea",
+              "titan",
+              "iapetus"
+            ]
+          },
+          {
+            "parentId": "uranus",
+            "bodyIds": [
+              "miranda",
+              "ariel",
+              "umbriel",
+              "titania",
+              "oberon"
+            ]
+          },
+          {
+            "parentId": "neptune",
+            "bodyIds": [
+              "proteus",
+              "triton"
+            ]
+          }
+        ],
+        "method": "Reduced coupled major-body shooting; finite-difference Newton correction of visitor initial position, fixed initial velocity",
+        "grazingRefinement": null,
+        "verified": true,
+        "requiresFullModelValidation": false,
+        "targetId": "earth",
+        "visitorId": "visitor",
+        "endpointDistanceKm": 6376.508400000027,
+        "predictedContact": {
+          "branch": "actual",
+          "pair": [
+            3,
+            10
+          ],
+          "contactDistanceKm": 6376.5084,
+          "timeSeconds": 86163.84405364169,
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "targetApproach": {
+          "timeSeconds": 86163.84405364169,
+          "distanceKm": 6376.5084,
+          "surfaceGapKm": 0,
+          "relativeSpeedKmS": 22.91008528107664,
+          "radialSpeedKmS": -19.2189627937352
+        },
+        "reason": "Reduced model reached the selected target surface; full model verification is still required.",
+        "failure": null,
+        "fullModelOutcome": "target-contact"
+      },
+      "eventCamera": null,
+      "impact": {
+        "generation": 5,
+        "model": {
+          "model": "contact-energy-scale-v1",
+          "contactConfirmed": true,
+          "bodies": {
+            "target": {
+              "id": "earth",
+              "name": "Earth",
+              "kind": "rocky",
+              "massKg": 5.972168399787245e+24,
+              "radiusKm": 6371.0084
+            },
+            "visitor": {
+              "id": "chicxulub",
+              "name": "Chicxulub-class impactor",
+              "kind": "rocky",
+              "massKg": 2090700000000000,
+              "radiusKm": 5.5
+            }
+          },
+          "energy": {
+            "centreOfMassJ": 5.486754095587007e+23,
+            "targetFrameJ": 5.486754097507775e+23,
+            "reducedMassKg": 2090699999268100.8,
+            "totalMassKg": 5.972168401877944e+24,
+            "tntMegatons": 131136570.16221336,
+            "specificSystemJkg": 0.09187205929862427,
+            "specificTargetJkg": 0.09187205933078628,
+            "coupledJ": 9.652996241503303e+22,
+            "couplingEfficiency": 0.25,
+            "angleCouplingFactor": 0.7037309180134173,
+            "bindingRatio": 2.4473867796006574e-9,
+            "coupledBindingRatio": 4.305754362855679e-10,
+            "chicxulubScale": 1.3113657016221336,
+            "chicxulubReferenceJ": 4.184e+23
+          },
+          "gravity": {
+            "targetBindingJ": 2.2418827057986666e+32,
+            "escapeKmS": 11.18612822877811,
+            "mutualEscapeKmS": 11.181302942834538,
+            "surfaceAccelerationMS2": 9.820224436579498
+          },
+          "geometry": {
+            "separationKm": 6376.508399990308,
+            "contactRadiusKm": 6376.5084,
+            "relativeSpeedKmS": 22.910094814237617,
+            "normalSpeedKmS": 19.21897414368672,
+            "impactAngleDeg": 57.02274536241832,
+            "outwardNormal": [
+              0.8820802044809806,
+              -0.29870007774051166,
+              -0.3642976481129182
+            ],
+            "incomingDirection": [
+              0.5107689136903425,
+              -0.333932041821556,
+              -0.7922149381654413
+            ],
+            "centerOfMassOffsetKm": [
+              0.000001969022531625588,
+              -6.667729082702296e-7,
+              -8.13203010008159e-7
+            ],
+            "centerOfMassVelocityOffsetKmS": [
+              -4.096481688388153e-9,
+              2.6782101608427154e-9,
+              6.35374217278573e-9
+            ]
+          },
+          "outcome": {
+            "regime": "global-devastation",
+            "label": "Global environmental catastrophe potential · intact Earth illustration",
+            "disruptionPlausible": false,
+            "forecast": false
+          },
+          "crater": {
+            "available": true,
+            "radiusKm": 40.123196568796786,
+            "transientDiameterKm": 80.24639313759357,
+            "reason": null,
+            "kind": "transient cavity, not final crater",
+            "targetDensityKgM3": 2750,
+            "method": "Collins et al. (2005), equation 21; solid rock, gravity regime"
+          },
+          "animation": {
+            "mode": "surface-impact",
+            "removeTarget": false,
+            "removeVisitor": true,
+            "fragmentCount": 118,
+            "fragmentSpeedKmS": 0.4804743535080672,
+            "ejectaSpeedKmS": 0.4804743535080672,
+            "shockSpeedKmS": 5,
+            "flashSeconds": 0.4801376899219109,
+            "durationSeconds": 20,
+            "maxAftermathSeconds": 4003.0226370797727,
+            "ejectedMassKg": 41814000000000000,
+            "remnantMassKg": 5.972168357973245e+24,
+            "remnantRadiusKm": 6371.0083851311765,
+            "kineticBudgetJ": 4.826498120751652e+21,
+            "fragmentKineticJ": 4.826498120751652e+21,
+            "gravitationalWorkBudgetJ": 0,
+            "unresolvedVisitorMassKg": 2090700000000000,
+            "illustrative": true
+          },
+          "validity": {
+            "newtonian": true,
+            "relativisticScreen": false
+          },
+          "assumptions": [
+            "Newtonian spherical bodies at measured first contact; no atmospheric entry, material strength, ocean depth, or internal structure is simulated.",
+            "Assumed coupled energy = centre-of-mass kinetic energy × coupling efficiency × sin²(contact angle above the tangent). This is an illustrative coupling choice, not a calibrated disruption law.",
+            "Uniform-sphere binding 3GM²/(5R) is an energy benchmark, not a guaranteed disruption threshold. Outcome labels guide the illustration.",
+            "Aftermath is a separate compressed illustration. The coupled orbital solution stops at contact; debris does not re-enter it.",
+            "Surface ejecta is an illustrative target-mass reservoir bounded by a local cavity volume, 20 projectile masses, and 1% target mass; its kinetic energy is at most 5% of assumed coupled energy. The retained sphere neglects small excavation. Visitor mass remains an unresolved vapor/debris reservoir."
+          ],
+          "limitations": [
+            "Extinction, survivors, global climate, material phase changes, and the final remnant cannot be inferred from energy alone.",
+            "Crater is a rough transient cavity for an intact projectile reaching rock. Atmosphere, water, fragmentation, collapse, and local geology may change it substantially."
+          ],
+          "sources": [
+            {
+              "label": "Collision outcome scaling (Leinhardt & Stewart)",
+              "url": "https://arxiv.org/html/1106.6084v3"
+            },
+            {
+              "label": "Rock crater scaling (Collins et al.)",
+              "url": "https://spiral.imperial.ac.uk/entities/publication/1ba449a0-eff6-475c-abaf-9c50b38401a0"
+            },
+            {
+              "label": "Chicxulub evidence and energy scale (LPI)",
+              "url": "https://www.lpi.usra.edu/features/chicxulub/"
+            },
+            {
+              "label": "Asteroid facts (NASA)",
+              "url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+            }
+          ]
+        },
+        "contact": {
+          "confirmed": true,
+          "timeSeconds": 86163.84406695314,
+          "targetPositionKm": [
+            79879121.30971056,
+            -7822.510471287628,
+            -124393204.27109088
+          ],
+          "visitorPositionKm": [
+            79884745.9015439,
+            -9727.174026077759,
+            -124395527.21810417
+          ]
+        },
+        "progress": 0,
+        "seconds": 0,
+        "playing": true,
+        "phase": "contact",
+        "hideTarget": false,
+        "hideVisitor": false,
+        "particleCount": 0,
+        "fragmentCount": 0,
+        "extentRadiusKm": 6371.0084,
+        "camera": {
+          "follow": true,
+          "distanceKm": 1482.774232831684,
+          "focusOffsetKm": [
+            5619.740392222045,
+            -1903.0207043654527,
+            -2320.943376227646
+          ]
+        },
+        "illustrative": true,
+        "physicalClockFrozen": true,
+        "error": null
+      },
+      "impactError": null,
+      "renderUnitsPerKm": 0.000053366748033168506,
+      "streaming": {
+        "segmentCount": 1,
+        "computedSeconds": 86163.84406695314,
+        "complete": false,
+        "cachedSegments": 4,
+        "cachedIntervals": [
+          {
+            "startSeconds": 84240,
+            "endSeconds": 84780
+          },
+          {
+            "startSeconds": 84780,
+            "endSeconds": 85320
+          },
+          {
+            "startSeconds": 85320,
+            "endSeconds": 85860
+          },
+          {
+            "startSeconds": 85860,
+            "endSeconds": 86163.84406695314
+          }
+        ],
+        "climateCachedBytes": 416,
+        "climateCheckpointBytes": 32,
+        "cachedBytes": 78704,
+        "checkpointBytes": 7104,
+        "activeStartSeconds": 85860,
+        "activeEndSeconds": 86163.84406695314,
+        "pendingSeekSeconds": null,
+        "playing": false,
+        "jobKind": null,
+        "trailSamples": 241,
+        "recentTrails": {
+          "throughTimeSeconds": 86163.84406695314,
+          "startTimeSeconds": 0,
+          "capacityPerBody": 512,
+          "tolerancePerAxis": true,
+          "relativeTolerance": 0.0002,
+          "minimumToleranceKm": 0.001,
+          "rootToleranceKm": 100,
+          "processedIntervals": 228,
+          "subdivisions": 608,
+          "gaps": 0,
+          "droppedIntervals": 0,
+          "storedPoints": [
+            {
+              "id": "sun",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "mercury",
+              "count": 3,
+              "discarded": 0
+            },
+            {
+              "id": "venus",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "earth",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "mars",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "jupiter",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "saturn",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "uranus",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "neptune",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "pluto",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "ceres",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "vesta",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "pallas",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "eros",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "bennu",
+              "count": 3,
+              "discarded": 0
+            },
+            {
+              "id": "moon",
+              "count": 10,
+              "discarded": 0
+            },
+            {
+              "id": "phobos",
+              "count": 512,
+              "discarded": 173
+            },
+            {
+              "id": "deimos",
+              "count": 160,
+              "discarded": 0
+            },
+            {
+              "id": "io",
+              "count": 132,
+              "discarded": 0
+            },
+            {
+              "id": "europa",
+              "count": 51,
+              "discarded": 0
+            },
+            {
+              "id": "ganymede",
+              "count": 23,
+              "discarded": 0
+            },
+            {
+              "id": "callisto",
+              "count": 11,
+              "discarded": 0
+            },
+            {
+              "id": "mimas",
+              "count": 239,
+              "discarded": 0
+            },
+            {
+              "id": "enceladus",
+              "count": 160,
+              "discarded": 0
+            },
+            {
+              "id": "tethys",
+              "count": 89,
+              "discarded": 0
+            },
+            {
+              "id": "dione",
+              "count": 70,
+              "discarded": 0
+            },
+            {
+              "id": "rhea",
+              "count": 37,
+              "discarded": 0
+            },
+            {
+              "id": "titan",
+              "count": 10,
+              "discarded": 0
+            },
+            {
+              "id": "iapetus",
+              "count": 3,
+              "discarded": 0
+            },
+            {
+              "id": "miranda",
+              "count": 160,
+              "discarded": 0
+            },
+            {
+              "id": "ariel",
+              "count": 79,
+              "discarded": 0
+            },
+            {
+              "id": "umbriel",
+              "count": 41,
+              "discarded": 0
+            },
+            {
+              "id": "titania",
+              "count": 20,
+              "discarded": 0
+            },
+            {
+              "id": "oberon",
+              "count": 12,
+              "discarded": 0
+            },
+            {
+              "id": "proteus",
+              "count": 163,
+              "discarded": 0
+            },
+            {
+              "id": "triton",
+              "count": 28,
+              "discarded": 0
+            },
+            {
+              "id": "visitor",
+              "count": 45,
+              "discarded": 0
+            }
+          ],
+          "bytes": 2431936
+        },
+        "sliceBudgetMs": 16,
+        "sliceCount": 160,
+        "playbackRate": 5399.999655906029,
+        "productionRate": 148548.96814598696,
+        "loadedThroughSeconds": 86163.84406695314,
+        "leadSeconds": 0,
+        "leadWallSeconds": 0
+      },
+      "climate": {
+        "ready": true,
+        "timeSeconds": 86163.84406695314,
+        "signedTimeSeconds": -236.155933046859,
+        "seeking": false,
+        "visitorRadiation": {
+          "luminositySolar": 0,
+          "known": true,
+          "description": "Visitor luminosity is assumed negligible; reflected light, intrinsic heat and impact heating are omitted."
+        },
+        "planets": [
+          {
+            "id": "mercury",
+            "name": "Mercury",
+            "kind": "surface",
+            "albedo": 0.068,
+            "referenceK": 440,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.33409191093474605,
+            "visitorDistanceAU": 0.9754405205416465,
+            "solarFluxWm2": 12193.43883317226,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 12193.43883317226,
+            "fluxRelativeEarth": 8.959176218348464,
+            "fluxRelativeNormal": 1.3424953294598811,
+            "absorbedWm2": 2841.0712481291366,
+            "equilibriumK": 473.1159582664072,
+            "meanProxyK": 473.62091484829523,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 473.62091484829523,
+            "deltaK": 0
+          },
+          {
+            "id": "venus",
+            "name": "Venus",
+            "kind": "surface",
+            "albedo": 0.77,
+            "referenceK": 737,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.7207315283320684,
+            "visitorDistanceAU": 0.3574673448612505,
+            "solarFluxWm2": 2620.059077150742,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 2620.059077150742,
+            "fluxRelativeEarth": 1.9250985137037044,
+            "fluxRelativeNormal": 1.0072394120741626,
+            "absorbedWm2": 150.65339693616764,
+            "equilibriumK": 227.03446900414056,
+            "meanProxyK": 738.3302557506389,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 738.3302557506389,
+            "deltaK": 0
+          },
+          {
+            "id": "earth",
+            "name": "Earth",
+            "kind": "surface",
+            "albedo": 0.294,
+            "referenceK": 288.15,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.9881912263162395,
+            "visitorDistanceAU": 0.00004262432593561179,
+            "solarFluxWm2": 1393.7219434841097,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 1393.7219434841097,
+            "fluxRelativeEarth": 1.0240425741984642,
+            "fluxRelativeNormal": 1.0240425741984642,
+            "absorbedWm2": 245.99192302494535,
+            "equilibriumK": 256.64173211698744,
+            "meanProxyK": 289.8665670318197,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 289.866567031821,
+            "deltaK": -1.2505552149377763e-12
+          },
+          {
+            "id": "mars",
+            "name": "Mars",
+            "kind": "surface",
+            "albedo": 0.25,
+            "referenceK": 214,
+            "internalWm2": 0,
+            "sunDistanceAU": 1.6136015709130656,
+            "visitorDistanceAU": 1.2730443996506429,
+            "solarFluxWm2": 522.7156574656369,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 522.7156574656369,
+            "fluxRelativeEarth": 0.3840673456764415,
+            "fluxRelativeNormal": 0.8916865448846584,
+            "absorbedWm2": 98.00918577480692,
+            "equilibriumK": 203.89837337630735,
+            "meanProxyK": 207.95378368943824,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 207.95378368943824,
+            "deltaK": 0
+          },
+          {
+            "id": "jupiter",
+            "name": "Jupiter",
+            "kind": "1bar",
+            "albedo": 0.503,
+            "referenceK": 165,
+            "internalWm2": 7.485,
+            "sunDistanceAU": 5.3206832197228975,
+            "visitorDistanceAU": 5.2029575862701956,
+            "solarFluxWm2": 48.07544572659894,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 48.07544572659894,
+            "fluxRelativeEarth": 0.03532361919661935,
+            "fluxRelativeNormal": 0.9562115420924481,
+            "absorbedWm2": 5.973374131529918,
+            "equilibriumK": 101.30992528248831,
+            "meanProxyK": 164.17208020613035,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 164.17208020613035,
+            "deltaK": 0
+          },
+          {
+            "id": "saturn",
+            "name": "Saturn",
+            "kind": "1bar",
+            "albedo": 0.41,
+            "referenceK": 134,
+            "internalWm2": 2.84,
+            "sunDistanceAU": 9.419961058883056,
+            "visitorDistanceAU": 8.745942112751335,
+            "solarFluxWm2": 15.337688394860491,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 15.337688394860491,
+            "fluxRelativeEarth": 0.011269425712608737,
+            "fluxRelativeNormal": 1.0249338481885413,
+            "absorbedWm2": 2.2623090382419226,
+            "equilibriumK": 79.47582567306961,
+            "meanProxyK": 134.3638020762083,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 134.3638020762083,
+            "deltaK": 0
+          },
+          {
+            "id": "uranus",
+            "name": "Uranus",
+            "kind": "1bar",
+            "albedo": 0.349,
+            "referenceK": 76,
+            "internalWm2": 0.09,
+            "sunDistanceAU": 19.426991317845648,
+            "visitorDistanceAU": 18.444345970867015,
+            "solarFluxWm2": 3.606176949249493,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 3.606176949249493,
+            "fluxRelativeEarth": 0.0026496524241362914,
+            "fluxRelativeNormal": 0.9756657191011243,
+            "absorbedWm2": 0.586905298490355,
+            "equilibriumK": 56.72037238034244,
+            "meanProxyK": 75.59458836437102,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 75.59458836437102,
+            "deltaK": 0
+          },
+          {
+            "id": "neptune",
+            "name": "Neptune",
+            "kind": "1bar",
+            "albedo": 0.29,
+            "referenceK": 72,
+            "internalWm2": 0.433,
+            "sunDistanceAU": 29.876498530105202,
+            "visitorDistanceAU": 29.31169879214176,
+            "solarFluxWm2": 1.5247503087048606,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 1.5247503087048606,
+            "fluxRelativeEarth": 0.001120316170980794,
+            "fluxRelativeNormal": 1.012990167248842,
+            "absorbedWm2": 0.27064317979511276,
+            "equilibriumK": 46.74082112902914,
+            "meanProxyK": 72.08905705491676,
+            "radiationKnown": true,
+            "baselineMeanProxyK": 72.08905705491676,
+            "deltaK": 0
+          }
+        ],
+        "earth": {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "surface",
+          "albedo": 0.294,
+          "referenceK": 288.1533928843533,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.9881912263162395,
+          "visitorDistanceAU": 0.00004262432593561179,
+          "solarFluxWm2": 1393.7219434841097,
+          "visitorFluxWm2": 0,
+          "totalFluxWm2": 1393.7219434841097,
+          "fluxRelativeEarth": 1.0240425741984642,
+          "fluxRelativeNormal": 1.0240425741984642,
+          "absorbedWm2": 245.99192302494535,
+          "equilibriumK": 256.64173211698744,
+          "meanProxyK": 289.8665670318197,
+          "radiationKnown": true,
+          "baselineMeanProxyK": 289.866567031821,
+          "deltaK": 0,
+          "temperatureK": 288.1533928843533,
+          "contact": true,
+          "heatingRateKPerYear": 1.2529050635528995
+        },
+        "model": {
+          "name": "Fixed-atmosphere temperature proxies and a 50 m Earth mixed-layer energy balance",
+          "solarConstantWm2": 1361,
+          "stefanBoltzmannWm2K4": 5.670374419e-8,
+          "earthInitialK": 288.15,
+          "earthHeatCapacityJm2K": 145186125,
+          "earthEffectiveEmissivity": 0.6144925226767308,
+          "initialization": "Both Earth branches start at 15 °C at T−H; earlier heating is not included.",
+          "planetTemperatureMeaning": "Calibrated mean proxy if current heating persisted; gas giants refer to the 1 bar atmosphere.",
+          "ozone": "Not simulated; stellar UV spectrum, atmospheric chemistry and shielding are absent.",
+          "limits": "Fixed albedo, greenhouse and internal heat; no ice, cloud, water-vapour or atmospheric-loss feedback, weather, tides, impact aftermath or survival probability.",
+          "strongFluxUpper": 2,
+          "strongFluxLower": 0.25
+        }
+      },
+      "requestedEpochDay": 9819.5,
+      "forceModel": "all-to-all Newtonian point masses; finite-radius contact stop; no softening",
+      "error": ""
+    },
+    "wallSecondsToImpact": 21.982
+  }
+}

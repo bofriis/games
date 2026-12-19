@@ -1,0 +1,809 @@
+{
+  "date": "2026-10-07T01:41:13.549Z",
+  "file": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "sha256": "ad5269c8fb0e09040bff51b9ec2bee15aad70f865ad9fc27cd9d578b8f76aab2",
+  "checks": [
+    {
+      "name": "initial global scenario warm start",
+      "pass": true,
+      "detail": {
+        "scenario": 5,
+        "time": 6,
+        "paused": true
+      }
+    },
+    {
+      "name": "WebGL and textures ready",
+      "pass": true,
+      "detail": {
+        "renderer": "webgl",
+        "error": "",
+        "textureReady": true,
+        "atmosphereReady": true,
+        "frames": 6,
+        "yaw": -0.8146376643561093,
+        "pitch": 0.43133369002087063,
+        "zoom": 1,
+        "view": "earth",
+        "rotating": false,
+        "countryRings": 333
+      }
+    },
+    {
+      "name": "country boundaries embedded",
+      "pass": true,
+      "detail": 333
+    },
+    {
+      "name": "initial incident set excludes future injects",
+      "pass": true
+    },
+    {
+      "name": "map aggregate percent converted exactly",
+      "pass": true,
+      "detail": [
+        {
+          "id": "berlin",
+          "value": 0.8072079189951524
+        },
+        {
+          "id": "warsaw",
+          "value": 0.7906948922810644
+        },
+        {
+          "id": "taipei",
+          "value": 0.8667828780358825
+        },
+        {
+          "id": "seoul",
+          "value": 0.811746158003058
+        },
+        {
+          "id": "riyadh",
+          "value": 0.72174166343239
+        }
+      ]
+    },
+    {
+      "name": "selected aggregate UI matches model",
+      "pass": true,
+      "detail": {
+        "ui": "72%",
+        "model": 72.174166343239
+      }
+    },
+    {
+      "name": "sector numbers and bars match model",
+      "pass": true,
+      "detail": {
+        "power": {
+          "value": "33%",
+          "width": "33.0621%"
+        },
+        "comms": {
+          "value": "74%",
+          "width": "73.693%"
+        },
+        "water": {
+          "value": "95%",
+          "width": "94.6568%"
+        },
+        "health": {
+          "value": "90%",
+          "width": "89.627%"
+        },
+        "transport": {
+          "value": "74%",
+          "width": "74.2624%"
+        },
+        "finance": {
+          "value": "69%",
+          "width": "68.9803%"
+        },
+        "food": {
+          "value": "91%",
+          "width": "90.7038%"
+        }
+      }
+    },
+    {
+      "name": "paused simulation and renderer remain idle",
+      "pass": true,
+      "detail": {
+        "framesBefore": 6,
+        "framesAfter": 6,
+        "time": 6
+      }
+    },
+    {
+      "name": "actor focus nato",
+      "pass": true,
+      "detail": {
+        "id": "warsaw",
+        "actor": "nato",
+        "camera": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 8,
+          "yaw": -0.3667320730875525,
+          "pitch": 0.9115802323288824,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333
+        }
+      }
+    },
+    {
+      "name": "actor focus russia",
+      "pass": true,
+      "detail": {
+        "id": "moscow",
+        "actor": "russia",
+        "camera": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 10,
+          "yaw": -0.6565457407104629,
+          "pitch": 0.9731222870834544,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333
+        }
+      }
+    },
+    {
+      "name": "actor focus china",
+      "pass": true,
+      "detail": {
+        "id": "shanghai",
+        "actor": "china",
+        "camera": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 12,
+          "yaw": -2.120116019579836,
+          "pitch": 0.5450733067148371,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333
+        }
+      }
+    },
+    {
+      "name": "actor focus iran",
+      "pass": true,
+      "detail": {
+        "id": "tehran",
+        "actor": "iran",
+        "camera": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 14,
+          "yaw": -0.8969072493073661,
+          "pitch": 0.6228940474027602,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333
+        }
+      }
+    },
+    {
+      "name": "actor focus dprk",
+      "pass": true,
+      "detail": {
+        "id": "pyongyang",
+        "actor": "dprk",
+        "camera": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 16,
+          "yaw": -2.1949697005393687,
+          "pitch": 0.6813625773445703,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333
+        }
+      }
+    },
+    {
+      "name": "actor focus taliban",
+      "pass": true,
+      "detail": {
+        "id": "kabul",
+        "actor": "taliban",
+        "camera": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 18,
+          "yaw": -1.2078987420739755,
+          "pitch": 0.6031037590143966,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333
+        }
+      }
+    },
+    {
+      "name": "service layer power",
+      "pass": true
+    },
+    {
+      "name": "service layer comms",
+      "pass": true
+    },
+    {
+      "name": "service layer water",
+      "pass": true
+    },
+    {
+      "name": "service layer health",
+      "pass": true
+    },
+    {
+      "name": "service layer transport",
+      "pass": true
+    },
+    {
+      "name": "service layer finance",
+      "pass": true
+    },
+    {
+      "name": "service layer food",
+      "pass": true
+    },
+    {
+      "name": "all domains off hides incident paths",
+      "pass": true
+    },
+    {
+      "name": "cyber-only filter",
+      "pass": true,
+      "detail": [
+        {
+          "id": "INC-001",
+          "status": "resolved",
+          "domain": "cyber",
+          "active": false
+        },
+        {
+          "id": "INC-003",
+          "status": "contained",
+          "domain": "cyber",
+          "active": true
+        }
+      ]
+    },
+    {
+      "name": "connection switch hides incident paths",
+      "pass": true
+    },
+    {
+      "name": "connection switch restores paths",
+      "pass": true
+    },
+    {
+      "name": "labels switch responds",
+      "pass": true
+    },
+    {
+      "name": "tactical mode",
+      "pass": true
+    },
+    {
+      "name": "natural Earth mode",
+      "pass": true
+    },
+    {
+      "name": "pointer orbit and wheel zoom",
+      "pass": true,
+      "detail": {
+        "before": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 53,
+          "yaw": -0.35,
+          "pitch": 0.54,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333
+        },
+        "after": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 62,
+          "yaw": 0.06087988281250001,
+          "pitch": 0.6600000000000001,
+          "zoom": 1.1502737988572274,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333
+        }
+      }
+    },
+    {
+      "name": "city marker click retains correct selection",
+      "pass": true
+    },
+    {
+      "name": "context loss fallback cycle 1",
+      "pass": true
+    },
+    {
+      "name": "context restoration cycle 1",
+      "pass": true
+    },
+    {
+      "name": "context loss fallback cycle 2",
+      "pass": true
+    },
+    {
+      "name": "context restoration cycle 2",
+      "pass": true
+    },
+    {
+      "name": "viewport 320 no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "body": 320,
+        "map": {
+          "x": 11,
+          "y": 431,
+          "width": 298,
+          "height": 433,
+          "top": 431,
+          "right": 309,
+          "bottom": 864,
+          "left": 11
+        },
+        "bad": [
+          {
+            "id": "",
+            "text": "HEALTHCARE",
+            "left": 269.265625,
+            "right": 333.28125
+          },
+          {
+            "id": "",
+            "text": "TRANSPORT",
+            "left": 338.28125,
+            "right": 398.09375
+          },
+          {
+            "id": "",
+            "text": "FINANCE",
+            "left": 403.09375,
+            "right": 454.5
+          },
+          {
+            "id": "",
+            "text": "FOOD SUPPLY",
+            "left": 459.5,
+            "right": 527.71875
+          }
+        ]
+      }
+    },
+    {
+      "name": "viewport 320 controls fit",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "body": 320,
+        "strip": {
+          "display": "grid",
+          "columns": "71.25px 71.25px 71.25px 71.25px"
+        },
+        "bad": [],
+        "layers": [
+          {
+            "id": "all",
+            "width": 71.25,
+            "textWidth": 69,
+            "clientWidth": 69
+          },
+          {
+            "id": "power",
+            "width": 71.25,
+            "textWidth": 69,
+            "clientWidth": 69
+          },
+          {
+            "id": "comms",
+            "width": 71.25,
+            "textWidth": 69,
+            "clientWidth": 69
+          },
+          {
+            "id": "water",
+            "width": 71.25,
+            "textWidth": 69,
+            "clientWidth": 69
+          },
+          {
+            "id": "health",
+            "width": 71.25,
+            "textWidth": 69,
+            "clientWidth": 69
+          },
+          {
+            "id": "transport",
+            "width": 71.25,
+            "textWidth": 69,
+            "clientWidth": 69
+          },
+          {
+            "id": "finance",
+            "width": 71.25,
+            "textWidth": 69,
+            "clientWidth": 69
+          },
+          {
+            "id": "food",
+            "width": 71.25,
+            "textWidth": 69,
+            "clientWidth": 69
+          }
+        ]
+      }
+    },
+    {
+      "name": "viewport 390 no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "body": 390,
+        "map": {
+          "x": 13,
+          "y": 423,
+          "width": 364,
+          "height": 473,
+          "top": 423,
+          "right": 377,
+          "bottom": 896,
+          "left": 13
+        },
+        "bad": [
+          {
+            "id": "",
+            "text": "TRANSPORT",
+            "left": 340.90625,
+            "right": 400.84375
+          },
+          {
+            "id": "",
+            "text": "FINANCE",
+            "left": 405.84375,
+            "right": 457.359375
+          },
+          {
+            "id": "",
+            "text": "FOOD SUPPLY",
+            "left": 462.359375,
+            "right": 530.71875
+          }
+        ]
+      }
+    },
+    {
+      "name": "viewport 390 controls fit",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "body": 390,
+        "strip": {
+          "display": "grid",
+          "columns": "87.75px 87.75px 87.75px 87.75px"
+        },
+        "bad": [],
+        "layers": [
+          {
+            "id": "all",
+            "width": 87.75,
+            "textWidth": 86,
+            "clientWidth": 86
+          },
+          {
+            "id": "power",
+            "width": 87.75,
+            "textWidth": 86,
+            "clientWidth": 86
+          },
+          {
+            "id": "comms",
+            "width": 87.75,
+            "textWidth": 86,
+            "clientWidth": 86
+          },
+          {
+            "id": "water",
+            "width": 87.75,
+            "textWidth": 86,
+            "clientWidth": 86
+          },
+          {
+            "id": "health",
+            "width": 87.75,
+            "textWidth": 86,
+            "clientWidth": 86
+          },
+          {
+            "id": "transport",
+            "width": 87.75,
+            "textWidth": 86,
+            "clientWidth": 86
+          },
+          {
+            "id": "finance",
+            "width": 87.75,
+            "textWidth": 86,
+            "clientWidth": 86
+          },
+          {
+            "id": "food",
+            "width": 87.75,
+            "textWidth": 86,
+            "clientWidth": 86
+          }
+        ]
+      }
+    },
+    {
+      "name": "viewport 800 no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 800,
+        "doc": 800,
+        "body": 800,
+        "map": {
+          "x": 210,
+          "y": 397.1875,
+          "width": 572,
+          "height": 588,
+          "top": 397.1875,
+          "right": 782,
+          "bottom": 985.1875,
+          "left": 210
+        },
+        "bad": []
+      }
+    },
+    {
+      "name": "viewport 800 controls fit",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "viewport 1440 no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 1440,
+        "doc": 1440,
+        "body": 1440,
+        "map": {
+          "x": 249,
+          "y": 317.59375,
+          "width": 856,
+          "height": 600,
+          "top": 317.59375,
+          "right": 1105,
+          "bottom": 917.59375,
+          "left": 249
+        },
+        "bad": []
+      }
+    },
+    {
+      "name": "viewport 1440 controls fit",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "offline: no external runtime requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "integrated renderer no JavaScript errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "WebGL denial complete software fallback",
+      "pass": true,
+      "detail": {
+        "renderer": "software",
+        "error": "",
+        "textureReady": false,
+        "atmosphereReady": false,
+        "frames": 3,
+        "yaw": -0.8146376643561093,
+        "pitch": 0.43133369002087063,
+        "zoom": 1,
+        "view": "earth",
+        "rotating": false,
+        "countryRings": 333
+      }
+    },
+    {
+      "name": "software actor/layer controls",
+      "pass": true
+    },
+    {
+      "name": "software paths visible",
+      "pass": true
+    },
+    {
+      "name": "software no JS errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "passed": 48,
+  "failed": 0,
+  "errors": [],
+  "externalRequests": [],
+  "mobileLayoutFollowup": {
+    "date": "2026-10-07T01:46:11.197Z",
+    "sha256": "c2153806b9e3017a4a9b0da5f526f712a9833877b1c14b327b11e03f50a7c693",
+    "scope": "Retested prior320/390 controls-fit flags after root CSS wrapping adjustment; all eight service layers remain selectable at both widths.",
+    "checks": [
+      {
+        "name": "viewport 320 controls fit",
+        "pass": true,
+        "detail": {
+          "width": 320,
+          "doc": 320,
+          "body": 320,
+          "strip": {
+            "display": "grid",
+            "columns": "71.25px 71.25px 71.25px 71.25px"
+          },
+          "bad": [],
+          "layers": [
+            {
+              "id": "all",
+              "width": 71.25,
+              "textWidth": 69,
+              "clientWidth": 69
+            },
+            {
+              "id": "power",
+              "width": 71.25,
+              "textWidth": 69,
+              "clientWidth": 69
+            },
+            {
+              "id": "comms",
+              "width": 71.25,
+              "textWidth": 69,
+              "clientWidth": 69
+            },
+            {
+              "id": "water",
+              "width": 71.25,
+              "textWidth": 69,
+              "clientWidth": 69
+            },
+            {
+              "id": "health",
+              "width": 71.25,
+              "textWidth": 69,
+              "clientWidth": 69
+            },
+            {
+              "id": "transport",
+              "width": 71.25,
+              "textWidth": 69,
+              "clientWidth": 69
+            },
+            {
+              "id": "finance",
+              "width": 71.25,
+              "textWidth": 69,
+              "clientWidth": 69
+            },
+            {
+              "id": "food",
+              "width": 71.25,
+              "textWidth": 69,
+              "clientWidth": 69
+            }
+          ]
+        }
+      },
+      {
+        "name": "viewport 390 controls fit",
+        "pass": true,
+        "detail": {
+          "width": 390,
+          "doc": 390,
+          "body": 390,
+          "strip": {
+            "display": "grid",
+            "columns": "87.75px 87.75px 87.75px 87.75px"
+          },
+          "bad": [],
+          "layers": [
+            {
+              "id": "all",
+              "width": 87.75,
+              "textWidth": 86,
+              "clientWidth": 86
+            },
+            {
+              "id": "power",
+              "width": 87.75,
+              "textWidth": 86,
+              "clientWidth": 86
+            },
+            {
+              "id": "comms",
+              "width": 87.75,
+              "textWidth": 86,
+              "clientWidth": 86
+            },
+            {
+              "id": "water",
+              "width": 87.75,
+              "textWidth": 86,
+              "clientWidth": 86
+            },
+            {
+              "id": "health",
+              "width": 87.75,
+              "textWidth": 86,
+              "clientWidth": 86
+            },
+            {
+              "id": "transport",
+              "width": 87.75,
+              "textWidth": 86,
+              "clientWidth": 86
+            },
+            {
+              "id": "finance",
+              "width": 87.75,
+              "textWidth": 86,
+              "clientWidth": 86
+            },
+            {
+              "id": "food",
+              "width": 87.75,
+              "textWidth": 86,
+              "clientWidth": 86
+            }
+          ]
+        }
+      }
+    ],
+    "errors": []
+  }
+}

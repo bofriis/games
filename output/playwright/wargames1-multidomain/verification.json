@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-07T01:50:22.158036+00:00",
+  "file": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "bytes": 1116020,
+  "sha256": "c2153806b9e3017a4a9b0da5f526f712a9833877b1c14b327b11e03f50a7c693",
+  "passed": 135,
+  "failed": 0,
+  "suites": {
+    "model-checks": {
+      "passed": 32,
+      "failed": 0,
+      "report": "model-checks.json"
+    },
+    "renderer-qa-checks": {
+      "passed": 48,
+      "failed": 0,
+      "report": "renderer-qa-checks.json"
+    },
+    "functional-checks": {
+      "passed": 45,
+      "failed": 0,
+      "report": "functional-checks.json"
+    },
+    "static-checks": {
+      "passed": 10,
+      "failed": 0,
+      "report": "static-checks.json"
+    }
+  },
+  "scope": "Internal model consistency, browser behavior and rendering; not empirical validation of geopolitical predictions. Renderer report preserves original test hash and final CSS follow-up hash. Functional report documents a targeted floating-point tolerance correction to the baseline test assertion.",
+  "screenshots": [
+    "desktop-final.png",
+    "mobile-final.png",
+    "comparison-desktop.png",
+    "comparison-mobile.png",
+    "deep-dive-desktop.png"
+  ],
+  "runners": [
+    "verify-model.cjs",
+    "verify-browser.cjs"
+  ],
+  "previousVersion": "previous-physics-version.html"
+}

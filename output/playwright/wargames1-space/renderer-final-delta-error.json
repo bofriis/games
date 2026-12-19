@@ -1,0 +1,23 @@
+{
+  "error": "page.waitForFunction: Timeout 60000ms exceeded.\n    at seek (/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/output/playwright/wargames1-space/verify-space-renderer-final-delta.cjs:5:167)\n    at async /Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/output/playwright/wargames1-space/verify-space-renderer-final-delta.cjs:21:2",
+  "checks": [
+    {
+      "name": "Final embedded renderer matches delivered payload precision module",
+      "pass": true,
+      "detail": {
+        "embedded": "ee947637bd34e70b25e35930b599da7656661ed63a1b694614a387a2ffb0d6d0",
+        "module": "ee947637bd34e70b25e35930b599da7656661ed63a1b694614a387a2ffb0d6d0"
+      }
+    },
+    {
+      "name": "Current engine naturally schedules a funded Moon to Earth return",
+      "pass": true,
+      "detail": {
+        "hour": 92.66666666666666,
+        "id": "SPACE-MISSION-182"
+      }
+    }
+  ],
+  "initialHash": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7",
+  "finalHash": "e3563571d92ba3350674c7047d1e160256c64923855ad6d60843fb496b749ad7"
+}

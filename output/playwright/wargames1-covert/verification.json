@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-07T14:28:20.713030+00:00",
+  "status": "passed",
+  "artifact": {
+    "path": "wargames1-openai-gpt6.1-xhigh.html",
+    "bytes": 2912522,
+    "sha256": "7331fca76618e0a84ad4daef3fe7ee71732852e09f156e587c66257860bd4628"
+  },
+  "previousVersion": {
+    "path": "output/playwright/wargames1-covert/previous-smooth-version.html",
+    "sha256": "89d1096293cd780486a8b914832dd1de6c7746c6b663a4ab6df7a9c2f4f4ccd8"
+  },
+  "scope": {
+    "countryEconomyActors": 197,
+    "territorySpecialStatusEntries": 52,
+    "polarRegions": 4,
+    "serviceAnchors": 266,
+    "scenarios": 19,
+    "domains": 11,
+    "referenceRecords": 115,
+    "newContextSources": 7,
+    "newContextFindings": 5
+  },
+  "implementation": [
+    "Israel quick focus and dedicated Israel–Iran scenario; Europe and global covert scenarios",
+    "Finite fictional network ledgers, state sponsor budget debits, independent supplies, prevention and paid defensive interventions",
+    "Separate sponsor, funding confidence and incident attribution; descriptive motives without religion or ethnicity capability multipliers",
+    "Local globe markers and civilian service consequences; no attack methods or real cell/facility coordinates",
+    "Replay, export, source-backed context and preserved compact smooth satellite rendering"
+  ],
+  "modelLimits": [
+    "Network roles, funding, detection, severity and timing are authored scenario assumptions, not intelligence assessments or predictions.",
+    "Public sources support contextual statements only; official assessments retain attribution.",
+    "9/11 responsibility is identified as al-Qaeda; transit findings do not establish Iranian foreknowledge.",
+    "Existing national economic observations and numerical AI/space priors remain unchanged."
+  ],
+  "reports": [
+    {
+      "report": "engine-checks.json",
+      "runner": "verify-covert-engine.cjs",
+      "passed": 17,
+      "total": 17,
+      "reportSha256": "ebbf5e062d149ae18ece419cfd0aefb2dc0cef626a4743c551905fefcaff90d2",
+      "testedComponentHashes": {
+        "strategic-core.js": "9af284f5e978de868936cca6d027fd4042b2c9e9648ec4a9baa495fed76e0a06",
+        "campaign-core.js": "10076e2e8b49300008795539fbba890d4c208aa5246720e98d4ea1eef87c0037",
+        "space-core.js": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+        "world-data.json": "9db089fc60710e997f51e84dc5d8f536f5a58f7f83e082e871fcfaf5e89792c8"
+      }
+    },
+    {
+      "report": "independent-checks.json",
+      "runner": "verify-independent.cjs",
+      "passed": 21,
+      "total": 21,
+      "reportSha256": "2745f441ce7f24ea786b4a1029f41d44a35eb23fbeda7640941bc96a97ce5839",
+      "testedComponentHashes": {
+        "strategic-core.js": "9af284f5e978de868936cca6d027fd4042b2c9e9648ec4a9baa495fed76e0a06",
+        "campaign-core.js": "10076e2e8b49300008795539fbba890d4c208aa5246720e98d4ea1eef87c0037",
+        "space-core.js": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+        "world-data.json": "9db089fc60710e997f51e84dc5d8f536f5a58f7f83e082e871fcfaf5e89792c8",
+        "geopolitics-data.json": "268d90731d166b53ad1bbd3c49f8bc80c41c15de2ea63540bd71ff0602f60fe0",
+        "space-data.json": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9",
+        "app.js": "9d74f57d6f2c0fe81ae7a0b048db1bad1389777f936ff4bc85a6e5d4fb2a4aee",
+        "strategic-globe.js": "a5764e08ddb8b704814a4fa0805cce7fca3a891a38aafc230a06cb945e280437"
+      }
+    },
+    {
+      "report": "independent-baseline-checks.json",
+      "runner": "verify-independent-baseline.cjs",
+      "passed": 2,
+      "total": 2,
+      "reportSha256": "15b80e7881abff2da75f74820ef2a5bdf3265a62360da72dde937704225512ca",
+      "testedComponentHashes": {
+        "geopolitics-data.json": "268d90731d166b53ad1bbd3c49f8bc80c41c15de2ea63540bd71ff0602f60fe0",
+        "space-data.json": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9",
+        "world-data.json": "9db089fc60710e997f51e84dc5d8f536f5a58f7f83e082e871fcfaf5e89792c8",
+        "wargames1-covert/strategic-core": "9af284f5e978de868936cca6d027fd4042b2c9e9648ec4a9baa495fed76e0a06",
+        "wargames1-covert/campaign-core": "10076e2e8b49300008795539fbba890d4c208aa5246720e98d4ea1eef87c0037",
+        "wargames1-covert/space-core": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+        "wargames1-smooth/strategic-core": "ac8ae08d5e9f3f9a6bb6d0ca3d46d571db65b5c75e579d7a994845d8620d9799",
+        "wargames1-smooth/campaign-core": "4e81e9f1bea53173191abaa21737251e0e128e0975524cfd0a133db58f1d56b5",
+        "wargames1-smooth/space-core": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690"
+      }
+    },
+    {
+      "report": "ui-checks.json",
+      "runner": "verify-ui.cjs",
+      "passed": 30,
+      "total": 30,
+      "reportSha256": "1d6f23cadffebad954da92ebda8ce6996a7ae9633ade2ef7a054af857e5c44cc",
+      "testedHtmlSha256": "7331fca76618e0a84ad4daef3fe7ee71732852e09f156e587c66257860bd4628"
+    },
+    {
+      "report": "renderer-checks.json",
+      "runner": "verify-renderer.cjs",
+      "passed": 10,
+      "total": 10,
+      "reportSha256": "3fc21040971da3bfd6c3bbe33733d2caf65cb1c06e40d237863d2b74cede151f",
+      "testedHtmlSha256": "7331fca76618e0a84ad4daef3fe7ee71732852e09f156e587c66257860bd4628"
+    },
+    {
+      "report": "static-checks.json",
+      "runner": "verify-static.py",
+      "passed": 35,
+      "total": 35,
+      "reportSha256": "979640f7e46fa159b0fd0283823885abcb99e218518263bcfa51069e52ae66f8",
+      "testedHtmlSha256": "7331fca76618e0a84ad4daef3fe7ee71732852e09f156e587c66257860bd4628"
+    }
+  ],
+  "checksPassed": 115,
+  "checksTotal": 115,
+  "components": {
+    "directory": "output/playwright/wargames1-covert/components",
+    "sha256": {
+      "app.js": "9d74f57d6f2c0fe81ae7a0b048db1bad1389777f936ff4bc85a6e5d4fb2a4aee",
+      "campaign-core.js": "10076e2e8b49300008795539fbba890d4c208aa5246720e98d4ea1eef87c0037",
+      "geopolitics-core.js": "74726d5e6784b8f37f4391e183c046c60e6b426e2f8afa08e88e0543223f7a21",
+      "geopolitics-data.json": "268d90731d166b53ad1bbd3c49f8bc80c41c15de2ea63540bd71ff0602f60fe0",
+      "research-data.json": "5c4b6813793deb533d535105aad5e3ea56548d5ac0ad0f69e50238d8ed1311a1",
+      "shell.html": "e29f24c4352e4cb398171e3d175a632a60abe2eb4ab4e81cedf24a0eea54a90f",
+      "space-core.js": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+      "space-data-core.js": "f8f691d71c9881b147a4a31cc894d44a261d0332f25e399b65eda47617f412ff",
+      "space-data.json": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9",
+      "space-view.js": "e504af5d5e8435d17c265fbd5ae80c5c001cd420205ef95a63e09c4301da2719",
+      "strategic-core.js": "9af284f5e978de868936cca6d027fd4042b2c9e9648ec4a9baa495fed76e0a06",
+      "strategic-globe.js": "a5764e08ddb8b704814a4fa0805cce7fca3a891a38aafc230a06cb945e280437",
+      "world-data.json": "9db089fc60710e997f51e84dc5d8f536f5a58f7f83e082e871fcfaf5e89792c8"
+    }
+  },
+  "rebuild": {
+    "command": "python3 output/playwright/wargames1-world/assemble-world.py --components output/playwright/wargames1-covert/components",
+    "byteIdenticalVerifiedBy": "static-checks.json"
+  },
+  "screenshots": [
+    "covert-desktop.png",
+    "covert-mobile-full.png",
+    "covert-mobile.png",
+    "israel-covert-globe.png",
+    "israel-globe-desktop.png",
+    "israel-globe-mobile.png"
+  ],
+  "research": "research/covert-context.json",
+  "priorVerification": [
+    "../wargames1-smooth/verification.json",
+    "../wargames1-world/verification.json"
+  ],
+  "provenanceNotes": [
+    "Browser and static reports test the final HTML hash. Model reports test components whose hashes match the final byte-identical assembly.",
+    "Baseline comparison runs prior and current engines with current data, covert disabled, for scenarios 0 and 7.",
+    "Preliminary and pre-event-confidence reports are retained as historical evidence, not included in passing totals.",
+    "Visual inspection covered desktop globe, covert panel and mobile panel. Browser reports observed no runtime network requests or JavaScript exceptions."
+  ]
+}

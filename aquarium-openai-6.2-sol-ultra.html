@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a16">
+<meta name="description" content="An interactive freshwater aquascape. Orbit the 3D tank, drop food, and watch fish swim and eat.">
+<title>Glassgarden — 3D aquarium</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --paper: #f0eee3;
+    --soft: #bac6bb;
+    --line: #c4debe29;
+    --green: #d7ed9f;
+    --base: #111a16;
+    font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--paper);
+    background: radial-gradient(ellipse at 42% 0%, #23332a, var(--base) 58%);
+  }
+
+  .page { width: min(100% - 72px, 1440px); margin-inline: auto; padding: 28px 0 30px; }
+  .masthead, .identity, .actions, .status, .stage-tools, .species li { display: flex; align-items: center; }
+  .masthead { justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .identity { gap: 15px; }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid #d5efb052;
+    color: #d3ecad;
+    background: #d6efb20b;
+  }
+  .mark svg { width: 29px; height: 29px; }
+  h1 { margin: 0; font: 400 clamp(36px, 4vw, 57px)/.98 Georgia, serif; letter-spacing: -.055em; }
+  .type { margin: 7px 0 0; color: var(--soft); font-size: .79rem; letter-spacing: .075em; }
+
+  .stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: clamp(400px, 63svh, 750px);
+    border: 1px solid #bbe1bc42;
+    border-radius: 21px;
+    background:
+      radial-gradient(ellipse 52% 70% at 49% 31%, #4a746b, #254a43 66%, transparent),
+      linear-gradient(165deg, #27423a, #101f21 70%);
+    box-shadow: inset 0 0 90px #07181673, 0 22px 65px #060c0959;
+  }
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(117deg, transparent 29%, #c2f4d00a 35%, transparent 45%),
+      linear-gradient(105deg, transparent 43%, #c3ecb817 49%, transparent 64%);
+  }
+  .stage[data-light="moon"] {
+    background:
+      radial-gradient(ellipse 49% 72% at 49% 32%, #294e66, #172f49 72%, transparent),
+      linear-gradient(165deg, #203641, #101926 71%);
+    border-color: #9ac3e047;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+  }
+  canvas.dragging { cursor: grabbing; }
+  canvas:focus-visible { outline: 2px solid var(--green); outline-offset: -6px; border-radius: inherit; }
+  .status {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #d1e4ce32;
+    border-radius: 100px;
+    background: #122a24d9;
+    color: #e2edda;
+    font-size: .75rem;
+    pointer-events: none;
+  }
+  .status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c5ee92;
+    box-shadow: 0 0 11px #ceff9a94;
+  }
+  .status[data-state="paused"]::before { background: #e7c58a; box-shadow: none; }
+  .status[data-state="feeding"]::before { background: #ffc684; box-shadow: 0 0 10px #ffc6849e; }
+
+  .stage-tools { position: absolute; right: 15px; bottom: 15px; gap: 6px; }
+  .stage-tools button { background: #132621df; }
+  .stage-tools button:hover { background: #2f493c; }
+  .help {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    margin: 0;
+    font-size: .76rem;
+    letter-spacing: .015em;
+    color: #e0ece0;
+    text-shadow: 0 1px 5px #0b1c16;
+    pointer-events: none;
+  }
+  .touch-help { display: none; }
+
+  .toolbar {
+    min-height: 84px;
+    margin-top: 15px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: #192720;
+  }
+  .actions { gap: 8px; }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #e6f4d00b;
+    color: var(--paper);
+    font: 600 .85rem/1.15 system-ui, sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  button:hover { background: #e6f4d020; }
+  button:focus-visible { outline: 2px solid #f0ffb4; outline-offset: 3px; }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .48; cursor: default; }
+  button svg { width: 19px; height: 19px; flex: none; }
+  #feed { background: var(--green); color: #263522; padding-inline: 16px; border-color: transparent; }
+  #feed:hover { background: #e9f9b9; }
+  kbd {
+    margin-left: 4px;
+    padding: 3px 6px;
+    border: 1px solid #31412b49;
+    border-radius: 5px;
+    font: 600 .63rem/1.2 system-ui, sans-serif;
+    opacity: .85;
+  }
+  .readout { display: grid; grid-auto-flow: column; margin: 0; text-align: center; }
+  .readout div { min-width: 82px; padding: 0 12px; display: grid; align-content: start; }
+  .readout div + div { border-left: 1px solid var(--line); }
+  .readout dd {
+    grid-row: 1;
+    margin: 0;
+    color: #f5f2e3;
+    font: 400 1.68rem/1 Georgia, serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .readout dt { grid-row: 2; margin-top: 5px; color: var(--soft); font-size: .7rem; }
+  .species {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    color: var(--soft);
+    font-size: .76rem;
+  }
+  .species li { gap: 7px; }
+  .species li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--swatch);
+    border-radius: 50%;
+  }
+  .notice, .error {
+    position: absolute;
+    left: 50%;
+    z-index: 1;
+    width: max-content;
+    max-width: calc(100% - 28px);
+    transform: translateX(-50%);
+    padding: 9px 14px;
+    border: 1px solid #d1e4ce4a;
+    border-radius: 10px;
+    background: #102620f2;
+    color: #f0f4e3;
+    font-size: .82rem;
+    text-align: center;
+    pointer-events: none;
+  }
+  .notice { bottom: 68px; opacity: 0; transition: opacity .16s; }
+  .notice.show { opacity: 1; }
+  .error { top: 43%; }
+  .feed-marker {
+    position: absolute;
+    display: none;
+    width: 37px;
+    height: 37px;
+    border: 1px solid #ffe9ae;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px #f7d28485;
+    pointer-events: none;
+  }
+  .feed-marker.show { display: block; animation: ripple .72s ease-out both; }
+  @keyframes ripple { to { transform: translate(-50%, -50%) scale(1.7); opacity: 0; } }
+
+  @media (pointer: coarse) {
+    .mouse-help, kbd { display: none; }
+    .touch-help { display: inline; }
+  }
+  @media (max-width: 700px) {
+    .page { width: calc(100% - 28px); padding-top: max(19px, env(safe-area-inset-top)); }
+    .masthead { margin-bottom: 14px; }
+    .identity { gap: 10px; }
+    .mark { width: 39px; height: 39px; }
+    .mark svg { width: 23px; height: 23px; }
+    h1 { font-size: clamp(32px, 9.5vw, 43px); }
+    .type { margin-top: 5px; font-size: .72rem; letter-spacing: .035em; }
+    .stage { height: clamp(320px, 48svh, 510px); border-radius: 16px; }
+    .status { top: 11px; left: 11px; }
+    .stage-tools { right: 9px; bottom: 9px; gap: 4px; }
+    .help { top: 54px; bottom: auto; left: 12px; font-size: .71rem; }
+    .toolbar { flex-direction: column; align-items: stretch; gap: 12px; padding: 10px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .readout div { min-width: 0; }
+    .readout { grid-template-columns: repeat(3, 1fr); padding: 3px 0 2px; }
+    .species { margin-top: 11px; gap: 8px 13px; font-size: .72rem; }
+    .light-text, kbd { display: none; }
+    #light { padding-inline: 0; }
+  }
+  @media (max-width: 360px) {
+    .reset-text { display: none; }
+    .stage-tools button { padding-inline: 0; }
+    .mark { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .notice { transition: none; }
+    .feed-marker.show { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <div class="identity">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 28V12m0 9c-6 0-9-3-9-8 5 0 9 2 9 7m0-4c0-6 3-9 9-10-1 6-4 10-9 10M5 26c4-2 8-2 11 0s7 2 11 0"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Glassgarden</h1>
+        <p class="type">Freshwater aquarium</p>
+      </div>
+    </div>
+    <button id="light" type="button" aria-label="Moonlight" aria-pressed="false" title="Toggle moonlight">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 15.1A8.4 8.4 0 0 1 8.9 4.1 8.6 8.6 0 1 0 20 15.1Z"/>
+      </svg>
+      <span class="light-text">Moonlight</span>
+    </button>
+  </header>
+
+  <section class="stage" id="stage" aria-label="Aquarium view">
+    <canvas id="aquarium" tabindex="0" aria-label="3D fish tank. Click or tap the tank to feed. Drag or use arrow keys to orbit. Scroll or use plus and minus to zoom."></canvas>
+    <span class="status" id="tankStatus" data-state="swimming">Swimming</span>
+    <p class="help"><span class="mouse-help">Drag to orbit · Scroll to zoom</span><span class="touch-help">Drag to orbit · Pinch to zoom</span></p>
+    <div class="stage-tools" role="group" aria-label="Camera">
+      <button id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button id="resetView" type="button" aria-label="Reset view" title="Reset view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 5v5h5"/></svg>
+        <span class="reset-text">Reset view</span>
+      </button>
+    </div>
+    <span class="feed-marker" id="feedMarker" aria-hidden="true"></span>
+    <p id="notice" class="notice" role="status"></p>
+    <p id="error" class="error" role="alert" hidden>This browser could not draw the aquarium. Open the file in a browser with Canvas support.</p>
+  </section>
+
+  <div class="toolbar">
+    <div class="actions" role="group" aria-label="Aquarium controls">
+      <button id="feed" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.8 7.3 7-3 5.3 8-7 3zM6 4l5 8M15 17l.1.1M19 14l.1.1M18 20l.1.1"/></svg>
+        Feed fish <kbd aria-hidden="true">SPACE</kbd>
+      </button>
+      <button id="pause" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="pauseIcon" d="M9 5v14m6-14v14"/></svg>
+        <span id="pauseLabel">Pause</span>
+      </button>
+    </div>
+    <dl class="readout" aria-label="Tank activity">
+      <div><dt>Fish</dt><dd id="fishCount">18</dd></div>
+      <div><dt>Food in water</dt><dd id="foodCount">0</dd></div>
+      <div><dt>Pellets eaten</dt><dd id="eatenCount">0</dd></div>
+    </dl>
+  </div>
+  <ul class="species" aria-label="Fish species">
+    <li style="--swatch:#77dce9">Neon tetra</li>
+    <li style="--swatch:#f2a762">Ember tetra</li>
+    <li style="--swatch:#dfe3b7">Angelfish</li>
+  </ul>
+</main>
+<script>
+'use strict';
+function createAquariumSimulation() {
+  'use strict';
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const finite = (v, fallback) => Number.isFinite(v) ? v : fallback;
+  const rand = (lo, hi) => lo + Math.random() * (hi - lo);
+  const sim = { fish: [], food: [], particles: [], time: 0, eaten: 0,
+    feed, addFish, update, reset };
+  let nextId = 1, allocationClock = 0;
+
+  function addFish() {
+    if (sim.fish.length >= 40) return null;
+    const species = sim.fish.length % 3, yaw = rand(-Math.PI, Math.PI);
+    const sizes = [[.58, .77], [.68, .87], [.85, 1.08]];
+    const f = { id: nextId++, species, size: rand(...sizes[species]),
+      x: rand(-4.2, 4.2), y: rand(1.25, 4.65), z: rand(-1.2, 1.2),
+      vx: Math.cos(yaw) * .62, vy: 0, vz: -Math.sin(yaw) * .62,
+      yaw, pitch: 0, phase: rand(0, Math.PI * 2), seed: rand(0, 50),
+      burst: 0, gape: 0, target: null, targetSince: 0, approachYaw: yaw, lastMeal: -rand(0, 5) };
+    sim.fish.push(f);
+    return f;
+  }
+
+  function feed(x = 0, z = 0, count = 8) {
+    x = clamp(finite(x, 0), -4.7, 4.7);
+    z = clamp(finite(z, 0), -1.45, 1.45);
+    count = clamp(Math.floor(finite(count, 8)), 0, 64);
+    const n = Math.min(count, 64 - sim.food.length);
+    for (let i = 0; i < n; i++) sim.food.push({ id: nextId++,
+      x: clamp(x + rand(-.38, .38), -4.7, 4.7), y: rand(5.45, 5.65),
+      z: clamp(z + rand(-.26, .26), -1.45, 1.45), age: 0,
+      fall: rand(.14, .22) });
+    allocationClock = 0;
+    return n;
+  }
+
+  function reserveFood() {
+    const available = new Map(sim.food.map(p => [p.id, p]));
+    for (const f of sim.fish) {
+      if (!available.has(f.target) || sim.time - f.targetSince > 16) f.target = null;
+      if (f.target !== null) available.delete(f.target);
+    }
+    const waiting = sim.fish.filter(f => f.target === null)
+      .sort((a, b) => a.lastMeal - b.lastMeal);
+    for (const f of waiting) {
+      let nearest = null, best = Infinity;
+      for (const p of available.values()) {
+        const d = (p.x - f.x) ** 2 + (p.y - f.y) ** 2 + (p.z - f.z) ** 2;
+        if (d < best) { nearest = p; best = d; }
+      }
+      if (!nearest) break;
+      f.target = nearest.id; f.targetSince = sim.time;
+      f.approachYaw = Math.atan2(-(nearest.z - f.z), nearest.x - f.x);
+      available.delete(nearest.id);
+    }
+  }
+
+  // Rotation matches the renderer: local +X is the head, then pitch and yaw.
+  // Transform the full local bounding box, including tail sweep and vertical fin motion.
+  function containFish(f) {
+    const c = Math.cos(f.yaw), n = Math.sin(f.yaw);
+    const p = Math.cos(f.pitch), q = Math.sin(f.pitch);
+    const h = (f.species === 2 ? .65 : .43) + .007, s = f.size;
+    const axes = [[c * p, -c * q, n], [q, p, 0], [-n * p, n * q, c]];
+    const extent = row => {
+      const head = row[0] * .63, tail = -row[0];
+      const radial = Math.abs(row[1]) * h + Math.abs(row[2]) * .31;
+      return [(Math.min(head, tail) - radial) * s, (Math.max(head, tail) + radial) * s];
+    };
+    const bx = extent(axes[0]), by = extent(axes[1]), bz = extent(axes[2]);
+    f.x = clamp(f.x, -5.95 - bx[0], 5.95 - bx[1]);
+    f.y = clamp(f.y, .25 - by[0], 5.88 - by[1]);
+    f.z = clamp(f.z, -2.55 - bz[0], 2.55 - bz[1]);
+  }
+
+  function step(dt) {
+    sim.time += dt;
+    for (let i = sim.food.length - 1; i >= 0; i--) {
+      const p = sim.food[i]; p.age += dt;
+      p.y = Math.max(.38, p.y - dt * p.fall);
+      p.x = clamp(p.x + Math.sin(sim.time * .7 + p.id) * .018 * dt, -4.7, 4.7);
+      p.z = clamp(p.z + Math.cos(sim.time * .6 + p.id) * .012 * dt, -1.45, 1.45);
+      if (p.age > 48) sim.food.splice(i, 1);
+    }
+    allocationClock -= dt;
+    if (allocationClock <= 0) { reserveFood(); allocationClock = .25; }
+    for (const f of sim.fish) {
+      const target = sim.food.find(p => p.id === f.target);
+      const t = sim.time * .22 + f.seed;
+      let dx, dy, dz, speed, approachDistance = Infinity;
+      if (target) {
+        // Approach a point behind the pellet so the nose, rather than the body,
+        // reaches it. A stable entry direction avoids circling a moving pellet.
+        const reach = f.size * .6, cp = Math.cos(.18);
+        dx = target.x - Math.cos(f.approachYaw) * cp * reach - f.x;
+        dy = target.y - Math.sin(.18) * reach - f.y;
+        dz = target.z + Math.sin(f.approachYaw) * cp * reach - f.z;
+        approachDistance = Math.hypot(dx, dy, dz);
+        speed = Math.min(approachDistance * 2.5, 2.15);
+      } else {
+        const lane = [2.35, 3.45, 2.8][f.species];
+        dx = Math.cos(t) * .85 + Math.sin(t * .61 + f.seed) * .5 - f.x * .08;
+        dy = (lane + Math.sin(t * 1.4) * .95 - f.y) * .27;
+        dz = Math.sin(t * .8) * .42 - f.z * .24;
+        speed = [.85, .7, .57][f.species] + .1 * Math.sin(t * 1.7);
+        for (const other of sim.fish) {
+          if (other === f || other.species !== f.species) continue;
+          const d = Math.hypot(other.x - f.x, other.y - f.y, other.z - f.z);
+          if (d < 2.4) {
+            dx += other.vx * .035 + (other.x - f.x) * .02;
+            dy += other.vy * .02; dz += other.vz * .035;
+          }
+        }
+      }
+      const length = Math.hypot(dx, dy, dz) || 1;
+      dx = dx / length * speed; dy = dy / length * speed; dz = dz / length * speed;
+      for (const other of sim.fish) {
+        if (other === f) continue;
+        const sx = f.x - other.x, sy = f.y - other.y, sz = f.z - other.z;
+        const d = Math.hypot(sx, sy, sz), gap = (f.size + other.size) * .46;
+        if (d > .001 && d < gap) {
+          const push = (1 - d / gap) * (target ? .25 : .85) / d;
+          dx += sx * push; dy += sy * push; dz += sz * push;
+        }
+      }
+      const wall = (v, lo, hi, margin) =>
+        Math.max(0, lo + margin - v) - Math.max(0, v - hi + margin);
+      dx += wall(f.x, -5.15, 5.15, target ? .05 : .6) * 1.8;
+      dz += wall(f.z, -1.85, 1.85, target ? .05 : .4) * 1.8;
+      dy += wall(f.y, .8, 5.25, target ? .02 : .4) * 1.5;
+      const response = 1 - Math.exp(-dt * (target ? 4.2 : 1.8));
+      f.vx += (dx - f.vx) * response;
+      f.vy += (dy - f.vy) * response;
+      f.vz += (dz - f.vz) * response;
+      f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt;
+      const yaw = target && approachDistance < 1.2 ? f.approachYaw : Math.atan2(-f.vz, f.vx);
+      const turn = Math.atan2(Math.sin(yaw - f.yaw), Math.cos(yaw - f.yaw));
+      f.yaw += turn * (1 - Math.exp(-dt * (target ? 7 : 4)));
+      const pitch = target && approachDistance < 1.2 ? .18 : clamp(Math.atan2(f.vy, Math.hypot(f.vx, f.vz)), -.85, .85);
+      f.pitch += (pitch - f.pitch) * (1 - Math.exp(-dt * 5));
+      containFish(f);
+      f.phase += dt * (5 + Math.hypot(f.vx, f.vy, f.vz) * 5);
+      f.burst = Math.max(0, f.burst - dt * 1.8);
+      let nextGape = 0;
+      if (target) {
+        const reach = f.size * .6, cp = Math.cos(f.pitch);
+        const mx = f.x + Math.cos(f.yaw) * cp * reach;
+        const my = f.y + Math.sin(f.pitch) * reach;
+        const mz = f.z - Math.sin(f.yaw) * cp * reach;
+        const distance = Math.hypot(target.x - mx, target.y - my, target.z - mz);
+        if (distance < .25) {
+          sim.food.splice(sim.food.indexOf(target), 1);
+          sim.eaten++; f.lastMeal = sim.time; f.target = null; f.burst = 1;
+          allocationClock = 0;
+          sim.particles.push({ x: target.x, y: target.y, z: target.z,
+            vx: 0, vy: 0, vz: 0, age: 0, life: .54, ripple: true });
+          for (let n = 0; n < 6; n++) sim.particles.push({ x: target.x,
+            y: target.y, z: target.z, vx: rand(-.23, .23), vy: rand(.12, .38),
+            vz: rand(-.23, .23), age: 0, life: rand(.5, 1) });
+          if (sim.particles.length > 240) sim.particles.splice(0, sim.particles.length - 240);
+        } else {
+          nextGape = clamp((.86 - distance) / .56, 0, 1);
+        }
+      }
+      f.gape += (nextGape - f.gape) * (1 - Math.exp(-dt * (nextGape > f.gape ? 10 : 18)));
+    }
+    for (let i = sim.particles.length - 1; i >= 0; i--) {
+      const p = sim.particles[i]; p.age += dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+      if (p.age >= p.life) sim.particles.splice(i, 1);
+    }
+  }
+
+  function update(dt) {
+    if (!Number.isFinite(dt) || dt <= 0) return;
+    let remaining = Math.min(dt, .12);
+    while (remaining > 1e-8) {
+      const tick = Math.min(remaining, 1 / 60);
+      step(tick); remaining -= tick;
+    }
+  }
+
+  function reset() {
+    sim.fish.length = 0; sim.food.length = 0; sim.particles.length = 0;
+    sim.time = 0; sim.eaten = 0; nextId = 1; allocationClock = 0;
+    for (let i = 0; i < 18; i++) addFish();
+  }
+  reset();
+  return sim;
+}
+// A small local renderer: vertex-colored geometry, perspective, light, fog and caustics.
+const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
+const mix = (a,b,t) => a+(b-a)*t;
+const norm = v => {const n=Math.hypot(...v)||1;return v.map(x=>x/n);};
+const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const sub = (a,b) => a.map((x,i)=>x-b[i]);
+const dot = (a,b) => a.reduce((s,x,i)=>s+x*b[i],0);
+const color = hex => [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+function seededRandom(seed=6131){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
+const random=seededRandom(62743);
+const range=(a,b)=>mix(a,b,random());
+const identity=()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+function matrixMultiply(a,b){const r=new Float32Array(16);for(let c=0;c<4;c++)for(let row=0;row<4;row++)for(let k=0;k<4;k++)r[c*4+row]+=a[k*4+row]*b[c*4+k];return r;}
+function modelMatrix(x,y,z,yaw=0,pitch=0,s=1){const c=Math.cos(yaw),q=Math.sin(yaw),p=Math.cos(pitch),r=Math.sin(pitch);return new Float32Array([c*p*s,r*s,-q*p*s,0,-c*r*s,p*s,q*r*s,0,q*s,0,c*s,0,x,y,z,1]);}
+function cameraFor(width,height,orbit){
+  const aspect=width/height, distance=orbit.distance*Math.max(1,1.46/aspect), target=[0,2.87,0];
+  const eye=[Math.sin(orbit.yaw)*Math.cos(orbit.pitch)*distance,target[1]+Math.sin(orbit.pitch)*distance,Math.cos(orbit.yaw)*Math.cos(orbit.pitch)*distance];
+  const forward=norm(sub(target,eye)),right=norm(cross(forward,[0,1,0])),up=cross(right,forward);
+  const view=new Float32Array([right[0],up[0],-forward[0],0,right[1],up[1],-forward[1],0,right[2],up[2],-forward[2],0,-dot(right,eye),-dot(up,eye),dot(forward,eye),1]);
+  const f=1/Math.tan(.54/2),near=.1,far=160;
+  const projection=new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]);
+  return {eye,forward,right,up,aspect,f,focal:height*f*.5,matrix:matrixMultiply(projection,view),width,height};
+}
+function project(camera,p){const v=sub(p,camera.eye),d=dot(v,camera.forward),s=camera.focal/Math.max(.01,d);return {x:camera.width/2+dot(v,camera.right)*s,y:camera.height/2-dot(v,camera.up)*s,depth:d,s};}
+function feedingRipple(particle) {
+  const progress = particle.age / particle.life;
+  return { radius: .10 + .37 * progress, opacity: .9 * (1 - progress) };
+}
+class Geometry {
+  constructor(){this.data=[];}
+  vertex(p,n,c,sway=0,material=0,alpha=1){this.data.push(...p,...n,...c,sway,material,alpha);}
+  tri(a,b,c,tint,sway=0,material=0,alpha=1){const n=norm(cross(sub(b,a),sub(c,a)));for(const p of [a,b,c])this.vertex(p,n,typeof tint==='function'?tint(p):tint,typeof sway==='function'?sway(p):sway,material,alpha);}
+  quad(a,b,c,d,tint,sway=0,material=0,alpha=1){this.tri(a,b,c,tint,sway,material,alpha);this.tri(a,c,d,tint,sway,material,alpha);}
+  box(x,y,z,w,h,d,tint){const p=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(v=>[x+v[0]*w/2,y+v[1]*h/2,z+v[2]*d/2]);for(const [a,b,c,d] of [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[0,1,5,4],[3,7,6,2]])this.quad(p[a],p[b],p[c],p[d],tint);}
+  ellipsoid(center,radii,tint,segments=16,rings=10,flat=false,distort=0){
+    const point=(i,j)=>{const t=i/rings*Math.PI,p=j/segments*Math.PI*2,n=[Math.cos(t),Math.sin(t)*Math.sin(p),Math.sin(t)*Math.cos(p)],rough=1+distort*(Math.sin(i*7.31+j*1.73)+Math.sin(j*3.19-i*2.44))*.5;return {p:n.map((v,k)=>center[k]+v*radii[k]*rough),n:norm(n.map((v,k)=>v/radii[k]))};};
+    for(let i=0;i<rings;i++)for(let j=0;j<segments;j++){
+      const a=point(i,j),b=point(i+1,j),c=point(i+1,j+1),d=point(i,j+1);
+      for(const vertices of [[a,c,b],[a,d,c]]){const fn=norm(cross(sub(vertices[1].p,vertices[0].p),sub(vertices[2].p,vertices[0].p)));for(const v of vertices)this.vertex(v.p,flat?fn:v.n,typeof tint==='function'?tint(v.p):tint,0,0,1);}
+    }
+  }
+  branch(a,b,r1,r2,tint,sides=8){const direction=norm(sub(b,a)),right=norm(cross(direction,Math.abs(direction[1])>.95?[1,0,0]:[0,1,0])),up=cross(direction,right);for(let j=0;j<sides;j++){const radial=q=>right.map((v,k)=>v*Math.cos(q)+up[k]*Math.sin(q)),r=radial(j/sides*Math.PI*2),s=radial((j+1)/sides*Math.PI*2);this.quad(a.map((v,k)=>v+r[k]*r1),a.map((v,k)=>v+s[k]*r1),b.map((v,k)=>v+s[k]*r2),b.map((v,k)=>v+r[k]*r2),tint);}}
+}
+const sandHeight=(x,z)=>.13+.18*Math.pow(Math.abs(x)/6,2)+.32*Math.pow((2.6-z)/5.2,3)+.035*Math.sin(x*2+z*3);
+function makeScene(){
+  const ground=new Geometry(),plants=new Geometry(),glass=new Geometry(),frame=new Geometry(),decor=new Geometry();
+  const plantRecords=[],rockRecords=[],woodRecords=[];
+  frame.box(0,-.24,0,12.22,.42,5.42,color('#11292c'));
+  frame.box(0,-.435,0,11.94,.04,5.13,color('#253b39'));
+  const nx=72,nz=30;
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){
+    const x=-6+i*12/nx,z=-2.6+j*5.2/nz,dx=12/nx,dz=5.2/nz;
+    const tint=color('#c6b28a').map((c,k)=>c*range(.97,1.03));
+    ground.quad([x,sandHeight(x,z),z],[x,sandHeight(x,z+dz),z+dz],[x+dx,sandHeight(x+dx,z+dz),z+dz],[x+dx,sandHeight(x+dx,z),z],tint,0,1);
+  }
+  // The visible sand bed follows the same elevations as the top surface.
+  for (let i = 0; i < nx; i++) {
+    const x = -6 + 12 * i / nx, next = -6 + 12 * (i + 1) / nx;
+    for (const z of [-2.6, 2.6]) {
+      ground.quad([x, -.035, z], [next, -.035, z], [next, sandHeight(next,z), z],
+        [x, sandHeight(x,z), z], color('#756953'), 0, 1);
+    }
+  }
+  for (let i = 0; i < nz; i++) {
+    const z = -2.6 + 5.2 * i / nz, next = -2.6 + 5.2 * (i + 1) / nz;
+    for (const x of [-6, 6]) {
+      ground.quad([x, -.035, z], [x, -.035, next], [x, sandHeight(x,next), next],
+        [x, sandHeight(x,z), z], color('#756953'), 0, 1);
+    }
+  }
+  for(let i=0;i<150;i++){const x=range(-5.85,5.85),z=range(-2.45,2.45),r=range(.018,.065);decor.ellipsoid([x,sandHeight(x,z)+r*.3,z],[r,r*.45,r*.7],color(i%3?'#898773':'#d5c9a1'),5,3,true);}
+  const rocks=[[-3.75,-1.1,1.15,1.65,.8],[-2.6,-1.6,.8,.85,.6],[-4.8,-.45,.7,.64,.7],[2.6,-1.25,1,1.65,.85],[3.7,-1.5,.84,2.35,.68],[4.35,-.55,.65,1,.5],[2.1,-.1,.65,.52,.6],[.2,-1.9,.7,.62,.5]];
+  for(const [x,z,rx,ry,rz] of rocks){const y=sandHeight(x,z)+ry*.58;rockRecords.push({x,y,z,rx,ry:ry*.7,rz});decor.ellipsoid([x,y,z],[rx,ry*.7,rz],p=>{const h=(p[1]-y)/ry,c=color(h>.25?'#647566':'#45575a');return c.map(v=>v*(.86+.2*Math.sin(p[0]*17+p[1]*13+p[2]*11)));},9,6,true,.16);}
+  const branches=[[[.5,.35,-.8],[-.5,.75,-.85],.24,.19],[[-.5,.75,-.85],[-1.25,1.65,-.95],.19,.12],[[-1.25,1.65,-.95],[-1.8,2.7,-1.25],.12,.045],[[-1.8,2.7,-1.25],[-1.6,3.4,-1.5],.045,.01],[[-.7,1,-.9],[.2,1.7,-1.25],.11,.04],[[.2,1.7,-1.25],[.75,2.2,-1.65],.04,.008],[[-1.15,1.5,-.95],[-2.1,1.9,-.55],.11,.04],[[-2.1,1.9,-.55],[-2.6,2.4,-.6],.04,.008],[[.45,.35,-.75],[1.5,.26,-.3],.14,.035]];
+  for(const [a,b,r1,r2] of branches){decor.branch(a,b,r1,r2,color('#79563a'));woodRecords.push({a,b,r:r1});}
+  function ribbon(x,z,height,width,lean,angle,tint){
+    const base=sandHeight(x,z),dir=[Math.cos(angle),Math.sin(angle)],normal=[-dir[1],dir[0]],segments=10;
+    const pos=(t,edge)=>{const w=width*Math.sin(Math.PI*Math.pow(t,.7))*.5,curve=lean*t*t+Math.sin(t*3.5)*.12;return [clamp(x+dir[0]*curve+normal[0]*w*edge,-5.8,5.8),base+height*t,clamp(z+dir[1]*curve+normal[1]*w*edge,-2.45,2.45)];};
+    for(let n=0;n<segments;n++){const t=n/segments,u=(n+1)/segments,sh=tint.map((v,k)=>v*(.78+.32*t));plants.quad(pos(t,-1),pos(u,-1),pos(u,0),pos(t,0),sh,p=>(p[1]-base)/height);plants.quad(pos(t,0),pos(u,0),pos(u,1),pos(t,1),sh.map(v=>v*1.14),p=>(p[1]-base)/height);}
+    plantRecords.push({x,z,base,height,width,lean,angle,tint});
+  }
+  // Back-corner groves leave a bright open swim lane through the center.
+  for(let side of [-1,1])for(let i=0;i<37;i++){const x=side*range(3.7,5.75),z=range(-2.3,.55),h=range(1.6,4.8)*(1-Math.max(0,z)*.2);ribbon(x,z,h,range(.14,.38),range(-.9,.9),range(0,Math.PI*2),color(i%5===0?'#9fa64c':i%3===1?'#518d53':'#346749'));}
+  for(let i=0;i<26;i++){const x=range(-4.5,4.6),z=range(-2.4,-1.75);ribbon(x,z,range(.7,2.4),range(.15,.26),range(-.6,.6),range(0,6.28),color('#477d45'));}
+  // Broad rosette leaves around the stones and short foreground grasses.
+  for(const [cx,cz] of [[-4,.6],[3.55,.7],[-2.7,-1.4],[1.8,-1.65],[4.9,-.7]])for(let i=0;i<11;i++){ribbon(cx+range(-.24,.24),cz+range(-.18,.18),range(.5,1.3),range(.25,.46),range(.4,1.1),i*2.4,color(cz<0&&i%3===0?'#ad824e':i%2?'#5d9750':'#91b457'));}
+  for(let i=0;i<65;i++){const x=range(-5.75,5.75),z=range(-1.5,2.35);if(Math.abs(x)<2.4&&z>.2&&random()<.8)continue;for(let j=0;j<3;j++)ribbon(x+range(-.06,.06),z,range(.12,.38),range(.025,.06),range(-.12,.12),range(0,6.28),color('#598247'));}
+  // Glass is deliberately subtle so the depth remains clear.
+  const g=color('#9bdae2');
+  glass.quad([-6,0,-2.6],[6,0,-2.6],[6,6,-2.6],[-6,6,-2.6],g,0,2,.045);
+  glass.quad([-6,0,2.6],[-6,0,-2.6],[-6,6,-2.6],[-6,6,2.6],g,0,2,.055);
+  glass.quad([6,0,-2.6],[6,0,2.6],[6,6,2.6],[6,6,-2.6],g,0,2,.055);
+  glass.quad([-6,5.9,-2.6],[-6,5.9,2.6],[6,5.9,2.6],[6,5.9,-2.6],color('#b6e7cf'),0,3,.095);
+  glass.quad([-6,0,2.6],[6,0,2.6],[6,6,2.6],[-6,6,2.6],g,0,2,.022);
+  const edges=[];for(let y of [0,6])for(let z of [-2.6,2.6])edges.push([[-6,y,z],[6,y,z]]);for(let y of [0,6])for(let x of [-6,6])edges.push([[x,y,-2.6],[x,y,2.6]]);for(let x of [-6,6])for(let z of [-2.6,2.6])edges.push([[x,0,z],[x,6,z]]);
+  const edgeMesh=new Geometry();for(const [a,b]of edges)edgeMesh.branch(a,b,.012,.012,color('#759b9a'),4);
+  // Sparse suspended particles and two bubble streams share the world space.
+  const motes=Array.from({length:65},()=>({x:range(-5.8,5.8),y:range(.7,5.8),z:range(-2.3,2.3),phase:range(0,10),r:range(.009,.018)}));
+  const bubbles=Array.from({length:30},(_,i)=>({x:(i%2?-4.9:4.95)+range(-.11,.11),z:-1.15+range(-.12,.12),offset:range(0,6),speed:range(.36,.57),r:range(.025,.06)}));
+  return {ground,plants,decor,glass,frame,edges:edgeMesh,plantRecords,rockRecords,woodRecords,motes,bubbles};
+}
+function makeFish(species){
+  const mesh=new Geometry(),angel=species===2;
+  const bodyColor=p=>{
+    const [x,y,z]=p;
+    if(species===0){if(Math.abs(y-.035)<.064&&Math.abs(z)>.055)return color('#65e6ee');if(x<.04&&y<-.018)return color('#e55944');return color(y>.08?'#4e7783':'#b4c6b4');}
+    if(species===1){if(x<-.1&&x>-.42&&Math.abs(y)<(-x-.04)*.38)return color('#68422c');return color(y>.08?'#c8773a':y<-.11?'#d89757':'#f5b360');}
+    const stripe=Math.abs(x+.23)<.07||Math.abs(x-.12)<.065;return color(stripe?'#4b6260':y>.16?'#a6b99d':'#d5debd');
+  };
+  mesh.ellipsoid([0,0,0],[.59,angel?.38:.22,angel?.12:.15],bodyColor,24,16);
+  const fin=color(species===0?'#7fc4b5':species===1?'#e5a45b':'#b4c9a3'),finDark=fin.map(v=>v*.72);
+  // Two-lobed caudal fin and dorsal/anal fins bend with the rear body.
+  mesh.tri([-.45,0,0],[-.98,.28,.02],[-.86,.035,0],fin);
+  mesh.tri([-.45,0,0],[-.86,.035,0],[-.98,-.28,-.02],finDark);
+  if(angel){mesh.tri([.15,.22,0],[-.33,.65,0],[-.43,.11,0],fin);mesh.tri([.14,-.18,0],[-.4,-.65,0],[-.43,-.13,0],finDark);mesh.tri([.25,-.22,.06],[.03,-.62,.07],[.18,-.2,.08],fin);mesh.tri([.25,-.22,-.06],[.03,-.62,-.07],[.18,-.2,-.08],fin);}
+  else{mesh.tri([.13,.15,0],[-.19,.43,0],[-.37,.14,0],fin);mesh.tri([-.05,-.15,0],[-.39,-.33,0],[-.37,-.12,0],finDark);}
+  for(const side of [-1,1]){
+    mesh.tri([.16,-.06,side*.12],[-.18,-.27,side*.27],[-.15,-.09,side*.13],fin);
+    mesh.ellipsoid([.405,.065,side*(angel?.087:.104)],[.067,.064,.029],color('#d9d49a'),10,7);
+    mesh.ellipsoid([.418,.068,side*(angel?.111:.128)],[.035,.042,.012],color('#12282d'),10,7);
+    mesh.ellipsoid([.427,.087,side*(angel?.121:.138)],[.012,.013,.004],color('#f2f4df'),6,4);
+    // At the snout, the sway weight becomes the lower jaw's hinge weight.
+    const hinge = [.525, -.052, side * .054];
+    const lip = [.624, -.037, side * .024];
+    mesh.tri([.565, -.018, side * .045], lip, hinge, color('#263334'),
+      point => point === lip ? .82 : 0);
+    mesh.tri(hinge, lip, [.558, -.083, side * .043], bodyColor,
+      point => clamp((point[0] - .525) / .099, 0, 1));
+  }
+  return mesh;
+}
+function createWebGLRenderer(canvas,scene){
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});
+  if(!gl)throw new Error('WebGL is unavailable');
+  const vs=`precision highp float;
+attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;attribute vec3 aMeta;
+uniform mat4 uView;uniform mat4 uModel;uniform float uTime;uniform float uPhase;uniform float uFish;uniform float uGape;
+varying highp vec3 vPosition;varying highp vec3 vNormal;varying highp vec3 vColor;varying highp vec3 vMeta;
+void main(){vec3 p=aPosition;vec3 n=aNormal;
+ if(uFish>0.5){float tail=max(0.0,-p.x+.05);float w=sin(uPhase+p.x*4.5);p.z+=w*tail*tail*.16;p.y+=sin(uPhase*.5)*.007-uGape*aMeta.x*.14;}
+ else{p.x+=sin(uTime*.9+p.y*1.3+p.z)*.13*aMeta.x;p.z+=cos(uTime*.65+p.y)*.06*aMeta.x;}
+ vec4 world=uModel*vec4(p,1.0);vPosition=world.xyz;vNormal=normalize(mat3(uModel)*n);vColor=aColor;vMeta=aMeta;gl_Position=uView*world;}`;
+  const fs=`precision highp float;
+varying highp vec3 vPosition;varying highp vec3 vNormal;varying highp vec3 vColor;varying highp vec3 vMeta;
+uniform vec3 uEye;uniform float uTime;uniform float uNight;uniform float uFlash;uniform float uOpacity;
+void main(){vec3 n=normalize(vNormal);if(!gl_FrontFacing)n=-n;
+ vec3 light=normalize(vec3(-.35,1.0,.35));float diffuse=max(0.0,dot(n,light));float rim=pow(1.0-abs(dot(n,normalize(uEye-vPosition))),3.0);
+ vec3 tint=mix(vec3(1.0,1.04,.93),vec3(.37,.67,.95),uNight);
+ vec3 c=vColor*(.42+diffuse*.63)*tint;float a=vMeta.z;
+ float wave=sin(vPosition.x*4.0+sin(vPosition.z*3.1+uTime*.6)*1.5+uTime*.7)*sin(vPosition.z*4.2+sin(vPosition.x*2.1-uTime*.4)*1.3);
+ float caustic=pow(max(0.0,1.0-abs(wave)*5.5),3.0)*.13;
+ c+=vec3(.85,.96,.72)*caustic*max(0.0,n.y)*mix(1.0,.2,uNight);
+ if(vMeta.y>.5&&vMeta.y<1.5){float grain=fract(sin(dot(floor(vPosition.xz*170.0),vec2(12.9898,78.233)))*43758.5453);c*=.96+grain*.08;}
+ c+=rim*vec3(.08,.14,.13)+uFlash*vec3(.16,.10,.03);
+ if(vMeta.y>1.5){c=mix(vec3(.38,.67,.68),vec3(.16,.36,.51),uNight)+rim*.35;if(vMeta.y>2.5){c+=caustic*.7;a+=caustic*.18;}}
+ float distance=length(vPosition-uEye);float fog=clamp((distance-9.0)*.011,0.0,.3);c=mix(c,vec3(.11,.25,.27),fog);c=pow(max(c,vec3(0.0)),vec3(.88));gl_FragColor=vec4(c,a*uOpacity);}`;
+  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+  const program=gl.createProgram(),vert=shader(gl.VERTEX_SHADER,vs),frag=shader(gl.FRAGMENT_SHADER,fs);gl.attachShader(program,vert);gl.attachShader(program,frag);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));gl.deleteShader(vert);gl.deleteShader(frag);gl.useProgram(program);
+  const uniforms={};for(const name of ['View','Model','Time','Phase','Fish','Eye','Night','Flash','Gape','Opacity'])uniforms[name]=gl.getUniformLocation(program,'u'+name);
+  const attributes=['Position','Normal','Color','Meta'].map((name,i)=>({location:gl.getAttribLocation(program,'a'+name),offset:i*12}));
+  function upload(geometry,dynamic=false){const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(geometry.data),dynamic?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);return {buffer,count:geometry.data.length/12};}
+  const meshes={};for(const key of ['ground','plants','decor','glass','frame','edges'])meshes[key]=upload(scene[key]);
+  const fishMeshes=[0,1,2].map(i=>upload(makeFish(i)));
+  const sphere=new Geometry();sphere.ellipsoid([0,0,0],[1,1,1],color('#e5c48a'),8,5);const pelletMesh=upload(sphere);
+  // Low-poly bubbles are translucent; drawing them after opaque objects avoids dark halos.
+  const bubble=new Geometry();bubble.ellipsoid([0,0,0],[1,1,1],color('#a6dfda'),8,5);for(let i=11;i<bubble.data.length;i+=12)bubble.data[i]=.25;const bubbleMesh=upload(bubble);
+  const mote=new Geometry();mote.ellipsoid([0,0,0],[1,1,1],color('#b8d3ba'),4,3);for(let i=11;i<mote.data.length;i+=12)mote.data[i]=.3;const moteMesh=upload(mote);
+  const ring = new Geometry(), gold = color('#ffdb91');
+  for (let i = 0; i < 32; i++) {
+    const start = i * Math.PI / 16, end = (i + 1) * Math.PI / 16;
+    const point = (angle, radius) => [Math.cos(angle) * radius, Math.sin(angle) * radius, 0];
+    ring.quad(point(start, .90), point(start, 1), point(end, 1), point(end, .90), gold);
+  }
+  const ringMesh = upload(ring);
+  function draw(mesh, model = identity(), fish = null, opacity = 1) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buffer);
+    for (const a of attributes) {
+      gl.enableVertexAttribArray(a.location);
+      gl.vertexAttribPointer(a.location, 3, gl.FLOAT, false, 48, a.offset);
+    }
+    gl.uniformMatrix4fv(uniforms.Model, false, model);
+    gl.uniform1f(uniforms.Fish, fish ? 1 : 0);
+    gl.uniform1f(uniforms.Phase, fish?.phase ?? 0);
+    gl.uniform1f(uniforms.Flash, fish?.burst ?? 0);
+    gl.uniform1f(uniforms.Gape, fish?.gape ?? 0);
+    gl.uniform1f(uniforms.Opacity, opacity);
+    gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+  }
+  gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  function render(sim,camera,options){
+    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.uniformMatrix4fv(uniforms.View,false,camera.matrix);gl.uniform3fv(uniforms.Eye,camera.eye);gl.uniform1f(uniforms.Time,sim.time);gl.uniform1f(uniforms.Night,options.night);
+    gl.disable(gl.BLEND);gl.depthMask(true);draw(meshes.frame);draw(meshes.ground);draw(meshes.decor);draw(meshes.plants);
+    for(const f of sim.fish)draw(fishMeshes[f.species],modelMatrix(f.x,f.y,f.z,f.yaw,f.pitch,f.size),f);
+    for(const p of sim.food)draw(pelletMesh,modelMatrix(p.x,p.y,p.z,0,0,.054));
+    for(const p of sim.particles)if(!p.ripple){const life=1-p.age/p.life;draw(pelletMesh,modelMatrix(p.x,p.y,p.z,0,0,.032*life));}
+    gl.enable(gl.BLEND);gl.depthMask(false);
+    for (const p of sim.particles) {
+      if (!p.ripple) continue;
+      const { radius, opacity } = feedingRipple(p);
+      const { right, up, forward } = camera;
+      const model = new Float32Array([
+        ...right.map(v => v * radius), 0,
+        ...up.map(v => v * radius), 0,
+        ...forward.map(v => -v * radius), 0,
+        p.x, p.y, p.z, 1
+      ]);
+      draw(ringMesh, model, null, opacity);
+    }
+    for(const p of scene.motes)draw(moteMesh,modelMatrix(p.x+Math.sin(sim.time*.25+p.phase)*.08,p.y,p.z,0,0,p.r));
+    if(options.bubbles)for(const p of scene.bubbles){const y=.3+(p.offset+sim.time*p.speed)%5.55;draw(bubbleMesh,modelMatrix(p.x+Math.sin(y*3+p.offset)*.065,y,p.z,0,0,p.r));}
+    draw(meshes.glass);gl.depthMask(true);draw(meshes.edges);gl.disable(gl.BLEND);
+  }
+  return {render,type:'webgl',gl};
+}
+// Perspective Canvas fallback retains the same 3D world and all interactions.
+function createSoftwareRenderer(canvas,scene){
+  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas is unavailable');
+  let camera,sim,night;
+  const palettes=[['#72d6dd','#718f90','#cf5948'],['#eab16c','#ab703e','#efc98e'],['#d7dec0','#7d988b','#bec9ac']];
+  const p=v=>project(camera,v);
+  function polygon(points,fill,stroke,width=1){const q=points.map(p);if(q.some(v=>v.depth<=.1))return;ctx.beginPath();q.forEach((v,i)=>i?ctx.lineTo(v.x,v.y):ctx.moveTo(v.x,v.y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+  function line(points,tint,width=1){const q=points.map(p);if(q.some(v=>v.depth<=.1))return;ctx.beginPath();q.forEach((v,i)=>i?ctx.lineTo(v.x,v.y):ctx.moveTo(v.x,v.y));ctx.strokeStyle=tint;ctx.lineWidth=width;ctx.stroke();}
+  function plantDraw(a){const {x,z,base,height,width,lean,angle,tint}=a,dir=[Math.cos(angle),Math.sin(angle)],normal=[-dir[1],dir[0]];
+    const side=(t,edge)=>{const w=width*Math.sin(Math.PI*Math.pow(t,.7))*.5,curve=lean*t*t+Math.sin(t*3.5)*.12;return [clamp(x+dir[0]*curve+normal[0]*w*edge,-5.8,5.8)+Math.sin(sim.time*.9+(base+height*t)*1.3+z)*.13*t,base+height*t,clamp(z+dir[1]*curve+normal[1]*w*edge,-2.45,2.45)];};
+    const left=Array.from({length:9},(_,i)=>side(i/8,-1)),right=Array.from({length:9},(_,i)=>side(1-i/8,1));const rgb=tint.map(v=>Math.round(v*255*(night?.58:1)));
+    polygon([...left,...right],`rgb(${rgb.join(',')})`);line(Array.from({length:6},(_,i)=>side(i/5,0)),'#a9cb7030',.65);
+  }
+  function fishDraw(f){const center=p([f.x,f.y,f.z]),forward=[Math.cos(f.yaw)*Math.cos(f.pitch),Math.sin(f.pitch),-Math.sin(f.yaw)*Math.cos(f.pitch)],tip=p([f.x+forward[0]*f.size*.6,f.y+forward[1]*f.size*.6,f.z+forward[2]*f.size*.6]);if(center.depth<.1)return;
+    const angle=Math.atan2(tip.y-center.y,tip.x-center.x),length=Math.max(f.size*center.s*.18,Math.hypot(tip.x-center.x,tip.y-center.y)),h=f.size*center.s*(f.species===2?.36:.21),tailBeat=Math.sin(f.phase)*.16,c=palettes[f.species];
+    ctx.save();ctx.translate(center.x,center.y);ctx.rotate(angle);
+    ctx.fillStyle=c[1];ctx.beginPath();ctx.moveTo(-length*.65,0);ctx.lineTo(-length*1.65,h*(1+tailBeat));ctx.quadraticCurveTo(-length*1.3,0,-length*1.65,-h*(1-tailBeat));ctx.closePath();ctx.fill();
+    ctx.fillStyle=c[2];ctx.beginPath();ctx.moveTo(length*.15,-h*.5);ctx.lineTo(-length*.4,-h*(f.species===2?1.85:1.8));ctx.lineTo(-length*.65,-h*.3);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(length*.05,h*.6);ctx.lineTo(-length*.7,h*1.7);ctx.lineTo(-length*.65,h*.3);ctx.closePath();ctx.fill();
+    const gradient=ctx.createLinearGradient(0,-h,0,h);gradient.addColorStop(0,c[1]);gradient.addColorStop(.4,c[0]);gradient.addColorStop(1,c[1]);ctx.fillStyle=gradient;ctx.beginPath();ctx.ellipse(0,0,length,h,0,0,Math.PI*2);ctx.fill();
+    ctx.save();ctx.beginPath();ctx.ellipse(0,0,length,h,0,0,Math.PI*2);ctx.clip();
+    if(f.species===0){ctx.fillStyle='#dd5945';ctx.fillRect(-length,h*.1,length,h);ctx.fillStyle='#80f0ed';ctx.fillRect(-length,-h*.2,length*1.85,h*.27);}
+    if(f.species===1){ctx.fillStyle='#774b35';ctx.beginPath();ctx.moveTo(-length*.1,0);ctx.lineTo(-length*.7,-h*.55);ctx.lineTo(-length*.7,h*.55);ctx.closePath();ctx.fill();}
+    if(f.species===2){ctx.fillStyle='#42605c';for(let i=-1;i<=1;i++)ctx.fillRect(i*length*.5,-h*1.5,length*.12,h*3);}
+    ctx.restore();
+    ctx.fillStyle = '#263334';
+    ctx.beginPath();
+    ctx.moveTo(length * .86, h * .04);
+    ctx.lineTo(length * 1.025, h * .06);
+    ctx.quadraticCurveTo(length * 1.02, h * (.13 + f.gape * .42), length * .86, h * .14);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle='#dad7ad';ctx.beginPath();ctx.ellipse(length*.68,-h*.22,Math.max(1,h*.2),Math.max(1,h*.21),0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#142729';ctx.beginPath();ctx.arc(length*.72,-h*.22,Math.max(.7,h*.12),0,Math.PI*2);ctx.fill();ctx.fillStyle='#eef4dd';ctx.beginPath();ctx.arc(length*.74,-h*.28,Math.max(.4,h*.04),0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  function foodDraw(particle, position) {
+    const q = p(position);
+    if (q.depth <= .1) return;
+    ctx.beginPath();
+    if (particle.ripple) {
+      const { radius, opacity } = feedingRipple(particle);
+      ctx.arc(q.x, q.y, radius * q.s, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(1, radius * q.s * .12);
+      ctx.strokeStyle = `rgba(255, 219, 145, ${opacity})`;
+      ctx.stroke();
+    } else {
+      ctx.arc(q.x, q.y, Math.max(1, q.s * (particle.life ? .018 : .044)), 0, Math.PI * 2);
+      ctx.fillStyle = '#e6c485';
+      ctx.fill();
+    }
+  }
+  function rockDraw(r){const {x,y,z,rx,ry,rz}=r,top=[x-rx*.12,y+ry,z],a=[x-rx,y-ry*.4,z+rz*.4],b=[x+rx*.2,y-ry*.6,z+rz],c=[x+rx,y-ry*.2,z],d=[x+rx*.3,y+ry*.5,z-rz],e=[x-rx*.7,y+ry*.2,z-rz*.5];polygon([top,e,a,b],night?'#28414b':'#4c6460');polygon([top,b,c,d],night?'#355158':'#6c7e6b');polygon([top,d,e],night?'#415e5e':'#819073');}
+  function render(world,cam,options){
+    camera=cam;sim=world;night=options.night;const width=canvas.width,height=canvas.height;ctx.clearRect(0,0,width,height);
+    polygon([[-6,-.42,-2.6],[-6,-.42,2.6],[6,-.42,2.6],[6,-.42,-2.6]],'#102426');
+    polygon([[-6,-.42,2.6],[6,-.42,2.6],[6,0,2.6],[-6,0,2.6]],'#203638');
+    polygon([[-6,0,-2.6],[-6,0,2.6],[6,0,2.6],[6,0,-2.6]],night?'#7e907f':'#c2ba95');
+    for(let i=0;i<180;i++){const x=Math.sin(i*17.31)*5.9,z=Math.sin(i*2.17)*2.45,q=p([x,.025,z]);ctx.fillStyle=i%3?'#707d6844':'#e6d6a866';ctx.beginPath();ctx.ellipse(q.x,q.y,q.s*.018,q.s*.009,0,0,Math.PI*2);ctx.fill();}
+    const items=[];for(const a of scene.plantRecords)items.push({pos:[a.x,a.base+a.height*.4,a.z],draw:()=>plantDraw(a)});for(const r of scene.rockRecords)items.push({pos:[r.x,r.y,r.z],draw:()=>rockDraw(r)});
+    for(const w of scene.woodRecords)items.push({pos:w.a,draw:()=>{const a=p(w.a),b=p(w.b);ctx.strokeStyle=night?'#394b40':'#685640';ctx.lineWidth=w.r*2*a.s;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.lineCap='butt';}});
+    for(const f of sim.fish)items.push({pos:[f.x,f.y,f.z],draw:()=>fishDraw(f)});
+    for (const particle of [...sim.food, ...sim.particles]) {
+      const pos = [particle.x, particle.y, particle.z];
+      items.push({ pos, draw: () => foodDraw(particle, pos) });
+    }
+    items.sort((a,b)=>p(b.pos).depth-p(a.pos).depth);for(const item of items)item.draw();
+    if(options.bubbles)for(const b of scene.bubbles){const y=.3+(b.offset+sim.time*b.speed)%5.55,q=p([b.x+Math.sin(y*3+b.offset)*.065,y,b.z]);ctx.strokeStyle='#c5eee757';ctx.lineWidth=.7;ctx.beginPath();ctx.arc(q.x,q.y,b.r*q.s,0,Math.PI*2);ctx.stroke();}
+    polygon([[-6,5.9,-2.6],[-6,5.9,2.6],[6,5.9,2.6],[6,5.9,-2.6]],night?'#6e9eb214':'#c4e7d314');
+    for(let y of [0,6])for(let z of [-2.6,2.6])line([[-6,y,z],[6,y,z]],'#acd2ce6b',1);
+    for(let y of [0,6])for(let x of [-6,6])line([[x,y,-2.6],[x,y,2.6]],'#acd2ce6b',1);
+    for(let x of [-6,6])for(let z of [-2.6,2.6])line([[x,0,z],[x,6,z]],'#acd2ce56',1);
+    if(night){ctx.globalCompositeOperation='source-atop';ctx.fillStyle='#19365938';ctx.fillRect(0,0,width,height);ctx.globalCompositeOperation='source-over';}
+  }
+  return {render,type:'canvas'};
+}
+const sim = createAquariumSimulation();
+const scene = makeScene();
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const home = { yaw: -.19, pitch: .23, distance: 17.7 };
+const orbit = { ...home };
+const options = { night: 0, bubbles: true };
+
+let canvas = $('aquarium'), renderer, camera;
+let paused = reducedMotion.matches, dirty = true, frameId = 0, lastTime = null;
+let noticeTimer, markerTimer;
+
+function wake() {
+  dirty = true;
+  if (renderer && !frameId && !document.hidden) frameId = requestAnimationFrame(frame);
+}
+
+function adjustView() {
+  camera = cameraFor(canvas.width, canvas.height, orbit);
+  wake();
+}
+
+function resize() {
+  const scale = Math.min(window.devicePixelRatio || 1, 1.65);
+  const width = Math.max(1, Math.round(canvas.clientWidth * scale));
+  const height = Math.max(1, Math.round(canvas.clientHeight * scale));
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  adjustView();
+}
+
+function setText(node, value) {
+  const next = String(value);
+  if (node.textContent !== next) node.textContent = next;
+}
+
+function updateReadout() {
+  setText($('fishCount'), sim.fish.length);
+  setText($('foodCount'), sim.food.length);
+  setText($('eatenCount'), sim.eaten);
+  const status = $('tankStatus');
+  const label = paused ? 'Paused' : sim.food.length ? 'Feeding' : 'Swimming';
+  setText(status, label);
+  if (status.dataset.state !== label.toLowerCase()) status.dataset.state = label.toLowerCase();
+}
+
+function announce(message) {
+  const node = $('notice');
+  setText(node, message);
+  node.classList.add('show');
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => {
+    node.classList.remove('show');
+    node.textContent = '';
+  }, 2500);
+}
+
+function setPaused(value) {
+  paused = value;
+  lastTime = null;
+  setText($('pauseLabel'), paused ? 'Resume' : 'Pause');
+  $('pauseIcon').setAttribute('d', paused ? 'm9 5 10 7-10 7Z' : 'M9 5v14m6-14v14');
+  updateReadout();
+  wake();
+}
+
+function feedAt(x = 0, z = 0) {
+  if (!renderer) return;
+  const added = sim.feed(x, z, 8);
+  if (!added) {
+    announce('Let the fish finish these pellets first.');
+    return;
+  }
+  const point = project(camera, [x, 5.6, z]);
+  const marker = $('feedMarker');
+  marker.style.left = (point.x / canvas.width * 100) + '%';
+  marker.style.top = (point.y / canvas.height * 100) + '%';
+  marker.classList.remove('show');
+  void marker.offsetWidth;
+  marker.classList.add('show');
+  clearTimeout(markerTimer);
+  markerTimer = setTimeout(() => marker.classList.remove('show'), 740);
+  announce(paused ? 'Food added. Resume to watch the fish feed.' : added + ' pellets dropped.');
+  updateReadout();
+  wake();
+}
+
+function feedFromPointer(clientX, clientY) {
+  const bounds = canvas.getBoundingClientRect();
+  const x = (clientX - bounds.left) / bounds.width * 2 - 1;
+  const y = 1 - (clientY - bounds.top) / bounds.height * 2;
+  const direction = norm(camera.forward.map((value, i) =>
+    value + camera.right[i] * x * camera.aspect / camera.f + camera.up[i] * y / camera.f));
+  // Intersect the pointer ray with the glass volume before dropping food.
+  const low = [-6, 0, -2.6], high = [6, 6, 2.6];
+  let enter = 0, exit = Infinity;
+  for (let i = 0; i < 3; i++) {
+    if (Math.abs(direction[i]) < 1e-7) {
+      if (camera.eye[i] < low[i] || camera.eye[i] > high[i]) return;
+      continue;
+    }
+    const a = (low[i] - camera.eye[i]) / direction[i];
+    const b = (high[i] - camera.eye[i]) / direction[i];
+    enter = Math.max(enter, Math.min(a, b));
+    exit = Math.min(exit, Math.max(a, b));
+  }
+  if (enter > exit || exit < 0) return;
+  const hit = camera.eye.map((value, i) => value + direction[i] * (enter + (exit - enter) * .46));
+  feedAt(clamp(hit[0], -4.7, 4.7), clamp(hit[2], -1.45, 1.45));
+}
+
+function rotate(dx, dy) {
+  orbit.yaw = clamp(orbit.yaw + dx, -1.12, 1.12);
+  orbit.pitch = clamp(orbit.pitch + dy, .04, .66);
+  adjustView();
+}
+
+function zoom(distance) {
+  orbit.distance = clamp(distance, 12.5, 28);
+  adjustView();
+}
+
+function bindPointerControls(surface) {
+  const pointers = new Map();
+  let drag = null, pinch = null;
+  const span = () => {
+    const [a, b] = pointers.values();
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+
+  surface.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || pointers.size >= 2) return;
+    surface.focus({ preventScroll: true });
+    surface.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 1) {
+      drag = { startX: event.clientX, startY: event.clientY, moved: false };
+    } else {
+      drag.moved = true;
+      pinch = { span: span(), distance: orbit.distance };
+    }
+  });
+
+  surface.addEventListener('pointermove', event => {
+    const point = pointers.get(event.pointerId);
+    if (!point) return;
+    const dx = event.clientX - point.x, dy = event.clientY - point.y;
+    point.x = event.clientX;
+    point.y = event.clientY;
+    if (pinch) {
+      zoom(pinch.distance * Math.max(1, pinch.span) / Math.max(1, span()));
+    } else {
+      if (Math.hypot(point.x - drag.startX, point.y - drag.startY) > 6) drag.moved = true;
+      if (drag.moved) rotate(-dx * .006, dy * .004);
+    }
+    if (drag.moved) surface.classList.add('dragging');
+  });
+
+  function release(event, canceled) {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.delete(event.pointerId);
+    pinch = null;
+    if (pointers.size) {
+      const [point] = pointers.values();
+      drag = { startX: point.x, startY: point.y, moved: true };
+    } else {
+      if (!canceled && drag && !drag.moved) feedFromPointer(event.clientX, event.clientY);
+      drag = null;
+      surface.classList.remove('dragging');
+    }
+  }
+
+  surface.addEventListener('pointerup', event => release(event, false));
+  surface.addEventListener('pointercancel', event => release(event, true));
+  surface.addEventListener('lostpointercapture', event => release(event, true));
+  surface.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    zoom(orbit.distance * Math.exp(clamp(event.deltaY, -160, 160) * .0014));
+  }, { passive: false });
+}
+
+function installFallback() {
+  const focused = document.activeElement === canvas;
+  const replacement = canvas.cloneNode(false);
+  canvas.replaceWith(replacement);
+  canvas = replacement;
+  renderer = createSoftwareRenderer(canvas, scene);
+  canvas.dataset.renderer = renderer.type;
+  bindPointerControls(canvas);
+  if (focused) canvas.focus({ preventScroll: true });
+  resize();
+}
+
+function showError(error) {
+  renderer = null;
+  $('error').hidden = false;
+  canvas.tabIndex = -1;
+  for (const control of document.querySelectorAll('button')) control.disabled = true;
+  console.error(error);
+}
+
+try {
+  renderer = createWebGLRenderer(canvas, scene);
+  canvas.dataset.renderer = renderer.type;
+  bindPointerControls(canvas);
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    try {
+      installFallback();
+    } catch (error) {
+      showError(error);
+    }
+  });
+} catch {
+  try {
+    installFallback();
+  } catch (error) {
+    showError(error);
+  }
+}
+
+$('feed').addEventListener('click', () => feedAt());
+$('pause').addEventListener('click', () => setPaused(!paused));
+$('light').addEventListener('click', () => {
+  options.night = 1 - options.night;
+  stage.dataset.light = options.night ? 'moon' : 'day';
+  $('light').setAttribute('aria-pressed', String(Boolean(options.night)));
+  wake();
+});
+$('zoomOut').addEventListener('click', () => zoom(orbit.distance * 1.12));
+$('zoomIn').addEventListener('click', () => zoom(orbit.distance / 1.12));
+$('resetView').addEventListener('click', () => {
+  Object.assign(orbit, home);
+  adjustView();
+});
+
+document.addEventListener('keydown', event => {
+  if (!renderer || event.altKey || event.ctrlKey || event.metaKey ||
+      (event.target instanceof Element &&
+       event.target.closest('button, input, textarea, select, [contenteditable="true"]'))) return;
+  switch (event.key.toLowerCase()) {
+    case ' ':
+      event.preventDefault();
+      if (!event.repeat) feedAt();
+      break;
+    case 'p':
+      if (!event.repeat) setPaused(!paused);
+      break;
+    case 'arrowleft':
+    case 'arrowright':
+    case 'arrowup':
+    case 'arrowdown':
+    case '=':
+    case '+':
+    case '-':
+      if (document.activeElement !== canvas) break;
+      event.preventDefault();
+      if (event.key === 'ArrowLeft') rotate(-.09, 0);
+      if (event.key === 'ArrowRight') rotate(.09, 0);
+      if (event.key === 'ArrowUp') rotate(0, .05);
+      if (event.key === 'ArrowDown') rotate(0, -.05);
+      if (event.key === '+' || event.key === '=') zoom(orbit.distance / 1.12);
+      if (event.key === '-') zoom(orbit.distance * 1.12);
+      break;
+  }
+});
+
+function frame(now) {
+  frameId = 0;
+  if (!renderer || document.hidden) return;
+  const dt = lastTime === null ? 0 : Math.min((now - lastTime) / 1000, .06);
+  lastTime = now;
+  if (!paused) {
+    const previousMeals = sim.eaten;
+    const previousFood = sim.food.length;
+    sim.update(dt);
+    if (sim.eaten !== previousMeals || sim.food.length !== previousFood) updateReadout();
+    dirty = true;
+  }
+  if (dirty) renderer.render(sim, camera, options);
+  dirty = false;
+  if (!paused) frameId = requestAnimationFrame(frame);
+}
+
+document.addEventListener('visibilitychange', () => {
+  lastTime = null;
+  if (document.hidden) {
+    if (frameId) cancelAnimationFrame(frameId);
+    frameId = 0;
+  } else {
+    wake();
+  }
+});
+reducedMotion.addEventListener('change', event => {
+  if (event.matches) setPaused(true);
+});
+
+if (renderer) {
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  setPaused(paused);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+make a 3d racing sim. view from 1-person-in cockpit, realistic track, car behaviour, surroundings, sound, track is monza.

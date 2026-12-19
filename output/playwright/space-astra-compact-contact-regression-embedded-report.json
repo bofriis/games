@@ -1,0 +1,1115 @@
+{
+  "embedded": true,
+  "htmlHash": "4d751165a0dd2cc1fae1457962b3073850d996bc8391d18cfe7be7bcf29cbeae",
+  "sourceHashes": {
+    "space-astra-nbody-engine-source.js": "43c0e1d00f97ef628362ffddbcc40a7f3b736db3249b21425275251a6cc4c159",
+    "space-astra-impact-effects-model.js": "55a38d9e524aa521bdb29f8953274b5f54f847d1d57cc66239b45b601b84b67e",
+    "space-astra-debris-engine-source.js": "767825d00e3a6726ae74d757a115ac412dda7825463af22b258d5d9851e16087"
+  },
+  "assertions": 45,
+  "passed": 4,
+  "total": 4,
+  "cases": [
+    {
+      "visitor": "pulsar",
+      "description": "Real three-body finite approach; catalogue compact visitor, Earth, distant Sun; not the exact user ephemeris.",
+      "input": {
+        "bodies": [
+          {
+            "id": "sun",
+            "name": "Sun",
+            "kind": "star",
+            "massKg": 1.98847e+30,
+            "muKm3S2": 132716453210,
+            "radiusKm": 695700,
+            "positionKm": [
+              0,
+              -149597870.7,
+              0
+            ],
+            "velocityKmS": [
+              0,
+              0,
+              0
+            ],
+            "parentIndex": -1
+          },
+          {
+            "id": "earth",
+            "name": "Earth",
+            "kind": "rocky",
+            "massKg": 5.972168399787243e+24,
+            "muKm3S2": 398600.435507,
+            "radiusKm": 6371.0084,
+            "positionKm": [
+              0,
+              0,
+              0
+            ],
+            "velocityKmS": [
+              0,
+              0,
+              0
+            ],
+            "parentIndex": 0
+          },
+          {
+            "id": "visitor",
+            "name": "Fast pulsar",
+            "kind": "compact",
+            "massKg": 2.783858e+30,
+            "muKm3S2": 185803034493.99997,
+            "radiusKm": 10,
+            "positionKm": [
+              1000000,
+              0,
+              0
+            ],
+            "velocityKmS": [
+              -200,
+              0,
+              0
+            ],
+            "parentIndex": -1
+          }
+        ],
+        "visitorIndex": -1,
+        "targetIndex": -1,
+        "durationSeconds": 86400,
+        "relativeTolerance": 1e-10,
+        "positionToleranceKm": 0.001,
+        "velocityToleranceKmS": 1e-10,
+        "frameVelocityToleranceKmS": 0.0002,
+        "maxWallMs": 5000,
+        "maxStoredFrames": 10000,
+        "maxSteps": 100000
+      },
+      "approach": {
+        "status": "contact",
+        "collision": {
+          "branch": "actual",
+          "pair": [
+            1,
+            2
+          ],
+          "contactDistanceKm": 6381.0084,
+          "timeSeconds": 1802.6153704435867,
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "steps": 159
+      },
+      "contact": {
+        "timeSeconds": 1802.6153704435867,
+        "distanceKm": 6381.008399999933,
+        "speedKmS": 7609.518950317859,
+        "relativeKineticJ": 1.7290817370348333e+38,
+        "oldVolumeRadiusKm": 6371.008408212254,
+        "compactRadiusKm": 10,
+        "oldSelfBindingChangeJ": 3.098624284671238e+46
+      },
+      "seed": {
+        "bodies": [
+          {
+            "id": "sun",
+            "name": "Sun",
+            "kind": "star",
+            "massKg": 1.98847e+30,
+            "muKm3S2": 132716453210,
+            "radiusKm": 695700,
+            "positionKm": [
+              0.07932794281550502,
+              -149597857.21172753,
+              0
+            ],
+            "velocityKmS": [
+              0.00008200389454641298,
+              0.014965324888089288,
+              0
+            ],
+            "parentIndex": -1
+          },
+          {
+            "id": "earth",
+            "name": "Earth",
+            "kind": "rocky",
+            "massKg": 5.972168399787243e+24,
+            "muKm3S2": 398600.435507,
+            "radiusKm": 6371.0084,
+            "positionKm": [
+              633094.5026804197,
+              -9.63454679131932,
+              0
+            ],
+            "velocityKmS": [
+              7409.5029962491035,
+              -0.010640467326728178,
+              0
+            ],
+            "parentIndex": 0
+          },
+          {
+            "id": "visitor",
+            "name": "Fast pulsar",
+            "kind": "compact",
+            "massKg": 2.783858e+30,
+            "muKm3S2": 185803034493.99997,
+            "radiusKm": 10,
+            "positionKm": [
+              639475.5110804196,
+              -9.63445974581505,
+              0
+            ],
+            "velocityKmS": [
+              -200.01595406875512,
+              -0.010689494950373255,
+              0
+            ],
+            "parentIndex": -1
+          }
+        ],
+        "collision": {
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "timeSeconds": 0,
+        "fragmentLimit": 24,
+        "maxBodies": 64
+      },
+      "result": {
+        "passed": true,
+        "event": {
+          "id": 1,
+          "timeSeconds": 0,
+          "kind": "accretion",
+          "ids": [
+            "visitor",
+            "earth"
+          ],
+          "sourceIds": [
+            "visitor",
+            "earth"
+          ],
+          "positionKm": [
+            639465.5110804196,
+            -9.634459882228448,
+            0
+          ],
+          "surfaceContactPositionKm": [
+            639465.5110804196,
+            -9.634459882228448,
+            0
+          ],
+          "centreOfMassPositionKm": [
+            639475.4973913684,
+            -9.634459746001788,
+            0
+          ],
+          "remnantId": "visitor",
+          "fragmentIds": [],
+          "outcome": {
+            "regime": "compact-contact",
+            "label": "Compact-object contact · accretion / tidal response unresolved",
+            "disruptionPlausible": false,
+            "forecast": false
+          },
+          "energy": {
+            "centreOfMassJ": 1.7290817370348333e+38,
+            "coupledJ": 4.322704342587083e+37,
+            "ejectaBudgetJ": 0,
+            "ejectaKineticJ": 0,
+            "placementWorkJ": 0,
+            "coalescenceWorkJ": 0,
+            "signedPotentialChangeJ": -1.3298388557103809e+41,
+            "dissipatedJ": 1.3315679374474157e+41
+          },
+          "bookkeeping": {
+            "pairInitialMassKg": 2.7838639721683995e+30,
+            "pairFinalMassKg": 2.7838639721683995e+30,
+            "pairMassRelativeError": 0,
+            "pairInitialMomentumKgKmS": [
+              -5.5677176306228404e+32,
+              -2.975809958021891e+28,
+              0
+            ],
+            "pairFinalMomentumKgKmS": [
+              -5.5677176306228404e+32,
+              -2.975809958021891e+28,
+              0
+            ],
+            "centreOfMassPositionErrorKm": 1.1641532182693481e-10,
+            "unresolvedSpinAngularMomentumKgKm2S": [
+              0,
+              0,
+              2.0874399936050657e+24
+            ]
+          },
+          "reason": "compact accretion sink; radius retained, material response unresolved",
+          "fragmentInitialization": "No resolved pieces; mass and momentum enter a compact sink with retained radius. Tides, compact structure and radiation are unresolved.",
+          "spinUnresolved": true,
+          "postSnapshot": {
+            "timeSeconds": 0,
+            "bodies": [
+              {
+                "id": "sun",
+                "name": "Sun",
+                "kind": "star",
+                "massKg": 1.98847e+30,
+                "muKm3S2": 132716453210,
+                "radiusKm": 695700,
+                "positionKm": [
+                  0.07932794281550502,
+                  -149597857.21172753,
+                  0
+                ],
+                "velocityKmS": [
+                  0.00008200389454641298,
+                  0.014965324888089288,
+                  0
+                ],
+                "parentIndex": -1,
+                "spinAngularMomentumKgKm2S": [
+                  0,
+                  0,
+                  0
+                ],
+                "sourceIds": [
+                  "sun"
+                ],
+                "parentId": null,
+                "renderAsNatural": true,
+                "isFragment": false,
+                "isRemnant": false,
+                "fragmentGeneration": 0
+              },
+              {
+                "id": "visitor",
+                "name": "Fast pulsar",
+                "kind": "compact",
+                "massKg": 2.7838639721683995e+30,
+                "muKm3S2": 185803433094.4355,
+                "radiusKm": 10,
+                "positionKm": [
+                  639475.4973913684,
+                  -9.634459746001788,
+                  0
+                ],
+                "velocityKmS": [
+                  -199.9996295180346,
+                  -0.010689494845195262,
+                  0
+                ],
+                "parentIndex": -1,
+                "spinAngularMomentumKgKm2S": [
+                  0,
+                  0,
+                  2.0874399936050657e+24
+                ],
+                "sourceIds": [
+                  "visitor",
+                  "earth"
+                ],
+                "parentId": null,
+                "renderAsNatural": false,
+                "isFragment": false,
+                "isRemnant": true,
+                "fragmentGeneration": 1
+              }
+            ],
+            "bookkeeping": {
+              "evaluatedAtSeconds": 0,
+              "initialMassKg": 4.7723339721683995e+30,
+              "massKg": 4.7723339721683995e+30,
+              "massRelativeError": 0,
+              "initialMomentumKgKmS": [
+                -5.567715999999999e+32,
+                -8796093022208,
+                0
+              ],
+              "momentumKgKmS": [
+                -5.567715999999999e+32,
+                -4398046511104,
+                0
+              ],
+              "momentumRelativeError": 7.897513551220435e-21,
+              "initialAngularMomentumKgKm2S": [
+                0,
+                0,
+                27670116110564327000
+              ],
+              "angularMomentumKgKm2S": [
+                0,
+                0,
+                24880968166499420000
+              ],
+              "unresolvedSpinAngularMomentumKgKm2S": [
+                0,
+                0,
+                2.0874399936050657e+24
+              ],
+              "mechanicalEnergyJ": -3.10352633908492e+46,
+              "initialMechanicalEnergyJ": -3.103513023405545e+46,
+              "dissipatedEnergyJ": 1.3315679374474157e+41,
+              "collisionCount": 1,
+              "discardedEventCount": 0,
+              "fragmentCount": 0,
+              "bodyCount": 2,
+              "energyBudgetJ": 0,
+              "assignedEjectaKineticJ": 0,
+              "placementWorkJ": 0,
+              "coalescenceWorkJ": 0,
+              "unresolvedSpin": true,
+              "referenceBranch": "duplicate actual; no visitor-free control after contact"
+            }
+          }
+        },
+        "bodyCount": 2,
+        "timeSeconds": 30,
+        "survivorRadiusKm": 10,
+        "continuationCalls": 1
+      }
+    },
+    {
+      "visitor": "white-dwarf",
+      "description": "Real three-body finite approach; catalogue compact visitor, Earth, distant Sun; not the exact user ephemeris.",
+      "input": {
+        "bodies": [
+          {
+            "id": "sun",
+            "name": "Sun",
+            "kind": "star",
+            "massKg": 1.98847e+30,
+            "muKm3S2": 132716453210,
+            "radiusKm": 695700,
+            "positionKm": [
+              0,
+              -149597870.7,
+              0
+            ],
+            "velocityKmS": [
+              0,
+              0,
+              0
+            ],
+            "parentIndex": -1
+          },
+          {
+            "id": "earth",
+            "name": "Earth",
+            "kind": "rocky",
+            "massKg": 5.972168399787243e+24,
+            "muKm3S2": 398600.435507,
+            "radiusKm": 6371.0084,
+            "positionKm": [
+              0,
+              0,
+              0
+            ],
+            "velocityKmS": [
+              0,
+              0,
+              0
+            ],
+            "parentIndex": 0
+          },
+          {
+            "id": "visitor",
+            "name": "White dwarf",
+            "kind": "compact",
+            "massKg": 1.193082e+30,
+            "muKm3S2": 79629871926,
+            "radiusKm": 7000,
+            "positionKm": [
+              1000000,
+              0,
+              0
+            ],
+            "velocityKmS": [
+              -70,
+              0,
+              0
+            ],
+            "parentIndex": -1
+          }
+        ],
+        "visitorIndex": -1,
+        "targetIndex": -1,
+        "durationSeconds": 86400,
+        "relativeTolerance": 1e-10,
+        "positionToleranceKm": 0.001,
+        "velocityToleranceKmS": 1e-10,
+        "frameVelocityToleranceKmS": 0.0002,
+        "maxWallMs": 5000,
+        "maxStoredFrames": 10000,
+        "maxSteps": 100000
+      },
+      "approach": {
+        "status": "contact",
+        "collision": {
+          "branch": "actual",
+          "pair": [
+            1,
+            2
+          ],
+          "contactDistanceKm": 13371.008399999999,
+          "timeSeconds": 3205.899237891474,
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "steps": 147
+      },
+      "contact": {
+        "timeSeconds": 3205.899237891474,
+        "distanceKm": 13371.008399999939,
+        "speedKmS": 3428.778859363646,
+        "relativeKineticJ": 3.5105796226993348e+37,
+        "oldVolumeRadiusKm": 8441.80607220087,
+        "compactRadiusKm": 7000,
+        "oldSelfBindingChangeJ": 1.390752632679724e+42
+      },
+      "seed": {
+        "bodies": [
+          {
+            "id": "sun",
+            "name": "Sun",
+            "kind": "star",
+            "massKg": 1.98847e+30,
+            "muKm3S2": 132716453210,
+            "radiusKm": 695700,
+            "positionKm": [
+              0.1130779702219232,
+              -149597852.4159603,
+              0
+            ],
+            "velocityKmS": [
+              0.0000676921638397427,
+              0.011406548861595254,
+              0
+            ],
+            "parentIndex": -1
+          },
+          {
+            "id": "earth",
+            "name": "Earth",
+            "kind": "rocky",
+            "massKg": 5.972168399787243e+24,
+            "muKm3S2": 398600.435507,
+            "radiusKm": 6371.0084,
+            "positionKm": [
+              762212.0411064385,
+              -30.47363629726383,
+              0
+            ],
+            "velocityKmS": [
+              3358.7619337074716,
+              -0.01896457745053402,
+              0
+            ],
+            "parentIndex": 0
+          },
+          {
+            "id": "visitor",
+            "name": "White dwarf",
+            "kind": "compact",
+            "massKg": 1.193082e+30,
+            "muKm3S2": 79629871926,
+            "radiusKm": 7000,
+            "positionKm": [
+              775583.0495064384,
+              -30.473247093774752,
+              0
+            ],
+            "velocityKmS": [
+              -70.01692565617452,
+              -0.01901081983901036,
+              0
+            ],
+            "parentIndex": -1
+          }
+        ],
+        "collision": {
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "timeSeconds": 0,
+        "fragmentLimit": 24,
+        "maxBodies": 64
+      },
+      "result": {
+        "passed": true,
+        "event": {
+          "id": 1,
+          "timeSeconds": 0,
+          "kind": "accretion",
+          "ids": [
+            "visitor",
+            "earth"
+          ],
+          "sourceIds": [
+            "visitor",
+            "earth"
+          ],
+          "positionKm": [
+            768583.0495064384,
+            -30.47345084986719,
+            0
+          ],
+          "surfaceContactPositionKm": [
+            768583.0495064384,
+            -30.47345084986719,
+            0
+          ],
+          "centreOfMassPositionKm": [
+            775582.9825759893,
+            -30.473247095722964,
+            0
+          ],
+          "remnantId": "visitor",
+          "fragmentIds": [],
+          "outcome": {
+            "regime": "compact-contact",
+            "label": "Compact-object contact · accretion / tidal response unresolved",
+            "disruptionPlausible": false,
+            "forecast": false
+          },
+          "energy": {
+            "centreOfMassJ": 3.510579622699335e+37,
+            "coupledJ": 8.776449056748336e+36,
+            "ejectaBudgetJ": 0,
+            "ejectaKineticJ": 0,
+            "placementWorkJ": 0,
+            "coalescenceWorkJ": 0,
+            "signedPotentialChangeJ": -4.595833944275642e+37,
+            "dissipatedJ": 8.1064135669749775e+37
+          },
+          "bookkeeping": {
+            "pairInitialMassKg": 1.1930879721683997e+30,
+            "pairFinalMassKg": 1.1930879721683997e+30,
+            "pairMassRelativeError": 0,
+            "pairInitialMomentumKgKmS": [
+              -8.35158746038371e+31,
+              -2.268158021481632e+28,
+              0
+            ],
+            "pairFinalMomentumKgKmS": [
+              -8.35158746038371e+31,
+              -2.268158021481632e+28,
+              0
+            ],
+            "centreOfMassPositionErrorKm": 3.552713678800501e-15,
+            "unresolvedSpinAngularMomentumKgKm2S": [
+              0,
+              0,
+              4.2771579897150014e+24
+            ]
+          },
+          "reason": "compact accretion sink; radius retained, material response unresolved",
+          "fragmentInitialization": "No resolved pieces; mass and momentum enter a compact sink with retained radius. Tides, compact structure and radiation are unresolved.",
+          "spinUnresolved": true,
+          "postSnapshot": {
+            "timeSeconds": 0,
+            "bodies": [
+              {
+                "id": "sun",
+                "name": "Sun",
+                "kind": "star",
+                "massKg": 1.98847e+30,
+                "muKm3S2": 132716453210,
+                "radiusKm": 695700,
+                "positionKm": [
+                  0.1130779702219232,
+                  -149597852.4159603,
+                  0
+                ],
+                "velocityKmS": [
+                  0.0000676921638397427,
+                  0.011406548861595254,
+                  0
+                ],
+                "parentIndex": -1,
+                "spinAngularMomentumKgKm2S": [
+                  0,
+                  0,
+                  0
+                ],
+                "sourceIds": [
+                  "sun"
+                ],
+                "parentId": null,
+                "renderAsNatural": true,
+                "isFragment": false,
+                "isRemnant": false,
+                "fragmentGeneration": 0
+              },
+              {
+                "id": "visitor",
+                "name": "White dwarf",
+                "kind": "compact",
+                "massKg": 1.1930879721683997e+30,
+                "muKm3S2": 79630270526.4355,
+                "radiusKm": 7000,
+                "positionKm": [
+                  775582.9825759893,
+                  -30.473247095722964,
+                  0
+                ],
+                "velocityKmS": [
+                  -69.99976242493639,
+                  -0.01901081960753763,
+                  0
+                ],
+                "parentIndex": -1,
+                "spinAngularMomentumKgKm2S": [
+                  0,
+                  0,
+                  4.2771579897150014e+24
+                ],
+                "sourceIds": [
+                  "visitor",
+                  "earth"
+                ],
+                "parentId": null,
+                "renderAsNatural": false,
+                "isFragment": false,
+                "isRemnant": true,
+                "fragmentGeneration": 1
+              }
+            ],
+            "bookkeeping": {
+              "evaluatedAtSeconds": 0,
+              "initialMassKg": 3.1815579721683994e+30,
+              "massKg": 3.1815579721683994e+30,
+              "massRelativeError": 0,
+              "initialMomentumKgKmS": [
+                -8.351574000000008e+31,
+                -13194139533312,
+                0
+              ],
+              "momentumKgKmS": [
+                -8.351574000000006e+31,
+                -8796093022208,
+                0
+              ],
+              "momentumRelativeError": 2.155382151348952e-16,
+              "initialAngularMomentumKgKm2S": [
+                0,
+                0,
+                2305843009213694000
+              ],
+              "angularMomentumKgKm2S": [
+                0,
+                0,
+                1369221327021408300
+              ],
+              "unresolvedSpinAngularMomentumKgKm2S": [
+                0,
+                0,
+                4.2771579897150014e+24
+              ],
+              "mechanicalEnergyJ": -8.369100211346043e+42,
+              "initialMechanicalEnergyJ": -8.369019147210375e+42,
+              "dissipatedEnergyJ": 8.1064135669749775e+37,
+              "collisionCount": 1,
+              "discardedEventCount": 0,
+              "fragmentCount": 0,
+              "bodyCount": 2,
+              "energyBudgetJ": 0,
+              "assignedEjectaKineticJ": 0,
+              "placementWorkJ": 0,
+              "coalescenceWorkJ": 0,
+              "unresolvedSpin": true,
+              "referenceBranch": "duplicate actual; no visitor-free control after contact"
+            }
+          }
+        },
+        "bodyCount": 2,
+        "timeSeconds": 30,
+        "survivorRadiusKm": 7000,
+        "continuationCalls": 1
+      }
+    },
+    {
+      "visitor": "stellar-black-hole",
+      "description": "Real three-body finite approach; catalogue compact visitor, Earth, distant Sun; not the exact user ephemeris.",
+      "input": {
+        "bodies": [
+          {
+            "id": "sun",
+            "name": "Sun",
+            "kind": "star",
+            "massKg": 1.98847e+30,
+            "muKm3S2": 132716453210,
+            "radiusKm": 695700,
+            "positionKm": [
+              0,
+              -149597870.7,
+              0
+            ],
+            "velocityKmS": [
+              0,
+              0,
+              0
+            ],
+            "parentIndex": -1
+          },
+          {
+            "id": "earth",
+            "name": "Earth",
+            "kind": "rocky",
+            "massKg": 5.972168399787243e+24,
+            "muKm3S2": 398600.435507,
+            "radiusKm": 6371.0084,
+            "positionKm": [
+              0,
+              0,
+              0
+            ],
+            "velocityKmS": [
+              0,
+              0,
+              0
+            ],
+            "parentIndex": 0
+          },
+          {
+            "id": "visitor",
+            "name": "10-solar-mass black hole",
+            "kind": "compact",
+            "massKg": 1.98847e+31,
+            "muKm3S2": 1327164532100,
+            "radiusKm": 29.5,
+            "positionKm": [
+              1000000,
+              0,
+              0
+            ],
+            "velocityKmS": [
+              -100,
+              0,
+              0
+            ],
+            "parentIndex": -1
+          }
+        ],
+        "visitorIndex": -1,
+        "targetIndex": -1,
+        "durationSeconds": 86400,
+        "relativeTolerance": 1e-10,
+        "positionToleranceKm": 0.001,
+        "velocityToleranceKmS": 1e-10,
+        "frameVelocityToleranceKmS": 0.0002,
+        "maxWallMs": 5000,
+        "maxStoredFrames": 10000,
+        "maxSteps": 100000
+      },
+      "approach": {
+        "status": "contact",
+        "collision": {
+          "branch": "actual",
+          "pair": [
+            1,
+            2
+          ],
+          "contactDistanceKm": 6400.5084,
+          "timeSeconds": 893.6807251559901,
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "steps": 164
+      },
+      "contact": {
+        "timeSeconds": 893.6807251559901,
+        "distanceKm": 6400.508399999933,
+        "speedKmS": 20299.30551074614,
+        "relativeKineticJ": 1.230450873403379e+39,
+        "oldVolumeRadiusKm": 6371.008610828066,
+        "compactRadiusKm": 29.5,
+        "oldSelfBindingChangeJ": 5.3426587763009935e+47
+      },
+      "seed": {
+        "bodies": [
+          {
+            "id": "sun",
+            "name": "Sun",
+            "kind": "star",
+            "massKg": 1.98847e+30,
+            "muKm3S2": 132716453210,
+            "radiusKm": 695700,
+            "positionKm": [
+              0.15357549979954427,
+              -149597847.02001214,
+              0
+            ],
+            "velocityKmS": [
+              0.000338416384937602,
+              0.05299439401771001,
+              0
+            ],
+            "parentIndex": -1
+          },
+          {
+            "id": "earth",
+            "name": "Earth",
+            "kind": "rocky",
+            "massKg": 5.972168399787243e+24,
+            "muKm3S2": 398600.435507,
+            "radiusKm": 6371.0084,
+            "positionKm": [
+              904231.1321501816,
+              -2.3680197120442252,
+              0
+            ],
+            "velocityKmS": [
+              20199.299410249354,
+              -0.005266501683191219,
+              0
+            ],
+            "parentIndex": 0
+          },
+          {
+            "id": "visitor",
+            "name": "10-solar-mass black hole",
+            "kind": "compact",
+            "massKg": 1.98847e+31,
+            "muKm3S2": 1327164532100,
+            "radiusKm": 29.5,
+            "positionKm": [
+              910631.6405501815,
+              -2.3679980584752798,
+              0
+            ],
+            "velocityKmS": [
+              -100.0061004967873,
+              -0.00529943782003052,
+              0
+            ],
+            "parentIndex": -1
+          }
+        ],
+        "collision": {
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "timeSeconds": 0,
+        "fragmentLimit": 24,
+        "maxBodies": 64
+      },
+      "result": {
+        "passed": true,
+        "event": {
+          "id": 1,
+          "timeSeconds": 0,
+          "kind": "accretion",
+          "ids": [
+            "visitor",
+            "earth"
+          ],
+          "sourceIds": [
+            "visitor",
+            "earth"
+          ],
+          "positionKm": [
+            910602.1405501815,
+            -2.3679981582767713,
+            0
+          ],
+          "surfaceContactPositionKm": [
+            910602.1405501815,
+            -2.3679981582767713,
+            0
+          ],
+          "centreOfMassPositionKm": [
+            910631.6386278542,
+            -2.367998058481783,
+            0
+          ],
+          "remnantId": "visitor",
+          "fragmentIds": [],
+          "outcome": {
+            "regime": "compact-contact",
+            "label": "Compact-object contact · accretion / tidal response unresolved",
+            "disruptionPlausible": false,
+            "forecast": false
+          },
+          "energy": {
+            "centreOfMassJ": 1.230450873403379e+39,
+            "coupledJ": 3.0761271835084477e+38,
+            "ejectaBudgetJ": 0,
+            "ejectaKineticJ": 0,
+            "placementWorkJ": 0,
+            "coalescenceWorkJ": 0,
+            "signedPotentialChangeJ": -3.21177297710708e+41,
+            "dissipatedJ": 3.2240774858411136e+41
+          },
+          "bookkeeping": {
+            "pairInitialMassKg": 1.98847059721684e+31,
+            "pairFinalMassKg": 1.98847059721684e+31,
+            "pairMassRelativeError": 0,
+            "pairInitialMomentumKgKmS": [
+              -1.9884706729308305e+33,
+              -1.0537776267239581e+29,
+              0
+            ],
+            "pairFinalMomentumKgKmS": [
+              -1.9884706729308305e+33,
+              -1.0537776267239581e+29,
+              0
+            ],
+            "centreOfMassPositionErrorKm": 1.1641532182778185e-10,
+            "unresolvedSpinAngularMomentumKgKm2S": [
+              0,
+              0,
+              1.3660996127768748e+24
+            ]
+          },
+          "reason": "compact accretion sink; radius retained, material response unresolved",
+          "fragmentInitialization": "No resolved pieces; mass and momentum enter a compact sink with retained radius. Tides, compact structure and radiation are unresolved.",
+          "spinUnresolved": true,
+          "postSnapshot": {
+            "timeSeconds": 0,
+            "bodies": [
+              {
+                "id": "sun",
+                "name": "Sun",
+                "kind": "star",
+                "massKg": 1.98847e+30,
+                "muKm3S2": 132716453210,
+                "radiusKm": 695700,
+                "positionKm": [
+                  0.15357549979954427,
+                  -149597847.02001214,
+                  0
+                ],
+                "velocityKmS": [
+                  0.000338416384937602,
+                  0.05299439401771001,
+                  0
+                ],
+                "parentIndex": -1,
+                "spinAngularMomentumKgKm2S": [
+                  0,
+                  0,
+                  0
+                ],
+                "sourceIds": [
+                  "sun"
+                ],
+                "parentId": null,
+                "renderAsNatural": true,
+                "isFragment": false,
+                "isRemnant": false,
+                "fragmentGeneration": 0
+              },
+              {
+                "id": "visitor",
+                "name": "10-solar-mass black hole",
+                "kind": "compact",
+                "massKg": 1.98847059721684e+31,
+                "muKm3S2": 1327164930700.4355,
+                "radiusKm": 29.5,
+                "positionKm": [
+                  910631.6386278542,
+                  -2.367998058481783,
+                  0
+                ],
+                "velocityKmS": [
+                  -100.00000380764949,
+                  -0.005299437810138487,
+                  0
+                ],
+                "parentIndex": -1,
+                "spinAngularMomentumKgKm2S": [
+                  0,
+                  0,
+                  1.3660996127768748e+24
+                ],
+                "sourceIds": [
+                  "visitor",
+                  "earth"
+                ],
+                "parentId": null,
+                "renderAsNatural": false,
+                "isFragment": false,
+                "isRemnant": true,
+                "fragmentGeneration": 1
+              }
+            ],
+            "bookkeeping": {
+              "evaluatedAtSeconds": 0,
+              "initialMassKg": 2.18731759721684e+31,
+              "massKg": 2.18731759721684e+31,
+              "massRelativeError": 0,
+              "initialMomentumKgKmS": [
+                -1.9884700000000017e+33,
+                0,
+                0
+              ],
+              "momentumKgKmS": [
+                -1.9884700000000017e+33,
+                0,
+                0
+              ],
+              "momentumRelativeError": 0,
+              "initialAngularMomentumKgKm2S": [
+                0,
+                0,
+                -92233720368547760000
+              ],
+              "angularMomentumKgKm2S": [
+                0,
+                0,
+                -103146810202052890000
+              ],
+              "unresolvedSpinAngularMomentumKgKm2S": [
+                0,
+                0,
+                1.3660996127768748e+24
+              ],
+              "mechanicalEnergyJ": -5.367516934150208e+47,
+              "initialMechanicalEnergyJ": -5.367513710072721e+47,
+              "dissipatedEnergyJ": 3.2240774858411136e+41,
+              "collisionCount": 1,
+              "discardedEventCount": 0,
+              "fragmentCount": 0,
+              "bodyCount": 2,
+              "energyBudgetJ": 0,
+              "assignedEjectaKineticJ": 0,
+              "placementWorkJ": 0,
+              "coalescenceWorkJ": 0,
+              "unresolvedSpin": true,
+              "referenceBranch": "duplicate actual; no visitor-free control after contact"
+            }
+          }
+        },
+        "bodyCount": 2,
+        "timeSeconds": 30,
+        "survivorRadiusKm": 29.5,
+        "continuationCalls": 1
+      }
+    },
+    {
+      "visitor": "halley-onto-pulsar",
+      "description": "Already-touching small-absorber arithmetic fixture; formal Newtonian sink bookkeeping, not relativistic accretion physics.",
+      "result": {
+        "passed": true,
+        "expectedSelfJ": -4.9052001106416e+30,
+        "naiveSelfJ": 352403040000000.06,
+        "expectedPlacementJ": -2.2679957500815998e+30,
+        "measuredPlacementJ": -2.2679957500816004e+30,
+        "continuedSeconds": 30
+      }
+    }
+  ]
+}

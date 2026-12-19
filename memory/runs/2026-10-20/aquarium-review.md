@@ -1,0 +1,38 @@
+# Aquarium reference review
+
+- `Confirmed`: Read `AGENTS.md`, `MEMORY.md`, `memory/README.md`, `README.md`, aquarium entries in the 2026-07-10 / 2026-09-07 / 2026-09-08 / 2026-09-09 / 2026-10-17 notes, and the nearby `aquarium-openai-6-ultra.html` / `aquarium-openai-6-light.html` implementations. No implementation or consolidated memory was edited.
+- `Confirmed`: The 6-ultra variant is the strongest dependency-free baseline: inline raw WebGL 1 geometry/shaders, a renderer-independent simulation, Canvas perspective fallback, context-loss handling, 18 initial fish, bounded food/particles/residents, pointer and keyboard feeding, camera controls, pause, light, and reduced-motion startup. The 6-light variant uses remote Three.js/OrbitControls and a blocking failure message.
+- `Confirmed`: Historical fixes worth preserving are explicitly matching precision for shared GLSL uniforms/varyings, outward smooth-mesh winding, framebuffer alpha blending with separate alpha factors, chase-specific wall margins, size/pitch-aware fish bounds, preserving simulation during graphics fallback, and replacing the canvas when changing context type.
+- `Confirmed`: Existing reference tests are reported in `memory/2026-09-07.md`; these are historical evidence, not new execution results for 6.1. The earlier tests found and fixed mobile caption/counter overlap and 44px control sizing.
+
+## Recommended acceptance checks
+
+1. `Confirmed` requirement: The requested HTML should start through `file://`, request no external assets, render actual perspective geometry, and show swimming fish with moving tails on desktop and narrow screens. Inline syntax, duplicate IDs, external references, browser console/page errors, and nonblank/changing scene pixels are suitable startup checks.
+2. `Confirmed` requirement: Feeding must create visible sinking pellets, induce fish pursuit, remove a pellet exactly once on consumption, and increment visible eaten telemetry. Exercise default and near-corner feeding. Expiration must not leave stale targets; caps must hold under repeated feeding. Seeded simulation checks should assert finite positions/velocities, resident/food/particle caps, reachable food, and whole-fish tank containment.
+3. `Confirmed` requirement: Dragging or cancelled pointers must never feed. A click/tap inside the tank should feed at that approximate tank location. Wheel/keyboard orbit and reset should visibly change/restore the scene; focusable native controls and keyboard equivalents should work without hijacking focused buttons.
+4. `Confirmed` requirement: Pause must freeze simulation and stop continuous animation scheduling; camera/control changes may draw individual paused frames. Hidden tabs should suspend work and reset elapsed-time origin on resume. Define feeding-while-paused behavior consistently (6-ultra resumes; 6-light disables feeding).
+5. `Confirmed` requirement: Check 1440x900, 390x844, and 320x700 layouts, whole-tank framing at default view, no overlapping HUD/control elements, meaningful labels, visible focus, and adequate touch targets. Reduced-motion users should start paused or receive a comparably deliberate low-motion behavior.
+6. `Confirmed` requirement: Force no-WebGL startup and WebGL context loss. A fallback should preserve fish/food/eaten state and controls, keep a single animation loop, and remain feedable. A Canvas fallback is sufficient compatibility support without a dependency.
+
+## Verification discipline
+
+- `Do not repeat`: Treat full-page screenshot differences as animation proof; toasts and HUD can change independently. Use an interior scene crop or simulation-state/frame-scheduling evidence.
+- `Do not repeat`: Treat software/SwiftShader FPS as hardware-GPU performance, or historical reference test results as tests of the new file.
+- `Open question`: Final 6.1 implementation was not available during this reference review. Next step is focused source review and browser verification of the completed file.
+
+## Simulation implementation handoff
+
+- `Confirmed`: At coordinator request, created `/private/tmp/aquarium61-simulation.js` exposing `createAquariumSimulation()` with no DOM/dependencies. API is `fish`, `food`, `particles`, `time`, `eaten`, `feed(x,z,count=8)`, `addFish()`, `update(dt)`, and `reset()`. Starts with 24 fish across three species, capped at 40 fish / 64 pellets / 240 particles.
+- `Confirmed`: Fish containment transforms the renderer's full local bounding box (x -1..0.6, y ±0.65 for angelfish or ±0.25 for other fish, z ±0.31 including tail motion) through the same yaw/pitch convention. The resulting fish remains inside x ±5.95, y 0.25..5.92, z ±2.55.
+- `Confirmed`: Initial mouth-only center pursuit failed seeded test 2: two angelfish hovered with pellets near their body centers but noses approximately 0.58 away. Corrected by retaining an approach yaw per reservation and steering to a point behind each pellet; within 1.2 world units, orientation settles toward the pellet before consumption. This preserves actual mouth-distance eating without the older body-distance shortcut.
+- `Confirmed`: `node --check /private/tmp/aquarium61-simulation.js` passed. `node /private/tmp/aquarium61-sim-check.cjs` passed 100 default eight-pellet seeded trials (all eaten within 2.59 simulated seconds), 100 corner 64-pellet trials across four corners (all eaten within 4.52 simulated seconds), and 300 simulated seconds with repeated saturated feeding at 40 fish. The stress check asserted finite state, all caps, reset/invalid-input handling, and every transformed bounding-box corner's containment on every frame. These are simulated times, not browser or hardware-GPU performance measurements.
+- `Confirmed`: A separate Node assertion check passed food expiration with no fish and the 0.12-second maximum integration per update call.
+- `Open question`: Final rendered meshes must remain inside the specified local bounds for these containment checks to apply. Coordinator owns integration and browser verification.
+
+## October 21 follow-up: rendered bounds and raw renderer review
+
+- `Confirmed`: Coordinator's final non-angelfish fins extend to y 0.43 rather than the initial simulation assumption 0.25. Updated the simulation and private check to use y ±0.43 for those fish and ±0.65 for angelfish. The same full seeded feeding and stress suite passed unchanged.
+- `Confirmed`: Independent evaluation of `/private/tmp/aquarium61-render.js` found inward ellipsoid winding: 288 nondegenerate sphere triangles inward, zero outward (32 pole-degenerate triangles). Smooth ellipsoid normals point outward while the fragment shader flips them for back faces, causing inverted surface lighting. Sent coordinator the minimal reversal from `[a,b,c]/[a,c,d]` to `[a,c,b]/[a,d,c]`; renderer was not edited by this agent.
+- `Confirmed`: `cameraFor()` perspective matrix and `project()` agree within 0.000024 pixels in sampled desktop points. `modelMatrix()` uses the same yaw/pitch convention as simulation containment.
+- `Confirmed`: Fish shader additionally offsets local y by ±0.007. Updated containment with 0.007 extra height allowance; local z ±0.31 already includes actual sampled animated extrema ±0.278463. The renderer's water plane is y 5.9 while the simulation containment ceiling remains 5.92; reported the 0.02 difference to coordinator for integration judgment.
+- `Confirmed`: Procedural scene generation produced 189 plant vertices outside the tank x ±6 / z ±2.6 before animation, with extrema x -6.569253 and z -2.845620. Reported the need to bound ribbon position/lean and reserve x 0.13 / z 0.06 shader-sway margins. Renderer was not edited.

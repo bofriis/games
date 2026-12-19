@@ -1,0 +1,196 @@
+{
+  "date": "2026-10-07T02:22:30.837Z",
+  "file": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "initialHash": "1f73533c54e544c87b5fc2a7c6ac02859bc9acf17bea1cf815cb3020945e3835",
+  "finalHash": "1f73533c54e544c87b5fc2a7c6ac02859bc9acf17bea1cf815cb3020945e3835",
+  "checks": [
+    {
+      "name": "continuous campaign starts with model assets",
+      "pass": true,
+      "detail": {
+        "mode": "continuous",
+        "time": 12,
+        "satellites": 5,
+        "fronts": 1
+      }
+    },
+    {
+      "name": "WebGL textures initialized",
+      "pass": true,
+      "detail": {
+        "renderer": "webgl",
+        "error": "",
+        "textureReady": true,
+        "atmosphereReady": true,
+        "frames": 6,
+        "yaw": 2.063741884740419,
+        "pitch": 0.594323007547613,
+        "zoom": 1,
+        "view": "earth",
+        "rotating": false,
+        "countryRings": 333,
+        "satellites": 5,
+        "fronts": 1,
+        "defenseFlashes": 0,
+        "selectedAssetId": null
+      }
+    },
+    {
+      "name": "orbital radii use actual model altitude",
+      "pass": true
+    },
+    {
+      "name": "satellite health/status agrees with engine",
+      "pass": true
+    },
+    {
+      "name": "campaign aggregate availability uses percent conversion",
+      "pass": true
+    },
+    {
+      "name": "paused campaign and orbital display stay idle",
+      "pass": true
+    },
+    {
+      "name": "satellite selection opens asset dialog",
+      "pass": true,
+      "detail": {
+        "id": "SAT-0002",
+        "title": "Russia / orbital asset"
+      }
+    },
+    {
+      "name": "satellite asset dialog uses actual model ID",
+      "pass": true
+    },
+    {
+      "name": "satellites move with actual model time",
+      "pass": true
+    },
+    {
+      "name": "actual autonomous fronts render",
+      "pass": true,
+      "detail": {
+        "model": 4,
+        "render": 4
+      }
+    },
+    {
+      "name": "front progress agrees with actual engine",
+      "pass": true
+    },
+    {
+      "name": "region control pressure produces rings",
+      "pass": true
+    },
+    {
+      "name": "mitigation flash follows actual model event",
+      "pass": true,
+      "detail": {
+        "event": "EVT-171",
+        "time": 70,
+        "displayTime": 70.25
+      }
+    },
+    {
+      "name": "mitigation flash expires by model time",
+      "pass": true
+    },
+    {
+      "name": "space filter hides orbital assets",
+      "pass": true
+    },
+    {
+      "name": "space filter restores orbital assets",
+      "pass": true
+    },
+    {
+      "name": "ground filter hides fronts",
+      "pass": true
+    },
+    {
+      "name": "ground filter restores fronts",
+      "pass": true
+    },
+    {
+      "name": "context loss retains satellite/front layers",
+      "pass": true
+    },
+    {
+      "name": "restored campaign GL has no errors",
+      "pass": true
+    },
+    {
+      "name": "campaign viewport 1440 page fits",
+      "pass": true,
+      "detail": {
+        "width": 1440,
+        "doc": 1440,
+        "body": 1440,
+        "bad": []
+      }
+    },
+    {
+      "name": "campaign viewport 1440 controls fit",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "campaign viewport 390 page fits",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "body": 390,
+        "bad": []
+      }
+    },
+    {
+      "name": "campaign viewport 390 controls fit",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "campaign viewport 320 page fits",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "body": 320,
+        "bad": []
+      }
+    },
+    {
+      "name": "campaign viewport 320 controls fit",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "campaign offline runtime",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "campaign no JavaScript errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "denied WebGL campaign software fallback",
+      "pass": true
+    },
+    {
+      "name": "software campaign service layers stay accurate",
+      "pass": true
+    },
+    {
+      "name": "software campaign no JS errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "passed": 31,
+  "failed": 0,
+  "errors": [],
+  "externalRequests": []
+}

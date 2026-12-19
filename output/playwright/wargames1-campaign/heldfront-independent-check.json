@@ -1,0 +1,16 @@
+{
+  "time": "2026-10-07T02:22:13.463Z",
+  "targetPath": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "targetSha256": "1f73533c54e544c87b5fc2a7c6ac02859bc9acf17bea1cf815cb3020945e3835",
+  "reviewedEngineHash": "d5dd222d3174b0ddb82cd4914ef5afcb10bf87c432cff8c3328303d7864fd704",
+  "results": [
+    {
+      "name": "Retention preserves a held region while its funded control state is still active",
+      "pass": true,
+      "evidence": {
+        "retained": 48,
+        "heldRetained": true
+      }
+    }
+  ]
+}

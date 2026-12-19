@@ -1,0 +1,8 @@
+{
+  "artifact": "wargames1-openai-gpt6.1-xhigh.html",
+  "sha256": "b9cef68b6f1291de36f533963b78b59f3250ba99010d94f0b31c9f10502d0dc1",
+  "physicsChecks": 23,
+  "browserChecks": 48,
+  "runtimeErrors": [],
+  "offline": true
+}

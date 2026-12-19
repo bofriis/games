@@ -1,0 +1,125 @@
+{
+  "input": "output/playwright/space-astra-mars-strike-30d-input.json",
+  "model": "reduced major-body shooting prototype; full 37-body validation still required",
+  "bodies": [
+    "sun",
+    "mercury",
+    "venus",
+    "earth",
+    "mars",
+    "jupiter",
+    "saturn",
+    "uranus",
+    "neptune",
+    "moon",
+    "visitor"
+  ],
+  "calls": 5,
+  "wallMs": 23.9765,
+  "history": [
+    {
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "residual": [
+        -7066642.255851328,
+        49128.51099547278,
+        -6072355.909668833
+      ],
+      "norm": 9317368.334270475,
+      "status": "completed",
+      "contact": null,
+      "approach": {
+        "timeSeconds": 2592000,
+        "distanceKm": 9317368.334270468,
+        "surfaceGapKm": 9306978.834270468,
+        "relativeSpeedKmS": 146.94462424098515,
+        "radialSpeedKmS": -146.5370300769429
+      },
+      "timeSeconds": 2592000,
+      "steps": 63,
+      "frames": 60,
+      "wallMs": 6.615667
+    },
+    {
+      "delta": [
+        3985200.2095631817,
+        -85369.45305131431,
+        2747708.125223229
+      ],
+      "residual": [
+        -8377.037361472845,
+        1191.8824908817187,
+        6028.795188263059
+      ],
+      "norm": 10389.499999981046,
+      "hit": true,
+      "status": "contact",
+      "contact": {
+        "branch": "actual",
+        "pair": [
+          4,
+          10
+        ],
+        "contactDistanceKm": 10389.5,
+        "timeSeconds": 2573020.8190432778,
+        "ids": [
+          "mars",
+          "visitor"
+        ]
+      },
+      "approach": {
+        "timeSeconds": 2573020.8190432778,
+        "distanceKm": 10389.499999999998,
+        "surfaceGapKm": -1.8189894035458565e-12,
+        "relativeSpeedKmS": 3915.792208890304,
+        "radialSpeedKmS": -2919.397855904905
+      },
+      "timeSeconds": 2573020.8190432778,
+      "steps": 148,
+      "frames": 111,
+      "wallMs": 5.726915999999999
+    }
+  ],
+  "result": {
+    "delta": [
+      3985200.2095631817,
+      -85369.45305131431,
+      2747708.125223229
+    ],
+    "residual": [
+      -8377.037361472845,
+      1191.8824908817187,
+      6028.795188263059
+    ],
+    "norm": 10389.499999981046,
+    "hit": true,
+    "status": "contact",
+    "contact": {
+      "branch": "actual",
+      "pair": [
+        4,
+        10
+      ],
+      "contactDistanceKm": 10389.5,
+      "timeSeconds": 2573020.8190432778,
+      "ids": [
+        "mars",
+        "visitor"
+      ]
+    },
+    "approach": {
+      "timeSeconds": 2573020.8190432778,
+      "distanceKm": 10389.499999999998,
+      "surfaceGapKm": -1.8189894035458565e-12,
+      "relativeSpeedKmS": 3915.792208890304,
+      "radialSpeedKmS": -2919.397855904905
+    },
+    "timeSeconds": 2573020.8190432778,
+    "steps": 148,
+    "frames": 111,
+    "wallMs": 5.726915999999999
+  }
+}

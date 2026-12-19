@@ -1,0 +1,51 @@
+{
+  "target": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "date": "2026-10-07",
+  "htmlSHA256": "312d4d8c70c0ebed9d01b922f4e5a05c96be94b8f2c43ca0dae9174d7b1df95f",
+  "bytes": 1393944,
+  "countries": 26,
+  "regionalAnchors": 40,
+  "references": 43,
+  "newEconomicAndPolicyReferences": 30,
+  "checks": [
+    {
+      "scope": "economic engine",
+      "report": "economy-checks.json",
+      "passed": 27
+    },
+    {
+      "scope": "independent economic review",
+      "report": "economy-independent-results.json",
+      "passed": 20
+    },
+    {
+      "scope": "renderer and fallback",
+      "report": "renderer-browser-checks.json",
+      "passed": 38
+    },
+    {
+      "scope": "policy UI and replay",
+      "report": "browser-checks.json",
+      "passed": 22
+    },
+    {
+      "scope": "repeat campaigns and comparison",
+      "report": "repeat-comparison-ui-checks.json",
+      "passed": 20
+    },
+    {
+      "scope": "static and geographic integrity",
+      "report": "static-checks.json",
+      "passed": 16
+    }
+  ],
+  "totalChecks": 143,
+  "provenanceNote": "Economic engine tests used the embedded final engine. Renderer/browser suite ran before two final app-only header/eligibility fixes; renderer, engine and CSS were unchanged. Final policy and repeat/comparison browser suites ran on the final HTML hash. Independent review retains its exact inputs and hashes. All scenario capability priors and model funding formulas are explicit assumptions, distinct from historical economic observations.",
+  "embeddedScriptHashes": {
+    "geopolitics-data": "4c58f18f0162af697c8dc6ce73bec593a54681232bce8b6b1ed72085173b1c42",
+    "strategic-core": "ab29063daf070b4d5ea6b362332580c5c601bca480d454e2e713edfe8f533acc",
+    "campaign-core": "d009f4ad71bc30c3dcbb1f11b03ec5aba0d19ee054347bd6c562c2ab4cca84d1",
+    "strategic-globe": "bbd6fe1d5c56ad9d515a53df136a53ea3b8ce93af5c2a001e6454346d32bcaf3"
+  },
+  "backup": "previous-campaign-version.html"
+}

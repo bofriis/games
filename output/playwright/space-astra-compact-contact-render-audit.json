@@ -1,0 +1,33 @@
+{
+  "browserSourceHash": "f0aa42e4dbc4afad7e9f8416ec2a505f5f90f3ddda5ef08143b1c3e7dce7c79b",
+  "earthInCurrentBodies": false,
+  "earthMeshVisibilityFromExactSourcePredicate": false,
+  "meshDrawUsesPredicate": true,
+  "renderer": {
+    "throughTimeSeconds": 2.5315140185355522,
+    "bodyCount": 36,
+    "pointCount": 108,
+    "maxPointsPerBody": 256,
+    "allocatedBytes": 294912,
+    "resetCount": 1,
+    "meshCount": 0,
+    "markerCount": 0,
+    "eventCount": 1,
+    "thermalCount": 0,
+    "thermalRadiusKm": 0,
+    "thermalRadiusPx": 0,
+    "thermalDepthTested": true,
+    "screenEnergyGlow": false,
+    "opticalPointCount": 0,
+    "opticalFluxWm2": 0,
+    "opticalPointRadiusPx": 0,
+    "thermalOccluded": false,
+    "limits": {
+      "bodies": 64,
+      "trailPoints": 256,
+      "events": 16,
+      "markerDiameterCssPx": 4
+    }
+  },
+  "note": "Predicate evaluated against captured real browser state; this is not per-draw WebGL instrumentation."
+}

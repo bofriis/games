@@ -1,0 +1,139 @@
+{
+  "generatedAt": "2026-10-07T14:19:05.234Z",
+  "hashes": {
+    "strategic-core.js": "9af284f5e978de868936cca6d027fd4042b2c9e9648ec4a9baa495fed76e0a06",
+    "campaign-core.js": "10076e2e8b49300008795539fbba890d4c208aa5246720e98d4ea1eef87c0037",
+    "space-core.js": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+    "world-data.json": "9db089fc60710e997f51e84dc5d8f536f5a58f7f83e082e871fcfaf5e89792c8"
+  },
+  "passed": 17,
+  "total": 17,
+  "checks": [
+    {
+      "name": "roster, eleven domains and authored scenario links",
+      "passed": true,
+      "detail": {
+        "actors": 197,
+        "domains": 11,
+        "scenarios": 19
+      }
+    },
+    {
+      "name": "72-hour autonomous non-state recurrence 16",
+      "passed": true,
+      "detail": {
+        "incidents": 10,
+        "disrupted": 6,
+        "networks": 4,
+        "ledgerError": 3.359446054673754e-11
+      }
+    },
+    {
+      "name": "72-hour autonomous non-state recurrence 17",
+      "passed": true,
+      "detail": {
+        "incidents": 6,
+        "disrupted": 4,
+        "networks": 4,
+        "ledgerError": 3.291233952040784e-11
+      }
+    },
+    {
+      "name": "72-hour autonomous non-state recurrence 18",
+      "passed": true,
+      "detail": {
+        "incidents": 8,
+        "disrupted": 4,
+        "networks": 5,
+        "ledgerError": 3.183231456205249e-11
+      }
+    },
+    {
+      "name": "Israel acts, defends and remains one sovereign economic actor",
+      "passed": true,
+      "detail": {
+        "operations": 6,
+        "defenses": 17
+      }
+    },
+    {
+      "name": "Iran sponsorship and event attribution remain distinct",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "single sponsor debit, freeze blocks without debit and no duplicate supply",
+      "passed": true,
+      "detail": {
+        "ledgerError": 2.842170943040401e-14,
+        "blocked": 1.5
+      }
+    },
+    {
+      "name": "unknown supply is explicit exogenous accounting; no extra country treasury",
+      "passed": true,
+      "detail": 3.183231456205249e-11
+    },
+    {
+      "name": "invalid actions, absent networks, cooldowns and polar safeguards conserve resources",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "quiet, off, zero pressure and aggression zero never activate networks",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "authored exercises honor off / pressure and zero structural damage",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "manual policy, freeze and disruption deterministic replay / chunk equivalence",
+      "passed": true,
+      "detail": {
+        "time": 12,
+        "ledgerError": 2.8421709430404007e-12,
+        "actions": 3
+      }
+    },
+    {
+      "name": "civil policy and defensive AI/guard reduce matched incident severity",
+      "passed": true,
+      "detail": {
+        "base": 0.41497971443501264,
+        "civil": 0.32456385949221406,
+        "aiGuard": 0.24562973926126958
+      }
+    },
+    {
+      "name": "interstate truce blocks new sponsorship, networks retain reserves and pressure",
+      "passed": true,
+      "detail": 2.842170943040401e-14
+    },
+    {
+      "name": "bounded episode stops all network changes at168h",
+      "passed": true,
+      "detail": {
+        "incidents": 30,
+        "events": 360,
+        "ledgerError": 2.405613486189395e-10
+      }
+    },
+    {
+      "name": "exports retain funding provenance, finite state and separate accounting",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "new incident events use that incident confidence, not old network confidence",
+      "passed": true,
+      "detail": {
+        "incident": 0.10164136054925621,
+        "event": 0.10164136054925621,
+        "network": 0.78
+      }
+    }
+  ]
+}

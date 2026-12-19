@@ -1,0 +1,123 @@
+{
+  "result": {
+    "status": "target-contact-predicted",
+    "success": true,
+    "targetContact": true,
+    "plannedPositionKm": [
+      -9991960470.474155,
+      -359917165.0785894,
+      -10993154256.956823
+    ],
+    "positionCorrectionKm": [
+      5362879554.431636,
+      -250735173.58518258,
+      5097629227.14015
+    ],
+    "predictedContactTimeSeconds": 315580810.7817033,
+    "evaluations": 41,
+    "iterations": 7,
+    "elapsedMs": 6297.359375,
+    "reducedBodyCount": 11,
+    "reducedBodyIds": [
+      "sun",
+      "mercury",
+      "venus",
+      "earth",
+      "mars",
+      "jupiter",
+      "saturn",
+      "uranus",
+      "neptune",
+      "moon",
+      "visitor"
+    ],
+    "collapsed": [
+      {
+        "parentId": "mars",
+        "bodyIds": [
+          "phobos",
+          "deimos"
+        ]
+      },
+      {
+        "parentId": "jupiter",
+        "bodyIds": [
+          "io",
+          "europa",
+          "ganymede",
+          "callisto"
+        ]
+      },
+      {
+        "parentId": "saturn",
+        "bodyIds": [
+          "mimas",
+          "enceladus",
+          "tethys",
+          "dione",
+          "rhea",
+          "titan",
+          "iapetus"
+        ]
+      },
+      {
+        "parentId": "uranus",
+        "bodyIds": [
+          "miranda",
+          "ariel",
+          "umbriel",
+          "titania",
+          "oberon"
+        ]
+      },
+      {
+        "parentId": "neptune",
+        "bodyIds": [
+          "proteus",
+          "triton"
+        ]
+      }
+    ],
+    "method": "Reduced coupled major-body shooting; finite-difference Newton correction of visitor initial position, fixed initial velocity",
+    "grazingRefinement": {
+      "goalPeriapsisKm": 9350.550000000001,
+      "initialPeriapsisKm": 3732.771954763299,
+      "finalPeriapsisKm": 9350.807946952948,
+      "evaluations": 12,
+      "iterations": 3,
+      "converged": true
+    },
+    "verified": false,
+    "requiresFullModelValidation": true,
+    "targetId": "mars",
+    "visitorId": "visitor",
+    "endpointDistanceKm": 10389.499999983625,
+    "predictedContact": {
+      "branch": "actual",
+      "pair": [
+        4,
+        10
+      ],
+      "contactDistanceKm": 10389.5,
+      "timeSeconds": 315580810.7817033,
+      "ids": [
+        "mars",
+        "visitor"
+      ]
+    },
+    "targetApproach": {
+      "timeSeconds": 315580810.7817033,
+      "distanceKm": 10389.500000000002,
+      "surfaceGapKm": 1.8189894035458565e-12,
+      "relativeSpeedKmS": 3915.5203558790863,
+      "radialSpeedKmS": -1238.12895772289
+    },
+    "reason": "Reduced model reached the selected target surface; full model verification is still required.",
+    "failure": null
+  },
+  "differenceFromVerifiedPositionKm": [
+    0.0043544769287109375,
+    -0.001515030860900879,
+    0.0023479461669921875
+  ]
+}

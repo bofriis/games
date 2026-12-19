@@ -1,0 +1,92 @@
+{
+  "time": 96,
+  "fictionalResearchOwners": [
+    {
+      "id": "nato",
+      "level": 1
+    },
+    {
+      "id": "russia",
+      "level": 1
+    },
+    {
+      "id": "china",
+      "level": 1
+    },
+    {
+      "id": "iran",
+      "level": 1
+    },
+    {
+      "id": "dprk",
+      "level": 1
+    }
+  ],
+  "upgradedAssets": [
+    {
+      "id": "SAT-0001",
+      "actor": "nato",
+      "level": 1
+    },
+    {
+      "id": "SAT-0002",
+      "actor": "russia",
+      "level": 1
+    },
+    {
+      "id": "SAT-0003",
+      "actor": "china",
+      "level": 1
+    },
+    {
+      "id": "SAT-0004",
+      "actor": "nato",
+      "level": 1
+    },
+    {
+      "id": "SAT-0005",
+      "actor": "russia",
+      "level": 1
+    },
+    {
+      "id": "SAT-0006",
+      "actor": "china",
+      "level": 1
+    },
+    {
+      "id": "SAT-0007",
+      "actor": "iran",
+      "level": 1
+    },
+    {
+      "id": "SAT-0008",
+      "actor": "dprk",
+      "level": 1
+    },
+    {
+      "id": "SAT-0009",
+      "actor": "iran",
+      "level": 1
+    },
+    {
+      "id": "SAT-0010",
+      "actor": "dprk",
+      "level": 1
+    }
+  ],
+  "groundedAssets": 8,
+  "groundedFictionalUpgrades": 0,
+  "noAdditionalFactions": true,
+  "browser": {
+    "satellites": 10,
+    "upgraded": 10,
+    "explicitLabels": [
+      "FICTIONAL UPGRADE · L1",
+      "FICTIONAL UPGRADE · L1",
+      "FICTIONAL UPGRADE · L1",
+      "FICTIONAL UPGRADE · L1"
+    ],
+    "glError": 0,
+    "errors": []
+  }
+}

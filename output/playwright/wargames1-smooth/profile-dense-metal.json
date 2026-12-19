@@ -1,0 +1,26 @@
+{
+  "sha256": "89d1096293cd780486a8b914832dd1de6c7746c6b663a4ab6df7a9c2f4f4ccd8",
+  "scope": "Paused renderer-only fixture with 120 cloned satellite records; actual hardware ANGLE Metal; final cached glyph implementation.",
+  "rows": [
+    {
+      "mode": "metal",
+      "cpuCanvas": false,
+      "frames": 212,
+      "median": 16.699999999999818,
+      "max": 17.800000000000182,
+      "meanAnimateMs": 0.6245283017743308,
+      "renderer": "webgl",
+      "satellites": 120,
+      "context": {
+        "alpha": true,
+        "colorSpace": "srgb",
+        "colorType": "unorm8",
+        "desynchronized": false,
+        "toneMapping": {
+          "mode": "standard"
+        },
+        "willReadFrequently": false
+      }
+    }
+  ]
+}

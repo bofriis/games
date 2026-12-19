@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "name": "Pause stops GPU draw calls as well as simulation time",
+      "pass": true
+    },
+    {
+      "name": "GPU pipelines finish without GL errors",
+      "pass": true
+    },
+    {
+      "name": "Context loss preserves simulation 1",
+      "pass": true
+    },
+    {
+      "name": "Context restoration rebuilds imagery without resetting simulation 1",
+      "pass": true
+    },
+    {
+      "name": "Context loss preserves simulation 2",
+      "pass": true
+    },
+    {
+      "name": "Context restoration rebuilds imagery without resetting simulation 2",
+      "pass": true
+    },
+    {
+      "name": "Browser denying every WebGL context still boots",
+      "pass": true
+    },
+    {
+      "name": "No-GPU simulation accounts for all impacts and interceptions",
+      "pass": true
+    },
+    {
+      "name": "No-GPU mobile page stays in bounds",
+      "pass": true
+    },
+    {
+      "name": "Repeated GPU recovery produces no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

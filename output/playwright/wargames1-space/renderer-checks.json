@@ -1,0 +1,139 @@
+{
+  "created": "2026-10-07T09:19:11.252Z",
+  "checks": [
+    {
+      "name": "Three body overview uses supplied model counts",
+      "pass": true
+    },
+    {
+      "name": "Future uncreated asset is excluded",
+      "pass": true
+    },
+    {
+      "name": "Eight current fixture assets have exact health/status",
+      "pass": true
+    },
+    {
+      "name": "Only active/queued and recent routes displayed",
+      "pass": true
+    },
+    {
+      "name": "Mission progress is model-driven exactly",
+      "pass": true
+    },
+    {
+      "name": "Baseline proxies, future projections and fiction remain distinct",
+      "pass": true
+    },
+    {
+      "name": "Explicit dormant/degraded asset state retained",
+      "pass": true
+    },
+    {
+      "name": "earth view shows only correct body assets",
+      "pass": true
+    },
+    {
+      "name": "earth view has orbital context",
+      "pass": true
+    },
+    {
+      "name": "moon view shows only correct body assets",
+      "pass": true
+    },
+    {
+      "name": "moon view has orbital context",
+      "pass": true
+    },
+    {
+      "name": "mars view shows only correct body assets",
+      "pass": true
+    },
+    {
+      "name": "mars view has orbital context",
+      "pass": true
+    },
+    {
+      "name": "Positive small cargo keeps three-decimal resource precision",
+      "pass": true
+    },
+    {
+      "name": "No independent animation while model time is idle",
+      "pass": true
+    },
+    {
+      "name": "Orbital assets move when model year advances",
+      "pass": true
+    },
+    {
+      "name": "Mission positions stay fixed when progress is unchanged",
+      "pass": true
+    },
+    {
+      "name": "Automatic camera rotation advances only with model year",
+      "pass": true
+    },
+    {
+      "name": "Surface habitat is selected and geometrically visible",
+      "pass": true
+    },
+    {
+      "name": "Asset selection sends actual model object and country",
+      "pass": true
+    },
+    {
+      "name": "Pointer dragging rotates camera",
+      "pass": true
+    },
+    {
+      "name": "Wheel zoom changes view scale",
+      "pass": true
+    },
+    {
+      "name": "Keyboard home resets camera zoom",
+      "pass": true
+    },
+    {
+      "name": "Responsive canvas width 390",
+      "pass": true
+    },
+    {
+      "name": "Selected/asset label hit boxes fit 390",
+      "pass": true
+    },
+    {
+      "name": "Responsive canvas width 320",
+      "pass": true
+    },
+    {
+      "name": "Selected/asset label hit boxes fit 320",
+      "pass": true
+    },
+    {
+      "name": "Baseline has no invented Moon or Mars installations",
+      "pass": true
+    },
+    {
+      "name": "Empty mission state renders no routes",
+      "pass": true
+    },
+    {
+      "name": "Missing space snapshot remains usable",
+      "pass": true
+    },
+    {
+      "name": "No runtime network requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "No browser JavaScript errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "passed": 32,
+  "failed": 0,
+  "errors": [],
+  "requests": []
+}

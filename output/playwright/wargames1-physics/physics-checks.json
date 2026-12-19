@@ -1,0 +1,157 @@
+[
+  {
+    "name": "Four vacuum orbits conserve energy, angular momentum and radius",
+    "pass": true,
+    "energyError": 5.041888805935772e-16,
+    "radiusErrorKm": -8.094502845779061e-11,
+    "angularMomentumRelativeError": 2.741011470966548e-16
+  },
+  {
+    "name": "Ballistic propagation converges between 0.5 and 0.25 second steps",
+    "pass": true,
+    "positionDifferenceKm": 3.380152690469573e-11,
+    "velocityDifferenceKmS": 3.313229924743549e-14
+  },
+  {
+    "name": "Drag removes air-relative energy during re-entry",
+    "pass": true,
+    "energyLossKm2S2": 0.05507615192126991,
+    "densitySeaLevel": 1.22661378741097,
+    "density100Km": 7.703282331096002e-7
+  },
+  {
+    "name": "Sensors reject Earth-occluded and out-of-range targets",
+    "pass": true
+  },
+  {
+    "name": "Swept contact catches fast crossings between sample endpoints",
+    "pass": true
+  },
+  {
+    "name": "World interception is calculated from contact geometry",
+    "pass": true,
+    "interceptTimeSeconds": 0.09500000212587337,
+    "contactDistanceKm": 0.09999999999999809
+  },
+  {
+    "name": "Surface contact precedes a later underground interception",
+    "pass": true,
+    "surfaceTimeSeconds": 0.0997550898707209
+  },
+  {
+    "name": "Re-entry contact converges when integration step is halved",
+    "pass": true,
+    "contactTimeDifferenceSeconds": 0.0022042716955184005,
+    "contactSpeedDifferenceKmS": 0.000003279023098851086
+  },
+  {
+    "name": "Ground-relative contact energy and exported sample units are explicit",
+    "pass": true,
+    "surfaceRelativeSpeedKmS": 0.19514708626409688,
+    "inertialSpeedKmS": 0.5438282455547526,
+    "contactEnergyJ": 19041192.638683435
+  },
+  {
+    "name": "Scenario 0 resolves from its events",
+    "pass": true,
+    "scenario": 0,
+    "time": 2178.5,
+    "outcome": "BOTH SECTORS HIT",
+    "contacts": [
+      3,
+      3
+    ],
+    "interceptions": 0
+  },
+  {
+    "name": "Scenario 1 resolves from its events",
+    "pass": true,
+    "scenario": 1,
+    "time": 3847,
+    "outcome": "BOTH SECTORS HIT",
+    "contacts": [
+      3,
+      3
+    ],
+    "interceptions": 0
+  },
+  {
+    "name": "Scenario 2 resolves from its events",
+    "pass": true,
+    "scenario": 2,
+    "time": 2153,
+    "outcome": "RED-SECTOR HIT",
+    "contacts": [
+      0,
+      3
+    ],
+    "interceptions": 0
+  },
+  {
+    "name": "Scenario 3 resolves from its events",
+    "pass": true,
+    "scenario": 3,
+    "time": 2737,
+    "outcome": "BOTH SECTORS HIT",
+    "contacts": [
+      3,
+      3
+    ],
+    "interceptions": 0
+  },
+  {
+    "name": "Scenario 4 resolves from its events",
+    "pass": true,
+    "scenario": 4,
+    "time": 0.5,
+    "outcome": "NO EXCHANGE",
+    "contacts": [
+      0,
+      0
+    ],
+    "interceptions": 0
+  },
+  {
+    "name": "Sensor outage causes no confirmation, defender or Red response",
+    "pass": true
+  },
+  {
+    "name": "Tracking and contact decisions follow measured triggers and delay",
+    "pass": true,
+    "trackingDecisionSeconds": 1086,
+    "contactDecisionSeconds": 2196
+  },
+  {
+    "name": "No-launch baseline has no flight, sensing or contact events",
+    "pass": true
+  },
+  {
+    "name": "Identical seed and configuration reproduce exact states and event histories",
+    "pass": true
+  },
+  {
+    "name": "Frame chunk sizes do not change fixed-step simulation",
+    "pass": true
+  },
+  {
+    "name": "Release speed changes calculated apogee and flight time",
+    "pass": true,
+    "slowApogeeKm": 574.9344915487009,
+    "fastApogeeKm": 2873.1383001875947,
+    "slowDurationSeconds": 918.5,
+    "fastDurationSeconds": 3351.5
+  },
+  {
+    "name": "Horizon retains unresolved trajectories instead of fabricating impacts",
+    "pass": true
+  },
+  {
+    "name": "Extreme allowed input combinations remain finite and preserve accounting",
+    "pass": true,
+    "combinations": 16
+  },
+  {
+    "name": "Export provides physical units, configuration, states, assumptions and measured events",
+    "pass": true
+  }
+]

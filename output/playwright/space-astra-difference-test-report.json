@@ -1,0 +1,10 @@
+{
+  "checks": 48,
+  "sourceSHA256": "a35eda12065453fb7a6a9347021ff4a77bb1a3afb4a816d20f2b1446c8d96893",
+  "translation": {
+    "representedShiftM": 0.000014901161193847656,
+    "oldSpuriousDeltaVMS": -2.3283064365386963e-7,
+    "newDeltaVMS": 0
+  },
+  "scope": "Readout cancellation only; integration states and numerical tolerances are unchanged."
+}

@@ -19,6 +19,8 @@ Single-writer memory:
 - Parallelle agenter må ikke skrive direkte i `MEMORY.md`, `memory/README.md`, `AGENTS.md` eller `CLAUDE.md`.
 - Parallelle agenter skriver i stedet run-logs i `memory/runs/YYYY-MM-DD/agent-name.md`.
 
+Læs den fælles vejledning om [forbedringsloop og design](AGENTS.md#forbedringsloop-og-design) ved manuelt forbedringsarbejde og ved UI/UX-opgaver.
+
 Status-tags:
 - `Confirmed`
 - `Hypothesis`

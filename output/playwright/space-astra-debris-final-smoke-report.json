@@ -1,0 +1,6337 @@
+{
+  "checks": [
+    {
+      "name": "ordinary Run reaches real Earth contact and the live world continues past2s",
+      "pass": true,
+      "evidence": {
+        "collision": {
+          "branch": "actual",
+          "pair": [
+            3,
+            36
+          ],
+          "contactDistanceKm": 6376.5084,
+          "timeSeconds": 86163.84406695314,
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "seconds": 2.216903765170652,
+        "count": 60
+      }
+    },
+    {
+      "name": "contact preserves every camera control goal",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "focusId": null,
+          "viewMode": "orbit",
+          "distanceGoal": 681893.0697553299,
+          "yawGoal": -0.72,
+          "pitchGoal": 0.46,
+          "fovGoal": 0.7504915783575618,
+          "panOffset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "after": {
+          "focusId": null,
+          "viewMode": "orbit",
+          "distanceGoal": 681893.0697553299,
+          "yawGoal": -0.72,
+          "pitchGoal": 0.46,
+          "fovGoal": 0.7504915783575618,
+          "panOffset": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "reference legend and table are actually hidden by computed CSS after contact",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "reactionLegend",
+          "hidden": true,
+          "display": "none",
+          "rectangles": 0
+        },
+        {
+          "id": "gravityTable",
+          "hidden": true,
+          "display": "none",
+          "rectangles": 0
+        }
+      ]
+    },
+    {
+      "name": "worker advances physical bodies without error after first contact",
+      "pass": true,
+      "evidence": {
+        "beforeSeconds": 2.216903765170652,
+        "afterSeconds": 7.963805154864711,
+        "frontier": 7.963805154864711
+      }
+    },
+    {
+      "name": "final code has no runtime, worker or WebGL errors",
+      "pass": true,
+      "evidence": {
+        "errors": [],
+        "gl": 0
+      }
+    },
+    {
+      "name": "Clear returns to idle without impact world or stale debris IDs",
+      "pass": true,
+      "evidence": {
+        "phase": "idle",
+        "bodyCount": 0
+      }
+    }
+  ],
+  "errors": [],
+  "evidence": {
+    "sourceHash": "a66e93a0360ec98849bb7caf30ab8b2e951cfa639640d800ade43549ca2969b3",
+    "live": {
+      "generation": 2,
+      "computing": false,
+      "phase": "limited",
+      "progress": 0.4986333568689418,
+      "status": "contact",
+      "requestedSeconds": 172800,
+      "referenceOffsetSeconds": 86400,
+      "encounterTimeSeconds": -233.93902928168245,
+      "startEpochDay": 9818.5,
+      "referenceEpochDay": 9819.5,
+      "currentEpochDay": 9819.497292372347,
+      "reachedSeconds": 86163.84406695314,
+      "timeSeconds": 86166.06097071832,
+      "workerProgress": 0.4986333568689418,
+      "bodyIds": [
+        "sun",
+        "mercury",
+        "venus",
+        "earth",
+        "mars",
+        "jupiter",
+        "saturn",
+        "uranus",
+        "neptune",
+        "pluto",
+        "ceres",
+        "vesta",
+        "pallas",
+        "eros",
+        "bennu",
+        "moon",
+        "phobos",
+        "deimos",
+        "io",
+        "europa",
+        "ganymede",
+        "callisto",
+        "mimas",
+        "enceladus",
+        "tethys",
+        "dione",
+        "rhea",
+        "titan",
+        "iapetus",
+        "miranda",
+        "ariel",
+        "umbriel",
+        "titania",
+        "oberon",
+        "proteus",
+        "triton",
+        "visitor"
+      ],
+      "initialBodies": [
+        {
+          "id": "sun",
+          "name": "Sun",
+          "muKm3S2": 132712440041.27942,
+          "radiusKm": 695700,
+          "positionKm": [
+            0,
+            0,
+            0
+          ],
+          "velocityKmS": [
+            0.010165668743352186,
+            -0.00022191596962811043,
+            -0.005087911520789538
+          ],
+          "parentIndex": -1
+        },
+        {
+          "id": "mercury",
+          "name": "Mercury",
+          "muKm3S2": 22031.868551,
+          "radiusKm": 2439.4,
+          "positionKm": [
+            -31288522.575316492,
+            5941864.201135805,
+            -37592140.679540135
+          ],
+          "velocityKmS": [
+            -47.285986856497445,
+            1.9482164547522502,
+            29.23194380582197
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "venus",
+          "name": "Venus",
+          "muKm3S2": 324858.592,
+          "radiusKm": 6051.8,
+          "positionKm": [
+            33614321.60286938,
+            -531650.2972956009,
+            -102463156.60481633
+          ],
+          "velocityKmS": [
+            -33.382382953563585,
+            2.0742673104058613,
+            -10.75522554291845
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "earth",
+          "name": "Earth",
+          "muKm3S2": 398600.435507,
+          "radiusKm": 6371.0084,
+          "positionKm": [
+            82067570.71687143,
+            -7637.012002438098,
+            -122997628.68292378
+          ],
+          "velocityKmS": [
+            -25.256165356138517,
+            -0.0022142798169786575,
+            -16.415466362083073
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "mars",
+          "name": "Mars",
+          "muKm3S2": 42828.37362,
+          "radiusKm": 3389.5,
+          "positionKm": [
+            -78103784.58463931,
+            6696651.529898308,
+            -228157508.91322246
+          ],
+          "velocityKmS": [
+            -21.997849082046535,
+            0.41813440659223117,
+            5.782777722945816
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "jupiter",
+          "name": "Jupiter",
+          "muKm3S2": 126686531.9,
+          "radiusKm": 69911,
+          "positionKm": [
+            -563242011.7961496,
+            10265722.409550982,
+            -562258775.8369737
+          ],
+          "velocityKmS": [
+            -9.38714483929813,
+            0.24602138598918413,
+            8.63985357386739
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "saturn",
+          "name": "Saturn",
+          "muKm3S2": 37931206.23,
+          "radiusKm": 58232,
+          "positionKm": [
+            1374311259.8084753,
+            -60011700.07477612,
+            -306028429.0628761
+          ],
+          "velocityKmS": [
+            -2.6119837145348703,
+            -0.059863231169449825,
+            -9.409942915141157
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "uranus",
+          "name": "Uranus",
+          "muKm3S2": 5793951.3,
+          "radiusKm": 25362,
+          "positionKm": [
+            1309740612.2998266,
+            -7347654.474891781,
+            -2594395817.384571
+          ],
+          "velocityKmS": [
+            -6.118705275326894,
+            0.08901038746713254,
+            -2.75667268364275
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "neptune",
+          "name": "Neptune",
+          "muKm3S2": 6835099.97,
+          "radiusKm": 24622,
+          "positionKm": [
+            4462302943.220483,
+            -107546039.81068113,
+            -228885539.69501895
+          ],
+          "velocityKmS": [
+            -0.30469408328542086,
+            -0.10549814221112343,
+            -5.465465570644257
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "pluto",
+          "name": "Pluto",
+          "muKm3S2": 869.3,
+          "radiusKm": 1188.3,
+          "positionKm": [
+            2976303602.6438284,
+            -390945681.02351344,
+            4396960845.984033
+          ],
+          "velocityKmS": [
+            4.66550004923316,
+            -1.5448312878183086,
+            -1.8382856282823081
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "ceres",
+          "name": "Ceres",
+          "muKm3S2": 62.62888864440993,
+          "radiusKm": 469.7,
+          "positionKm": [
+            -367230174.69815737,
+            64063433.40429321,
+            114721700.07492527
+          ],
+          "velocityKmS": [
+            4.516959186845631,
+            -1.409518064432729,
+            18.366521876660265
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "vesta",
+          "name": "Vesta",
+          "muKm3S2": 17.288232879171513,
+          "radiusKm": 262.7,
+          "positionKm": [
+            167569726.22121716,
+            -30664741.76402507,
+            -344040059.71256465
+          ],
+          "velocityKmS": [
+            -15.68046481885416,
+            1.664883186289684,
+            -8.159555609914387
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "pallas",
+          "name": "Pallas",
+          "muKm3S2": 13.665878145967422,
+          "radiusKm": 256,
+          "positionKm": [
+            -191528808.69781137,
+            -134247057.8278908,
+            -217453353.30857322
+          ],
+          "velocityKmS": [
+            -18.117283648505534,
+            8.668857795673869,
+            10.346720723738466
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "eros",
+          "name": "Eros",
+          "muKm3S2": 0.0004463,
+          "radiusKm": 8.42,
+          "positionKm": [
+            217585887.39936894,
+            19057044.748693433,
+            141452390.2967903
+          ],
+          "velocityKmS": [
+            8.682318734724765,
+            3.31742699507922,
+            -18.036009213480494
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "bennu",
+          "name": "Bennu",
+          "muKm3S2": 4.892e-9,
+          "radiusKm": 0.246,
+          "positionKm": [
+            133595814.63922526,
+            -11857082.643243928,
+            107514457.21975912
+          ],
+          "velocityKmS": [
+            12.624304609993716,
+            2.5184197580219623,
+            -24.317404747452017
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "moon",
+          "name": "Moon",
+          "muKm3S2": 4902.800118,
+          "radiusKm": 1737.4,
+          "positionKm": [
+            82441530.72887616,
+            3315.4006761634846,
+            -122886819.80797093
+          ],
+          "velocityKmS": [
+            -25.037454761756578,
+            0.0785758396020632,
+            -17.393571801460205
+          ],
+          "parentIndex": 3
+        },
+        {
+          "id": "phobos",
+          "name": "Phobos",
+          "muKm3S2": 0.0007087,
+          "radiusKm": 11.08,
+          "positionKm": [
+            -78100422.51694359,
+            6698253.225698161,
+            -228165972.94465104
+          ],
+          "velocityKmS": [
+            -23.815242386219676,
+            -0.390981675292251,
+            4.923084699809423
+          ],
+          "parentIndex": 4
+        },
+        {
+          "id": "deimos",
+          "name": "Deimos",
+          "muKm3S2": 0.0000962,
+          "radiusKm": 6.2,
+          "positionKm": [
+            -78112771.76757121,
+            6692528.367121467,
+            -228178777.1530231
+          ],
+          "velocityKmS": [
+            -23.12396969879938,
+            -0.06501403422713979,
+            6.352547975028639
+          ],
+          "parentIndex": 4
+        },
+        {
+          "id": "io",
+          "name": "Io",
+          "muKm3S2": 5959.91547,
+          "radiusKm": 1821.49,
+          "positionKm": [
+            -563133017.5596135,
+            10271391.097696684,
+            -562667993.9789627
+          ],
+          "velocityKmS": [
+            -26.048566545967155,
+            -0.662943353800087,
+            4.196031154223286
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "europa",
+          "name": "Europa",
+          "muKm3S2": 3202.7121,
+          "radiusKm": 1560.8,
+          "positionKm": [
+            -563768841.2044182,
+            10238458.11500002,
+            -561840452.4723238
+          ],
+          "velocityKmS": [
+            -0.8000081187605554,
+            0.823373308499345,
+            19.297331696581583
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "ganymede",
+          "name": "Ganymede",
+          "muKm3S2": 9887.83275,
+          "radiusKm": 2631.2,
+          "positionKm": [
+            -564307154.1167828,
+            10204103.448148943,
+            -562160704.7410487
+          ],
+          "velocityKmS": [
+            -8.404182614776655,
+            0.31625214002454166,
+            19.4647410172375
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "callisto",
+          "name": "Callisto",
+          "muKm3S2": 7179.2834,
+          "radiusKm": 2410.3,
+          "positionKm": [
+            -561652912.3106046,
+            10357300.72543809,
+            -561229055.2980222
+          ],
+          "velocityKmS": [
+            -4.988000869137899,
+            0.5209553923694208,
+            1.7880825927402986
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "mimas",
+          "name": "Mimas",
+          "muKm3S2": 2.50349,
+          "radiusKm": 198.2,
+          "positionKm": [
+            1374183716.1650097,
+            -60073663.90098436,
+            -306145650.38028973
+          ],
+          "velocityKmS": [
+            -10.487465304958386,
+            -4.434659723799134,
+            1.8727162851387895
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "enceladus",
+          "name": "Enceladus",
+          "muKm3S2": 7.21037,
+          "radiusKm": 252.1,
+          "positionKm": [
+            1374508654.2000387,
+            -59912299.19959075,
+            -306117200.11087584
+          ],
+          "velocityKmS": [
+            -6.767396726745278,
+            -2.1501135152345516,
+            -21.148773768797433
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "tethys",
+          "name": "Tethys",
+          "muKm3S2": 41.21353,
+          "radiusKm": 531.1,
+          "positionKm": [
+            1374488803.839083,
+            -59927309.904191844,
+            -305808935.6727134
+          ],
+          "velocityKmS": [
+            4.997647036851816,
+            3.627369688090213,
+            -16.984088323212596
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "dione",
+          "name": "Dione",
+          "muKm3S2": 73.11607,
+          "radiusKm": 561.4,
+          "positionKm": [
+            1374172189.4124928,
+            -60081543.86652163,
+            -305683723.01795715
+          ],
+          "velocityKmS": [
+            5.532825943461148,
+            4.0389904814810365,
+            -5.286248556484729
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "rhea",
+          "name": "Rhea",
+          "muKm3S2": 153.94175,
+          "radiusKm": 763.5,
+          "positionKm": [
+            1374362666.8764422,
+            -59982299.318116724,
+            -305504479.59813887
+          ],
+          "velocityKmS": [
+            4.919916241447912,
+            3.72009766684421,
+            -10.353267211254963
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "titan",
+          "name": "Titan",
+          "muKm3S2": 8978.1371,
+          "radiusKm": 2574.76,
+          "positionKm": [
+            1374970728.4648616,
+            -59671812.64192256,
+            -305076078.2593834
+          ],
+          "velocityKmS": [
+            1.4403422150246574,
+            1.9835560859781918,
+            -12.758081931836166
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "iapetus",
+          "name": "Iapetus",
+          "muKm3S2": 120.51511,
+          "radiusKm": 734.3,
+          "positionKm": [
+            1373615911.5724206,
+            -60688306.17339196,
+            -309539637.1083446
+          ],
+          "velocityKmS": [
+            -4.905738657412804,
+            -2.1284593135826415,
+            -8.61158246778711
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "miranda",
+          "name": "Miranda",
+          "muKm3S2": 4.3,
+          "radiusKm": 235.8,
+          "positionKm": [
+            1309716491.3497193,
+            -7220699.584213812,
+            -2594399817.424713
+          ],
+          "velocityKmS": [
+            -5.732395596794313,
+            -0.04010035992013286,
+            -9.406442676865
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "ariel",
+          "name": "Ariel",
+          "muKm3S2": 83.5,
+          "radiusKm": 578.9,
+          "positionKm": [
+            1309743436.997841,
+            -7368206.086769132,
+            -2594205918.432977
+          ],
+          "velocityKmS": [
+            -6.862330728746916,
+            5.510730569419042,
+            -2.164348661083622
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "umbriel",
+          "name": "Umbriel",
+          "muKm3S2": 85.1,
+          "radiusKm": 584.7,
+          "positionKm": [
+            1309744742.0836747,
+            -7374224.725149116,
+            -2594130219.183595
+          ],
+          "velocityKmS": [
+            -6.750111715329885,
+            4.67238452920671,
+            -2.281252864382461
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "titania",
+          "name": "Titania",
+          "muKm3S2": 226.9,
+          "radiusKm": 788.9,
+          "positionKm": [
+            1309749766.2733865,
+            -7410399.5880680205,
+            -2593964270.547212
+          ],
+          "velocityKmS": [
+            -6.604904980921529,
+            3.662303097152101,
+            -2.2228920972681174
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "oberon",
+          "name": "Oberon",
+          "muKm3S2": 205.3,
+          "radiusKm": 761.4,
+          "positionKm": [
+            1309796185.6175153,
+            -7755792.595159284,
+            -2593983414.2859073
+          ],
+          "velocityKmS": [
+            -6.417020427030445,
+            2.3034135292804123,
+            -0.5289768187381586
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "proteus",
+          "name": "Proteus",
+          "muKm3S2": 2.58342,
+          "radiusKm": 208,
+          "positionKm": [
+            4462217581.435276,
+            -107592175.31932352,
+            -228952030.9147729
+          ],
+          "velocityKmS": [
+            -4.104739500235002,
+            -2.144945336073279,
+            0.8217439463246985
+          ],
+          "parentIndex": 8
+        },
+        {
+          "id": "triton",
+          "name": "Triton",
+          "muKm3S2": 1428.49546,
+          "radiusKm": 1352.6,
+          "positionKm": [
+            4462400433.850972,
+            -107462957.63502471,
+            -229216367.25907
+          ],
+          "velocityKmS": [
+            3.871008898799001,
+            0.22513343058067056,
+            -4.151906623054226
+          ],
+          "parentIndex": 8
+        },
+        {
+          "id": "visitor",
+          "name": "Chicxulub-class impactor",
+          "muKm3S2": 0.0001395395901,
+          "radiusKm": 5.5,
+          "positionKm": [
+            82897686.37950891,
+            -583848.8690135082,
+            -124406395.61635388
+          ],
+          "velocityKmS": [
+            -34.798298279483355,
+            6.644974360614427,
+            -0.129816016549249
+          ],
+          "parentIndex": -1
+        }
+      ],
+      "currentBodies": {
+        "sun": {
+          "id": "sun",
+          "name": "Sun",
+          "kind": "star",
+          "massKg": 1.988409871316534e+30,
+          "muKm3S2": 132712440041.27942,
+          "radiusKm": 695700,
+          "positionKm": [
+            875.5277269465026,
+            -19.111438924568603,
+            -439.1307590130773
+          ],
+          "velocityKmS": [
+            0.01015617714471721,
+            -0.00022167910503658684,
+            -0.005104742531670102
+          ],
+          "parentId": null,
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "sun"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            0.04672406760000676,
+            -0.0010199153456387415,
+            -0.023434980569864934
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "mercury": {
+          "id": "mercury",
+          "name": "Mercury",
+          "kind": "rocky",
+          "massKg": 3.301000636920726e+23,
+          "muKm3S2": 22031.868551000003,
+          "radiusKm": 2439.4,
+          "positionKm": [
+            -35230492.27711404,
+            6085390.414209137,
+            -34924136.97946615
+          ],
+          "velocityKmS": [
+            -44.17182864115785,
+            1.384961607516158,
+            32.62913229987884
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "mercury"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -1880.1368044372339,
+            324.75749691855793,
+            -1863.7876184590325
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "venus": {
+          "id": "venus",
+          "name": "Venus",
+          "kind": "rocky",
+          "massKg": 4.867305814842006e+24,
+          "muKm3S2": 324858.59200000006,
+          "radiusKm": 6051.8,
+          "positionKm": [
+            30725062.680277042,
+            -352733.36450159224,
+            -103349513.07081932
+          ],
+          "velocityKmS": [
+            -33.67582141263675,
+            2.078301001449296,
+            -9.816566936352155
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "venus"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            1639.696678361654,
+            -18.824232586248257,
+            -5515.42742340107
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "mars": {
+          "id": "mars",
+          "name": "Mars",
+          "kind": "rocky",
+          "massKg": 6.416908682558471e+23,
+          "muKm3S2": 42828.373620000006,
+          "radiusKm": 3389.5,
+          "positionKm": [
+            -79996492.54589485,
+            6732445.271984111,
+            -227651235.4644832
+          ],
+          "velocityKmS": [
+            -21.933547881802493,
+            0.41267074508909535,
+            5.968209126829249
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "mars"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -4269.152661234013,
+            359.28871047707264,
+            -12149.006122472589
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "jupiter": {
+          "id": "jupiter",
+          "name": "Jupiter",
+          "kind": "gas-giant",
+          "massKg": 1.8981246258034552e+27,
+          "muKm3S2": 126686531.9,
+          "radiusKm": 69911,
+          "positionKm": [
+            -564050409.4474388,
+            10286905.946551556,
+            -561513783.4947296
+          ],
+          "velocityKmS": [
+            -9.376420954197728,
+            0.24567913439820588,
+            8.65346456635232
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "jupiter"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -30101.536078986996,
+            548.9787176905196,
+            -29966.16460091437
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "saturn": {
+          "id": "saturn",
+          "name": "Saturn",
+          "kind": "gas-giant",
+          "massKg": 5.6831737006127986e+26,
+          "muKm3S2": 37931206.230000004,
+          "radiusKm": 58232,
+          "positionKm": [
+            1374085970.2116578,
+            -60016839.10463688,
+            -306839174.34516
+          ],
+          "velocityKmS": [
+            -2.6171889672432695,
+            -0.05940696507552799,
+            -9.40831485015528
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "saturn"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            73330.49974819743,
+            -3202.903530244371,
+            -16375.008903983617
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "uranus": {
+          "id": "uranus",
+          "name": "Uranus",
+          "kind": "gas-giant",
+          "massKg": 8.680987219633521e+25,
+          "muKm3S2": 5793951.300000001,
+          "radiusKm": 25362,
+          "positionKm": [
+            1309213360.544634,
+            -7339979.299783693,
+            -2594633281.938641
+          ],
+          "velocityKmS": [
+            -6.119340204842743,
+            0.08919453745929576,
+            -2.7551880407066047
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "uranus"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            69868.45953384328,
+            -391.7108258602289,
+            -138467.14059569253
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "neptune": {
+          "id": "neptune",
+          "name": "Neptune",
+          "kind": "gas-giant",
+          "massKg": 1.024092409690904e+26,
+          "muKm3S2": 6835099.97,
+          "radiusKm": 24622,
+          "positionKm": [
+            4462276688.107854,
+            -107555119.62080306,
+            -229356507.32666078
+          ],
+          "velocityKmS": [
+            -0.30459402888221193,
+            -0.10526006856842006,
+            -5.466041671637149
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "neptune"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            238137.19566853347,
+            -5739.866968480695,
+            -12240.010936269473
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "pluto": {
+          "id": "pluto",
+          "name": "Pluto",
+          "kind": "rocky",
+          "massKg": 1.3024586848058974e+22,
+          "muKm3S2": 869.3000000000001,
+          "radiusKm": 1188.3,
+          "positionKm": [
+            2976705600.679401,
+            -391078791.77268666,
+            4396802433.780817
+          ],
+          "velocityKmS": [
+            4.665274293199294,
+            -1.5448016282908787,
+            -1.8386192041975
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "pluto"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            158857.09776037908,
+            -20870.60334164894,
+            234643.0476352029
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "ceres": {
+          "id": "ceres",
+          "name": "Ceres",
+          "kind": "rocky",
+          "massKg": 938358908715669700000,
+          "muKm3S2": 62.62888864440994,
+          "radiusKm": 469.7,
+          "positionKm": [
+            -366837918.73400706,
+            63941449.20408143,
+            116303313.22544418
+          ],
+          "velocityKmS": [
+            4.587672147553015,
+            -1.4218513954977146,
+            18.344244358779882
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "ceres"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -19576.9467780897,
+            3412.3472085498565,
+            6206.729612324954
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "vesta": {
+          "id": "vesta",
+          "name": "Vesta",
+          "kind": "rocky",
+          "massKg": 259026907378624200000,
+          "muKm3S2": 17.288232879171517,
+          "radiusKm": 262.7,
+          "positionKm": [
+            166217146.60257596,
+            -30521018.722355045,
+            -344740139.2114157
+          ],
+          "velocityKmS": [
+            -15.71420698850176,
+            1.6710665330131316,
+            -8.089965005838854
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "vesta"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            8870.4685815319,
+            -1628.8075158715403,
+            -18397.660146215057
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "pallas": {
+          "id": "pallas",
+          "name": "Pallas",
+          "kind": "rocky",
+          "massKg": 204753729169612140000,
+          "muKm3S2": 13.665878145967424,
+          "radiusKm": 256,
+          "positionKm": [
+            -193087000.09150013,
+            -133498069.34110203,
+            -216558533.83474687
+          ],
+          "velocityKmS": [
+            -18.049799345286775,
+            8.715865096053966,
+            10.422875134538106
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "pallas"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -10304.425282363472,
+            -7124.35782944105,
+            -11557.024709591333
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "eros": {
+          "id": "eros",
+          "name": "Eros",
+          "kind": "rocky",
+          "massKg": 6686843564119084,
+          "muKm3S2": 0.0004463,
+          "radiusKm": 8.42,
+          "positionKm": [
+            218327913.26741093,
+            19342358.464801926,
+            139894354.69617224
+          ],
+          "velocityKmS": [
+            8.540705116842998,
+            3.304952508940801,
+            -18.127413652302355
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "eros"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            11651.450735949387,
+            1032.2387705583085,
+            7465.706778333327
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "bennu": {
+          "id": "bennu",
+          "name": "Bennu",
+          "kind": "rocky",
+          "massKg": 73296075992.98804,
+          "muKm3S2": 4.892000000000001e-9,
+          "radiusKm": 0.246,
+          "positionKm": [
+            134670570.85482866,
+            -11638934.03609388,
+            105408731.95950991
+          ],
+          "velocityKmS": [
+            12.321026381118514,
+            2.5449814886212545,
+            -24.558117763745134
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "bennu"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            7186.930422292607,
+            -621.1320600788911,
+            5625.321238978961
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "moon": {
+          "id": "moon",
+          "name": "Moon",
+          "kind": "rocky",
+          "massKg": 7.345789248310685e+22,
+          "muKm3S2": 4902.800118,
+          "radiusKm": 1737.4,
+          "positionKm": [
+            80262154.87728314,
+            9750.413147461766,
+            -124368877.48376074
+          ],
+          "velocityKmS": [
+            -25.54932706228362,
+            0.070065327865294,
+            -16.997424611031466
+          ],
+          "parentId": "earth",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "moon"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            4283.330195935116,
+            0.5203478416598856,
+            -6637.162547843864
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "phobos": {
+          "id": "phobos",
+          "name": "Phobos",
+          "kind": "rocky",
+          "massKg": 10618341998411820,
+          "muKm3S2": 0.0007087000000000002,
+          "radiusKm": 11.08,
+          "positionKm": [
+            -79999748.87167373,
+            6731068.553681684,
+            -227659775.90378508
+          ],
+          "velocityKmS": [
+            -23.76123947516904,
+            -0.4185790683732779,
+            6.786167692801152
+          ],
+          "parentId": "mars",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "phobos"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -4269.326440751369,
+            359.21523949831436,
+            -12149.461897944906
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "deimos": {
+          "id": "deimos",
+          "name": "Deimos",
+          "kind": "rocky",
+          "massKg": 1441349654645431,
+          "muKm3S2": 0.00009620000000000001,
+          "radiusKm": 6.2,
+          "positionKm": [
+            -79979790.95874833,
+            6739544.359708817,
+            -227666102.63688707
+          ],
+          "velocityKmS": [
+            -22.715096467254646,
+            0.06244279386349947,
+            4.923293565177737
+          ],
+          "parentId": "mars",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "deimos"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -4268.261351841011,
+            359.6675657029424,
+            -12149.799535116232
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "io": {
+          "id": "io",
+          "name": "Io",
+          "kind": "rocky",
+          "massKg": 8.929648757173038e+22,
+          "muKm3S2": 5959.915470000001,
+          "radiusKm": 1821.49,
+          "positionKm": [
+            -563992799.141831,
+            10290303.11387701,
+            -561096790.3707407
+          ],
+          "velocityKmS": [
+            7.81059124099079,
+            1.1789246956809867,
+            6.2993220207192175
+          ],
+          "parentId": "jupiter",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "io"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -30098.46160432351,
+            549.1600134632037,
+            -29943.911033934884
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "europa": {
+          "id": "europa",
+          "name": "Europa",
+          "kind": "rocky",
+          "massKg": 4.7985737830184444e+22,
+          "muKm3S2": 3202.7121,
+          "radiusKm": 1560.8,
+          "positionKm": [
+            -563539414.3982193,
+            10319668.556182068,
+            -561089031.3786457
+          ],
+          "velocityKmS": [
+            -0.5441297661819832,
+            0.6748824370927426,
+            -2.024495959346545
+          ],
+          "parentId": "jupiter",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "europa"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -30074.265934949104,
+            550.7271516235802,
+            -29943.49696175876
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "ganymede": {
+          "id": "ganymede",
+          "name": "Ganymede",
+          "kind": "rocky",
+          "massKg": 1.4814786194806948e+23,
+          "muKm3S2": 9887.832750000001,
+          "radiusKm": 2631.2,
+          "positionKm": [
+            -564659322.6026348,
+            10252690.367548268,
+            -560632460.05028
+          ],
+          "velocityKmS": [
+            -0.45441337191010683,
+            0.7703913529040592,
+            14.834997993709912
+          ],
+          "parentId": "jupiter",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "ganymede"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -30134.031793914422,
+            547.1527435070423,
+            -29919.1312347187
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "callisto": {
+          "id": "callisto",
+          "name": "Callisto",
+          "kind": "rocky",
+          "massKg": 1.075660878294353e+23,
+          "muKm3S2": 7179.2834,
+          "radiusKm": 2410.3,
+          "positionKm": [
+            -562199402.375563,
+            10395380.170007443,
+            -561131263.9239745
+          ],
+          "velocityKmS": [
+            -7.768714188862374,
+            0.3582648434962317,
+            0.6545562628961088
+          ],
+          "parentId": "jupiter",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "callisto"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            -30002.753850974586,
+            554.7676342417836,
+            -29945.750775364126
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "mimas": {
+          "id": "mimas",
+          "name": "Mimas",
+          "kind": "rocky",
+          "massKg": 37509401735013420000,
+          "muKm3S2": 2.5034900000000007,
+          "radiusKm": 198.2,
+          "positionKm": [
+            1373932349.2266355,
+            -60093787.63481071,
+            -306902199.7955653
+          ],
+          "velocityKmS": [
+            -6.742249566238954,
+            -2.5811992973251923,
+            4.2761672672673985
+          ],
+          "parentId": "saturn",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "mimas"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            73322.30149579713,
+            -3207.0100230656803,
+            -16378.372367315073
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "enceladus": {
+          "id": "enceladus",
+          "name": "Enceladus",
+          "kind": "rocky",
+          "massKg": 108031853527710780000,
+          "muKm3S2": 7.21037,
+          "radiusKm": 252.1,
+          "positionKm": [
+            1374131122.3887515,
+            -59994144.12260809,
+            -306607234.6473932
+          ],
+          "velocityKmS": [
+            8.434197292553755,
+            5.505307797818068,
+            -12.128228964491967
+          ],
+          "parentId": "saturn",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "enceladus"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            73332.90937305553,
+            -3201.692372856823,
+            -16362.631036574006
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "tethys": {
+          "id": "tethys",
+          "name": "Tethys",
+          "kind": "rocky",
+          "massKg": 617495917174834900000,
+          "muKm3S2": 41.213530000000006,
+          "radiusKm": 531.1,
+          "positionKm": [
+            1373876963.3001828,
+            -60116495.022581,
+            -307022408.82083315
+          ],
+          "velocityKmS": [
+            -8.938308214812997,
+            -3.133018350354625,
+            -0.5245968628083667
+          ],
+          "parentId": "saturn",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "tethys"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            73319.34572901555,
+            -3208.2218425073092,
+            -16384.787532077855
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "dione": {
+          "id": "dione",
+          "name": "Dione",
+          "kind": "rocky",
+          "massKg": 1.0954867177082242e+21,
+          "muKm3S2": 73.11607000000001,
+          "radiusKm": 561.4,
+          "positionKm": [
+            1374409393.9828491,
+            -59854169.95621657,
+            -306946149.54109544
+          ],
+          "velocityKmS": [
+            -5.1666725303635,
+            -1.3452917043282275,
+            -19.019030569114896
+          ],
+          "parentId": "saturn",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "dione"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            73347.75982310253,
+            -3194.222406787854,
+            -16380.7178223109
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "rhea": {
+          "id": "rhea",
+          "name": "Rhea",
+          "kind": "rocky",
+          "massKg": 2.3064853243036725e+21,
+          "muKm3S2": 153.94175,
+          "radiusKm": 763.5,
+          "positionKm": [
+            1374555980.4067457,
+            -59780295.44985683,
+            -306800234.1671423
+          ],
+          "velocityKmS": [
+            -2.036444074138677,
+            0.1751523415308515,
+            -17.85969603278045
+          ],
+          "parentId": "saturn",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "rhea"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            73355.5826638517,
+            -3190.279964620879,
+            -16372.930793314978
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "titan": {
+          "id": "titan",
+          "name": "Titan",
+          "kind": "rocky",
+          "massKg": 1.3451803335181219e+23,
+          "muKm3S2": 8978.1371,
+          "radiusKm": 2574.76,
+          "positionKm": [
+            1375033974.0815728,
+            -59532029.54632291,
+            -306242239.53458893
+          ],
+          "velocityKmS": [
+            -0.05220306343857186,
+            1.2209286939919521,
+            -14.19319462455284
+          ],
+          "parentId": "saturn",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "titan"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            73381.09163185765,
+            -3177.0308207017574,
+            -16343.152434355643
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "iapetus": {
+          "id": "iapetus",
+          "name": "Iapetus",
+          "kind": "rocky",
+          "massKg": 1.805659170250064e+21,
+          "muKm3S2": 120.51511,
+          "radiusKm": 734.3,
+          "positionKm": [
+            1373195175.6390166,
+            -60869555.74433025,
+            -310271463.2002536
+          ],
+          "velocityKmS": [
+            -4.857793166338549,
+            -2.0765720919177832,
+            -8.375854788149056
+          ],
+          "parentId": "saturn",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "iapetus"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            73282.96093868997,
+            -3248.4102442985773,
+            -16558.17899849045
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "miranda": {
+          "id": "miranda",
+          "name": "Miranda",
+          "kind": "rocky",
+          "massKg": 64426231964400770000,
+          "muKm3S2": 4.300000000000001,
+          "radiusKm": 235.8,
+          "positionKm": [
+            1309210077.4188535,
+            -7358674.97263657,
+            -2594506980.6457725
+          ],
+          "velocityKmS": [
+            -7.427464597673516,
+            6.6299294998481075,
+            -1.7581281854811979
+          ],
+          "parentId": "uranus",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "miranda"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            69868.28432409698,
+            -392.708553122679,
+            -138460.40030641973
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "ariel": {
+          "id": "ariel",
+          "name": "Ariel",
+          "kind": "rocky",
+          "massKg": 1.2510675276808056e+21,
+          "muKm3S2": 83.5,
+          "radiusKm": 578.9,
+          "positionKm": [
+            1309195516.3520062,
+            -7209912.384657168,
+            -2594771371.9426484
+          ],
+          "velocityKmS": [
+            -5.576002328528948,
+            -3.873006725139356,
+            -6.557429527396153
+          ],
+          "parentId": "uranus",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "ariel"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            69867.50724731146,
+            -384.76957757322015,
+            -138474.5100101423
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "umbriel": {
+          "id": "umbriel",
+          "name": "Umbriel",
+          "kind": "rocky",
+          "massKg": 1.27504007910942e+21,
+          "muKm3S2": 85.10000000000002,
+          "radiusKm": 584.7,
+          "positionKm": [
+            1309177543.6423595,
+            -7079756.15370955,
+            -2594588236.654388
+          ],
+          "velocityKmS": [
+            -6.232763935941691,
+            0.8531820130405032,
+            -7.349444981533673
+          ],
+          "parentId": "uranus",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "umbriel"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            69866.54810224427,
+            -377.82356279129175,
+            -138464.7366753577
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "titania": {
+          "id": "titania",
+          "name": "Titania",
+          "kind": "rocky",
+          "massKg": 3.3996074494703567e+21,
+          "muKm3S2": 226.9,
+          "radiusKm": 788.9,
+          "positionKm": [
+            1309181874.1526024,
+            -7105165.003478723,
+            -2594266659.324322
+          ],
+          "velocityKmS": [
+            -6.535403353860489,
+            3.12207385727575,
+            -4.729258032217994
+          ],
+          "parentId": "uranus",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "titania"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            69866.77920749325,
+            -379.17955047473583,
+            -138447.5751390109
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "oberon": {
+          "id": "oberon",
+          "name": "Oberon",
+          "kind": "rocky",
+          "massKg": 3.075978005184065e+21,
+          "muKm3S2": 205.30000000000004,
+          "radiusKm": 761.4,
+          "positionKm": [
+            1309238220.2341638,
+            -7520597.226857771,
+            -2594079824.9942536
+          ],
+          "velocityKmS": [
+            -6.520964279471853,
+            3.059795383154287,
+            -1.768499501167241
+          ],
+          "parentId": "uranus",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "oberon"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            69869.7862146306,
+            -401.34981726466447,
+            -138437.60439839418
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "proteus": {
+          "id": "proteus",
+          "name": "Proteus",
+          "kind": "rocky",
+          "massKg": 38706980507319120000,
+          "muKm3S2": 2.5834200000000003,
+          "radiusKm": 208,
+          "positionKm": [
+            4462249445.322687,
+            -107569988.35951427,
+            -229469940.96415055
+          ],
+          "velocityKmS": [
+            -6.780217593347853,
+            -3.5942160550223607,
+            -3.4544451706325163
+          ],
+          "parentId": "neptune",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "proteus"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            238135.74180968176,
+            -5740.660464713067,
+            -12246.064520619875
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "triton": {
+          "id": "triton",
+          "name": "Triton",
+          "kind": "rocky",
+          "massKg": 2.1402925550244972e+22,
+          "muKm3S2": 1428.49546,
+          "radiusKm": 1352.6,
+          "positionKm": [
+            4462619219.342612,
+            -107491565.80578859,
+            -229423512.21975943
+          ],
+          "velocityKmS": [
+            0.6580245762756265,
+            -0.8453832416614148,
+            -1.2474556805014927
+          ],
+          "parentId": "neptune",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "triton"
+          ],
+          "fragmentGeneration": 0,
+          "displayedRenderPosition": [
+            238155.47544663234,
+            -5736.4753080482715,
+            -12243.586769516458
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "earth": {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "rocky",
+          "massKg": 5.972168360063945e+24,
+          "muKm3S2": 398600.4328557479,
+          "radiusKm": 6371.00838649749,
+          "positionKm": [
+            79879064.69008258,
+            -7822.515075307034,
+            -124393239.69119102
+          ],
+          "velocityKmS": [
+            -25.539944240863576,
+            -0.0020824881779314764,
+            -15.977284882090986
+          ],
+          "parentId": "sun",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "isRemnant": true,
+          "spinAngularMomentumKgKm2S": [
+            -32175369913790456000,
+            -140558564555294500000,
+            37352701052559520000
+          ],
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "fragmentGeneration": 1,
+          "displayedRenderPosition": [
+            4262.885918440805,
+            -0.41746219100957266,
+            -6638.462679629327
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-1": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884691.13589063,
+            -9726.00105810189,
+            -124395556.88456592
+          ],
+          "velocityKmS": [
+            -25.37334150031662,
+            -0.016683807723118255,
+            -15.895093103115588
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-1",
+          "name": "Resolved ejecta 1",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186183556565,
+            -0.5190450478380538,
+            -6638.586340704309
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-2": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884684.00775753,
+            -9734.700416002921,
+            -124395567.2858989
+          ],
+          "velocityKmS": [
+            -25.438149744625697,
+            -0.15072155382699964,
+            -16.066052252533005
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-2",
+          "name": "Resolved ejecta 2",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.185803151282,
+            -0.5195093042792085,
+            -6638.5868957896255
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-3": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884691.96534607,
+            -9714.331336343806,
+            -124395564.69742416
+          ],
+          "velocityKmS": [
+            -25.343483669093825,
+            0.08775893381142773,
+            -16.022481070846002
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-3",
+          "name": "Resolved ejecta 3",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186227821904,
+            -0.5184222727373731,
+            -6638.586757651146
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-4": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884690.08020383,
+            -9737.182147431382,
+            -124395550.54824167
+          ],
+          "velocityKmS": [
+            -25.361587370041942,
+            -0.13738438376907217,
+            -15.89184011169892
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-4",
+          "name": "Resolved ejecta 4",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186127217993,
+            -0.5196417462150372,
+            -6638.58600255529
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-5": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884682.09691216,
+            -9726.746320393235,
+            -124395578.76593241
+          ],
+          "velocityKmS": [
+            -25.38943582917457,
+            -0.056825470102958096,
+            -16.174593950539407
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-5",
+          "name": "Resolved ejecta 5",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.185701175678,
+            -0.5190848200629746,
+            -6638.587508441681
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-6": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884697.9089457,
+            -9714.54861388211,
+            -124395550.28325407
+          ],
+          "velocityKmS": [
+            -25.278793353240765,
+            0.049320220813730456,
+            -15.904392085032578
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-6",
+          "name": "Resolved ejecta 6",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186545012488,
+            -0.518433868133013,
+            -6638.5859884137635
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-7": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884682.15787065,
+            -9747.206900562143,
+            -124395561.88835801
+          ],
+          "velocityKmS": [
+            -25.37199587706631,
+            -0.23943481416689527,
+            -16.003548064309584
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-7",
+          "name": "Resolved ejecta 7",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.1857044288345,
+            -0.5201767346894612,
+            -6638.586607740421
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-8": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884688.7253255,
+            -9709.486669932658,
+            -124395577.0426851
+          ],
+          "velocityKmS": [
+            -25.293852628451535,
+            0.08897214793152486,
+            -16.141400770508323
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-8",
+          "name": "Resolved ejecta 8",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186054912542,
+            -0.5181637286457045,
+            -6638.587416477577
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-9": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884696.67012675,
+            -9731.339382800188,
+            -124395539.73955818
+          ],
+          "velocityKmS": [
+            -25.256652760617154,
+            -0.09355977593390069,
+            -15.834697813078996
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-9",
+          "name": "Resolved ejecta 9",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.1864789007495,
+            -0.5193299368671471,
+            -6638.585425731001
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-10": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884676.87231953,
+            -9739.940201908983,
+            -124395581.06868017
+          ],
+          "velocityKmS": [
+            -25.357456767630772,
+            -0.1997179540320033,
+            -16.19221865938483
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-10",
+          "name": "Resolved ejecta 10",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.18542235616,
+            -0.519788934613405,
+            -6638.58763133184
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-11": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884698.90014687,
+            -9702.205147997089,
+            -124395558.46915138
+          ],
+          "velocityKmS": [
+            -25.198106708001824,
+            0.1265172084029495,
+            -15.982110399813704
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-11",
+          "name": "Resolved ejecta 11",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186597909671,
+            -0.517775137499271,
+            -6638.586425268482
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-12": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884686.8111469,
+            -9751.13936310994,
+            -124395547.7234156
+          ],
+          "velocityKmS": [
+            -25.27770396243288,
+            -0.2696966650032021,
+            -15.897692522176097
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-12",
+          "name": "Resolved ejecta 12",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.185952759056,
+            -0.5203865974273993,
+            -6638.585851803508
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-13": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884681.4405838,
+            -9717.007362880853,
+            -124395589.08249502
+          ],
+          "velocityKmS": [
+            -25.27152721726266,
+            0.0016879433405775379,
+            -16.27181610824458
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-13",
+          "name": "Resolved ejecta 13",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.185666149568,
+            -0.5185650835713057,
+            -6638.588059003078
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-14": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884702.9376999,
+            -9716.252630302515,
+            -124395537.31960355
+          ],
+          "velocityKmS": [
+            -25.147967615698526,
+            0.004882078725269028,
+            -15.826228434809135
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-14",
+          "name": "Resolved ejecta 14",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186813380747,
+            -0.518524805947965,
+            -6638.585296585892
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-15": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884675.91056097,
+            -9754.386773528346,
+            -124395571.92533986
+          ],
+          "velocityKmS": [
+            -25.30313563992842,
+            -0.3410987713648014,
+            -16.113099481359853
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-15",
+          "name": "Resolved ejecta 15",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.185371030233,
+            -0.5205599011609587,
+            -6638.587143381503
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-16": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884694.2113747,
+            -9697.001073771735,
+            -124395574.63236594
+          ],
+          "velocityKmS": [
+            -25.146089657847543,
+            0.1635390308323533,
+            -16.13154913308649
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-16",
+          "name": "Resolved ejecta 16",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186347685149,
+            -0.5174974129813407,
+            -6638.587287846681
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-17": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884695.3528636,
+            -9743.637885253653,
+            -124395533.50734
+          ],
+          "velocityKmS": [
+            -25.159997584191505,
+            -0.21959415295506493,
+            -15.796046330738365
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-17",
+          "name": "Resolved ejecta 17",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186408602698,
+            -0.5199862679487665,
+            -6638.585093137784
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-18": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884674.23302466,
+            -9733.823842241367,
+            -124395593.27549565
+          ],
+          "velocityKmS": [
+            -25.260819989771218,
+            -0.17904044520056145,
+            -16.336606699990558
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-18",
+          "name": "Resolved ejecta 18",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.185281505575,
+            -0.5194625243881432,
+            -6638.588282769887
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-19": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884705.17103988,
+            -9699.340282749243,
+            -124395546.22729461
+          ],
+          "velocityKmS": [
+            -25.05300782396623,
+            0.12625824610163247,
+            -15.898043597052268
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-19",
+          "name": "Resolved ejecta 19",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186932566839,
+            -0.5176222489574402,
+            -6638.585771960396
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-20": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884680.72051519,
+            -9762.055053409547,
+            -124395554.28339796
+          ],
+          "velocityKmS": [
+            -25.21153750484515,
+            -0.41333054174223505,
+            -15.963787828828172
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-20",
+          "name": "Resolved ejecta 20",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.1856277218485,
+            -0.5209691323212267,
+            -6638.586201888434
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-21": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884685.24748339,
+            -9703.442378332651,
+            -124395591.6661405
+          ],
+          "velocityKmS": [
+            -25.12969374922233,
+            0.10272222742677176,
+            -16.317502411661184
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-21",
+          "name": "Resolved ejecta 21",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.185869311419,
+            -0.517841164458848,
+            -6638.588196883836
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-22": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884704.22923662,
+            -9726.069462110496,
+            -124395526.76521346
+          ],
+          "velocityKmS": [
+            -25.033439610545262,
+            -0.09569105612862384,
+            -15.74702346633177
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-22",
+          "name": "Resolved ejecta 22",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186882305861,
+            -0.5190486983375455,
+            -6638.584733332415
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-23": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884670.89806758,
+            -9753.499741875916,
+            -124395585.62681533
+          ],
+          "velocityKmS": [
+            -25.230743926603786,
+            -0.3899111221924453,
+            -16.275498539331963
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-23",
+          "name": "Resolved ejecta 23",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.185103529761,
+            -0.520512563166266,
+            -6638.587874584691
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        },
+        "debris-24": {
+          "massKg": 1742250000000000.2,
+          "radiusKm": 4.225398304627549,
+          "positionKm": [
+            79884701.40090232,
+            -9688.54561047342,
+            -124395564.74505906
+          ],
+          "velocityKmS": [
+            -24.989231504269604,
+            0.21794883585713515,
+            -16.06154881948524
+          ],
+          "kind": "rocky",
+          "isFragment": true,
+          "isRemnant": false,
+          "renderAsNatural": false,
+          "fragmentGeneration": 1,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "id": "debris-24",
+          "name": "Resolved ejecta 24",
+          "muKm3S2": 0.00011628299175000002,
+          "parentId": "earth",
+          "sourceIds": [
+            "earth",
+            "visitor"
+          ],
+          "displayedRenderPosition": [
+            4263.186731366857,
+            -0.5170461724019958,
+            -6638.586760193266
+          ],
+          "baselinePositionKm": null,
+          "baselineVelocityKmS": null,
+          "deltaVKmS": null,
+          "shiftKm": null
+        }
+      },
+      "conservation": {
+        "method": "Dormand–Prince 5(4), coupled Newtonian gravity, paired visitor-free baseline",
+        "acceptedSteps": 498,
+        "rejectedSteps": 20,
+        "forceEvaluations": 3268,
+        "maxAcceptedScaledError": 0.9931124646580912,
+        "relativeTolerance": 1e-10,
+        "positionToleranceKm": 0.001,
+        "velocityToleranceKmS": 1e-10,
+        "maximumDrift": [
+          {
+            "energy": 3.2251641050345633e-15,
+            "momentum": 8.958513544680997e-17,
+            "angularMomentum": 1.3474315915354613e-15,
+            "barycentreKm": 2.5752382839698925e-9
+          },
+          {
+            "energy": 2.9319673682272034e-15,
+            "momentum": 9.667563610304996e-17,
+            "angularMomentum": 1.3475351435802228e-15,
+            "barycentreKm": 2.565701851246056e-9
+          }
+        ],
+        "interpolation": {
+          "maximumPositionErrorKm": 0.03209504068260916,
+          "maximumVelocityErrorKmS": 0.00015919549756567374,
+          "checkedStates": 328,
+          "positionToleranceKm": 0.1,
+          "velocityToleranceKmS": 0.0002,
+          "retainedFrames": 330,
+          "skippedAcceptedSteps": 328
+        },
+        "initialInvariants": [
+          {
+            "energy": -13222523499.418362,
+            "energyScale": 26021416929.682285,
+            "momentum": [
+              -0.004854437495148456,
+              0.0009272506881625543,
+              -0.000018212302625798527
+            ],
+            "angularMomentum": [
+              54907497300661870,
+              2089931955220158000,
+              -17384803937866794
+            ],
+            "momentumScale": 41918349273.413185,
+            "angularScale": 2090854790676627200,
+            "barycentreKm": [
+              142303.8331673524,
+              -13198.776989978795,
+              -749068.448884513
+            ],
+            "barycentreVelocityKmS": [
+              -3.652960003591006e-14,
+              6.9775533839816414e-15,
+              -1.3704741925676585e-16
+            ]
+          },
+          {
+            "energy": -13222523499.381998,
+            "energyScale": 26021416929.558353,
+            "momentum": [
+              0.0000013027829481870867,
+              1.3689657407667255e-8,
+              -9.782888810150325e-8
+            ],
+            "angularMomentum": [
+              54907497300546504,
+              2089931955219552300,
+              -17384803937940824
+            ],
+            "momentumScale": 41918349273.35552,
+            "angularScale": 2090854790676006400,
+            "barycentreKm": [
+              142303.8331672655,
+              -13198.776989978194,
+              -749068.4488843831
+            ],
+            "barycentreVelocityKmS": [
+              9.803430382704452e-18,
+              1.0301455322691833e-19,
+              -7.361615342410399e-19
+            ]
+          }
+        ],
+        "referenceInvariants": [
+          {
+            "energy": -13222523499.418362,
+            "energyScale": 26021416929.682285,
+            "momentum": [
+              -0.004854437495148456,
+              0.0009272506881625543,
+              -0.000018212302625798527
+            ],
+            "angularMomentum": [
+              54907497300661870,
+              2089931955220158000,
+              -17384803937866794
+            ],
+            "momentumScale": 41918349273.413185,
+            "angularScale": 2090854790676627200,
+            "barycentreKm": [
+              142303.8331673524,
+              -13198.776989978795,
+              -749068.448884513
+            ],
+            "barycentreVelocityKmS": [
+              -3.652960003591006e-14,
+              6.9775533839816414e-15,
+              -1.3704741925676585e-16
+            ]
+          },
+          {
+            "energy": -13222523499.381998,
+            "energyScale": 26021416929.558353,
+            "momentum": [
+              0.0000013027829481870867,
+              1.3689657407667255e-8,
+              -9.782888810150325e-8
+            ],
+            "angularMomentum": [
+              54907497300546504,
+              2089931955219552300,
+              -17384803937940824
+            ],
+            "momentumScale": 41918349273.35552,
+            "angularScale": 2090854790676006400,
+            "barycentreKm": [
+              142303.8331672655,
+              -13198.776989978194,
+              -749068.4488843831
+            ],
+            "barycentreVelocityKmS": [
+              9.803430382704452e-18,
+              1.0301455322691833e-19,
+              -7.361615342410399e-19
+            ]
+          }
+        ],
+        "elapsedOffsetSeconds": 0,
+        "finalInvariants": [
+          {
+            "energy": -13222523499.418371,
+            "energyScale": 26019581062.236023,
+            "momentum": [
+              -0.004854081305262379,
+              0.0009272213649612734,
+              -0.000021435838121955343
+            ],
+            "angularMomentum": [
+              54907497300661860,
+              2089931955220156200,
+              -17384803937866852
+            ],
+            "momentumScale": 41918349273.4132,
+            "angularScale": 2090872067460095000,
+            "barycentreKm": [
+              142303.83316734832,
+              -13198.7769899782,
+              -749068.4488845109
+            ],
+            "barycentreVelocityKmS": [
+              -3.6526919710107485e-14,
+              6.977332727146399e-15,
+              -1.6130449589929173e-16
+            ]
+          },
+          {
+            "energy": -13222523499.382008,
+            "energyScale": 26019581062.102013,
+            "momentum": [
+              0.0000036609292237699265,
+              1.76225967152277e-8,
+              -0.0000012891725873487303
+            ],
+            "angularMomentum": [
+              54907497300546480,
+              2089931955219550200,
+              -17384803937940882
+            ],
+            "momentumScale": 41918349273.35554,
+            "angularScale": 2090872067459470000,
+            "barycentreKm": [
+              142303.8331672645,
+              -13198.776989978203,
+              -749068.4488843809
+            ],
+            "barycentreVelocityKmS": [
+              2.754846064816836e-17,
+              1.3260988739576392e-19,
+              -9.701012535473653e-18
+            ]
+          }
+        ],
+        "wallMs": 132.50000023841858,
+        "storedBytes": 39160
+      },
+      "steps": 498,
+      "frames": 6,
+      "collision": {
+        "branch": "actual",
+        "pair": [
+          3,
+          36
+        ],
+        "contactDistanceKm": 6376.5084,
+        "timeSeconds": 86163.84406695314,
+        "ids": [
+          "earth",
+          "visitor"
+        ]
+      },
+      "targetApproach": {
+        "timeSeconds": 86163.84406695314,
+        "distanceKm": 6376.508400000001,
+        "surfaceGapKm": 9.094947017729282e-13,
+        "relativeSpeedKmS": 22.910094814237613,
+        "radialSpeedKmS": -19.218974143686854
+      },
+      "targeting": {
+        "status": "planned",
+        "success": true,
+        "targetContact": true,
+        "plannedPositionKm": [
+          82897686.37950891,
+          -583848.8690135082,
+          -124406395.61635388
+        ],
+        "positionCorrectionKm": [
+          0,
+          0,
+          0
+        ],
+        "predictedContactTimeSeconds": 86163.84405364169,
+        "evaluations": 1,
+        "iterations": 0,
+        "elapsedMs": 5.600000023841858,
+        "reducedBodyCount": 11,
+        "reducedBodyIds": [
+          "sun",
+          "mercury",
+          "venus",
+          "earth",
+          "mars",
+          "jupiter",
+          "saturn",
+          "uranus",
+          "neptune",
+          "moon",
+          "visitor"
+        ],
+        "collapsed": [
+          {
+            "parentId": "mars",
+            "bodyIds": [
+              "phobos",
+              "deimos"
+            ]
+          },
+          {
+            "parentId": "jupiter",
+            "bodyIds": [
+              "io",
+              "europa",
+              "ganymede",
+              "callisto"
+            ]
+          },
+          {
+            "parentId": "saturn",
+            "bodyIds": [
+              "mimas",
+              "enceladus",
+              "tethys",
+              "dione",
+              "rhea",
+              "titan",
+              "iapetus"
+            ]
+          },
+          {
+            "parentId": "uranus",
+            "bodyIds": [
+              "miranda",
+              "ariel",
+              "umbriel",
+              "titania",
+              "oberon"
+            ]
+          },
+          {
+            "parentId": "neptune",
+            "bodyIds": [
+              "proteus",
+              "triton"
+            ]
+          }
+        ],
+        "method": "Reduced coupled major-body shooting; finite-difference Newton correction of visitor initial position, fixed initial velocity",
+        "grazingRefinement": null,
+        "verified": true,
+        "requiresFullModelValidation": false,
+        "targetId": "earth",
+        "visitorId": "visitor",
+        "endpointDistanceKm": 6376.508400000027,
+        "predictedContact": {
+          "branch": "actual",
+          "pair": [
+            3,
+            10
+          ],
+          "contactDistanceKm": 6376.5084,
+          "timeSeconds": 86163.84405364169,
+          "ids": [
+            "earth",
+            "visitor"
+          ]
+        },
+        "targetApproach": {
+          "timeSeconds": 86163.84405364169,
+          "distanceKm": 6376.5084,
+          "surfaceGapKm": 0,
+          "relativeSpeedKmS": 22.91008528107664,
+          "radialSpeedKmS": -19.2189627937352
+        },
+        "reason": "Reduced model reached the selected target surface; full model verification is still required.",
+        "failure": null,
+        "fullModelOutcome": "target-contact"
+      },
+      "eventCamera": null,
+      "impact": {
+        "generation": 2,
+        "model": {
+          "model": "contact-energy-scale-v1",
+          "contactConfirmed": true,
+          "bodies": {
+            "target": {
+              "id": "earth",
+              "name": "Earth",
+              "kind": "rocky",
+              "massKg": 5.972168399787245e+24,
+              "radiusKm": 6371.0084
+            },
+            "visitor": {
+              "id": "visitor",
+              "name": "Chicxulub-class impactor",
+              "kind": "rocky",
+              "massKg": 2090700000000000.2,
+              "radiusKm": 5.5
+            }
+          },
+          "energy": {
+            "centreOfMassJ": 5.486754095587008e+23,
+            "targetFrameJ": 5.486754097507776e+23,
+            "reducedMassKg": 2090699999268101,
+            "totalMassKg": 5.972168401877944e+24,
+            "tntMegatons": 131136570.16221339,
+            "specificSystemJkg": 0.0918720592986243,
+            "specificTargetJkg": 0.09187205933078631,
+            "coupledJ": 9.652996241503307e+22,
+            "couplingEfficiency": 0.25,
+            "angleCouplingFactor": 0.7037309180134173,
+            "bindingRatio": 2.447386779600658e-9,
+            "coupledBindingRatio": 4.3057543628556803e-10,
+            "chicxulubScale": 1.311365701622134,
+            "chicxulubReferenceJ": 4.184e+23
+          },
+          "gravity": {
+            "targetBindingJ": 2.2418827057986666e+32,
+            "escapeKmS": 11.18612822877811,
+            "mutualEscapeKmS": 11.181302942834538,
+            "surfaceAccelerationMS2": 9.820224436579498
+          },
+          "geometry": {
+            "separationKm": 6376.508399990308,
+            "contactRadiusKm": 6376.5084,
+            "relativeSpeedKmS": 22.910094814237617,
+            "normalSpeedKmS": 19.21897414368672,
+            "impactAngleDeg": 57.02274536241832,
+            "outwardNormal": [
+              0.8820802044809806,
+              -0.29870007774051166,
+              -0.3642976481129182
+            ],
+            "incomingDirection": [
+              0.5107689136903425,
+              -0.333932041821556,
+              -0.7922149381654413
+            ],
+            "centerOfMassOffsetKm": [
+              0.0000019690225316255883,
+              -6.667729082702297e-7,
+              -8.132030100081592e-7
+            ],
+            "centerOfMassVelocityOffsetKmS": [
+              -4.096481688388153e-9,
+              2.6782101608427158e-9,
+              6.3537421727857304e-9
+            ]
+          },
+          "outcome": {
+            "regime": "global-devastation",
+            "label": "Global environmental catastrophe potential · intact Earth illustration",
+            "disruptionPlausible": false,
+            "forecast": false
+          },
+          "crater": {
+            "available": true,
+            "radiusKm": 40.1231965687968,
+            "transientDiameterKm": 80.2463931375936,
+            "reason": null,
+            "kind": "transient cavity, not final crater",
+            "targetDensityKgM3": 2750,
+            "method": "Collins et al. (2005), equation 21; solid rock, gravity regime"
+          },
+          "animation": {
+            "mode": "surface-impact",
+            "removeTarget": false,
+            "removeVisitor": true,
+            "fragmentCount": 118,
+            "fragmentSpeedKmS": 0.4804743535080672,
+            "ejectaSpeedKmS": 0.4804743535080672,
+            "shockSpeedKmS": 5,
+            "flashSeconds": 0.4801376899219109,
+            "durationSeconds": 20,
+            "maxAftermathSeconds": 4003.0226370797727,
+            "ejectedMassKg": 41814000000000010,
+            "remnantMassKg": 5.972168357973245e+24,
+            "remnantRadiusKm": 6371.0083851311765,
+            "kineticBudgetJ": 4.826498120751653e+21,
+            "fragmentKineticJ": 4.826498120751653e+21,
+            "gravitationalWorkBudgetJ": 0,
+            "unresolvedVisitorMassKg": 2090700000000000.2,
+            "illustrative": true
+          },
+          "validity": {
+            "newtonian": true,
+            "relativisticScreen": false
+          },
+          "assumptions": [
+            "Newtonian spherical bodies at measured first contact; no atmospheric entry, material strength, ocean depth, or internal structure is simulated.",
+            "Assumed coupled energy = centre-of-mass kinetic energy × coupling efficiency × sin²(contact angle above the tangent). This is an illustrative coupling choice, not a calibrated disruption law.",
+            "Uniform-sphere binding 3GM²/(5R) is an energy benchmark, not a guaranteed disruption threshold. Outcome labels guide the illustration.",
+            "This contact-scale model supplies approximate damage and ejecta parameters. The live debris layer resolves mass-bearing pieces, conserves collision mass and linear momentum, and continues mutual gravity.",
+            "Surface ejecta is an illustrative target-mass reservoir bounded by a local cavity volume, 20 projectile masses, and 1% target mass; its kinetic energy is at most 5% of assumed coupled energy. These are contact-scale estimates. The live resolver includes projectile mass in the remnant and resolved debris and adjusts the surviving spherical radius; detailed excavation and vapor phases are unresolved."
+          ],
+          "limitations": [
+            "Extinction, survivors, global climate, material phase changes, and the final remnant cannot be inferred from energy alone.",
+            "Crater is a rough transient cavity for an intact projectile reaching rock. Atmosphere, water, fragmentation, collapse, and local geology may change it substantially."
+          ],
+          "sources": [
+            {
+              "label": "Collision outcome scaling (Leinhardt & Stewart)",
+              "url": "https://arxiv.org/html/1106.6084v3"
+            },
+            {
+              "label": "Rock crater scaling (Collins et al.)",
+              "url": "https://spiral.imperial.ac.uk/entities/publication/1ba449a0-eff6-475c-abaf-9c50b38401a0"
+            },
+            {
+              "label": "Chicxulub evidence and energy scale (LPI)",
+              "url": "https://www.lpi.usra.edu/features/chicxulub/"
+            },
+            {
+              "label": "Asteroid facts (NASA)",
+              "url": "https://science.nasa.gov/solar-system/asteroids/facts/"
+            }
+          ]
+        },
+        "contact": {
+          "confirmed": true,
+          "timeSeconds": 86163.84406695314,
+          "targetId": "earth",
+          "visitorId": "visitor",
+          "targetPositionKm": [
+            79879121.30971056,
+            -7822.510471287628,
+            -124393204.27109088
+          ],
+          "visitorPositionKm": [
+            79884745.9015439,
+            -9727.174026077759,
+            -124395527.21810417
+          ]
+        },
+        "seconds": 2.216903765170652,
+        "playing": true,
+        "progress": 0.000025588667240544395,
+        "endSeconds": 86636.15593304686,
+        "frontier": 3.0883409760962235,
+        "rate": 7.351761908942839,
+        "jobInFlight": true,
+        "snapshot": {
+          "timeSeconds": 2.216903765170652,
+          "bodies": [
+            {
+              "id": "sun",
+              "name": "Sun",
+              "kind": "star",
+              "massKg": 1.988409871316534e+30,
+              "muKm3S2": 132712440041.27942,
+              "radiusKm": 695700,
+              "positionKm": [
+                875.5277269465026,
+                -19.111438924568603,
+                -439.1307590130773
+              ],
+              "velocityKmS": [
+                0.01015617714471721,
+                -0.00022167910503658684,
+                -0.005104742531670102
+              ],
+              "parentId": null,
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "sun"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "mercury",
+              "name": "Mercury",
+              "kind": "rocky",
+              "massKg": 3.301000636920726e+23,
+              "muKm3S2": 22031.868551000003,
+              "radiusKm": 2439.4,
+              "positionKm": [
+                -35230492.27711404,
+                6085390.414209137,
+                -34924136.97946615
+              ],
+              "velocityKmS": [
+                -44.17182864115785,
+                1.384961607516158,
+                32.62913229987884
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "mercury"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "venus",
+              "name": "Venus",
+              "kind": "rocky",
+              "massKg": 4.867305814842006e+24,
+              "muKm3S2": 324858.59200000006,
+              "radiusKm": 6051.8,
+              "positionKm": [
+                30725062.680277042,
+                -352733.36450159224,
+                -103349513.07081932
+              ],
+              "velocityKmS": [
+                -33.67582141263675,
+                2.078301001449296,
+                -9.816566936352155
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "venus"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "mars",
+              "name": "Mars",
+              "kind": "rocky",
+              "massKg": 6.416908682558471e+23,
+              "muKm3S2": 42828.373620000006,
+              "radiusKm": 3389.5,
+              "positionKm": [
+                -79996492.54589485,
+                6732445.271984111,
+                -227651235.4644832
+              ],
+              "velocityKmS": [
+                -21.933547881802493,
+                0.41267074508909535,
+                5.968209126829249
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "mars"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "jupiter",
+              "name": "Jupiter",
+              "kind": "gas-giant",
+              "massKg": 1.8981246258034552e+27,
+              "muKm3S2": 126686531.9,
+              "radiusKm": 69911,
+              "positionKm": [
+                -564050409.4474388,
+                10286905.946551556,
+                -561513783.4947296
+              ],
+              "velocityKmS": [
+                -9.376420954197728,
+                0.24567913439820588,
+                8.65346456635232
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "jupiter"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "saturn",
+              "name": "Saturn",
+              "kind": "gas-giant",
+              "massKg": 5.6831737006127986e+26,
+              "muKm3S2": 37931206.230000004,
+              "radiusKm": 58232,
+              "positionKm": [
+                1374085970.2116578,
+                -60016839.10463688,
+                -306839174.34516
+              ],
+              "velocityKmS": [
+                -2.6171889672432695,
+                -0.05940696507552799,
+                -9.40831485015528
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "saturn"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "uranus",
+              "name": "Uranus",
+              "kind": "gas-giant",
+              "massKg": 8.680987219633521e+25,
+              "muKm3S2": 5793951.300000001,
+              "radiusKm": 25362,
+              "positionKm": [
+                1309213360.544634,
+                -7339979.299783693,
+                -2594633281.938641
+              ],
+              "velocityKmS": [
+                -6.119340204842743,
+                0.08919453745929576,
+                -2.7551880407066047
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "uranus"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "neptune",
+              "name": "Neptune",
+              "kind": "gas-giant",
+              "massKg": 1.024092409690904e+26,
+              "muKm3S2": 6835099.97,
+              "radiusKm": 24622,
+              "positionKm": [
+                4462276688.107854,
+                -107555119.62080306,
+                -229356507.32666078
+              ],
+              "velocityKmS": [
+                -0.30459402888221193,
+                -0.10526006856842006,
+                -5.466041671637149
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "neptune"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "pluto",
+              "name": "Pluto",
+              "kind": "rocky",
+              "massKg": 1.3024586848058974e+22,
+              "muKm3S2": 869.3000000000001,
+              "radiusKm": 1188.3,
+              "positionKm": [
+                2976705600.679401,
+                -391078791.77268666,
+                4396802433.780817
+              ],
+              "velocityKmS": [
+                4.665274293199294,
+                -1.5448016282908787,
+                -1.8386192041975
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "pluto"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "ceres",
+              "name": "Ceres",
+              "kind": "rocky",
+              "massKg": 938358908715669700000,
+              "muKm3S2": 62.62888864440994,
+              "radiusKm": 469.7,
+              "positionKm": [
+                -366837918.73400706,
+                63941449.20408143,
+                116303313.22544418
+              ],
+              "velocityKmS": [
+                4.587672147553015,
+                -1.4218513954977146,
+                18.344244358779882
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "ceres"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "vesta",
+              "name": "Vesta",
+              "kind": "rocky",
+              "massKg": 259026907378624200000,
+              "muKm3S2": 17.288232879171517,
+              "radiusKm": 262.7,
+              "positionKm": [
+                166217146.60257596,
+                -30521018.722355045,
+                -344740139.2114157
+              ],
+              "velocityKmS": [
+                -15.71420698850176,
+                1.6710665330131316,
+                -8.089965005838854
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "vesta"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "pallas",
+              "name": "Pallas",
+              "kind": "rocky",
+              "massKg": 204753729169612140000,
+              "muKm3S2": 13.665878145967424,
+              "radiusKm": 256,
+              "positionKm": [
+                -193087000.09150013,
+                -133498069.34110203,
+                -216558533.83474687
+              ],
+              "velocityKmS": [
+                -18.049799345286775,
+                8.715865096053966,
+                10.422875134538106
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "pallas"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "eros",
+              "name": "Eros",
+              "kind": "rocky",
+              "massKg": 6686843564119084,
+              "muKm3S2": 0.0004463,
+              "radiusKm": 8.42,
+              "positionKm": [
+                218327913.26741093,
+                19342358.464801926,
+                139894354.69617224
+              ],
+              "velocityKmS": [
+                8.540705116842998,
+                3.304952508940801,
+                -18.127413652302355
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "eros"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "bennu",
+              "name": "Bennu",
+              "kind": "rocky",
+              "massKg": 73296075992.98804,
+              "muKm3S2": 4.892000000000001e-9,
+              "radiusKm": 0.246,
+              "positionKm": [
+                134670570.85482866,
+                -11638934.03609388,
+                105408731.95950991
+              ],
+              "velocityKmS": [
+                12.321026381118514,
+                2.5449814886212545,
+                -24.558117763745134
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "bennu"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "moon",
+              "name": "Moon",
+              "kind": "rocky",
+              "massKg": 7.345789248310685e+22,
+              "muKm3S2": 4902.800118,
+              "radiusKm": 1737.4,
+              "positionKm": [
+                80262154.87728314,
+                9750.413147461766,
+                -124368877.48376074
+              ],
+              "velocityKmS": [
+                -25.54932706228362,
+                0.070065327865294,
+                -16.997424611031466
+              ],
+              "parentId": "earth",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "moon"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "phobos",
+              "name": "Phobos",
+              "kind": "rocky",
+              "massKg": 10618341998411820,
+              "muKm3S2": 0.0007087000000000002,
+              "radiusKm": 11.08,
+              "positionKm": [
+                -79999748.87167373,
+                6731068.553681684,
+                -227659775.90378508
+              ],
+              "velocityKmS": [
+                -23.76123947516904,
+                -0.4185790683732779,
+                6.786167692801152
+              ],
+              "parentId": "mars",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "phobos"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "deimos",
+              "name": "Deimos",
+              "kind": "rocky",
+              "massKg": 1441349654645431,
+              "muKm3S2": 0.00009620000000000001,
+              "radiusKm": 6.2,
+              "positionKm": [
+                -79979790.95874833,
+                6739544.359708817,
+                -227666102.63688707
+              ],
+              "velocityKmS": [
+                -22.715096467254646,
+                0.06244279386349947,
+                4.923293565177737
+              ],
+              "parentId": "mars",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "deimos"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "io",
+              "name": "Io",
+              "kind": "rocky",
+              "massKg": 8.929648757173038e+22,
+              "muKm3S2": 5959.915470000001,
+              "radiusKm": 1821.49,
+              "positionKm": [
+                -563992799.141831,
+                10290303.11387701,
+                -561096790.3707407
+              ],
+              "velocityKmS": [
+                7.81059124099079,
+                1.1789246956809867,
+                6.2993220207192175
+              ],
+              "parentId": "jupiter",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "io"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "europa",
+              "name": "Europa",
+              "kind": "rocky",
+              "massKg": 4.7985737830184444e+22,
+              "muKm3S2": 3202.7121,
+              "radiusKm": 1560.8,
+              "positionKm": [
+                -563539414.3982193,
+                10319668.556182068,
+                -561089031.3786457
+              ],
+              "velocityKmS": [
+                -0.5441297661819832,
+                0.6748824370927426,
+                -2.024495959346545
+              ],
+              "parentId": "jupiter",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "europa"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "ganymede",
+              "name": "Ganymede",
+              "kind": "rocky",
+              "massKg": 1.4814786194806948e+23,
+              "muKm3S2": 9887.832750000001,
+              "radiusKm": 2631.2,
+              "positionKm": [
+                -564659322.6026348,
+                10252690.367548268,
+                -560632460.05028
+              ],
+              "velocityKmS": [
+                -0.45441337191010683,
+                0.7703913529040592,
+                14.834997993709912
+              ],
+              "parentId": "jupiter",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "ganymede"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "callisto",
+              "name": "Callisto",
+              "kind": "rocky",
+              "massKg": 1.075660878294353e+23,
+              "muKm3S2": 7179.2834,
+              "radiusKm": 2410.3,
+              "positionKm": [
+                -562199402.375563,
+                10395380.170007443,
+                -561131263.9239745
+              ],
+              "velocityKmS": [
+                -7.768714188862374,
+                0.3582648434962317,
+                0.6545562628961088
+              ],
+              "parentId": "jupiter",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "callisto"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "mimas",
+              "name": "Mimas",
+              "kind": "rocky",
+              "massKg": 37509401735013420000,
+              "muKm3S2": 2.5034900000000007,
+              "radiusKm": 198.2,
+              "positionKm": [
+                1373932349.2266355,
+                -60093787.63481071,
+                -306902199.7955653
+              ],
+              "velocityKmS": [
+                -6.742249566238954,
+                -2.5811992973251923,
+                4.2761672672673985
+              ],
+              "parentId": "saturn",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "mimas"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "enceladus",
+              "name": "Enceladus",
+              "kind": "rocky",
+              "massKg": 108031853527710780000,
+              "muKm3S2": 7.21037,
+              "radiusKm": 252.1,
+              "positionKm": [
+                1374131122.3887515,
+                -59994144.12260809,
+                -306607234.6473932
+              ],
+              "velocityKmS": [
+                8.434197292553755,
+                5.505307797818068,
+                -12.128228964491967
+              ],
+              "parentId": "saturn",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "enceladus"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "tethys",
+              "name": "Tethys",
+              "kind": "rocky",
+              "massKg": 617495917174834900000,
+              "muKm3S2": 41.213530000000006,
+              "radiusKm": 531.1,
+              "positionKm": [
+                1373876963.3001828,
+                -60116495.022581,
+                -307022408.82083315
+              ],
+              "velocityKmS": [
+                -8.938308214812997,
+                -3.133018350354625,
+                -0.5245968628083667
+              ],
+              "parentId": "saturn",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "tethys"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "dione",
+              "name": "Dione",
+              "kind": "rocky",
+              "massKg": 1.0954867177082242e+21,
+              "muKm3S2": 73.11607000000001,
+              "radiusKm": 561.4,
+              "positionKm": [
+                1374409393.9828491,
+                -59854169.95621657,
+                -306946149.54109544
+              ],
+              "velocityKmS": [
+                -5.1666725303635,
+                -1.3452917043282275,
+                -19.019030569114896
+              ],
+              "parentId": "saturn",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "dione"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "rhea",
+              "name": "Rhea",
+              "kind": "rocky",
+              "massKg": 2.3064853243036725e+21,
+              "muKm3S2": 153.94175,
+              "radiusKm": 763.5,
+              "positionKm": [
+                1374555980.4067457,
+                -59780295.44985683,
+                -306800234.1671423
+              ],
+              "velocityKmS": [
+                -2.036444074138677,
+                0.1751523415308515,
+                -17.85969603278045
+              ],
+              "parentId": "saturn",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "rhea"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "titan",
+              "name": "Titan",
+              "kind": "rocky",
+              "massKg": 1.3451803335181219e+23,
+              "muKm3S2": 8978.1371,
+              "radiusKm": 2574.76,
+              "positionKm": [
+                1375033974.0815728,
+                -59532029.54632291,
+                -306242239.53458893
+              ],
+              "velocityKmS": [
+                -0.05220306343857186,
+                1.2209286939919521,
+                -14.19319462455284
+              ],
+              "parentId": "saturn",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "titan"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "iapetus",
+              "name": "Iapetus",
+              "kind": "rocky",
+              "massKg": 1.805659170250064e+21,
+              "muKm3S2": 120.51511,
+              "radiusKm": 734.3,
+              "positionKm": [
+                1373195175.6390166,
+                -60869555.74433025,
+                -310271463.2002536
+              ],
+              "velocityKmS": [
+                -4.857793166338549,
+                -2.0765720919177832,
+                -8.375854788149056
+              ],
+              "parentId": "saturn",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "iapetus"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "miranda",
+              "name": "Miranda",
+              "kind": "rocky",
+              "massKg": 64426231964400770000,
+              "muKm3S2": 4.300000000000001,
+              "radiusKm": 235.8,
+              "positionKm": [
+                1309210077.4188535,
+                -7358674.97263657,
+                -2594506980.6457725
+              ],
+              "velocityKmS": [
+                -7.427464597673516,
+                6.6299294998481075,
+                -1.7581281854811979
+              ],
+              "parentId": "uranus",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "miranda"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "ariel",
+              "name": "Ariel",
+              "kind": "rocky",
+              "massKg": 1.2510675276808056e+21,
+              "muKm3S2": 83.5,
+              "radiusKm": 578.9,
+              "positionKm": [
+                1309195516.3520062,
+                -7209912.384657168,
+                -2594771371.9426484
+              ],
+              "velocityKmS": [
+                -5.576002328528948,
+                -3.873006725139356,
+                -6.557429527396153
+              ],
+              "parentId": "uranus",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "ariel"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "umbriel",
+              "name": "Umbriel",
+              "kind": "rocky",
+              "massKg": 1.27504007910942e+21,
+              "muKm3S2": 85.10000000000002,
+              "radiusKm": 584.7,
+              "positionKm": [
+                1309177543.6423595,
+                -7079756.15370955,
+                -2594588236.654388
+              ],
+              "velocityKmS": [
+                -6.232763935941691,
+                0.8531820130405032,
+                -7.349444981533673
+              ],
+              "parentId": "uranus",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "umbriel"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "titania",
+              "name": "Titania",
+              "kind": "rocky",
+              "massKg": 3.3996074494703567e+21,
+              "muKm3S2": 226.9,
+              "radiusKm": 788.9,
+              "positionKm": [
+                1309181874.1526024,
+                -7105165.003478723,
+                -2594266659.324322
+              ],
+              "velocityKmS": [
+                -6.535403353860489,
+                3.12207385727575,
+                -4.729258032217994
+              ],
+              "parentId": "uranus",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "titania"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "oberon",
+              "name": "Oberon",
+              "kind": "rocky",
+              "massKg": 3.075978005184065e+21,
+              "muKm3S2": 205.30000000000004,
+              "radiusKm": 761.4,
+              "positionKm": [
+                1309238220.2341638,
+                -7520597.226857771,
+                -2594079824.9942536
+              ],
+              "velocityKmS": [
+                -6.520964279471853,
+                3.059795383154287,
+                -1.768499501167241
+              ],
+              "parentId": "uranus",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "oberon"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "proteus",
+              "name": "Proteus",
+              "kind": "rocky",
+              "massKg": 38706980507319120000,
+              "muKm3S2": 2.5834200000000003,
+              "radiusKm": 208,
+              "positionKm": [
+                4462249445.322687,
+                -107569988.35951427,
+                -229469940.96415055
+              ],
+              "velocityKmS": [
+                -6.780217593347853,
+                -3.5942160550223607,
+                -3.4544451706325163
+              ],
+              "parentId": "neptune",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "proteus"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "triton",
+              "name": "Triton",
+              "kind": "rocky",
+              "massKg": 2.1402925550244972e+22,
+              "muKm3S2": 1428.49546,
+              "radiusKm": 1352.6,
+              "positionKm": [
+                4462619219.342612,
+                -107491565.80578859,
+                -229423512.21975943
+              ],
+              "velocityKmS": [
+                0.6580245762756265,
+                -0.8453832416614148,
+                -1.2474556805014927
+              ],
+              "parentId": "neptune",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": false,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "sourceIds": [
+                "triton"
+              ],
+              "fragmentGeneration": 0
+            },
+            {
+              "id": "earth",
+              "name": "Earth",
+              "kind": "rocky",
+              "massKg": 5.972168360063945e+24,
+              "muKm3S2": 398600.4328557479,
+              "radiusKm": 6371.00838649749,
+              "positionKm": [
+                79879064.69008258,
+                -7822.515075307034,
+                -124393239.69119102
+              ],
+              "velocityKmS": [
+                -25.539944240863576,
+                -0.0020824881779314764,
+                -15.977284882090986
+              ],
+              "parentId": "sun",
+              "renderAsNatural": true,
+              "isFragment": false,
+              "isRemnant": true,
+              "spinAngularMomentumKgKm2S": [
+                -32175369913790456000,
+                -140558564555294500000,
+                37352701052559520000
+              ],
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ],
+              "fragmentGeneration": 1
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884691.13589063,
+                -9726.00105810189,
+                -124395556.88456592
+              ],
+              "velocityKmS": [
+                -25.37334150031662,
+                -0.016683807723118255,
+                -15.895093103115588
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-1",
+              "name": "Resolved ejecta 1",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884684.00775753,
+                -9734.700416002921,
+                -124395567.2858989
+              ],
+              "velocityKmS": [
+                -25.438149744625697,
+                -0.15072155382699964,
+                -16.066052252533005
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-2",
+              "name": "Resolved ejecta 2",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884691.96534607,
+                -9714.331336343806,
+                -124395564.69742416
+              ],
+              "velocityKmS": [
+                -25.343483669093825,
+                0.08775893381142773,
+                -16.022481070846002
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-3",
+              "name": "Resolved ejecta 3",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884690.08020383,
+                -9737.182147431382,
+                -124395550.54824167
+              ],
+              "velocityKmS": [
+                -25.361587370041942,
+                -0.13738438376907217,
+                -15.89184011169892
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-4",
+              "name": "Resolved ejecta 4",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884682.09691216,
+                -9726.746320393235,
+                -124395578.76593241
+              ],
+              "velocityKmS": [
+                -25.38943582917457,
+                -0.056825470102958096,
+                -16.174593950539407
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-5",
+              "name": "Resolved ejecta 5",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884697.9089457,
+                -9714.54861388211,
+                -124395550.28325407
+              ],
+              "velocityKmS": [
+                -25.278793353240765,
+                0.049320220813730456,
+                -15.904392085032578
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-6",
+              "name": "Resolved ejecta 6",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884682.15787065,
+                -9747.206900562143,
+                -124395561.88835801
+              ],
+              "velocityKmS": [
+                -25.37199587706631,
+                -0.23943481416689527,
+                -16.003548064309584
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-7",
+              "name": "Resolved ejecta 7",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884688.7253255,
+                -9709.486669932658,
+                -124395577.0426851
+              ],
+              "velocityKmS": [
+                -25.293852628451535,
+                0.08897214793152486,
+                -16.141400770508323
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-8",
+              "name": "Resolved ejecta 8",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884696.67012675,
+                -9731.339382800188,
+                -124395539.73955818
+              ],
+              "velocityKmS": [
+                -25.256652760617154,
+                -0.09355977593390069,
+                -15.834697813078996
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-9",
+              "name": "Resolved ejecta 9",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884676.87231953,
+                -9739.940201908983,
+                -124395581.06868017
+              ],
+              "velocityKmS": [
+                -25.357456767630772,
+                -0.1997179540320033,
+                -16.19221865938483
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-10",
+              "name": "Resolved ejecta 10",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884698.90014687,
+                -9702.205147997089,
+                -124395558.46915138
+              ],
+              "velocityKmS": [
+                -25.198106708001824,
+                0.1265172084029495,
+                -15.982110399813704
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-11",
+              "name": "Resolved ejecta 11",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884686.8111469,
+                -9751.13936310994,
+                -124395547.7234156
+              ],
+              "velocityKmS": [
+                -25.27770396243288,
+                -0.2696966650032021,
+                -15.897692522176097
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-12",
+              "name": "Resolved ejecta 12",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884681.4405838,
+                -9717.007362880853,
+                -124395589.08249502
+              ],
+              "velocityKmS": [
+                -25.27152721726266,
+                0.0016879433405775379,
+                -16.27181610824458
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-13",
+              "name": "Resolved ejecta 13",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884702.9376999,
+                -9716.252630302515,
+                -124395537.31960355
+              ],
+              "velocityKmS": [
+                -25.147967615698526,
+                0.004882078725269028,
+                -15.826228434809135
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-14",
+              "name": "Resolved ejecta 14",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884675.91056097,
+                -9754.386773528346,
+                -124395571.92533986
+              ],
+              "velocityKmS": [
+                -25.30313563992842,
+                -0.3410987713648014,
+                -16.113099481359853
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-15",
+              "name": "Resolved ejecta 15",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884694.2113747,
+                -9697.001073771735,
+                -124395574.63236594
+              ],
+              "velocityKmS": [
+                -25.146089657847543,
+                0.1635390308323533,
+                -16.13154913308649
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-16",
+              "name": "Resolved ejecta 16",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884695.3528636,
+                -9743.637885253653,
+                -124395533.50734
+              ],
+              "velocityKmS": [
+                -25.159997584191505,
+                -0.21959415295506493,
+                -15.796046330738365
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-17",
+              "name": "Resolved ejecta 17",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884674.23302466,
+                -9733.823842241367,
+                -124395593.27549565
+              ],
+              "velocityKmS": [
+                -25.260819989771218,
+                -0.17904044520056145,
+                -16.336606699990558
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-18",
+              "name": "Resolved ejecta 18",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884705.17103988,
+                -9699.340282749243,
+                -124395546.22729461
+              ],
+              "velocityKmS": [
+                -25.05300782396623,
+                0.12625824610163247,
+                -15.898043597052268
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-19",
+              "name": "Resolved ejecta 19",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884680.72051519,
+                -9762.055053409547,
+                -124395554.28339796
+              ],
+              "velocityKmS": [
+                -25.21153750484515,
+                -0.41333054174223505,
+                -15.963787828828172
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-20",
+              "name": "Resolved ejecta 20",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884685.24748339,
+                -9703.442378332651,
+                -124395591.6661405
+              ],
+              "velocityKmS": [
+                -25.12969374922233,
+                0.10272222742677176,
+                -16.317502411661184
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-21",
+              "name": "Resolved ejecta 21",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884704.22923662,
+                -9726.069462110496,
+                -124395526.76521346
+              ],
+              "velocityKmS": [
+                -25.033439610545262,
+                -0.09569105612862384,
+                -15.74702346633177
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-22",
+              "name": "Resolved ejecta 22",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884670.89806758,
+                -9753.499741875916,
+                -124395585.62681533
+              ],
+              "velocityKmS": [
+                -25.230743926603786,
+                -0.3899111221924453,
+                -16.275498539331963
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-23",
+              "name": "Resolved ejecta 23",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            },
+            {
+              "massKg": 1742250000000000.2,
+              "radiusKm": 4.225398304627549,
+              "positionKm": [
+                79884701.40090232,
+                -9688.54561047342,
+                -124395564.74505906
+              ],
+              "velocityKmS": [
+                -24.989231504269604,
+                0.21794883585713515,
+                -16.06154881948524
+              ],
+              "kind": "rocky",
+              "isFragment": true,
+              "isRemnant": false,
+              "renderAsNatural": false,
+              "fragmentGeneration": 1,
+              "spinAngularMomentumKgKm2S": [
+                0,
+                0,
+                0
+              ],
+              "id": "debris-24",
+              "name": "Resolved ejecta 24",
+              "muKm3S2": 0.00011628299175000002,
+              "parentId": "earth",
+              "sourceIds": [
+                "earth",
+                "visitor"
+              ]
+            }
+          ],
+          "bookkeeping": {
+            "evaluatedAtSeconds": 0,
+            "initialMassKg": 1.991077995567979e+30,
+            "massKg": 1.9910779955679778e+30,
+            "massRelativeError": -5.654725276201184e-16,
+            "initialMomentumKgKmS": [
+              -72726774950067060,
+              13892426968157808,
+              -324482124965691
+            ],
+            "momentumKgKmS": [
+              -72728051439825310,
+              13892397280423932,
+              -323538824634680
+            ],
+            "momentumRelativeError": 2.9444204911301205e-17,
+            "initialAngularMomentumKgKm2S": [
+              8.226705017853833e+35,
+              3.1313125799262183e+37,
+              -2.6047381654805518e+35
+            ],
+            "angularMomentumKgKm2S": [
+              8.226705017853836e+35,
+              3.1313125799262183e+37,
+              -2.604738165480552e+35
+            ],
+            "unresolvedSpinAngularMomentumKgKm2S": [
+              -32175369913790456000,
+              -140558564555294500000,
+              37352701052559520000
+            ],
+            "mechanicalEnergyJ": -2.2758916778018714e+41,
+            "initialMechanicalEnergyJ": -2.275891677801871e+41,
+            "dissipatedEnergyJ": 5.212309180206267e+23,
+            "collisionCount": 1,
+            "discardedEventCount": 0,
+            "fragmentCount": 24,
+            "bodyCount": 60,
+            "energyBudgetJ": 4.826498120751653e+22,
+            "assignedEjectaKineticJ": 3.8123678941811845e+21,
+            "placementWorkJ": 2.3632123643892767e+22,
+            "coalescenceWorkJ": 0,
+            "unresolvedSpin": true,
+            "referenceBranch": "duplicate actual; no visitor-free control after contact"
+          }
+        },
+        "events": [
+          {
+            "id": 1,
+            "timeSeconds": 0,
+            "kind": "fragmentation",
+            "ids": [
+              "earth",
+              "visitor"
+            ],
+            "sourceIds": [
+              "earth",
+              "visitor"
+            ],
+            "positionKm": [
+              79884741.05010279,
+              -9725.531175653081,
+              -124395525.21446711
+            ],
+            "surfaceContactPositionKm": [
+              79884741.05010279,
+              -9725.531175653081,
+              -124395525.21446711
+            ],
+            "centreOfMassPositionKm": [
+              79879121.30971253,
+              -7822.5104719544015,
+              -124393204.2710917
+            ],
+            "remnantId": "earth",
+            "fragmentIds": [
+              "debris-1",
+              "debris-2",
+              "debris-3",
+              "debris-4",
+              "debris-5",
+              "debris-6",
+              "debris-7",
+              "debris-8",
+              "debris-9",
+              "debris-10",
+              "debris-11",
+              "debris-12",
+              "debris-13",
+              "debris-14",
+              "debris-15",
+              "debris-16",
+              "debris-17",
+              "debris-18",
+              "debris-19",
+              "debris-20",
+              "debris-21",
+              "debris-22",
+              "debris-23",
+              "debris-24"
+            ],
+            "outcome": {
+              "regime": "global-devastation",
+              "label": "Global environmental catastrophe potential · intact Earth illustration",
+              "disruptionPlausible": false,
+              "forecast": false
+            },
+            "energy": {
+              "centreOfMassJ": 5.486754095587007e+23,
+              "coupledJ": 9.652996241503307e+22,
+              "ejectaBudgetJ": 4.826498120751653e+22,
+              "ejectaKineticJ": 3.8123678941811845e+21,
+              "placementWorkJ": 2.3632123643892767e+22,
+              "coalescenceWorkJ": 0,
+              "signedPotentialChangeJ": 2.3632123643892767e+22,
+              "dissipatedJ": 5.212309180206267e+23
+            },
+            "bookkeeping": {
+              "pairInitialMassKg": 5.972168401877944e+24,
+              "pairFinalMassKg": 5.972168401877951e+24,
+              "pairMassRelativeError": 1.0787456934359346e-15,
+              "pairInitialMomentumKgKmS": [
+                -1.525288049605445e+26,
+                -1.243699756195323e+22,
+                -9.541910360264338e+25
+              ],
+              "pairFinalMomentumKgKmS": [
+                -1.525288049605445e+26,
+                -1.2436997561953227e+22,
+                -9.541910360264338e+25
+              ],
+              "centreOfMassPositionErrorKm": 1.4901161443647833e-8,
+              "unresolvedSpinAngularMomentumKgKm2S": [
+                -32175369913790456000,
+                -140558564555294500000,
+                37352701052559520000
+              ]
+            },
+            "reason": "budgeted release",
+            "fragmentInitialization": "Finite nonoverlapping impact-aligned release; placement gravitational work is included. This approximates unresolved shock/crater formation.",
+            "spinUnresolved": true
+          }
+        ],
+        "bodyCount": 60,
+        "fragmentCount": 24,
+        "limitations": [
+          "Fragments are resolved mass parcels from a parameterized release, not a hydrodynamic material prediction.",
+          "All live bodies mutually gravitate; finite-radius secondary contacts change topology.",
+          "At spatial/energy/body-resolution limits and after two fragmentation generations, collisions conservatively coalesce. Hit-and-run, fluid flow and material strength are not resolved.",
+          "Orbital angular momentum transferred at contact is retained as unresolved spin bookkeeping; rotational stability and spin energy are not modeled.",
+          "Mechanical energy includes uniform-sphere self-binding only as a bookkeeping approximation. Lost mechanical energy is recorded as unresolved internal energy.",
+          "After contact both numerical branches are identical actual states; the pre-impact visitor-free comparison ends."
+        ],
+        "baselineAvailable": false,
+        "physicalClockFrozen": false,
+        "method": "Mutual Newtonian gravity; energy-budgeted collision resolution",
+        "renderer": {
+          "throughTimeSeconds": 2.216903765170652,
+          "bodyCount": 60,
+          "pointCount": 360,
+          "maxPointsPerBody": 256,
+          "allocatedBytes": 491520,
+          "resetCount": 0,
+          "meshCount": 24,
+          "markerCount": 24,
+          "eventCount": 1,
+          "limits": {
+            "bodies": 64,
+            "trailPoints": 256,
+            "events": 16,
+            "markerDiameterCssPx": 4
+          }
+        },
+        "contactHistoryBytes": 25032,
+        "history": {
+          "bytes": 92288,
+          "segments": 8,
+          "earliestSeconds": 0
+        },
+        "camera": {
+          "focusId": null,
+          "viewMode": "orbit",
+          "distance": 681893.0695173519,
+          "distanceGoal": 681893.0697553299,
+          "yaw": -0.72,
+          "yawGoal": -0.72,
+          "pitch": 0.46,
+          "pitchGoal": 0.46,
+          "fov": 0.7504915783575618,
+          "fovGoal": 0.7504915783575618,
+          "panOffset": [
+            0,
+            0,
+            0
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "eye": [
+            -402891.93926903006,
+            302725.13736513595,
+            459362.3131419205
+          ]
+        },
+        "error": null
+      },
+      "impactError": null,
+      "renderUnitsPerKm": 0.000053366748033168506,
+      "streaming": {
+        "segmentCount": 1,
+        "computedSeconds": 86163.84406695314,
+        "complete": false,
+        "cachedSegments": 2,
+        "cachedIntervals": [
+          {
+            "startSeconds": 85320,
+            "endSeconds": 85860
+          },
+          {
+            "startSeconds": 85860,
+            "endSeconds": 86163.84406695314
+          }
+        ],
+        "climateCachedBytes": 240,
+        "climateCheckpointBytes": 32,
+        "cachedBytes": 46504,
+        "checkpointBytes": 7104,
+        "activeStartSeconds": 85860,
+        "activeEndSeconds": 86163.84406695314,
+        "pendingSeekSeconds": null,
+        "playing": false,
+        "jobKind": null,
+        "trailSamples": 241,
+        "recentTrails": {
+          "throughTimeSeconds": 86163.84406695314,
+          "startTimeSeconds": 0,
+          "capacityPerBody": 512,
+          "tolerancePerAxis": true,
+          "relativeTolerance": 0.0002,
+          "minimumToleranceKm": 0.001,
+          "rootToleranceKm": 100,
+          "processedIntervals": 230,
+          "subdivisions": 598,
+          "gaps": 0,
+          "droppedIntervals": 0,
+          "storedPoints": [
+            {
+              "id": "sun",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "mercury",
+              "count": 3,
+              "discarded": 0
+            },
+            {
+              "id": "venus",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "earth",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "mars",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "jupiter",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "saturn",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "uranus",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "neptune",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "pluto",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "ceres",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "vesta",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "pallas",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "eros",
+              "count": 2,
+              "discarded": 0
+            },
+            {
+              "id": "bennu",
+              "count": 3,
+              "discarded": 0
+            },
+            {
+              "id": "moon",
+              "count": 10,
+              "discarded": 0
+            },
+            {
+              "id": "phobos",
+              "count": 512,
+              "discarded": 178
+            },
+            {
+              "id": "deimos",
+              "count": 160,
+              "discarded": 0
+            },
+            {
+              "id": "io",
+              "count": 131,
+              "discarded": 0
+            },
+            {
+              "id": "europa",
+              "count": 51,
+              "discarded": 0
+            },
+            {
+              "id": "ganymede",
+              "count": 23,
+              "discarded": 0
+            },
+            {
+              "id": "callisto",
+              "count": 11,
+              "discarded": 0
+            },
+            {
+              "id": "mimas",
+              "count": 243,
+              "discarded": 0
+            },
+            {
+              "id": "enceladus",
+              "count": 160,
+              "discarded": 0
+            },
+            {
+              "id": "tethys",
+              "count": 88,
+              "discarded": 0
+            },
+            {
+              "id": "dione",
+              "count": 69,
+              "discarded": 0
+            },
+            {
+              "id": "rhea",
+              "count": 37,
+              "discarded": 0
+            },
+            {
+              "id": "titan",
+              "count": 10,
+              "discarded": 0
+            },
+            {
+              "id": "iapetus",
+              "count": 3,
+              "discarded": 0
+            },
+            {
+              "id": "miranda",
+              "count": 160,
+              "discarded": 0
+            },
+            {
+              "id": "ariel",
+              "count": 79,
+              "discarded": 0
+            },
+            {
+              "id": "umbriel",
+              "count": 41,
+              "discarded": 0
+            },
+            {
+              "id": "titania",
+              "count": 20,
+              "discarded": 0
+            },
+            {
+              "id": "oberon",
+              "count": 13,
+              "discarded": 0
+            },
+            {
+              "id": "proteus",
+              "count": 161,
+              "discarded": 0
+            },
+            {
+              "id": "triton",
+              "count": 28,
+              "discarded": 0
+            },
+            {
+              "id": "visitor",
+              "count": 44,
+              "discarded": 0
+            }
+          ],
+          "bytes": 2431936
+        },
+        "sliceBudgetMs": 16,
+        "sliceCount": 160,
+        "playbackRate": 5399.999651083912,
+        "productionRate": 159852.3578394199,
+        "loadedThroughSeconds": 86166.06097071832,
+        "leadSeconds": 0,
+        "leadWallSeconds": 0
+      },
+      "climate": {
+        "ready": true,
+        "timeSeconds": 86166.06097071832,
+        "signedTimeSeconds": -233.93902928168245,
+        "seeking": false,
+        "visitorRadiation": {
+          "luminositySolar": 0,
+          "known": true,
+          "description": "Visitor luminosity is assumed negligible; reflected light, intrinsic heat and impact heating are omitted. Impact radiation and changed atmospheres are unavailable."
+        },
+        "planets": [
+          {
+            "id": "mercury",
+            "name": "Mercury",
+            "kind": "surface",
+            "albedo": 0.068,
+            "referenceK": 440,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.33409203704144275,
+            "visitorDistanceAU": null,
+            "solarFluxWm2": 12193.42962808006,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 12193.42962808006,
+            "fluxRelativeEarth": 8.959169454871462,
+            "fluxRelativeNormal": 1.3424943159809557,
+            "absorbedWm2": 2841.069103342654,
+            "equilibriumK": 473.11586897499996,
+            "meanProxyK": 473.62082546158723,
+            "radiationKnown": true,
+            "available": true,
+            "removed": false,
+            "unavailableReason": "",
+            "impactAffected": false,
+            "baselineMeanProxyK": null,
+            "deltaK": null
+          },
+          {
+            "id": "venus",
+            "name": "Venus",
+            "kind": "surface",
+            "albedo": 0.77,
+            "referenceK": 737,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.720731525349298,
+            "visitorDistanceAU": null,
+            "solarFluxWm2": 2620.059098837138,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 2620.059098837138,
+            "fluxRelativeEarth": 1.925098529637868,
+            "fluxRelativeNormal": 1.0072394204111474,
+            "absorbedWm2": 150.65339818313544,
+            "equilibriumK": 227.03446947393525,
+            "meanProxyK": 738.3302572784407,
+            "radiationKnown": true,
+            "available": true,
+            "removed": false,
+            "unavailableReason": "",
+            "impactAffected": false,
+            "baselineMeanProxyK": null,
+            "deltaK": null
+          },
+          {
+            "id": "earth",
+            "name": "Earth",
+            "kind": "surface",
+            "albedo": 0.294,
+            "referenceK": 288.15,
+            "internalWm2": 0,
+            "sunDistanceAU": 0.9881912208957125,
+            "visitorDistanceAU": null,
+            "solarFluxWm2": 1393.7219587740803,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 1393.7219587740803,
+            "fluxRelativeEarth": 1.024042585432829,
+            "fluxRelativeNormal": 1.024042585432829,
+            "absorbedWm2": 245.99192572362517,
+            "equilibriumK": 256.64173282086614,
+            "meanProxyK": 289.86656782682246,
+            "radiationKnown": true,
+            "available": true,
+            "removed": false,
+            "unavailableReason": "",
+            "impactAffected": true,
+            "baselineMeanProxyK": null,
+            "deltaK": null
+          },
+          {
+            "id": "mars",
+            "name": "Mars",
+            "kind": "surface",
+            "albedo": 0.25,
+            "referenceK": 214,
+            "internalWm2": 0,
+            "sunDistanceAU": 1.613601595370267,
+            "visitorDistanceAU": null,
+            "solarFluxWm2": 522.715641620137,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 522.715641620137,
+            "fluxRelativeEarth": 0.38406733403389937,
+            "fluxRelativeNormal": 0.8916865178542474,
+            "absorbedWm2": 98.0091828037757,
+            "equilibriumK": 203.8983718310735,
+            "meanProxyK": 207.95378211347068,
+            "radiationKnown": true,
+            "available": true,
+            "removed": false,
+            "unavailableReason": "",
+            "impactAffected": false,
+            "baselineMeanProxyK": null,
+            "deltaK": null
+          },
+          {
+            "id": "jupiter",
+            "name": "Jupiter",
+            "kind": "1bar",
+            "albedo": 0.503,
+            "referenceK": 165,
+            "internalWm2": 7.485,
+            "sunDistanceAU": 5.32068322782422,
+            "visitorDistanceAU": null,
+            "solarFluxWm2": 48.07544558019869,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 48.07544558019869,
+            "fluxRelativeEarth": 0.035323619089051204,
+            "fluxRelativeNormal": 0.9562115391805747,
+            "absorbedWm2": 5.973374113339687,
+            "equilibriumK": 101.30992520536059,
+            "meanProxyK": 164.17208015065694,
+            "radiationKnown": true,
+            "available": true,
+            "removed": false,
+            "unavailableReason": "",
+            "impactAffected": false,
+            "baselineMeanProxyK": null,
+            "deltaK": null
+          },
+          {
+            "id": "saturn",
+            "name": "Saturn",
+            "kind": "1bar",
+            "albedo": 0.41,
+            "referenceK": 134,
+            "internalWm2": 2.84,
+            "sunDistanceAU": 9.419961051297143,
+            "visitorDistanceAU": null,
+            "solarFluxWm2": 15.33768841956343,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 15.33768841956343,
+            "fluxRelativeEarth": 0.011269425730759315,
+            "fluxRelativeNormal": 1.0249338498393035,
+            "absorbedWm2": 2.262309041885606,
+            "equilibriumK": 79.47582570507062,
+            "meanProxyK": 134.3638021001964,
+            "radiationKnown": true,
+            "available": true,
+            "removed": false,
+            "unavailableReason": "",
+            "impactAffected": false,
+            "baselineMeanProxyK": null,
+            "deltaK": null
+          },
+          {
+            "id": "uranus",
+            "name": "Uranus",
+            "kind": "1bar",
+            "albedo": 0.349,
+            "referenceK": 76,
+            "internalWm2": 0.09,
+            "sunDistanceAU": 19.426991313307415,
+            "visitorDistanceAU": null,
+            "solarFluxWm2": 3.6061769509343313,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 3.6061769509343313,
+            "fluxRelativeEarth": 0.002649652425374233,
+            "fluxRelativeNormal": 0.9756657195569642,
+            "absorbedWm2": 0.5869052987645624,
+            "equilibriumK": 56.72037238696751,
+            "meanProxyK": 75.59458837202666,
+            "radiationKnown": true,
+            "available": true,
+            "removed": false,
+            "unavailableReason": "",
+            "impactAffected": false,
+            "baselineMeanProxyK": null,
+            "deltaK": null
+          },
+          {
+            "id": "neptune",
+            "name": "Neptune",
+            "kind": "1bar",
+            "albedo": 0.29,
+            "referenceK": 72,
+            "internalWm2": 0.433,
+            "sunDistanceAU": 29.876498529638678,
+            "visitorDistanceAU": null,
+            "solarFluxWm2": 1.524750308752479,
+            "visitorFluxWm2": 0,
+            "totalFluxWm2": 1.524750308752479,
+            "fluxRelativeEarth": 0.0011203161710157817,
+            "fluxRelativeNormal": 1.0129901672804777,
+            "absorbedWm2": 0.270643179803565,
+            "equilibriumK": 46.74082112939408,
+            "meanProxyK": 72.08905705513325,
+            "radiationKnown": true,
+            "available": true,
+            "removed": false,
+            "unavailableReason": "",
+            "impactAffected": false,
+            "baselineMeanProxyK": null,
+            "deltaK": null
+          }
+        ],
+        "earth": {
+          "id": "earth",
+          "name": "Earth",
+          "kind": "surface",
+          "albedo": 0.294,
+          "referenceK": null,
+          "internalWm2": 0,
+          "sunDistanceAU": 0.9881912208957125,
+          "visitorDistanceAU": null,
+          "solarFluxWm2": 1393.7219587740803,
+          "visitorFluxWm2": 0,
+          "totalFluxWm2": 1393.7219587740803,
+          "fluxRelativeEarth": 1.024042585432829,
+          "fluxRelativeNormal": 1.024042585432829,
+          "absorbedWm2": 245.99192572362517,
+          "equilibriumK": 256.64173282086614,
+          "meanProxyK": 289.86656782682246,
+          "radiationKnown": true,
+          "available": true,
+          "removed": false,
+          "unavailableReason": "",
+          "impactAffected": true,
+          "baselineMeanProxyK": null,
+          "deltaK": null,
+          "temperatureK": null,
+          "heatingRateKPerYear": null,
+          "thermalHistoryAvailable": false,
+          "atmosphereAvailable": false,
+          "contact": true
+        },
+        "model": {
+          "name": "Post-contact instantaneous fixed-property heating proxies",
+          "solarConstantWm2": 1361,
+          "stefanBoltzmannWm2K4": 5.670374419e-8,
+          "earthInitialK": 288.15,
+          "earthHeatCapacityJm2K": 145186125,
+          "earthEffectiveEmissivity": 0.6144925226767308,
+          "initialization": "Earth thermal integration and the no-visitor reference end at first contact.",
+          "planetTemperatureMeaning": "Calibrated mean proxy if current heating persisted; gas giants refer to the 1 bar atmosphere.",
+          "ozone": "Not simulated; stellar UV spectrum, atmospheric chemistry and shielding are absent.",
+          "limits": "Post-impact heating, altered atmospheres and thermal history are unavailable. Surviving-planet proxies use original fixed properties and current actual positions only.",
+          "strongFluxUpper": 2,
+          "strongFluxLower": 0.25,
+          "thermalHistoryAvailable": false,
+          "atmosphereAvailable": false
+        },
+        "postContact": true,
+        "referenceAvailable": false,
+        "aftermathTimeSeconds": 2.216903765170652
+      },
+      "camera": {
+        "focusId": null,
+        "viewMode": "orbit",
+        "distance": 681893.0695173519,
+        "distanceGoal": 681893.0697553299,
+        "yaw": -0.72,
+        "yawGoal": -0.72,
+        "pitch": 0.46,
+        "pitchGoal": 0.46,
+        "fov": 0.7504915783575618,
+        "fovGoal": 0.7504915783575618,
+        "panOffset": [
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "eye": [
+          -402891.93926903006,
+          302725.13736513595,
+          459362.3131419205
+        ]
+      },
+      "activePhase": "post-contact dynamics",
+      "baselineAvailable": false,
+      "requestedEpochDay": 9819.5,
+      "forceModel": "all-to-all Newtonian gravity; measured finite-radius contacts; approximate mass-conserving breakup/coalescence; no softening",
+      "error": ""
+    }
+  }
+}

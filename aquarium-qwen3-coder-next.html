@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Interactive Aquarium - Qwen3 Coder</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #001e2d; /* Deep sea fallback */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #ui-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            pointer-events: none; /* Let clicks pass through to canvas */
+        }
+
+        h1 {
+            color: #00d2ff;
+            text-shadow: 0 0 10px #00d2ff, 0 0 20px #0077be;
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+        }
+
+        p {
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        #controls {
+            margin-top: 15px;
+            pointer-events: auto; /* Re-enable clicks for buttons */
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+        
+        #stats {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+        }
+    </style>
+    
+    <!-- Import Three.js as an ES Module -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div id="ui-container">
+        <h1>3D Interactive Aquarium</h1>
+        <p>
+            Click anywhere to drop food.<br>
+            Fish will hunt for the food and grow.<br>
+            Watch them swim in 3D!
+        </p>
+        <div id="controls">
+            <button onclick="resetAquarium()">Reset Aquarium</button>
+        </div>
+    </div>
+
+    <div id="stats">Fish Count: <span id="fish-count">0</span> | Food Count: <span id="food-count">0</span></div>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        // --- CONFIGURATION ---
+        const AQUARIUM_SIZE = 40;
+        const FISH_COUNT = 15;
+        const FOOD_LIMIT = 200;
+        
+        // --- SCENE SETUP ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x001e2d);
+        // Add some fog for depth
+        scene.fog = new THREE.Fog(0x001e2d, 20, 90);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 25, 40);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        document.body.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxPolarAngle = Math.PI / 2 - 0.1; // Prevent going under the floor
+
+        // --- LIGHTING ---
+        const ambientLight = new THREE.AmbientLight(0x404040, 1.5); // Soft white light
+        scene.add(ambientLight);
+
+        const sunLight = new THREE.DirectionalLight(0xffffff, 2);
+        sunLight.position.set(10, 50, 10);
+        sunLight.castShadow = true;
+        scene.add(sunLight);
+
+        const rimLight = new THREE.PointLight(0x00d2ff, 1, 100);
+        rimLight.position.set(0, -10, 0);
+        scene.add(rimLight);
+
+        // --- ENVIRONMENT ---
+
+        // Sand Floor
+        const floorGeometry = new THREE.PlaneGeometry(AQUARIUM_SIZE * 2, AQUARIUM_SIZE * 2);
+        const floorMaterial = new THREE.MeshStandardMaterial({ 
+            color: 0xeecfa1, 
+            roughness: 1,
+            side: THREE.DoubleSide
+        });
+        const floor = new THREE.Mesh(floorGeometry, floorMaterial);
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -AQUARIUM_SIZE;
+        scene.add(floor);
+
+        // Decorative Rocks/Coral (Simple shapes)
+        function createCoral(x, z) {
+            const group = new THREE.Group();
+            const coralGeo = new THREE.ConeGeometry(1, 4, 5);
+            const coralMat = new THREE.MeshStandardMaterial({ color: 0xff6b6b, roughness: 0.8 });
+            
+            const base = new THREE.Mesh(coralGeo, coralMat);
+            base.position.y = -AQUARIUM_SIZE + 1;
+            group.add(base);
+
+            const top = new THREE.Mesh(coralGeo, coralMat);
+            top.position.y = -AQUARIUM_SIZE + 4;
+            top.scale.set(0.6, 0.6, 0.6);
+            group.add(top);
+
+            const side1 = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.2, 3), coralMat);
+            side1.position.set(1, -AQUARIUM_SIZE + 2.5, 0);
+            side1.rotation.z = Math.random() * Math.PI;
+            group.add(side1);
+
+            const side2 = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.2, 3), coralMat);
+            side2.position.set(-1, -AQUARIUM_SIZE + 3.5, 0);
+            side2.rotation.z = Math.random() * Math.PI;
+            group.add(side2);
+
+            group.position.set(x, 0, z);
+            scene.add(group);
+        }
+
+        // Create random background decor
+        for(let i=0; i<8; i++){
+            const x = (Math.random() - 0.5) * AQUARIUM_SIZE;
+            const z = (Math.random() - 0.5) * AQUARIUM_SIZE;
+            createCoral(x, z);
+        }
+
+        // Bubbles System
+        const bubbleCount = 50;
+        const bubblesGeo = new THREE.BufferGeometry();
+        const bubblePosArray = new Float32Array(bubbleCount * 3);
+        
+        for(let i=0; i<bubbleCount*3; i++){
+            bubblePosArray[i] = (Math.random() - 0.5) * AQUARIUM_SIZE;
+        }
+        bubblesGeo.setAttribute('position', new THREE.BufferAttribute(bubblePosArray, 3));
+        
+        const bubblesMat = new THREE.PointsMaterial({
+            color: 0xffffff,
+            size: 0.4,
+            transparent: true,
+            opacity: 0.6
+        });
+        const bubbleSystem = new THREE.Points(bubblesGeo, bubblesMat);
+        scene.add(bubbleSystem);
+
+        // --- FISH LOGIC ---
+
+        class Fish {
+            constructor() {
+                this.mesh = new THREE.Group();
+                
+                // Random Color
+                const color = new THREE.Color().setHSL(Math.random() * 0.1 + 0.6, 0.8, 0.5); // Orange/Yellow/Green tones
+                const bodyColor = new THREE.MeshStandardMaterial({ color: color, roughness: 0.3 });
+                const bellyColor = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+                
+                // Body
+                const bodyGeo = new THREE.ConeGeometry(1, 4, 8);
+                bodyGeo.rotateZ(Math.PI / 2); // Point along Z
+                this.body = new THREE.Mesh(bodyGeo, bodyColor);
+                this.mesh.add(this.body);
+
+                // Tail
+                const tailGeo = new THREE.ConeGeometry(0.5, 2, 6);
+                tailGeo.rotateZ(Math.PI / 2);
+                this.tail = new THREE.Mesh(tailGeo, bodyColor);
+                this.tail.position.x = -2.5;
+                this.mesh.add(this.tail);
+
+                // Eye
+                const eyeGeo = new THREE.SphereGeometry(0.2, 8, 8);
+                const eyeMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+                this.leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+                this.leftEye.position.set(1.5, 0.3, 0);
+                this.mesh.add(this.leftEye);
+
+                this.rightEye = new THREE.Mesh(eyeGeo, eyeMat);
+                this.rightEye.position.set(1.5, -0.3, 0);
+                this.mesh.add(this.rightEye);
+
+                // Position and Velocity
+                this.position = new THREE.Vector3(
+                    (Math.random() - 0.5) * AQUARIUM_SIZE,
+                    (Math.random() - 0.5) * (AQUARIUM_SIZE / 2),
+                    (Math.random() - 0.5) * AQUARIUM_SIZE
+                );
+                
+                // Direction vector
+                const direction = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+                this.velocity = direction.multiplyScalar(0.15 + Math.random() * 0.1); // Speed
+                
+                this.age = 0;
+                this.hunger = 100; // 100 is full, 0 is starving
+                this.targetFood = null;
+                
+                scene.add(this.mesh);
+            }
+
+            update(allFood) {
+                // Hunger Decay
+                this.age++;
+                if (this.hunger > 0) this.hunger -= 0.1;
+
+                // 1. Behavior: Find Food
+                if (this.hunger > 20 && allFood.length > 0) {
+                    // Find nearest food
+                    let minDist = Infinity;
+                    let closestFoodIdx = -1;
+
+                    allFood.forEach((food, idx) => {
+                        if (!food.active) return;
+                        
+                        const dist = this.mesh.position.distanceTo(food.position);
+                        if (dist < minDist) {
+                            minDist = dist;
+                            closestFoodIdx = idx;
+                        }
+                    });
+
+                    if (closestFoodIdx !== -1) {
+                        this.targetFood = allFood[closestFoodIdx];
+                    } else {
+                        this.targetFood = null;
+                    }
+                }
+
+                // 2. Movement Logic
+                let moveDir = new THREE.Vector3();
+
+                if (this.targetFood && this.targetFood.active) {
+                    // Swim towards food
+                    moveDir.subVectors(this.targetFood.position, this.mesh.position).normalize();
+                    
+                    // Eat check
+                    if (this.mesh.position.distanceTo(this.targetFood.position) < 1.5) {
+                        this.hunger = Math.min(100, this.hunger + 25);
+                        this.targetFood.eaten = true;
+                        this.targetFood = null;
+                        
+                        // Grow slightly
+                        if(this.mesh.scale.x < 1.8) {
+                            this.mesh.scale.multiplyScalar(1.05);
+                        }
+                    }
+                } else {
+                    // Random wandering
+                    const wanderStrength = 0.1;
+                    if (Math.random() < wanderStrength) {
+                        this.wanderVector = new THREE.Vector3(Math.random()-0.5, Math.random()-0.5, Math.random()-0.5).normalize();
+                    }
+                    
+                    if (!this.wanderVector) this.wanderVector = new THREE.Vector3(1, 0, 0);
+                    
+                    moveDir.add(this.wanderVector).normalize();
+                }
+
+                // Boundary Avoidance
+                const limit = AQUARIUM_SIZE / 2;
+                if (this.mesh.position.x > limit) this.wanderVector.x = -1;
+                else if (this.mesh.position.x < -limit) this.wanderVector.x = 1;
+                else if (this.mesh.position.z > limit) this.wanderVector.z = -1;
+                else if (this.mesh.position.z < -limit) this.wanderVector.z = 1;
+                else if (this.mesh.position.y > limit/2) this.wanderVector.y = -1;
+                else if (this.mesh.position.y < -limit) this.wanderVector.y = 1;
+
+                // Combine wander with movement
+                if (!this.targetFood) {
+                    moveDir = this.wanderVector.clone();
+                } else {
+                    // Smoothly turn towards food
+                    moveDir.lerp(this.wanderVector, 0.2).normalize();
+                }
+
+                // Update Velocity
+                this.velocity.add(moveDir.clone().sub(this.velocity).multiplyScalar(0.1)).normalize();
+                this.mesh.position.add(this.velocity.clone().multiplyScalar(0.3)); // Speed
+
+                // Rotate Fish to face direction
+                const lookTarget = this.mesh.position.clone().add(this.velocity);
+                this.mesh.lookAt(lookTarget);
+
+                // Tail Animation
+                const tailSpeed = 0.2 + (this.hunger > 80 ? 0.1 : -0.05); // Wag tail faster when hungry
+                this.tail.rotation.z = Math.sin(Date.now() * 0.3 + this.mesh.position.x) * 0.5;
+            }
+        }
+
+        let fishes = [];
+
+        // --- FOOD LOGIC ---
+        class Food {
+            constructor(x, y, z) {
+                this.position = new THREE.Vector3(x, y, z);
+                
+                const geometry = new THREE.SphereGeometry(0.4, 8, 8);
+                const material = new THREE.MeshStandardMaterial({ color: 0xff6b6b });
+                this.mesh = new THREE.Mesh(geometry, material);
+                
+                scene.add(this.mesh);
+                this.active = true;
+                this.eaten = false;
+                this.velocityY = -0.05; // Sinking speed
+            }
+
+            update() {
+                if (!this.active) return;
+
+                this.mesh.position.y += this.velocityY;
+                
+                // Slight diffusion
+                this.mesh.position.x += (Math.random() - 0.5) * 0.02;
+                this.mesh.position.z += (Math.random() - 0.5) * 0.02;
+
+                // Hit floor
+                if (this.mesh.position.y <= -AQUARIUM_SIZE + 1) {
+                    this.active = false;
+                }
+            }
+
+            remove() {
+                scene.remove(this.mesh);
+                if (this.mesh.geometry) this.mesh.geometry.dispose();
+                if (this.mesh.material) this.mesh.material.dispose();
+            }
+        }
+
+        let foods = [];
+
+        // --- INITIALIZATION ---
+        function initFish() {
+            fishes.forEach(f => scene.remove(f.mesh));
+            fishes = [];
+            
+            for (let i = 0; i < FISH_COUNT; i++) {
+                fishes.push(new Fish());
+            }
+        }
+
+        function initFood() {
+            foods.forEach(f => f.remove());
+            foods = [];
+        }
+
+        // Initial setup
+        initFish();
+
+        // --- INTERACTION ---
+        
+        // Mouse Click to spawn food
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+
+        window.addEventListener('click', (event) => {
+            // Don't spawn if clicking UI
+            if(event.target.tagName === 'BUTTON' || event.target.id === 'ui-container') return;
+
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+
+            const intersects = raycaster.intersectObjects([floor]);
+            
+            if (intersects.length > 0) {
+                const point = intersects[0].point;
+                
+                // Don't spawn too close to edges
+                if (Math.abs(point.x) > AQUARIUM_SIZE - 2 || Math.abs(point.z) > AQUARIUM_SIZE - 2) return;
+
+                if (foods.length < FOOD_LIMIT) {
+                    const newFood = new Food(point.x, 20, point.z); // Drop from top
+                    foods.push(newFood);
+                }
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Exposed function for UI
+        window.resetAquarium = function() {
+            initFood();
+            initFish();
+        };
+
+        // --- ANIMATION LOOP ---
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Update Fish
+            fishes.forEach(fish => fish.update(foods));
+
+            // Update Food
+            for (let i = foods.length - 1; i >= 0; i--) {
+                const food = foods[i];
+                if (food.active) {
+                    food.update();
+                } else {
+                    // Cleanup eaten or sunk food
+                    if (food.mesh) scene.remove(food.mesh);
+                    foods.splice(i, 1);
+                }
+            }
+
+            // Update Bubbles
+            const positions = bubbleSystem.geometry.attributes.position.array;
+            for(let i=1; i<positions.length; i+=3){
+                positions[i] += 0.05; // Move up
+                if (positions[i] > AQUARIUM_SIZE) {
+                    positions[i] = -AQUARIUM_SIZE; // Reset to bottom
+                }
+            }
+            bubbleSystem.geometry.attributes.position.needsUpdate = true;
+
+            controls.update();
+            renderer.render(scene, camera);
+
+            // Update UI Stats
+            document.getElementById('fish-count').innerText = fishes.length;
+            document.getElementById('food-count').innerText = foods.length;
+        }
+
+        // Start
+        animate();
+
+    </script>
+</body>
+</html>

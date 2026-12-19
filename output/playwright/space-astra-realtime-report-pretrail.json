@@ -1,0 +1,1965 @@
+{
+  "checks": [
+    {
+      "name": "non-impact Run produces physical motion promptly instead of precomputing a window",
+      "pass": true,
+      "evidence": {
+        "firstMotionMs": 209.29999995231628,
+        "timeSeconds": 8328.400230703837,
+        "frontierSeconds": 60429.427357096974,
+        "requestedSeconds": 63116236.8,
+        "streaming": {
+          "segmentCount": 1,
+          "computedSeconds": 60429.427357096974,
+          "complete": false,
+          "cachedSegments": 4,
+          "cachedIntervals": [
+            {
+              "startSeconds": 0,
+              "endSeconds": 9830.275749803446
+            },
+            {
+              "startSeconds": 9830.275749803446,
+              "endSeconds": 16641.28067864303
+            },
+            {
+              "startSeconds": 16641.28067864303,
+              "endSeconds": 35003.47881542427
+            },
+            {
+              "startSeconds": 35003.47881542427,
+              "endSeconds": 60429.427357096974
+            }
+          ],
+          "climateCachedBytes": 1312,
+          "climateCheckpointBytes": 32,
+          "cachedBytes": 278960,
+          "checkpointBytes": 7104,
+          "activeStartSeconds": 0,
+          "activeEndSeconds": 9830.275749803446,
+          "pendingSeekSeconds": null,
+          "playing": true,
+          "jobKind": "forward",
+          "trailSamples": 1,
+          "sliceBudgetMs": 16,
+          "sliceCount": 4,
+          "playbackRate": 41642.00115351918,
+          "productionRate": 417309.38621875783,
+          "loadedThroughSeconds": 60429.427357096974,
+          "leadSeconds": 52101.027126393135,
+          "leadWallSeconds": 1.251165306256903
+        }
+      }
+    },
+    {
+      "name": "normal live clock advances monotonically with no prolonged buffering plateau",
+      "pass": true,
+      "evidence": {
+        "samples": 11,
+        "elapsedSeconds": 4.4165,
+        "physicalSeconds": 2150864.4638681235,
+        "rate": 487006.55810440925,
+        "backwards": 0,
+        "advancingFraction": 1,
+        "maxStallMs": 0,
+        "p95FrameMs": 766.6000000000004,
+        "maxFrameMs": 766.6000000000004,
+        "maxWorkerJobs": 1,
+        "p95LeadWallSeconds": 0.012803656480252928,
+        "maxLeadWallSeconds": 0.012803656480252928,
+        "maxModelErrorKm": 1.4901161193847656e-8,
+        "maxSpatialExcessKm": 0,
+        "maxCachedBytes": 118016,
+        "maxCachedSegments": 1,
+        "maxCheckpointBytes": 7104
+      }
+    },
+    {
+      "name": "normal live computation stays only a small amount ahead of displayed time",
+      "pass": true,
+      "evidence": {
+        "samples": 11,
+        "elapsedSeconds": 4.4165,
+        "physicalSeconds": 2150864.4638681235,
+        "rate": 487006.55810440925,
+        "backwards": 0,
+        "advancingFraction": 1,
+        "maxStallMs": 0,
+        "p95FrameMs": 766.6000000000004,
+        "maxFrameMs": 766.6000000000004,
+        "maxWorkerJobs": 1,
+        "p95LeadWallSeconds": 0.012803656480252928,
+        "maxLeadWallSeconds": 0.012803656480252928,
+        "maxModelErrorKm": 1.4901161193847656e-8,
+        "maxSpatialExcessKm": 0,
+        "maxCachedBytes": 118016,
+        "maxCachedSegments": 1,
+        "maxCheckpointBytes": 7104
+      }
+    },
+    {
+      "name": "displayed Earth follows continuous physical motion rather than slice jumps",
+      "pass": true,
+      "evidence": {
+        "samples": 11,
+        "elapsedSeconds": 4.4165,
+        "physicalSeconds": 2150864.4638681235,
+        "rate": 487006.55810440925,
+        "backwards": 0,
+        "advancingFraction": 1,
+        "maxStallMs": 0,
+        "p95FrameMs": 766.6000000000004,
+        "maxFrameMs": 766.6000000000004,
+        "maxWorkerJobs": 1,
+        "p95LeadWallSeconds": 0.012803656480252928,
+        "maxLeadWallSeconds": 0.012803656480252928,
+        "maxModelErrorKm": 1.4901161193847656e-8,
+        "maxSpatialExcessKm": 0,
+        "maxCachedBytes": 118016,
+        "maxCachedSegments": 1,
+        "maxCheckpointBytes": 7104
+      }
+    },
+    {
+      "name": "slower Worker delivery reduces simulation pace instead of accumulating a large queue",
+      "pass": true,
+      "evidence": {
+        "normalRate": 487006.55810440925,
+        "slowRate": 69008.1439418901,
+        "delayedResults": 25,
+        "samples": 17,
+        "elapsedSeconds": 5.966400000000001,
+        "physicalSeconds": 411730.1900148932,
+        "rate": 69008.1439418901,
+        "backwards": 0,
+        "advancingFraction": 1,
+        "maxStallMs": 0,
+        "p95FrameMs": 433.3000000000029,
+        "maxFrameMs": 433.3000000000029,
+        "maxWorkerJobs": 1,
+        "p95LeadWallSeconds": 0.02150500082076289,
+        "maxLeadWallSeconds": 0.02150500082076289,
+        "maxModelErrorKm": 4.656612873077393e-10,
+        "maxSpatialExcessKm": 0,
+        "maxCachedBytes": 121592,
+        "maxCachedSegments": 1,
+        "maxCheckpointBytes": 7104
+      }
+    },
+    {
+      "name": "after adapting to Worker latency playback remains smooth and bounded",
+      "pass": true,
+      "evidence": {
+        "samples": 17,
+        "elapsedSeconds": 5.966400000000001,
+        "physicalSeconds": 411730.1900148932,
+        "rate": 69008.1439418901,
+        "backwards": 0,
+        "advancingFraction": 1,
+        "maxStallMs": 0,
+        "p95FrameMs": 433.3000000000029,
+        "maxFrameMs": 433.3000000000029,
+        "maxWorkerJobs": 1,
+        "p95LeadWallSeconds": 0.02150500082076289,
+        "maxLeadWallSeconds": 0.02150500082076289,
+        "maxModelErrorKm": 4.656612873077393e-10,
+        "maxSpatialExcessKm": 0,
+        "maxCachedBytes": 121592,
+        "maxCachedSegments": 1,
+        "maxCheckpointBytes": 7104
+      }
+    },
+    {
+      "name": "Pause holds physical time and stops new forward work after the in-flight slice",
+      "pass": true,
+      "evidence": {
+        "pauseStart": {
+          "timeSeconds": 5407751.14140613,
+          "frontier": 5452371.993644827,
+          "segments": 1,
+          "deliveries": 214
+        },
+        "settledFrontier": 5479040.296982345,
+        "finalFrontier": 5479040.296982345,
+        "timeSeconds": 5407751.14140613,
+        "streaming": {
+          "segmentCount": 1,
+          "computedSeconds": 5479040.296982345,
+          "complete": false,
+          "cachedSegments": 3,
+          "cachedIntervals": [
+            {
+              "startSeconds": 5398779.536443101,
+              "endSeconds": 5425702.635381317
+            },
+            {
+              "startSeconds": 5425702.635381317,
+              "endSeconds": 5452371.993644827
+            },
+            {
+              "startSeconds": 5452371.993644827,
+              "endSeconds": 5479040.296982345
+            }
+          ],
+          "climateCachedBytes": 1648,
+          "climateCheckpointBytes": 32,
+          "cachedBytes": 357624,
+          "checkpointBytes": 7104,
+          "activeStartSeconds": 5398779.536443101,
+          "activeEndSeconds": 5425702.635381317,
+          "pendingSeekSeconds": null,
+          "playing": false,
+          "jobKind": null,
+          "trailSamples": 42,
+          "sliceBudgetMs": 16,
+          "sliceCount": 215,
+          "playbackRate": 327251.2150045595,
+          "productionRate": 808676.5357933112,
+          "loadedThroughSeconds": 5479040.296982345,
+          "leadSeconds": 71289.15557621513,
+          "leadWallSeconds": 0.2178422945663376
+        }
+      }
+    },
+    {
+      "name": "paused history seek returns to exact initial state without resetting computed history",
+      "pass": true,
+      "evidence": {
+        "initialErrorKm": 0,
+        "timeSeconds": 0,
+        "frontier": 5479040.296982345,
+        "generation": 3
+      }
+    },
+    {
+      "name": "replaying computed history resumes the same experiment",
+      "pass": true,
+      "evidence": {
+        "timeSeconds": 147418.51248588134,
+        "generation": 3
+      }
+    },
+    {
+      "name": "Clear terminates live computation and prevents stale revival",
+      "pass": true,
+      "evidence": {
+        "phase": "idle",
+        "generation": 4
+      }
+    },
+    {
+      "name": "live slices stop at the real first contact with physical positions and time",
+      "pass": true,
+      "evidence": {
+        "collision": {
+          "branch": "actual",
+          "pair": [
+            5,
+            36
+          ],
+          "contactDistanceKm": 69911.5,
+          "timeSeconds": 85326.61512666469,
+          "ids": [
+            "jupiter",
+            "visitor"
+          ]
+        },
+        "timeSeconds": 85326.61512666469,
+        "distanceKm": 69911.49999999924,
+        "radiiKm": 69911.5,
+        "status": "contact",
+        "phase": "limited"
+      }
+    },
+    {
+      "name": "time-sliced contact agrees with an independent one-shot solve",
+      "pass": true,
+      "evidence": {
+        "referenceContact": {
+          "branch": "actual",
+          "pair": [
+            5,
+            36
+          ],
+          "contactDistanceKm": 69911.5,
+          "timeSeconds": 85326.6151266454,
+          "ids": [
+            "jupiter",
+            "visitor"
+          ]
+        },
+        "liveContact": {
+          "branch": "actual",
+          "pair": [
+            5,
+            36
+          ],
+          "contactDistanceKm": 69911.5,
+          "timeSeconds": 85326.61512666469,
+          "ids": [
+            "jupiter",
+            "visitor"
+          ]
+        },
+        "timeErrorSeconds": 1.9295839592814445e-8
+      }
+    },
+    {
+      "name": "realtime browser checks have no uncaught or console errors",
+      "pass": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "evidence": {
+    "sourceHash": "24013bf532016f37a2bd61a5c8601f30abcfd432837fd75fac3a90df73bc567a",
+    "normal": [
+      {
+        "wallMs": 7284.2,
+        "timeSeconds": 243720.00879757182,
+        "frontierSeconds": 246170.0311982169,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 46496,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 316099.32559702976,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -84260367.26226209,
+            -7690.097782606398,
+            -120788284.03519657
+          ],
+          "velocityKmS": [
+            -24.896056539982116,
+            -0.0017130594054631772,
+            17.162377960354036
+          ]
+        }
+      },
+      {
+        "wallMs": 7834.1,
+        "timeSeconds": 412848.0322998949,
+        "frontierSeconds": 415511.46183738526,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 110864,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 471424.27365165344,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -88419503.289571,
+            -8038.766473334912,
+            -117814948.85799754
+          ],
+          "velocityKmS": [
+            -24.28267805184855,
+            -0.0023856709555687182,
+            17.994411618264586
+          ]
+        }
+      },
+      {
+        "wallMs": 8234.1,
+        "timeSeconds": 615839.9031000806,
+        "frontierSeconds": 623349.324808625,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 107288,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 600840.4718837566,
+        "modelErrorKm": 1.4901161193847656e-8,
+        "earth": {
+          "positionKm": [
+            -93271072.08111846,
+            -8594.448660918384,
+            -114063492.86950903
+          ],
+          "velocityKmS": [
+            -23.51188622206927,
+            -0.0030864485751999787,
+            18.961512939493495
+          ]
+        }
+      },
+      {
+        "wallMs": 8667.4,
+        "timeSeconds": 847691.6138480431,
+        "frontierSeconds": 854132.4990209285,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 107288,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 709031.35150163,
+        "modelErrorKm": 1.4901161193847656e-8,
+        "earth": {
+          "positionKm": [
+            -98616157.18114221,
+            -9413.632114111268,
+            -109543127.9411562
+          ],
+          "velocityKmS": [
+            -22.588411468564598,
+            -0.004033062622221504,
+            20.02487874111946
+          ]
+        }
+      },
+      {
+        "wallMs": 9034.1,
+        "timeSeconds": 1047540.407206482,
+        "frontierSeconds": 1057414.907219447,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 771225.0034351029,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -103047838.80287297,
+            -10328.647441788375,
+            -105452488.31391118
+          ],
+          "velocityKmS": [
+            -21.756336665518,
+            -0.0051842685307512395,
+            20.90720681899029
+          ]
+        }
+      },
+      {
+        "wallMs": 9500.7,
+        "timeSeconds": 1261106.3043031548,
+        "frontierSeconds": 1265571.4603605054,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 114440,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 827514.5270210276,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -107595989.70739612,
+            -11601.578339377711,
+            -100889857.16529094
+          ],
+          "velocityKmS": [
+            -20.829629881065514,
+            -0.00679595984497965,
+            21.81464187426161
+          ]
+        }
+      },
+      {
+        "wallMs": 9884.1,
+        "timeSeconds": 1492917.5009627303,
+        "frontierSeconds": 1502819.6571665464,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 872335.7412015386,
+        "modelErrorKm": 1.4901161193847656e-8,
+        "earth": {
+          "positionKm": [
+            -112303703.17655544,
+            -13412.286189816276,
+            -95722989.30282731
+          ],
+          "velocityKmS": [
+            -19.779521711442992,
+            -0.008867981757667278,
+            22.755715518981948
+          ]
+        }
+      },
+      {
+        "wallMs": 10267.4,
+        "timeSeconds": 1701784.112012995,
+        "frontierSeconds": 1710713.9126395304,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 903493.6248146915,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -116332756.1633836,
+            -15473.298807887404,
+            -90885192.40089989
+          ],
+          "velocityKmS": [
+            -18.794608858882263,
+            -0.010878759577161723,
+            23.561698612335157
+          ]
+        }
+      },
+      {
+        "wallMs": 11034,
+        "timeSeconds": 1913935.520970684,
+        "frontierSeconds": 1917276.4831444088,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 925863.1103815119,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -120210725.64213784,
+            -17999.69279562139,
+            -85803517.10359849
+          ],
+          "velocityKmS": [
+            -17.757935657634093,
+            -0.01292858073179561,
+            24.336893730230912
+          ]
+        }
+      },
+      {
+        "wallMs": 11434,
+        "timeSeconds": 2126813.1001255787,
+        "frontierSeconds": 2134688.230828432,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 880517.2552638197,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -123877149.92205721,
+            -20960.67397703358,
+            -80544072.88807963
+          ],
+          "velocityKmS": [
+            -16.682714943790486,
+            -0.014856293418439477,
+            25.067884736922025
+          ]
+        }
+      },
+      {
+        "wallMs": 11850.6,
+        "timeSeconds": 2331502.152172309,
+        "frontierSeconds": 2338064.728832457,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 103712,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 896262.7815967253,
+        "modelErrorKm": 3.637978807091713e-12,
+        "earth": {
+          "positionKm": [
+            -127183451.7973229,
+            -24170.496790577992,
+            -75345026.43897362
+          ],
+          "velocityKmS": [
+            -15.618112187404458,
+            -0.016455598017836696,
+            25.72364168705215
+          ]
+        }
+      },
+      {
+        "wallMs": 12250.6,
+        "timeSeconds": 2563712.4961680183,
+        "frontierSeconds": 2572302.8175009666,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 921242.1176093682,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -130666781.86290662,
+            -28164.241082914785,
+            -69290976.18748978
+          ],
+          "velocityKmS": [
+            -14.378135745655538,
+            -0.01787028497048204,
+            26.408496350553552
+          ]
+        }
+      }
+    ],
+    "slow": [
+      {
+        "wallMs": 15350.5,
+        "timeSeconds": 4571713.377181505,
+        "frontierSeconds": 4590205.869188854,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 978874.6275194639,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148134362.4839153,
+            -76935.70162441877,
+            -12149776.84214008
+          ],
+          "velocityKmS": [
+            -2.8160899567439053,
+            -0.03329445188168148,
+            29.740151468892574
+          ]
+        }
+      },
+      {
+        "wallMs": 15667.1,
+        "timeSeconds": 4611551.838613959,
+        "frontierSeconds": 4614618.725998039,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 225304,
+        "cachedSegments": 2,
+        "checkpointBytes": 7104,
+        "playbackRate": 291295.04185877217,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148241776.0774866,
+            -78268.97202033193,
+            -10964603.990950432
+          ],
+          "velocityKmS": [
+            -2.576337239056268,
+            -0.03363745634893851,
+            29.7584383165798
+          ]
+        }
+      },
+      {
+        "wallMs": 16033.8,
+        "timeSeconds": 4659111.082591886,
+        "frontierSeconds": 4661460.977967207,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 325440,
+        "cachedSegments": 3,
+        "checkpointBytes": 7104,
+        "playbackRate": 233322.46869587095,
+        "modelErrorKm": 1.4551915228366852e-11,
+        "earth": {
+          "positionKm": [
+            -148357494.33227593,
+            -79878.17933613414,
+            -9548847.721562965
+          ],
+          "velocityKmS": [
+            -2.2899052882971893,
+            -0.03403132214694372,
+            29.77761205798511
+          ]
+        }
+      },
+      {
+        "wallMs": 16400.5,
+        "timeSeconds": 4706196.680299168,
+        "frontierSeconds": 4708523.172880673,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 325440,
+        "cachedSegments": 3,
+        "checkpointBytes": 7104,
+        "playbackRate": 128743.94034618694,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148458635.86784422,
+            -81489.39903228442,
+            -8146360.416635278
+          ],
+          "velocityKmS": [
+            -2.006138597781696,
+            -0.034403574878702624,
+            29.793728067185942
+          ]
+        }
+      },
+      {
+        "wallMs": 16783.8,
+        "timeSeconds": 4741462.072254198,
+        "frontierSeconds": 4754275.926959607,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 103712,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 92004.67507182193,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148525634.1948289,
+            -82707.39028357553,
+            -7095488.466218603
+          ],
+          "velocityKmS": [
+            -1.7935146727635134,
+            -0.0346704219082479,
+            29.803920138438933
+          ]
+        }
+      },
+      {
+        "wallMs": 17183.7,
+        "timeSeconds": 4777152.215157421,
+        "frontierSeconds": 4780951.382302184,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 89247.66917535155,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148585804.12632665,
+            -83949.44441852986,
+            -6031622.645413867
+          ],
+          "velocityKmS": [
+            -1.5782732594223128,
+            -0.03492987701302289,
+            29.812590569267737
+          ]
+        }
+      },
+      {
+        "wallMs": 17533.8,
+        "timeSeconds": 4805742.812880986,
+        "frontierSeconds": 4807377.02897574,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 88094.48388985792,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148628462.70764259,
+            -84950.98776818073,
+            -5179178.136143315
+          ],
+          "velocityKmS": [
+            -1.4058228060004723,
+            -0.035130013253393925,
+            29.8183397825802
+          ]
+        }
+      },
+      {
+        "wallMs": 17967.1,
+        "timeSeconds": 4833289.186686435,
+        "frontierSeconds": 4834054.43025543,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 121592,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 87755.47270797157,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148664899.47416234,
+            -85921.27400012883,
+            -4357726.325482713
+          ],
+          "velocityKmS": [
+            -1.2396622978733556,
+            -0.035316419489516554,
+            29.82287059310485
+          ]
+        }
+      },
+      {
+        "wallMs": 18400.4,
+        "timeSeconds": 4856578.998668388,
+        "frontierSeconds": 4857225.994130229,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 107288,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 82802.40668677619,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148692135.05679697,
+            -86745.57430813498,
+            -3663120.2924202196
+          ],
+          "velocityKmS": [
+            -1.0991796023624634,
+            -0.03546919517159488,
+            29.825928561049825
+          ]
+        }
+      },
+      {
+        "wallMs": 18783.7,
+        "timeSeconds": 4882783.78203806,
+        "frontierSeconds": 4883904.131000376,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 82931.86607611159,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148718867.8978237,
+            -87677.23343843869,
+            -2881502.349926149
+          ],
+          "velocityKmS": [
+            -0.9411256225276275,
+            -0.03563594650207437,
+            29.828522602279676
+          ]
+        }
+      },
+      {
+        "wallMs": 19183.7,
+        "timeSeconds": 4909348.858411555,
+        "frontierSeconds": 4910331.599052458,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 83144.81345406517,
+        "modelErrorKm": 2.332849477807962e-10,
+        "earth": {
+          "positionKm": [
+            -148741740.98805797,
+            -88626.09087554441,
+            -2089080.551607596
+          ],
+          "velocityKmS": [
+            -0.7809211767037815,
+            -0.03579962838115737,
+            29.830237584988716
+          ]
+        }
+      },
+      {
+        "wallMs": 19550.3,
+        "timeSeconds": 4935705.869900521,
+        "frontierSeconds": 4937009.305421346,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 83413.75763735191,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148760229.36813807,
+            -89571.74613816963,
+            -1302832.2071962892
+          ],
+          "velocityKmS": [
+            -0.6220044701872415,
+            -0.03595694894422492,
+            29.831029939655416
+          ]
+        }
+      },
+      {
+        "wallMs": 19933.6,
+        "timeSeconds": 4962298.975699503,
+        "frontierSeconds": 4963435.926845649,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 83683.0677664816,
+        "modelErrorKm": 5.820766091346741e-11,
+        "earth": {
+          "positionKm": [
+            -148774638.90055478,
+            -90530.00993380402,
+            -509531.9870962021
+          ],
+          "velocityKmS": [
+            -0.46170811464356987,
+            -0.03611086123472328,
+            29.83091318948028
+          ]
+        }
+      },
+      {
+        "wallMs": 20317,
+        "timeSeconds": 4988973.361346606,
+        "frontierSeconds": 4990112.796961126,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 83990.32136989152,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148784810.84059232,
+            -91495.25357347839,
+            286177.4837627341
+          ],
+          "velocityKmS": [
+            -0.3009766510932055,
+            -0.03626074433382778,
+            29.82987384686801
+          ]
+        }
+      },
+      {
+        "wallMs": 20700.2,
+        "timeSeconds": 5015647.633068864,
+        "frontierSeconds": 5016789.045781213,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 84310.03042743506,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148790696.20029572,
+            -92464.43549349495,
+            1081843.5455486446
+          ],
+          "velocityKmS": [
+            -0.14031123139083493,
+            -0.03640652883809468,
+            29.827913785568434
+          ]
+        }
+      },
+      {
+        "wallMs": 21066.9,
+        "timeSeconds": 5042154.859859759,
+        "frontierSeconds": 5043464.578106699,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 84603.01342698466,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148792300.2158239,
+            -93431.35121310978,
+            1872462.9599022882
+          ],
+          "velocityKmS": [
+            0.019273205145650694,
+            -0.03654778519606436,
+            29.825057388095626
+          ]
+        }
+      },
+      {
+        "wallMs": 21416.9,
+        "timeSeconds": 5068386.799420831,
+        "frontierSeconds": 5069887.518000179,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 84854.43444843851,
+        "modelErrorKm": 1.4551915228366852e-11,
+        "earth": {
+          "positionKm": [
+            -148789724.17303306,
+            -94391.86974884405,
+            2654785.2694882066
+          ],
+          "velocityKmS": [
+            0.17711732433878094,
+            -0.03668449437748905,
+            29.821342902117177
+          ]
+        }
+      },
+      {
+        "wallMs": 21750.3,
+        "timeSeconds": 5094809.912977998,
+        "frontierSeconds": 5096560.694942839,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 85089.19990745645,
+        "modelErrorKm": 4.656612873077393e-10,
+        "earth": {
+          "positionKm": [
+            -148782944.62684843,
+            -95362.9784419976,
+            3442698.789205571
+          ],
+          "velocityKmS": [
+            0.33601914648216546,
+            -0.036819599644340784,
+            29.816713005858784
+          ]
+        }
+      },
+      {
+        "wallMs": 22100.2,
+        "timeSeconds": 5117622.947357375,
+        "frontierSeconds": 5118929.222122753,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 96560,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 80477.37177082886,
+        "modelErrorKm": 1.4551915228366852e-11,
+        "earth": {
+          "positionKm": [
+            -148773714.91144028,
+            -96204.2590128866,
+            4122856.0083212284
+          ],
+          "velocityKmS": [
+            0.47312932450981143,
+            -0.03693454669873515,
+            29.812002272887838
+          ]
+        }
+      },
+      {
+        "wallMs": 22466.9,
+        "timeSeconds": 5143796.506207695,
+        "frontierSeconds": 5145089.7379698865,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 114440,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 80589.64799295075,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148759273.85705104,
+            -97172.67709034261,
+            4903062.760188347
+          ],
+          "velocityKmS": [
+            0.6303363942235031,
+            -0.037064957008877186,
+            29.805787916177582
+          ]
+        }
+      },
+      {
+        "wallMs": 22816.9,
+        "timeSeconds": 5167856.522554777,
+        "frontierSeconds": 5169232.986291567,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 107288,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 80203.36316288795,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148742370.4822172,
+            -98065.8926986709,
+            5620114.107535318
+          ],
+          "velocityKmS": [
+            0.7747478336267328,
+            -0.037183889766514,
+            29.799316616375762
+          ]
+        }
+      },
+      {
+        "wallMs": 23150.2,
+        "timeSeconds": 5193926.211260237,
+        "frontierSeconds": 5195655.11104876,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 118016,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 80395.24401477145,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148720134.67818975,
+            -99036.93869492423,
+            6396872.8282744605
+          ],
+          "velocityKmS": [
+            0.9311056814086226,
+            -0.03731223282975296,
+            29.79148968380324
+          ]
+        }
+      },
+      {
+        "wallMs": 23500.2,
+        "timeSeconds": 5217473.00289588,
+        "frontierSeconds": 5218820.105255939,
+        "phase": "running",
+        "playing": true,
+        "computing": true,
+        "workerJobs": 1,
+        "jobKind": "forward",
+        "segmentCount": 1,
+        "cachedBytes": 103712,
+        "cachedSegments": 1,
+        "checkpointBytes": 7104,
+        "playbackRate": 78823.42414104108,
+        "modelErrorKm": 0,
+        "earth": {
+          "positionKm": [
+            -148696548.489235,
+            -99916.88609750452,
+            7098276.417376253
+          ],
+          "velocityKmS": [
+            1.0722229526718963,
+            -0.03742811907750935,
+            29.783696301557026
+          ]
+        }
+      }
+    ],
+    "contactInput": {
+      "bodies": [
+        {
+          "id": "sun",
+          "name": "Sun",
+          "muKm3S2": 132712440041.27942,
+          "radiusKm": 695700,
+          "positionKm": [
+            0,
+            0,
+            0
+          ],
+          "velocityKmS": [
+            0.009381595411108435,
+            -0.00020591798541378376,
+            -0.0060541408656477076
+          ],
+          "parentIndex": -1
+        },
+        {
+          "id": "mercury",
+          "name": "Mercury",
+          "muKm3S2": 22031.868551,
+          "radiusKm": 2439.4,
+          "positionKm": [
+            53865543.00343858,
+            -5680269.451121533,
+            9054193.199806653
+          ],
+          "velocityKmS": [
+            -1.3472681114189207,
+            4.228296254400619,
+            -50.22426915222447
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "venus",
+          "name": "Venus",
+          "muKm3S2": 324858.592,
+          "radiusKm": 6051.8,
+          "positionKm": [
+            -107091754.18275551,
+            6306401.117404141,
+            -9254880.242960354
+          ],
+          "velocityKmS": [
+            -3.200583826523504,
+            -0.29656629266705675,
+            35.0401207369367
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "earth",
+          "name": "Earth",
+          "muKm3S2": 398600.435507,
+          "radiusKm": 6371.0084,
+          "positionKm": [
+            -75847023.0441417,
+            -7953.5075713994365,
+            -126171529.55572532
+          ],
+          "velocityKmS": [
+            -25.993755397297807,
+            0.0017873092065281034,
+            15.449292707842242
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "mars",
+          "name": "Mars",
+          "muKm3S2": 42828.37362,
+          "radiusKm": 3389.5,
+          "positionKm": [
+            -183181437.1817223,
+            7988662.339489538,
+            -166864032.50944954
+          ],
+          "velocityKmS": [
+            -15.395978088980366,
+            0.045438551024909915,
+            15.840282257410419
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "jupiter",
+          "name": "Jupiter",
+          "muKm3S2": 126686531.9,
+          "radiusKm": 69911,
+          "positionKm": [
+            -612639740.6242578,
+            11577893.742804049,
+            -512525459.3666867
+          ],
+          "velocityKmS": [
+            -8.539578170846537,
+            0.23031257395899424,
+            9.413675483581702
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "saturn",
+          "name": "Saturn",
+          "muKm3S2": 37931206.23,
+          "radiusKm": 58232,
+          "positionKm": [
+            1358905855.4712033,
+            -60293807.103821285,
+            -357542472.51102763
+          ],
+          "velocityKmS": [
+            -2.9704731512372926,
+            -0.04410507486189678,
+            -9.324077053132207
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "uranus",
+          "name": "Uranus",
+          "muKm3S2": 5793951.3,
+          "radiusKm": 25362,
+          "positionKm": [
+            1275915119.9871354,
+            -6854171.242080447,
+            -2609320350.7820954
+          ],
+          "velocityKmS": [
+            -6.1580773842309995,
+            0.08976328912225359,
+            -2.679780925308439
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "neptune",
+          "name": "Neptune",
+          "muKm3S2": 6835099.97,
+          "radiusKm": 24622,
+          "positionKm": [
+            4460475059.6447315,
+            -108122415.90654795,
+            -258919686.43840826
+          ],
+          "velocityKmS": [
+            -0.34180003905634704,
+            -0.10474983508293562,
+            -5.46356133009942
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "pluto",
+          "name": "Pluto",
+          "muKm3S2": 869.3,
+          "radiusKm": 1188.3,
+          "positionKm": [
+            3001875851.40345,
+            -399438324.9687307,
+            4386816777.801541
+          ],
+          "velocityKmS": [
+            4.650263165536177,
+            -1.542904470282773,
+            -1.8604875402493164
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "ceres",
+          "name": "Ceres",
+          "muKm3S2": 62.62888864440993,
+          "radiusKm": 469.7,
+          "positionKm": [
+            -330521626.1328087,
+            54269358.93703122,
+            210876094.48244727
+          ],
+          "velocityKmS": [
+            8.742406038324464,
+            -2.126393697977819,
+            16.398471223702394
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "vesta",
+          "name": "Vesta",
+          "muKm3S2": 17.288232879171513,
+          "radiusKm": 262.7,
+          "positionKm": [
+            76367604.08760409,
+            -20533425.748286538,
+            -376282227.7942466
+          ],
+          "velocityKmS": [
+            -17.257684467103182,
+            1.995720166057829,
+            -3.5069795346235066
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "pallas",
+          "name": "Pallas",
+          "muKm3S2": 13.665878145967422,
+          "radiusKm": 256,
+          "positionKm": [
+            -277685816.0195319,
+            -79399900.85108823,
+            -148507355.54838893
+          ],
+          "velocityKmS": [
+            -12.911599171176956,
+            11.048290181169017,
+            14.419182228833112
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "eros",
+          "name": "Eros",
+          "muKm3S2": 0.0004463,
+          "radiusKm": 8.42,
+          "positionKm": [
+            237489359.29925555,
+            34292764.79718045,
+            29553395.68030086
+          ],
+          "velocityKmS": [
+            -1.9718399441954044,
+            2.0574290430190416,
+            -21.937658264177802
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "bennu",
+          "name": "Bennu",
+          "muKm3S2": 4.892e-9,
+          "radiusKm": 0.246,
+          "positionKm": [
+            132065365.9292952,
+            4920067.615705003,
+            -51357125.614539534
+          ],
+          "velocityKmS": [
+            -15.843904420101142,
+            3.0895339786465157,
+            -28.704318825645995
+          ],
+          "parentIndex": 0
+        },
+        {
+          "id": "moon",
+          "name": "Moon",
+          "muKm3S2": 4902.800118,
+          "radiusKm": 1737.4,
+          "positionKm": [
+            -75964118.30688219,
+            8992.081002523151,
+            -126508774.00307788
+          ],
+          "velocityKmS": [
+            -27.030667495172995,
+            -0.08487419891770122,
+            15.80849633211386
+          ],
+          "parentIndex": 3
+        },
+        {
+          "id": "phobos",
+          "name": "Phobos",
+          "muKm3S2": 0.0007087,
+          "radiusKm": 11.08,
+          "positionKm": [
+            -183176225.13620153,
+            7990929.214302442,
+            -166856432.0687524
+          ],
+          "velocityKmS": [
+            -13.868975331083373,
+            0.7461485245570164,
+            14.5611439790435
+          ],
+          "parentIndex": 4
+        },
+        {
+          "id": "deimos",
+          "name": "Deimos",
+          "muKm3S2": 0.0000962,
+          "radiusKm": 6.2,
+          "positionKm": [
+            -183180376.8937357,
+            7989365.350326178,
+            -166840609.05129337
+          ],
+          "velocityKmS": [
+            -14.158115669538155,
+            0.5822695971152684,
+            15.768401777511455
+          ],
+          "parentIndex": 4
+        },
+        {
+          "id": "io",
+          "name": "Io",
+          "muKm3S2": 5959.91547,
+          "radiusKm": 1821.49,
+          "positionKm": [
+            -612512649.2349119,
+            11584549.998728042,
+            -512929413.8050975
+          ],
+          "velocityKmS": [
+            -24.985601190486353,
+            -0.6674071918741954,
+            4.2279341361290586
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "europa",
+          "name": "Europa",
+          "muKm3S2": 3202.7121,
+          "radiusKm": 1560.8,
+          "positionKm": [
+            -613294647.329345,
+            11541274.46016566,
+            -512363857.5462956
+          ],
+          "velocityKmS": [
+            -5.196628767643221,
+            0.5241867298214358,
+            22.647081017757763
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "ganymede",
+          "name": "Ganymede",
+          "muKm3S2": 9887.83275,
+          "radiusKm": 2631.2,
+          "positionKm": [
+            -613559176.2113189,
+            11523931.798452161,
+            -513071412.3483252
+          ],
+          "velocityKmS": [
+            -14.089346922587794,
+            -0.0799208775209815,
+            18.763469246312134
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "callisto",
+          "name": "Callisto",
+          "muKm3S2": 7179.2834,
+          "radiusKm": 2410.3,
+          "positionKm": [
+            -612916471.1162788,
+            11557418.338907262,
+            -510653489.4139993
+          ],
+          "velocityKmS": [
+            -0.48652980231029297,
+            0.7031846641699899,
+            10.653040079662228
+          ],
+          "parentIndex": 5
+        },
+        {
+          "id": "mimas",
+          "name": "Mimas",
+          "muKm3S2": 2.50349,
+          "radiusKm": 198.2,
+          "positionKm": [
+            1359070220.2654753,
+            -60210646.95844674,
+            -357503058.9812934
+          ],
+          "velocityKmS": [
+            -0.3597132061548289,
+            1.7025809435145831,
+            -23.06976106259661
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "enceladus",
+          "name": "Enceladus",
+          "muKm3S2": 7.21037,
+          "radiusKm": 252.1,
+          "positionKm": [
+            1358696806.835381,
+            -60399068.276783906,
+            -357498642.5397636
+          ],
+          "velocityKmS": [
+            -0.8413849419381538,
+            1.0258005680986997,
+            3.078500254762778
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "tethys",
+          "name": "Tethys",
+          "muKm3S2": 41.21353,
+          "radiusKm": 531.1,
+          "positionKm": [
+            1358688060.0640476,
+            -60399138.89732254,
+            -357374196.32241595
+          ],
+          "velocityKmS": [
+            2.887041631972751,
+            2.731501575379809,
+            -0.006489874677268034
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "dione",
+          "name": "Dione",
+          "muKm3S2": 73.11607,
+          "radiusKm": 561.4,
+          "positionKm": [
+            1359224838.2747679,
+            -60133293.2258784,
+            -357419769.7199177
+          ],
+          "velocityKmS": [
+            -0.07751151012663172,
+            1.40799725559279,
+            -18.810715212012685
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "rhea",
+          "name": "Rhea",
+          "muKm3S2": 153.94175,
+          "radiusKm": 763.5,
+          "positionKm": [
+            1359207554.3011506,
+            -60139394.92143441,
+            -357138236.85390884
+          ],
+          "velocityKmS": [
+            2.850299647696875,
+            2.8451052691059404,
+            -14.766141722276712
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "titan",
+          "name": "Titan",
+          "muKm3S2": 8978.1371,
+          "radiusKm": 2574.76,
+          "positionKm": [
+            1359527910.30127,
+            -59972792.457231514,
+            -356560544.759571
+          ],
+          "velocityKmS": [
+            1.2076933638056784,
+            2.0642122602491417,
+            -12.482272781972002
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "iapetus",
+          "name": "Iapetus",
+          "muKm3S2": 120.51511,
+          "radiusKm": 734.3,
+          "positionKm": [
+            1361045760.6847696,
+            -58381317.01983488,
+            -359603065.2764325
+          ],
+          "velocityKmS": [
+            -4.319970488618787,
+            -1.303260949716579,
+            -12.047667233442908
+          ],
+          "parentIndex": 6
+        },
+        {
+          "id": "miranda",
+          "name": "Miranda",
+          "muKm3S2": 4.3,
+          "radiusKm": 235.8,
+          "positionKm": [
+            1275894444.8755984,
+            -6734054.822404777,
+            -2609363614.774263
+          ],
+          "velocityKmS": [
+            -5.410705161793767,
+            -2.0307595777035004,
+            -8.948657246662584
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "ariel",
+          "name": "Ariel",
+          "muKm3S2": 83.5,
+          "radiusKm": 578.9,
+          "positionKm": [
+            1275889209.7721543,
+            -6665265.641488261,
+            -2609317250.2494874
+          ],
+          "velocityKmS": [
+            -6.1699915717785,
+            0.1753911476804506,
+            -8.193046262685469
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "umbriel",
+          "name": "Umbriel",
+          "muKm3S2": 85.1,
+          "radiusKm": 584.7,
+          "positionKm": [
+            1275885161.001546,
+            -6638923.372009194,
+            -2609473168.9237533
+          ],
+          "velocityKmS": [
+            -5.795349500622554,
+            -2.5881685611168836,
+            -6.492740217701048
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "titania",
+          "name": "Titania",
+          "muKm3S2": 226.9,
+          "radiusKm": 788.9,
+          "positionKm": [
+            1275857899.614027,
+            -6435408.935214932,
+            -2609430513.9908423
+          ],
+          "velocityKmS": [
+            -6.038851842812863,
+            -0.8212816999592955,
+            -6.202475369471554
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "oberon",
+          "name": "Oberon",
+          "muKm3S2": 205.3,
+          "radiusKm": 761.4,
+          "positionKm": [
+            1275962741.7959583,
+            -7208233.775227611,
+            -2609782459.4390655
+          ],
+          "velocityKmS": [
+            -5.822644372000376,
+            -2.3766763716254564,
+            -0.7516718502188047
+          ],
+          "parentIndex": 7
+        },
+        {
+          "id": "proteus",
+          "name": "Proteus",
+          "muKm3S2": 2.58342,
+          "radiusKm": 208,
+          "positionKm": [
+            4460540809.6352825,
+            -108087100.70524871,
+            -259010558.08336374
+          ],
+          "velocityKmS": [
+            -5.5268734355515905,
+            -2.908371311951526,
+            -10.302815703320304
+          ],
+          "parentIndex": 8
+        },
+        {
+          "id": "triton",
+          "name": "Triton",
+          "muKm3S2": 1428.49546,
+          "radiusKm": 1352.6,
+          "positionKm": [
+            4460234426.580667,
+            -108103056.5076564,
+            -259179638.14591196
+          ],
+          "velocityKmS": [
+            2.824478678843995,
+            0.9482881438738984,
+            -8.316111037944943
+          ],
+          "parentIndex": 8
+        },
+        {
+          "id": "visitor",
+          "name": "Shoemaker-Levy 9 fragment",
+          "muKm3S2": 2.0690329999999998e-8,
+          "radiusKm": 0.5,
+          "positionKm": [
+            -610885296.6187449,
+            11260377.350853857,
+            -512578775.3830313
+          ],
+          "velocityKmS": [
+            -23.84941626912501,
+            2.198590456687617,
+            11.358051425193137
+          ],
+          "parentIndex": -1
+        }
+      ],
+      "visitorIndex": 36,
+      "targetIndex": 5,
+      "durationSeconds": 172800,
+      "referenceOffsetSeconds": 86400,
+      "relativeTolerance": 1e-10,
+      "positionToleranceKm": 0.001,
+      "velocityToleranceKmS": 1e-10,
+      "frameVelocityToleranceKmS": 0.0002,
+      "maxSteps": 450000,
+      "maxStoredFrames": 84000,
+      "maxWallMs": 30000
+    },
+    "contact": {
+      "collision": {
+        "branch": "actual",
+        "pair": [
+          5,
+          36
+        ],
+        "contactDistanceKm": 69911.5,
+        "timeSeconds": 85326.61512666469,
+        "ids": [
+          "jupiter",
+          "visitor"
+        ]
+      },
+      "timeSeconds": 85326.61512666469,
+      "distanceKm": 69911.49999999924,
+      "radiiKm": 69911.5,
+      "status": "contact",
+      "phase": "limited"
+    }
+  }
+}

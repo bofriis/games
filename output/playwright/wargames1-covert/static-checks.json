@@ -1,0 +1,157 @@
+{
+  "sha256": "7331fca76618e0a84ad4daef3fe7ee71732852e09f156e587c66257860bd4628",
+  "bytes": 2912522,
+  "checks": [
+    {
+      "name": "Existing script roster and DOM IDs preserved",
+      "passed": true
+    },
+    {
+      "name": "DOM IDs unique",
+      "passed": true
+    },
+    {
+      "name": "land-data JSON parses",
+      "passed": true
+    },
+    {
+      "name": "country-data JSON parses",
+      "passed": true
+    },
+    {
+      "name": "research-data JSON parses",
+      "passed": true
+    },
+    {
+      "name": "geopolitics-data JSON parses",
+      "passed": true
+    },
+    {
+      "name": "geopolitics-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "space-data JSON parses",
+      "passed": true
+    },
+    {
+      "name": "space-data-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "world-data JSON parses",
+      "passed": true
+    },
+    {
+      "name": "world-data-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "strategic-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "campaign-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "space-core executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "space-view executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "strategic-globe executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "app executable syntax",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "name": "land-data preserved byte for byte",
+      "passed": true
+    },
+    {
+      "name": "country-data preserved byte for byte",
+      "passed": true
+    },
+    {
+      "name": "earth-data preserved byte for byte",
+      "passed": true
+    },
+    {
+      "name": "atmosphere-data preserved byte for byte",
+      "passed": true
+    },
+    {
+      "name": "geopolitics-core preserved byte for byte",
+      "passed": true
+    },
+    {
+      "name": "space-data-core preserved byte for byte",
+      "passed": true
+    },
+    {
+      "name": "space-data preserved byte for byte",
+      "passed": true
+    },
+    {
+      "name": "space-core preserved byte for byte",
+      "passed": true
+    },
+    {
+      "name": "space-view preserved byte for byte",
+      "passed": true
+    },
+    {
+      "name": "Durable components reproduce final HTML byte for byte",
+      "passed": true
+    },
+    {
+      "name": "All country identities, territory and polar geography preserved",
+      "passed": true
+    },
+    {
+      "name": "All197 economies and numerical capability priors preserved",
+      "passed": true
+    },
+    {
+      "name": "Israel remains one national economy and one existing regional anchor",
+      "passed": true
+    },
+    {
+      "name": "Seven new primary references resolve all five findings",
+      "passed": true
+    },
+    {
+      "name": "Public context survives world export metadata",
+      "passed": true
+    },
+    {
+      "name": "References retain valid URLs and dated assessment context",
+      "passed": true
+    },
+    {
+      "name": "Satellite fractional animation and bounded cached glyph methods preserved",
+      "passed": true
+    },
+    {
+      "name": "Monotonic satellite presentation clock preserved",
+      "passed": true
+    }
+  ],
+  "passed": 35,
+  "total": 35
+}

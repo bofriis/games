@@ -1,0 +1,228 @@
+{
+  "scope": "Independent simulation review of space planning extension, source priors and national/portfolio appropriation accounting; no application edits.",
+  "hashes": {
+    "data": {
+      "path": "/private/tmp/wopr-geopolitics-data.json",
+      "sha256": "014813da2b54fed40b094e8a2b332f30c72711a85f624ab55473b2d560868354"
+    },
+    "spaceData": {
+      "path": "/private/tmp/wopr-space-data.json",
+      "sha256": "609ba1296da5b8eb7a5c8691ef87f3ff2d193a543b1d42f18f27d8cd16733882"
+    },
+    "base": {
+      "path": "/private/tmp/wopr-multidomain-engine.js",
+      "sha256": "cdb5fd5dd79220eae29c6962c904da0b91fcd0a4649d6dabeb78e908120cef20"
+    },
+    "campaign": {
+      "path": "/private/tmp/wopr-campaign-engine.js",
+      "sha256": "c05304f3b4b9cd79af505c480f054865d8addad4797e3477f314298aeb6e6329"
+    },
+    "space": {
+      "path": "/private/tmp/wopr-space-engine.js",
+      "sha256": "339e6b94b69c905e8d2118e142c6249404a0bda42f8003740e81a37549f86746"
+    }
+  },
+  "passed": 35,
+  "total": 35,
+  "results": [
+    {
+      "name": "27 national programs preserve source priors and have no ESA treasury",
+      "pass": true
+    },
+    {
+      "name": "Public initialization has no human off-world assets, He-3 inventory, or exotic technology",
+      "pass": true
+    },
+    {
+      "name": "Opening projects consume existing industry money and complete no technology instantly",
+      "pass": true,
+      "evidence": {
+        "spending": 300,
+        "ledgerError": 2.842170943040401e-14
+      }
+    },
+    {
+      "name": "Space zero-intensity prevents new research or missions",
+      "pass": true
+    },
+    {
+      "name": "Invalid project eligibility and failed mission purchases create no debit",
+      "pass": true
+    },
+    {
+      "name": "An earmark does not create cash when the industry pool is depleted",
+      "pass": true
+    },
+    {
+      "name": "Completed episodes reject direct funded space-project and mission calls",
+      "pass": true
+    },
+    {
+      "name": "Public He-3 stock never creates fusion power, including stale injected fusion level",
+      "pass": true
+    },
+    {
+      "name": "Counterfactual fusion requires completed technology and consumes finite stock",
+      "pass": true
+    },
+    {
+      "name": "Counterfactual benefits and eligible projects stay with the selected beneficiary",
+      "pass": true
+    },
+    {
+      "name": "Lunar inventory cannot power Earth before a funded delayed return arrives",
+      "pass": true
+    },
+    {
+      "name": "Rejected fuel transport debits neither cash nor lunar cargo",
+      "pass": true
+    },
+    {
+      "name": "Failed fuel cargo is lost once and cannot fuel Earth; arrival handlers are idempotent",
+      "pass": true
+    },
+    {
+      "name": "Successful cargo arrival cannot duplicate fuel or deliveries",
+      "pass": true
+    },
+    {
+      "name": "Direct arrival calls cannot bypass travel time or introduce untracked cargo",
+      "pass": true
+    },
+    {
+      "name": "Lunar and Mars mission gates require research plus actual reconnaissance arrival",
+      "pass": true
+    },
+    {
+      "name": "Mars cargo waits for a transfer opportunity and positive transit before creating a habitat",
+      "pass": true,
+      "evidence": {
+        "depart": 2032.62,
+        "arrive": 2033.3999999999999,
+        "capacity": 6
+      }
+    },
+    {
+      "name": "Secret-program opening assets are finite noncash fictional endowments for the beneficiary only",
+      "pass": true
+    },
+    {
+      "name": "Unfunded secret outposts lose health and become dormant",
+      "pass": true
+    },
+    {
+      "name": "Country ESA access has no separate ESA asset owner or duplicate asset identifiers",
+      "pass": true
+    },
+    {
+      "name": "Explicit public orbital roles place GLONASS in MEO, INSAT in GEO and QZSS outside MEO",
+      "pass": true
+    },
+    {
+      "name": "Galileo shared MEO context appears once and creates no repeated national opening fleet",
+      "pass": true
+    },
+    {
+      "name": "Fusion research requires the selected premise validation as well as processing",
+      "pass": true
+    },
+    {
+      "name": "Maintenance is required for Mars local water and supplies production",
+      "pass": true
+    },
+    {
+      "name": "Recurring lunar and Mars supply cargo replenishes water as well as supplies",
+      "pass": true
+    },
+    {
+      "name": "In-flight asset slots are reserved before charging another mission",
+      "pass": true
+    },
+    {
+      "name": "Pruning at a zero historic-slot allowance does not retain dormant assets through slice(-0)",
+      "pass": true
+    },
+    {
+      "name": "Yearly appropriation transfers conserve national cash and create no manual actions",
+      "pass": true
+    },
+    {
+      "name": "Seed, allocation and strategy interventions replay across advance chunk sizes",
+      "pass": true
+    },
+    {
+      "name": "Space policy changes neither money nor technology instantly",
+      "pass": true
+    },
+    {
+      "name": "100 planning-year autonomous run keeps ledgers, stores and retained histories bounded",
+      "pass": true,
+      "evidence": {
+        "campaignHours": 480,
+        "planningYear": 2126,
+        "projects": 370,
+        "missions": 657,
+        "arrivals": 585,
+        "failures": 71,
+        "assets": 284,
+        "events": 160,
+        "history": 193,
+        "ledgerError": 3.0711362342117354e-9,
+        "lunarOutposts": 22,
+        "marsHabitats": 8,
+        "heliumProduced": 72.27380512152608,
+        "heliumConsumed": 0
+      }
+    },
+    {
+      "name": "Natural counterfactual progression develops paid fusion only for the beneficiary",
+      "pass": true,
+      "evidence": {
+        "planningYear": 2136,
+        "consumption": 0.13185763888888907
+      }
+    },
+    {
+      "name": "Public future-planning progression retains zero fusion despite resource stockpiles",
+      "pass": true,
+      "evidence": {
+        "planningYear": 2076,
+        "helium": 16.837867621529043
+      }
+    },
+    {
+      "name": "Seeded mission reliability produces actual losses while remaining an explicit assumption",
+      "pass": true,
+      "evidence": {
+        "failed": 76,
+        "shipped": 4.9538400065104184,
+        "delivered": 4.444564290364585,
+        "lost": 0.5092757161458332,
+        "inTransit": 0,
+        "consumed": 0.13185763888888907
+      }
+    },
+    {
+      "name": "Export keeps source observations, priors, current state and cash accounts separate",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "longRun": {
+      "campaignHours": 480,
+      "planningYear": 2126,
+      "projects": 370,
+      "missions": 657,
+      "arrivals": 585,
+      "failures": 71,
+      "assets": 284,
+      "events": 160,
+      "history": 193,
+      "ledgerError": 3.0711362342117354e-9,
+      "lunarOutposts": 22,
+      "marsHabitats": 8,
+      "heliumProduced": 72.27380512152608,
+      "heliumConsumed": 0
+    }
+  }
+}

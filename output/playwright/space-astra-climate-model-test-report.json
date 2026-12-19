@@ -1,0 +1,21 @@
+{
+  "checks": 63,
+  "sourceSHA256": "a184059cdef0060e4219060725e75614605d11a4fa8216094b641285387083ad",
+  "earth": {
+    "heatCapacityJm2K": 145186125,
+    "effectiveEmissivity": 0.6144925226767308
+  },
+  "constantHeating": {
+    "numericK": 323.57640114071893,
+    "analyticK": 323.57640114071694
+  },
+  "pulse": {
+    "actualK": 347.469005911678,
+    "referenceK": 288.15,
+    "sparseErrorK": 0.0000012405532174852851
+  },
+  "benchmark": {
+    "frames": 512,
+    "wallMs": 5.417417
+  }
+}

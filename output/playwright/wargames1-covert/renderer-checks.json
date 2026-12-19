@@ -1,0 +1,79 @@
+{
+  "sha256": "7331fca76618e0a84ad4daef3fe7ee71732852e09f156e587c66257860bd4628",
+  "backend": "ANGLE Metal / actual GPU and forced software fallback",
+  "checks": [
+    {
+      "name": "real WebGL scene focuses Israel without duplicating its actor",
+      "passed": true
+    },
+    {
+      "name": "covert rings match coarse network theatre state",
+      "passed": true,
+      "detail": {
+        "expected": [
+          "capital_isr",
+          "tehran"
+        ],
+        "actual": [
+          "capital_isr",
+          "tehran"
+        ]
+      }
+    },
+    {
+      "name": "non-state incident geometry stays local with no sponsor trajectory",
+      "passed": true,
+      "detail": [
+        {
+          "id": "NST-000001",
+          "actor": "unknown",
+          "origin": null,
+          "angle": 0.07500000000000374
+        }
+      ]
+    },
+    {
+      "name": "satellite compact cached layer remains active",
+      "passed": true
+    },
+    {
+      "name": "paused regional markers and satellites remain at committed state",
+      "passed": true
+    },
+    {
+      "name": "covert domain filter changes visualization only",
+      "passed": true
+    },
+    {
+      "name": "restoring covert domain restores regional rings",
+      "passed": true
+    },
+    {
+      "name": "GPU recovery preserves model and new overlays",
+      "passed": true,
+      "detail": {
+        "supported": true,
+        "lost": "software",
+        "restored": "webgl",
+        "covert": 2,
+        "modelUnchanged": true
+      }
+    },
+    {
+      "name": "software renderer supports covert rings and compact satellite cache",
+      "passed": true
+    },
+    {
+      "name": "no browser exceptions or runtime network requests",
+      "passed": true,
+      "detail": {
+        "errors": [],
+        "requests": []
+      }
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "passed": 10,
+  "total": 10
+}

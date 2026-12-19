@@ -1,0 +1,338 @@
+{
+  "sources": {
+    "space-astra-nbody-engine-source.js": "f745d4fea21bf5c9ea5e5ac0d0836a79fe7c0ec0a2bb54182eb80698d25cab79",
+    "space-astra-impact-effects-model.js": "c052fe6178acb13358bd705af9733dfe10cd8d982a5578363c0b3787a59b6dc3",
+    "space-astra-debris-engine-source.js": "aef2cc5f989e34d7ef30724d8cfff4671959da1b35f1b35577edf7163c6b79f4"
+  },
+  "assertions": 598,
+  "passed": 6,
+  "total": 6,
+  "cases": [
+    {
+      "name": "real Moon-fragment trajectory contacts, compacts, and remaining planets continue",
+      "passed": true
+    },
+    {
+      "name": "physical near miss creates no event or fragments",
+      "passed": true
+    },
+    {
+      "name": "actual contact and continuation are stable across12/16ms slice budgets",
+      "passed": true
+    },
+    {
+      "name": "genuine touching disruption releases massive, nonoverlapping gravitational pieces",
+      "passed": true
+    },
+    {
+      "name": "fragment birth is Galilean invariant; preserves mass, CM, P, and angular ledger",
+      "passed": true
+    },
+    {
+      "name": "fictitious non-touching initial collision is rejected",
+      "passed": true
+    }
+  ],
+  "hit": {
+    "event": {
+      "id": 1,
+      "timeSeconds": 2610.7887511742188,
+      "kind": "accretion",
+      "ids": [
+        "moon",
+        "fragment"
+      ],
+      "sourceIds": [
+        "moon",
+        "fragment"
+      ],
+      "positionKm": [
+        382653.40645937435,
+        2657.760770970315,
+        0
+      ],
+      "surfaceContactPositionKm": [
+        382653.40645937435,
+        2657.760770970315,
+        0
+      ],
+      "centreOfMassPositionKm": [
+        384390.8064590195,
+        2657.761760282474,
+        0
+      ],
+      "remnantId": "moon",
+      "fragmentIds": [],
+      "outcome": {
+        "regime": "crater",
+        "label": "Crater / local-to-regional damage",
+        "disruptionPlausible": false,
+        "forecast": false
+      },
+      "energy": {
+        "centreOfMassJ": 102322573027671030000,
+        "coupledJ": 25580643256902664000,
+        "ejectaBudgetJ": 0,
+        "ejectaKineticJ": 0,
+        "placementWorkJ": 0,
+        "coalescenceWorkJ": 0,
+        "signedPotentialChangeJ": -574853484638179300,
+        "dissipatedJ": 102897426512309200000
+      },
+      "bookkeeping": {
+        "pairInitialMassKg": 7.3457892498089685e+22,
+        "pairFinalMassKg": 7.3457892498089685e+22,
+        "pairMassRelativeError": 0,
+        "pairInitialMomentumKgKmS": [
+          -517342073440679170000,
+          7.477834607603498e+22,
+          0
+        ],
+        "pairFinalMomentumKgKmS": [
+          -517342073440679170000,
+          7.477834607603498e+22,
+          0
+        ],
+        "centreOfMassPositionErrorKm": 0,
+        "unresolvedSpinAngularMomentumKgKm2S": [
+          0,
+          0,
+          73947467489.70908
+        ]
+      },
+      "reason": "resolution cap: conservative coalescence",
+      "fragmentInitialization": "No resolved pieces; incoming matter and momentum retained in a coalesced body.",
+      "spinUnresolved": true,
+      "postSnapshot": {
+        "timeSeconds": 2610.7887511742188,
+        "bodies": [
+          {
+            "id": "earth",
+            "name": "earth",
+            "kind": "rocky",
+            "massKg": 5.972168399787243e+24,
+            "muKm3S2": 398600.435507,
+            "radiusKm": 6371.0084,
+            "positionKm": [
+              0.11308088910715917,
+              0.00026061826315320393,
+              0
+            ],
+            "velocityKmS": [
+              0.00008662550748027191,
+              2.9947029296514647e-7,
+              0
+            ],
+            "parentId": null,
+            "renderAsNatural": true,
+            "isFragment": false,
+            "spinAngularMomentumKgKm2S": [
+              0,
+              0,
+              0
+            ],
+            "sourceIds": [
+              "earth"
+            ],
+            "isRemnant": false,
+            "fragmentGeneration": 0
+          },
+          {
+            "id": "moon",
+            "name": "moon",
+            "kind": "rocky",
+            "massKg": 7.3457892498089685e+22,
+            "muKm3S2": 4902.8001189999995,
+            "radiusKm": 1737.400000110428,
+            "positionKm": [
+              384390.8064590195,
+              2657.761760282474,
+              0
+            ],
+            "velocityKmS": [
+              -0.00704270236794682,
+              1.0179756528950192,
+              0
+            ],
+            "parentId": "earth",
+            "renderAsNatural": true,
+            "isFragment": false,
+            "spinAngularMomentumKgKm2S": [
+              0,
+              0,
+              73947467489.70908
+            ],
+            "sourceIds": [
+              "moon",
+              "fragment"
+            ],
+            "isRemnant": true,
+            "fragmentGeneration": 1
+          }
+        ],
+        "bookkeeping": {
+          "evaluatedAtSeconds": 2610.7887511742188,
+          "initialMassKg": 6.045626292285333e+24,
+          "massKg": 6.045626292285333e+24,
+          "massRelativeError": 0,
+          "initialMomentumKgKmS": [
+            44948533928651.69,
+            7.47801345630553e+22,
+            0
+          ],
+          "momentumKgKmS": [
+            44948534198272,
+            7.47801345630553e+22,
+            0
+          ],
+          "momentumRelativeError": 3.605507183950146e-18,
+          "initialAngularMomentumKgKm2S": [
+            0,
+            0,
+            2.8745483725885932e+28
+          ],
+          "angularMomentumKgKm2S": [
+            0,
+            0,
+            2.8745483725885932e+28
+          ],
+          "unresolvedSpinAngularMomentumKgKm2S": [
+            0,
+            0,
+            73947467489.70908
+          ],
+          "mechanicalEnergyJ": -2.2435075433610314e+32,
+          "initialMechanicalEnergyJ": -2.2435075433600028e+32,
+          "dissipatedEnergyJ": 102897426512309200000,
+          "collisionCount": 1,
+          "discardedEventCount": 0,
+          "fragmentCount": 0,
+          "bodyCount": 2,
+          "energyBudgetJ": 0,
+          "assignedEjectaKineticJ": 0,
+          "placementWorkJ": 0,
+          "coalescenceWorkJ": 0,
+          "unresolvedSpin": true,
+          "referenceBranch": "duplicate actual; no visitor-free control after contact"
+        }
+      }
+    },
+    "final": {
+      "timeSeconds": 5000,
+      "bodies": [
+        {
+          "id": "earth",
+          "name": "earth",
+          "kind": "rocky",
+          "massKg": 5.972168399787243e+24,
+          "muKm3S2": 398600.435507,
+          "radiusKm": 6371.0084,
+          "positionKm": [
+            0.4147450974971016,
+            0.00183061567709867,
+            0
+          ],
+          "velocityKmS": [
+            0.00016589567756217417,
+            0.0000010983636494716543,
+            0
+          ],
+          "parentId": null,
+          "renderAsNatural": true,
+          "isFragment": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            0
+          ],
+          "sourceIds": [
+            "earth"
+          ],
+          "isRemnant": false,
+          "fragmentGeneration": 0
+        },
+        {
+          "id": "moon",
+          "name": "moon",
+          "kind": "rocky",
+          "massKg": 7.3457892498089685e+22,
+          "muKm3S2": 4902.8001189999995,
+          "radiusKm": 1737.400000110428,
+          "positionKm": [
+            384366.28098893,
+            5089.851169905273,
+            0
+          ],
+          "velocityKmS": [
+            -0.013487412237906787,
+            1.017910702411194,
+            0
+          ],
+          "parentId": "earth",
+          "renderAsNatural": true,
+          "isFragment": false,
+          "spinAngularMomentumKgKm2S": [
+            0,
+            0,
+            73947467489.70908
+          ],
+          "sourceIds": [
+            "moon",
+            "fragment"
+          ],
+          "isRemnant": true,
+          "fragmentGeneration": 1
+        }
+      ],
+      "bookkeeping": {
+        "evaluatedAtSeconds": 5000,
+        "initialMassKg": 6.045626292285333e+24,
+        "massKg": 6.045626292285333e+24,
+        "massRelativeError": 0,
+        "initialMomentumKgKmS": [
+          44948533928651.69,
+          7.47801345630553e+22,
+          0
+        ],
+        "momentumKgKmS": [
+          44948534198272,
+          7.47801345630553e+22,
+          0
+        ],
+        "momentumRelativeError": 3.605507183950146e-18,
+        "initialAngularMomentumKgKm2S": [
+          0,
+          0,
+          2.8745483725885932e+28
+        ],
+        "angularMomentumKgKm2S": [
+          0,
+          0,
+          2.8745483725885937e+28
+        ],
+        "unresolvedSpinAngularMomentumKgKm2S": [
+          0,
+          0,
+          73947467489.70908
+        ],
+        "mechanicalEnergyJ": -2.2435075433610314e+32,
+        "initialMechanicalEnergyJ": -2.2435075433600028e+32,
+        "dissipatedEnergyJ": 102897426512309200000,
+        "collisionCount": 1,
+        "discardedEventCount": 0,
+        "fragmentCount": 0,
+        "bodyCount": 2,
+        "energyBudgetJ": 0,
+        "assignedEjectaKineticJ": 0,
+        "placementWorkJ": 0,
+        "coalescenceWorkJ": 0,
+        "unresolvedSpin": true,
+        "referenceBranch": "duplicate actual; no visitor-free control after contact"
+      }
+    }
+  },
+  "miss": {
+    "timeSeconds": 5000,
+    "bodyCount": 3
+  }
+}

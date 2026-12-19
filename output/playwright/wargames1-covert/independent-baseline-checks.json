@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-10-07T14:17:43.358Z",
+  "hashes": {
+    "geopolitics-data.json": "268d90731d166b53ad1bbd3c49f8bc80c41c15de2ea63540bd71ff0602f60fe0",
+    "space-data.json": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9",
+    "world-data.json": "9db089fc60710e997f51e84dc5d8f536f5a58f7f83e082e871fcfaf5e89792c8",
+    "wargames1-covert/strategic-core": "9af284f5e978de868936cca6d027fd4042b2c9e9648ec4a9baa495fed76e0a06",
+    "wargames1-covert/campaign-core": "10076e2e8b49300008795539fbba890d4c208aa5246720e98d4ea1eef87c0037",
+    "wargames1-covert/space-core": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690",
+    "wargames1-smooth/strategic-core": "ac8ae08d5e9f3f9a6bb6d0ca3d46d571db65b5c75e579d7a994845d8620d9799",
+    "wargames1-smooth/campaign-core": "4e81e9f1bea53173191abaa21737251e0e128e0975524cfd0a133db58f1d56b5",
+    "wargames1-smooth/space-core": "3004d836f2b2d49f6315daa5e48d100fda27b11e8626d731dcd107018511b690"
+  },
+  "passed": 2,
+  "total": 2,
+  "checks": [
+    {
+      "name": "disabled subsystem preserves previous scenario 0 for 24h",
+      "passed": true,
+      "fields": [
+        "rngState",
+        "time",
+        "factions",
+        "regionStates",
+        "fronts",
+        "satellites",
+        "researchEvents",
+        "resources",
+        "incidents",
+        "spacePrograms",
+        "spaceAssets",
+        "spaceMissions",
+        "spaceTotals",
+        "spaceRandomState"
+      ]
+    },
+    {
+      "name": "disabled subsystem preserves previous scenario 7 for 24h",
+      "passed": true,
+      "fields": [
+        "rngState",
+        "time",
+        "factions",
+        "regionStates",
+        "fronts",
+        "satellites",
+        "researchEvents",
+        "resources",
+        "incidents",
+        "spacePrograms",
+        "spaceAssets",
+        "spaceMissions",
+        "spaceTotals",
+        "spaceRandomState"
+      ]
+    }
+  ]
+}

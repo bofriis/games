@@ -1,0 +1,37 @@
+{
+  "fixtureCaveat": "Original 37-body initial ephemeris fixture reused; visitor state relocated to exact nominal T\u2212365.256 days. This benchmarks solver capacity. Coordinator separately initializes natural bodies at T0\u2212H.",
+  "status": "completed",
+  "days": 730.512,
+  "steps": 250809,
+  "frames": 73241,
+  "wallMs": 29650.647999999997,
+  "storedBytes": 260737960,
+  "closestApprox": {
+    "distanceKm": 149671007.60272595,
+    "relativeDay": -0.009894051300361752,
+    "method": "Closest saved frame; not a refined continuous minimum."
+  },
+  "interpolation": {
+    "maximumPositionErrorKm": 0.06687839508595929,
+    "maximumVelocityErrorKmS": 0.0001999995284038248,
+    "checkedStates": 177569,
+    "positionToleranceKm": 0.1,
+    "velocityToleranceKmS": 0.0002,
+    "retainedFrames": 73241,
+    "skippedAcceptedSteps": 177569
+  },
+  "maximumDrift": [
+    {
+      "energy": 7.890702472659842e-14,
+      "momentum": 5.0671139421500395e-14,
+      "angularMomentum": 4.3838919928826486e-13,
+      "barycentreKm": 8.937270779672548e-05
+    },
+    {
+      "energy": 1.9468388561107495e-14,
+      "momentum": 1.4924400475921047e-15,
+      "angularMomentum": 2.3637951474896137e-14,
+      "barycentreKm": 3.6621992849085255e-08
+    }
+  ]
+}

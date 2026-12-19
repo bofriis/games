@@ -1,0 +1,41 @@
+{
+  "asOf": "2026-10-07",
+  "sources": [
+    {
+      "title": "Satellite communications",
+      "url": "https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Satellite_communications",
+      "organization": "European Space Agency",
+      "date": null,
+      "claim": "Satellite services support communications, remote connectivity and emergency services, alongside terrestrial systems. Designs, orbits and service roles vary.",
+      "modelUse": "Give abstract communications satellites service-support effects and represent redundancy; do not imply every city depends equally or exclusively on satellites."
+    },
+    {
+      "title": "ESA’s Annual Space Environment Report, Issue 10.0",
+      "url": "https://www.sdo.esoc.esa.int/publications/Space_Environment_Report_I10R0_20260501.pdf",
+      "organization": "European Space Agency Space Debris Office",
+      "date": "2026-05-01",
+      "claim": "Orbital debris creates shared collision risks. Mitigation includes limiting debris release, preventing breakups and collisions, and post-mission disposal. Some environment assessments depend on modeling assumptions and incomplete observation.",
+      "modelUse": "Treat debris as a common burden affecting all factions, preserve consequences of losses and maintenance, and label the game’s risk/decay rates as invented rather than orbital predictions."
+    },
+    {
+      "title": "Technology Readiness Levels",
+      "url": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/technology-readiness-levels/",
+      "organization": "NASA",
+      "date": "2023-09-27",
+      "updated": "2026-06-25",
+      "claim": "NASA’s nine technology-readiness levels describe increasing maturity, from basic research through experimental validation, prototypes and successful operational demonstration. Readiness is assessed against evidence, not simply funding elapsed.",
+      "modelUse": "Separate funded research, maturation and deployment. The game’s unlock thresholds, costs and benefits are invented progression rules, not empirical TRL predictions."
+    }
+  ],
+  "conceptNote": "Documented concepts: satellite-dependent services, orbital debris as a shared risk, and development maturity assessed through evidence. All campaign faction budgets, R&D pacing, unlock effects, satellite strengths, invasion/control mechanics and risk rates are fictional game assumptions. Optional alien artifacts and reverse-engineered alien technology are science-fiction lore with no factual claim or source support. Enabling that mode changes the game rules; it does not reveal a classified or documented real-world program.",
+  "reviewPlan": [
+    "Check cumulative funding and expenses reconcile with every faction treasury, including storage-cap overflow.",
+    "Research must spend finite funds and advance over simulated time; unlocking is distinct from immediate production/deployment.",
+    "Defense spending must change effects or intercept/containment outcomes and consume finite resources.",
+    "Continuous scheduling must preserve deterministic seeded results under different frame chunking.",
+    "Events, incidents, history, satellites and conflict front records must remain bounded while lifetime counters remain accurate.",
+    "Service indices, readiness, control and satellite health stay finite and in bounds over long runs.",
+    "Pausing and replay/branch semantics must preserve decisions; alien state must remain entirely absent when disabled.",
+    "No numerical actor capability claims, empirical attack probabilities or operational targeting should be inferred from the game."
+  ]
+}

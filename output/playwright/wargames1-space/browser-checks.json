@@ -1,0 +1,86 @@
+{
+  "htmlSHA256": "e992dd3844c76e4357100ae90568f2d6f07c5676a2a04a17bfdbcf7e9d79f733",
+  "passed": 18,
+  "total": 18,
+  "results": [
+    {
+      "name": "Offline warm start has 27 economies, 41 regions and a separate half-year planning clock",
+      "pass": true
+    },
+    {
+      "name": "Public baseline has no existing human Moon/Mars outpost and no alien or fusion effects",
+      "pass": true
+    },
+    {
+      "name": "Orbit-camera checkbox agrees with renderer state",
+      "pass": true
+    },
+    {
+      "name": "Orbital comparisons expose all 27 countries with normalized shares",
+      "pass": true
+    },
+    {
+      "name": "Space country selection synchronizes economic and research controls for India",
+      "pass": true
+    },
+    {
+      "name": "Program priority records a dated action and updates selected country only",
+      "pass": true
+    },
+    {
+      "name": "Strategy replay and annual fiscal state reproduce exactly after seeking",
+      "pass": true
+    },
+    {
+      "name": "Earlier space strategy branches away from future decisions",
+      "pass": true
+    },
+    {
+      "name": "All four theater tabs drive the perspective scene",
+      "pass": true
+    },
+    {
+      "name": "Research dialog identifies patent/application status and all source-linked countries",
+      "pass": true
+    },
+    {
+      "name": "Configure explains public versus assume-true cases and locks irrelevant beneficiary",
+      "pass": true
+    },
+    {
+      "name": "Secret-space premise creates beneficiary-only noncash endowment and explicit labels",
+      "pass": true
+    },
+    {
+      "name": "Assumed program develops over planning time with cash and resource conservation",
+      "pass": true,
+      "evidence": {
+        "year": 2051,
+        "projects": 153,
+        "missions": 218
+      }
+    },
+    {
+      "name": "Export includes space hypotheses, sources, planning state and fiscal provenance",
+      "pass": true
+    },
+    {
+      "name": "Public reset removes all hypothesis assets/tech; zero intensity prevents purchases",
+      "pass": true
+    },
+    {
+      "name": "Authored exercise hides live space controls but retains research access",
+      "pass": true
+    },
+    {
+      "name": "Responsive panel and evidence tables contain overflow on desktop/390/320",
+      "pass": true
+    },
+    {
+      "name": "Offline page finishes without script errors or external requests",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

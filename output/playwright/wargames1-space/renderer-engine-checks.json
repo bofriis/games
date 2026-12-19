@@ -1,0 +1,712 @@
+{
+  "created": "2026-10-07T09:15:34.455Z",
+  "instances": 40,
+  "checks": [
+    {
+      "name": "public 0h overview exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 24,
+        "actual": 24
+      }
+    },
+    {
+      "name": "public 0h overview model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 0h overview finite positions",
+      "pass": true
+    },
+    {
+      "name": "Public opening overview has no fabricated future installations",
+      "pass": true
+    },
+    {
+      "name": "public 0h earth exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 24,
+        "actual": 24
+      }
+    },
+    {
+      "name": "public 0h earth model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 0h earth finite positions",
+      "pass": true
+    },
+    {
+      "name": "Public opening earth has no fabricated future installations",
+      "pass": true
+    },
+    {
+      "name": "public 0h moon exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "name": "public 0h moon model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 0h moon finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 0h southern surface visibility",
+      "pass": true
+    },
+    {
+      "name": "Public opening moon has no fabricated future installations",
+      "pass": true
+    },
+    {
+      "name": "public 0h mars exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "name": "public 0h mars model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 0h mars finite positions",
+      "pass": true
+    },
+    {
+      "name": "Public opening mars has no fabricated future installations",
+      "pass": true
+    },
+    {
+      "name": "public 6h overview exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 31,
+        "actual": 31
+      }
+    },
+    {
+      "name": "public 6h overview model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 6h overview finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 6h earth exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 31,
+        "actual": 31
+      }
+    },
+    {
+      "name": "public 6h earth model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 6h earth finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 6h moon exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "name": "public 6h moon model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 6h moon finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 6h southern surface visibility",
+      "pass": true
+    },
+    {
+      "name": "public 6h mars exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "name": "public 6h mars model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 6h mars finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 24h overview exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 43,
+        "actual": 43
+      }
+    },
+    {
+      "name": "public 24h overview model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 24h overview finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 24h earth exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 41,
+        "actual": 41
+      }
+    },
+    {
+      "name": "public 24h earth model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 24h earth finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 24h moon exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 2,
+        "actual": 2
+      }
+    },
+    {
+      "name": "public 24h moon model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 24h moon finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 24h southern surface visibility",
+      "pass": true
+    },
+    {
+      "name": "public 24h mars exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "name": "public 24h mars model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 24h mars finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 72h overview exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 133,
+        "actual": 133
+      }
+    },
+    {
+      "name": "public 72h overview model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 72h overview finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 72h earth exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 106,
+        "actual": 106
+      }
+    },
+    {
+      "name": "public 72h earth model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 72h earth finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 72h moon exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 22,
+        "actual": 22
+      }
+    },
+    {
+      "name": "public 72h moon model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 72h moon finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 72h southern surface visibility",
+      "pass": true
+    },
+    {
+      "name": "public 72h mars exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 5,
+        "actual": 5
+      }
+    },
+    {
+      "name": "public 72h mars model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 72h mars finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 168h overview exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 219,
+        "actual": 219
+      }
+    },
+    {
+      "name": "public 168h overview model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 168h overview finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 168h earth exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 157,
+        "actual": 157
+      }
+    },
+    {
+      "name": "public 168h earth model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 168h earth finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 168h moon exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 52,
+        "actual": 52
+      }
+    },
+    {
+      "name": "public 168h moon model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 168h moon finite positions",
+      "pass": true
+    },
+    {
+      "name": "public 168h southern surface visibility",
+      "pass": true
+    },
+    {
+      "name": "public 168h mars exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 10,
+        "actual": 10
+      }
+    },
+    {
+      "name": "public 168h mars model mission progress",
+      "pass": true
+    },
+    {
+      "name": "public 168h mars finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 0h overview exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 25,
+        "actual": 25
+      }
+    },
+    {
+      "name": "secret_space 0h overview model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 0h overview finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 0h earth exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 24,
+        "actual": 24
+      }
+    },
+    {
+      "name": "secret_space 0h earth model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 0h earth finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 0h moon exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "secret_space 0h moon model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 0h moon finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 0h southern surface visibility",
+      "pass": true
+    },
+    {
+      "name": "Fictional opening outpost is visibly and explicitly fictional",
+      "pass": true
+    },
+    {
+      "name": "secret_space 0h mars exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "name": "secret_space 0h mars model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 0h mars finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 6h overview exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 31,
+        "actual": 31
+      }
+    },
+    {
+      "name": "secret_space 6h overview model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 6h overview finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 6h earth exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 30,
+        "actual": 30
+      }
+    },
+    {
+      "name": "secret_space 6h earth model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 6h earth finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 6h moon exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "secret_space 6h moon model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 6h moon finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 6h southern surface visibility",
+      "pass": true
+    },
+    {
+      "name": "secret_space 6h mars exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "name": "secret_space 6h mars model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 6h mars finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 24h overview exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 40,
+        "actual": 40
+      }
+    },
+    {
+      "name": "secret_space 24h overview model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 24h overview finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 24h earth exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 37,
+        "actual": 37
+      }
+    },
+    {
+      "name": "secret_space 24h earth model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 24h earth finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 24h moon exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 3,
+        "actual": 3
+      }
+    },
+    {
+      "name": "secret_space 24h moon model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 24h moon finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 24h southern surface visibility",
+      "pass": true
+    },
+    {
+      "name": "secret_space 24h mars exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 0,
+        "actual": 0
+      }
+    },
+    {
+      "name": "secret_space 24h mars model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 24h mars finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 72h overview exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 124,
+        "actual": 124
+      }
+    },
+    {
+      "name": "secret_space 72h overview model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 72h overview finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 72h earth exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 96,
+        "actual": 96
+      }
+    },
+    {
+      "name": "secret_space 72h earth model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 72h earth finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 72h moon exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 23,
+        "actual": 23
+      }
+    },
+    {
+      "name": "secret_space 72h moon model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 72h moon finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 72h southern surface visibility",
+      "pass": true
+    },
+    {
+      "name": "secret_space 72h mars exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 5,
+        "actual": 5
+      }
+    },
+    {
+      "name": "secret_space 72h mars model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 72h mars finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 168h overview exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 212,
+        "actual": 212
+      }
+    },
+    {
+      "name": "secret_space 168h overview model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 168h overview finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 168h earth exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 154,
+        "actual": 154
+      }
+    },
+    {
+      "name": "secret_space 168h earth model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 168h earth finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 168h moon exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 49,
+        "actual": 49
+      }
+    },
+    {
+      "name": "secret_space 168h moon model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 168h moon finite positions",
+      "pass": true
+    },
+    {
+      "name": "secret_space 168h southern surface visibility",
+      "pass": true
+    },
+    {
+      "name": "secret_space 168h mars exact asset/status count",
+      "pass": true,
+      "detail": {
+        "expected": 9,
+        "actual": 9
+      }
+    },
+    {
+      "name": "secret_space 168h mars model mission progress",
+      "pass": true
+    },
+    {
+      "name": "secret_space 168h mars finite positions",
+      "pass": true
+    }
+  ],
+  "passed": 135,
+  "failed": 0,
+  "componentHashes": {
+    "space-engine": "4993b37e3864e6dc4e45b8934bbe67a23a7cbc9df8315a4eb834b57c1efb9aa3",
+    "space-view": "36d1f06a8d5992568557b3c55886c8f46ed863fad26bbbcc576664d5f15142cf"
+  }
+}

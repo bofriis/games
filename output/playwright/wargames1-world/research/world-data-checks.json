@@ -1,0 +1,369 @@
+{
+  "passed": 32,
+  "total": 32,
+  "counts": {
+    "countries": 197,
+    "unMembers": 193,
+    "observerStates": 2,
+    "additionalEconomies": 2,
+    "territories": 52,
+    "polarRegions": 4,
+    "actors": 197,
+    "regions": 266,
+    "atlasEntries": 250,
+    "arcticSupplementalAnchors": 4
+  },
+  "economicCoverage": {
+    "countries": 197,
+    "newCountries": 170,
+    "legacyCountriesPreserved": 27,
+    "sourceObservationWindow": "2015\u20132024",
+    "releaseDate": "2026-07-13",
+    "retrieved": "2026-10-07",
+    "nonNullByField": {
+      "gdpUsd": 194,
+      "population": 196,
+      "militaryPct": 156,
+      "militaryExpenditureUsd": 159,
+      "rdPct": 131,
+      "renewableElectricityPct": 190
+    },
+    "unknownByField": {
+      "gdpUsd": [
+        "dprk",
+        "eri",
+        "vat"
+      ],
+      "population": [
+        "vat"
+      ],
+      "militaryPct": [
+        "dprk",
+        "taliban",
+        "iceland",
+        "and",
+        "atg",
+        "bhs",
+        "brb",
+        "btn",
+        "com",
+        "cri",
+        "dji",
+        "dma",
+        "eri",
+        "grd",
+        "vat",
+        "kir",
+        "lao",
+        "lie",
+        "mdv",
+        "mhl",
+        "fsm",
+        "mco",
+        "nru",
+        "plw",
+        "pan",
+        "kna",
+        "lca",
+        "vct",
+        "wsm",
+        "smr",
+        "slb",
+        "pse",
+        "sur",
+        "syr",
+        "stp",
+        "ton",
+        "tkm",
+        "tuv",
+        "are",
+        "vut",
+        "yem"
+      ],
+      "militaryExpenditureUsd": [
+        "dprk",
+        "taliban",
+        "and",
+        "atg",
+        "bhs",
+        "brb",
+        "btn",
+        "com",
+        "dji",
+        "dma",
+        "eri",
+        "grd",
+        "vat",
+        "kir",
+        "lao",
+        "lie",
+        "mdv",
+        "mhl",
+        "fsm",
+        "mco",
+        "nru",
+        "plw",
+        "kna",
+        "lca",
+        "vct",
+        "wsm",
+        "smr",
+        "slb",
+        "pse",
+        "sur",
+        "syr",
+        "stp",
+        "ton",
+        "tkm",
+        "tuv",
+        "are",
+        "vut",
+        "yem"
+      ],
+      "rdPct": [
+        "dprk",
+        "taliban",
+        "atg",
+        "bhs",
+        "bgd",
+        "brb",
+        "blz",
+        "ben",
+        "bwa",
+        "cmr",
+        "cpv",
+        "caf",
+        "com",
+        "dji",
+        "dma",
+        "dom",
+        "ecu",
+        "gnq",
+        "eri",
+        "fji",
+        "gab",
+        "gha",
+        "grd",
+        "gin",
+        "gnb",
+        "guy",
+        "hti",
+        "vat",
+        "jam",
+        "kir",
+        "xkx",
+        "lao",
+        "lbn",
+        "lbr",
+        "lby",
+        "mdv",
+        "mhl",
+        "fsm",
+        "mco",
+        "mar",
+        "nru",
+        "npl",
+        "ner",
+        "plw",
+        "kna",
+        "lca",
+        "vct",
+        "wsm",
+        "smr",
+        "sle",
+        "slb",
+        "som",
+        "ssd",
+        "pse",
+        "sdn",
+        "sur",
+        "stp",
+        "tza",
+        "tls",
+        "ton",
+        "tuv",
+        "vut",
+        "ven",
+        "yem",
+        "zmb",
+        "zwe"
+      ],
+      "renewableElectricityPct": [
+        "taiwan",
+        "alb",
+        "vat",
+        "lie",
+        "mco",
+        "pry",
+        "smr"
+      ]
+    }
+  },
+  "hashes": {
+    "world-data": "18c78a6216f646ed073968d85f0ae98af1ef9a6c8143c6bf428de794ce23cb9d",
+    "geopolitics-data": "bc9281ada7603252c08a852be7ae19a5e58a50d3051b4672ba9268cb9b1f4c65",
+    "space-data": "037378f6ad3f83538bbc2f41ea726f5ca302e179e245b4dcc1de5a8bb88277e9"
+  },
+  "checks": [
+    {
+      "name": "Exactly197 unique country/economy actors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "193 independently matched official UN flag codes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Two observers and two separately represented economies",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "250 ISO-style atlas entries including all249 ISO areas and Kosovo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "266 unique service anchors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Every country has a service anchor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Valid geographical coordinates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "All nonnull funding actors resolve",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Greenland local self-government and Denmark funding convention",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Four peaceful polar regions without national treasuries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Arctic gateway coverage for US Canada Russia Norway",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Six populated continental groups",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Existing27 economic/profile fields exactly preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Existing27 space records exactly preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "32 NATO and27 EU actors consistently sourced",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Every new gdpUsd observation matches exact WDI value/year",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Every new population observation matches exact WDI value/year",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Every new militaryPct observation matches exact WDI value/year",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Every new militaryExpenditureUsd observation matches exact WDI value/year",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Every new rdPct observation matches exact WDI value/year",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Every new renewableElectricityPct observation matches exact WDI value/year",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Missing observations remain null with flags",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Observed zero military spending remains zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Verified no-standing-army restrictions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "New missingGDP scales explicitly fictional and do not fill GDP",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "166 unassessed programs no invented opening orbital roles",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Four new reviewed program contexts present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No public human Moon or Mars opening settlement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No sovereign space profiles or economies for territories",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Every new world source reference resolves",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Shared Galileo ownership remains EU and creates no national roles",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Runtime data has no script close injection",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

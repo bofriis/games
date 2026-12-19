@@ -1,0 +1,201 @@
+{
+  "engine": "wargames1-openai-gpt6.1-xhigh.html",
+  "passed": 32,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "28 regional anchors use synthetic cohorts, not population estimates",
+      "passed": true
+    },
+    {
+      "name": "Scenario coverage includes all ten domains and distinct local Afghanistan exercise",
+      "passed": true
+    },
+    {
+      "name": "Quiet baseline conserves every service for 72 hours",
+      "passed": true
+    },
+    {
+      "name": "Identical seed and configuration reproduce incident schedule and every event/state",
+      "passed": true
+    },
+    {
+      "name": "Fixed-step replay is independent of frame chunk sizes",
+      "passed": true
+    },
+    {
+      "name": "Different seeds change assumed inject intensity without changing geographic meaning",
+      "passed": true
+    },
+    {
+      "name": "Power loss propagates to water and care with a delayed response",
+      "passed": true,
+      "detail": {
+        "early": {
+          "power": 0.4118253708893167,
+          "water": 0.9735462126867489,
+          "health": 0.975751227315015
+        },
+        "later": {
+          "power": 0.11828826670315838,
+          "water": 0.5018472647037896,
+          "health": 0.5348340197084096
+        }
+      }
+    },
+    {
+      "name": "Backup reserve delays dependency loss, has finite duration and closed accounting",
+      "passed": true
+    },
+    {
+      "name": "Interregional corridors propagate a local transport interruption into remote food service",
+      "passed": true
+    },
+    {
+      "name": "Shared structural repair allocation cannot exceed per-step capacity",
+      "passed": true
+    },
+    {
+      "name": "Backup interventions spend finite kits and preserve reserve accounting",
+      "passed": true
+    },
+    {
+      "name": "Isolation has a measurable communications and finance tradeoff",
+      "passed": true
+    },
+    {
+      "name": "Isolation reduces active cyber pressure without repairing structural damage",
+      "passed": true
+    },
+    {
+      "name": "Manual repair priority reallocates a finite pool without instant healing",
+      "passed": true
+    },
+    {
+      "name": "Aid supports critical services without eliminating underlying damage",
+      "passed": true
+    },
+    {
+      "name": "Detection precedes containment and attribution confidence remains separate from truth",
+      "passed": true
+    },
+    {
+      "name": "Better response detects cyber incidents earlier and lowers cumulative service loss",
+      "passed": true,
+      "detail": {
+        "slowLoss": 1.1962136323248587,
+        "fastLoss": 0.15162029062492072
+      }
+    },
+    {
+      "name": "Higher resilience reduces loss under identical authored injects",
+      "passed": true
+    },
+    {
+      "name": "Immediate ceasefire cancels every future inject and conserves baseline services",
+      "passed": true
+    },
+    {
+      "name": "Mid-run ceasefire winds down pressure but leaves nonzero recovery work",
+      "passed": true
+    },
+    {
+      "name": "Policies are valid, change priorities, and are recorded for reproducibility",
+      "passed": true
+    },
+    {
+      "name": "All scenario outcomes account for every inject and keep state finite",
+      "passed": true,
+      "detail": [
+        {
+          "scenario": 0,
+          "availability": 99.99937043863156,
+          "peakAffectedDemand": 2.5820682888633826,
+          "serviceHoursLost": 0.46916037116798043
+        },
+        {
+          "scenario": 1,
+          "availability": 99.99902521099725,
+          "peakAffectedDemand": 2.8163933454400336,
+          "serviceHoursLost": 0.5901745635741565
+        },
+        {
+          "scenario": 2,
+          "availability": 99.99963168138903,
+          "peakAffectedDemand": 2.171895948737557,
+          "serviceHoursLost": 0.3992443465039148
+        },
+        {
+          "scenario": 3,
+          "availability": 99.99985660521611,
+          "peakAffectedDemand": 1.8575396936992519,
+          "serviceHoursLost": 0.29930147181955097
+        },
+        {
+          "scenario": 4,
+          "availability": 99.99952731022972,
+          "peakAffectedDemand": 1.4025246588169438,
+          "serviceHoursLost": 0.28432834139365665
+        },
+        {
+          "scenario": 5,
+          "availability": 99.99823236247224,
+          "peakAffectedDemand": 5.441965395540564,
+          "serviceHoursLost": 1.125456541578079
+        },
+        {
+          "scenario": 6,
+          "availability": 99.99989950022179,
+          "peakAffectedDemand": 3.8858734591630366,
+          "serviceHoursLost": 0.40074202108812584
+        },
+        {
+          "scenario": 7,
+          "availability": 99.99999999999999,
+          "peakAffectedDemand": 1.4210854715202004e-14,
+          "serviceHoursLost": 7.993605777301157e-15
+        }
+      ]
+    },
+    {
+      "name": "Extreme parameter combinations stay bounded and retain terminal accounting",
+      "passed": true
+    },
+    {
+      "name": "Completed exercise rejects interventions and does not silently heal",
+      "passed": true
+    },
+    {
+      "name": "Model export includes assumptions, state histories, cohorts, dependencies and explicit units",
+      "passed": true
+    },
+    {
+      "name": "Cyber-only injects never directly damage structural integrity",
+      "passed": true
+    },
+    {
+      "name": "Small power shortfalls consume reserve in proportion to support delivered",
+      "passed": true
+    },
+    {
+      "name": "Partial backup reserve supplies exactly its available energy and then exhausts",
+      "passed": true
+    },
+    {
+      "name": "Enough reserve supplies maximum coverage even when reserve is less than elapsed hours",
+      "passed": true
+    },
+    {
+      "name": "Zero reserve or zero shortfall produces no support and no reserve consumption",
+      "passed": true
+    },
+    {
+      "name": "Incident and ceasefire transitions are visible at their exact fixed-step boundaries",
+      "passed": true
+    },
+    {
+      "name": "Snapshot reads and zero-duration advances do not grow attribution confidence",
+      "passed": true
+    }
+  ]
+}

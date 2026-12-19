@@ -1,0 +1,31 @@
+{
+  "url": "https://qzss.go.jp/en/technical/satellites/",
+  "organization": "Cabinet Office, Government of Japan",
+  "pageDate": "2026-09-15",
+  "retrieved": "2026-10-07",
+  "scope": "Orbit-type classifications only, no spacecraft inventory copied.",
+  "roles": {
+    "GPS": [
+      "MEO"
+    ],
+    "GLONASS": [
+      "MEO"
+    ],
+    "BeiDou": [
+      "MEO",
+      "GEO",
+      "IGSO"
+    ],
+    "Galileo": [
+      "MEO"
+    ],
+    "QZSS": [
+      "GEO",
+      "QZO"
+    ],
+    "NavIC": [
+      "GEO",
+      "IGSO"
+    ]
+  }
+}

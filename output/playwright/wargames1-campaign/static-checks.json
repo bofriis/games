@@ -1,0 +1,85 @@
+{
+  "target": "/Users/bofriis/Library/CloudStorage/Dropbox/workspace/games/wargames1-openai-gpt6.1-xhigh.html",
+  "sha256": "de1c954de91516af0ca8937009a8c859003a39fb6faab60126976cb016dd0fd3",
+  "bytes": 1195663,
+  "scriptHashes": {
+    "atmosphere-data": "9bf956be1e48a0c9c2fb5b1f03cfe616eb974952a2ca5bfbeae3f7295e08a211",
+    "earth-data": "d336933273bc636bd8622b02151e0cc50a74b501187717f6bd2fb5fe731c60d7",
+    "land-data": "340fbe4cb718c7d330a671cf8394780522af55b033deb0b44bdf97f68137dfa9",
+    "country-data": "3bef419cedadedeabe25d0c9f35d723d78a8350ae58fd2edb419cd15d3cc78b1",
+    "research-data": "13a66f7d18388f64146854f79ec43c2020333586348802cd3e011d83546f7290",
+    "strategic-core": "8f150c14b8468aa82986d7114e6966e86e92b442bafd6ba85fecb794216c54ff",
+    "campaign-core": "d5dd222d3174b0ddb82cd4914ef5afcb10bf87c432cff8c3328303d7864fd704",
+    "strategic-globe": "f0e964c406e4d6fcb0864119685aa5b812f705e833c027cf382c178c463c514d",
+    "application": "0988123ce97bdc97e72b2d12d90c0d1574f887b35d44c6b845c59a80bf955d26"
+  },
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Unique static DOM identifiers",
+      "passed": true,
+      "detail": 129
+    },
+    {
+      "name": "No external runtime assets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Script strategic-core syntax",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Script campaign-core syntax",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Script strategic-globe syntax",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Script application syntax",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Preserved embedded earth-data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Preserved embedded atmosphere-data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Preserved embedded land-data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Preserved embedded country-data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No assembly placeholders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No trailing whitespace",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Legacy service core unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

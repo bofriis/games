@@ -1,0 +1,465 @@
+{
+  "created": "2026-10-07T08:24:25.725Z",
+  "rendererSHA256": "f8ac2ca3a3160c0667d83e9a59a2daf0df1c3e2bdd5a798cfed52c7c77b7f3a0",
+  "engineNote": "Actual current 26-actor/40-anchor P+C engine snapshot; G prior pack not yet supplied, therefore neutral fallback priors used. Numeric mapping is independently checked against each actual ai.compute.",
+  "checks": [
+    {
+      "name": "Actual engine has 26 national factions and 40 anchors",
+      "pass": true,
+      "detail": {
+        "factions": 26,
+        "regions": 40
+      }
+    },
+    {
+      "name": "Every modeled anchor uses owning faction compute exactly",
+      "pass": true,
+      "detail": 35
+    },
+    {
+      "name": "Known labels use rounded model indices without percent",
+      "pass": true
+    },
+    {
+      "name": "Five unmodeled anchors are N/A, not 100",
+      "pass": true,
+      "detail": [
+        {
+          "id": "brussels",
+          "label": "AI N/A"
+        },
+        {
+          "id": "dubai",
+          "label": "AI N/A"
+        },
+        {
+          "id": "doha",
+          "label": "AI N/A"
+        },
+        {
+          "id": "riyadh",
+          "label": "AI N/A"
+        },
+        {
+          "id": "islamabad",
+          "label": "AI N/A"
+        }
+      ]
+    },
+    {
+      "name": "AI capacity never creates service outage deficit",
+      "pass": true
+    },
+    {
+      "name": "Capacity column heights increase with compute",
+      "pass": true
+    },
+    {
+      "name": "Capacity colors stay blue-violet, never service warning red",
+      "pass": true
+    },
+    {
+      "name": "Service aggregate percent mapping unchanged",
+      "pass": true
+    },
+    {
+      "name": "Service layer remains accurate: power",
+      "pass": true
+    },
+    {
+      "name": "Service layer remains accurate: comms",
+      "pass": true
+    },
+    {
+      "name": "Service layer remains accurate: water",
+      "pass": true
+    },
+    {
+      "name": "Service layer remains accurate: health",
+      "pass": true
+    },
+    {
+      "name": "Service layer remains accurate: transport",
+      "pass": true
+    },
+    {
+      "name": "Service layer remains accurate: finance",
+      "pass": true
+    },
+    {
+      "name": "Service layer remains accurate: food",
+      "pass": true
+    },
+    {
+      "name": "AI layer retains incident/asset/front/defence geometry",
+      "pass": true
+    },
+    {
+      "name": "AI layer does not mutate services or power nightlight input",
+      "pass": true
+    },
+    {
+      "name": "Zero remains known AI INDEX 0 without outage column",
+      "pass": true
+    },
+    {
+      "name": "Out-of-range model indices clamp to 0..100",
+      "pass": true
+    },
+    {
+      "name": "Null, nonnumeric and NaN AI values stay N/A",
+      "pass": true
+    },
+    {
+      "name": "Finite exercise without AI metadata shows N/A",
+      "pass": true
+    },
+    {
+      "name": "All 40 selected overlays display exact index/N/A and model scope",
+      "pass": true,
+      "detail": {
+        "selectedCount": 40
+      }
+    },
+    {
+      "name": "Software fallback draws positive capacity columns",
+      "pass": true,
+      "detail": {
+        "columns": 35
+      }
+    },
+    {
+      "name": "Actual 72-hour dynamic compute agrees at every modeled anchor",
+      "pass": true,
+      "detail": {
+        "time": 72,
+        "satellites": 11,
+        "fronts": 8
+      }
+    }
+  ],
+  "passed": 24,
+  "failed": 0,
+  "labels": [
+    {
+      "id": "london",
+      "actor": "uk",
+      "availability": 0.20008661205827907,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "paris",
+      "actor": "france",
+      "availability": 0.19777566443177555,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "berlin",
+      "actor": "germany",
+      "availability": 0.19777566443177555,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "warsaw",
+      "actor": "poland",
+      "availability": 0.19660916779053236,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "brussels",
+      "actor": "neutral",
+      "availability": null,
+      "metricValue": null,
+      "metricLabel": "AI N/A",
+      "metricKnown": false
+    },
+    {
+      "id": "rome",
+      "actor": "italy",
+      "availability": 0.19777566443177555,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "madrid",
+      "actor": "spain",
+      "availability": 0.19718666739712695,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "washington",
+      "actor": "usa",
+      "availability": 0.20008661205827907,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "newyork",
+      "actor": "usa",
+      "availability": 0.20008661205827907,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "losangeles",
+      "actor": "usa",
+      "availability": 0.20008661205827907,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "ottawa",
+      "actor": "canada",
+      "availability": 0.19689791879584936,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "moscow",
+      "actor": "russia",
+      "availability": 0.19660916779053236,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "stpetersburg",
+      "actor": "russia",
+      "availability": 0.19660916779053236,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "beijing",
+      "actor": "china",
+      "availability": 0.19777566443177555,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "shanghai",
+      "actor": "china",
+      "availability": 0.19777566443177555,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "guangzhou",
+      "actor": "china",
+      "availability": 0.19777566443177555,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "taipei",
+      "actor": "taiwan",
+      "availability": 0.19660916779053236,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "tokyo",
+      "actor": "japan",
+      "availability": 0.19777566443177555,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "seoul",
+      "actor": "southkorea",
+      "availability": 0.20008661205827907,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "tehran",
+      "actor": "iran",
+      "availability": 0.09301231965403958,
+      "metricValue": 9,
+      "metricLabel": "AI INDEX 9",
+      "metricKnown": true
+    },
+    {
+      "id": "dubai",
+      "actor": "neutral",
+      "availability": null,
+      "metricValue": null,
+      "metricLabel": "AI N/A",
+      "metricKnown": false
+    },
+    {
+      "id": "doha",
+      "actor": "neutral",
+      "availability": null,
+      "metricValue": null,
+      "metricLabel": "AI N/A",
+      "metricKnown": false
+    },
+    {
+      "id": "riyadh",
+      "actor": "neutral",
+      "availability": null,
+      "metricValue": null,
+      "metricLabel": "AI N/A",
+      "metricKnown": false
+    },
+    {
+      "id": "pyongyang",
+      "actor": "dprk",
+      "availability": 0.19747541359437246,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "kabul",
+      "actor": "taliban",
+      "availability": 0.19747541359437246,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "kandahar",
+      "actor": "taliban",
+      "availability": 0.19747541359437246,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "islamabad",
+      "actor": "neutral",
+      "availability": null,
+      "metricValue": null,
+      "metricLabel": "AI N/A",
+      "metricKnown": false
+    },
+    {
+      "id": "kyiv",
+      "actor": "ukraine",
+      "availability": 0.19660916779053236,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "kharkiv",
+      "actor": "ukraine",
+      "availability": 0.19660916779053236,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "odesa",
+      "actor": "ukraine",
+      "availability": 0.19660916779053236,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "copenhagen",
+      "actor": "denmark",
+      "availability": 0.19718666739712695,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "aarhus",
+      "actor": "denmark",
+      "availability": 0.19718666739712695,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "stockholm",
+      "actor": "sweden",
+      "availability": 0.20008661205827907,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "oslo",
+      "actor": "norway",
+      "availability": 0.19718666739712695,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "helsinki",
+      "actor": "finland",
+      "availability": 0.19660916779053236,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "reykjavik",
+      "actor": "iceland",
+      "availability": 0.19689791879584936,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "tallinn",
+      "actor": "estonia",
+      "availability": 0.20008661205827907,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "riga",
+      "actor": "latvia",
+      "availability": 0.19660916779053236,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "vilnius",
+      "actor": "lithuania",
+      "availability": 0.19660916779053236,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    },
+    {
+      "id": "amsterdam",
+      "actor": "netherlands",
+      "availability": 0.20008661205827907,
+      "metricValue": 20,
+      "metricLabel": "AI INDEX 20",
+      "metricKnown": true
+    }
+  ]
+}

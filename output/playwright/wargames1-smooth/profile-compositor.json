@@ -1,0 +1,42 @@
+[
+  {
+    "forcedLayer": false,
+    "dense": false,
+    "calls": 19,
+    "satellites": 12,
+    "avgInterval": 200.92777777777803,
+    "medianInterval": 183,
+    "maxInterval": 850.3000000000029,
+    "animateMean": 0.20526315507135892
+  },
+  {
+    "forcedLayer": false,
+    "dense": true,
+    "calls": 12,
+    "satellites": 120,
+    "avgInterval": 310.59999999999985,
+    "medianInterval": 233.3000000000029,
+    "maxInterval": 766.7000000000044,
+    "animateMean": 0.625
+  },
+  {
+    "forcedLayer": true,
+    "dense": false,
+    "calls": 19,
+    "satellites": 12,
+    "avgInterval": 201.8222222222224,
+    "medianInterval": 150,
+    "maxInterval": 599.5,
+    "animateMean": 0.157894735273562
+  },
+  {
+    "forcedLayer": true,
+    "dense": true,
+    "calls": 15,
+    "satellites": 120,
+    "avgInterval": 244.04999999999978,
+    "medianInterval": 216.6999999999971,
+    "maxInterval": 783.2999999999956,
+    "animateMean": 0.6266666650772095
+  }
+]

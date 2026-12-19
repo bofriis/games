@@ -1,0 +1,218 @@
+{
+  "plan": {
+    "status": "target-contact-predicted",
+    "success": true,
+    "targetContact": true,
+    "plannedPositionKm": [
+      -9992016443.028294,
+      -360121258.2046363,
+      -10992937727.908972
+    ],
+    "positionCorrectionKm": [
+      5362823581.877498,
+      -250939266.71122947,
+      5097845756.188002
+    ],
+    "predictedContactTimeSeconds": 315579694.52219045,
+    "evaluations": 29,
+    "iterations": 7,
+    "elapsedMs": 3978.5511669999996,
+    "reducedBodyCount": 11,
+    "reducedBodyIds": [
+      "sun",
+      "mercury",
+      "venus",
+      "earth",
+      "mars",
+      "jupiter",
+      "saturn",
+      "uranus",
+      "neptune",
+      "moon",
+      "visitor"
+    ],
+    "collapsed": [
+      {
+        "parentId": "mars",
+        "bodyIds": [
+          "phobos",
+          "deimos"
+        ]
+      },
+      {
+        "parentId": "jupiter",
+        "bodyIds": [
+          "io",
+          "europa",
+          "ganymede",
+          "callisto"
+        ]
+      },
+      {
+        "parentId": "saturn",
+        "bodyIds": [
+          "mimas",
+          "enceladus",
+          "tethys",
+          "dione",
+          "rhea",
+          "titan",
+          "iapetus"
+        ]
+      },
+      {
+        "parentId": "uranus",
+        "bodyIds": [
+          "miranda",
+          "ariel",
+          "umbriel",
+          "titania",
+          "oberon"
+        ]
+      },
+      {
+        "parentId": "neptune",
+        "bodyIds": [
+          "proteus",
+          "triton"
+        ]
+      }
+    ],
+    "method": "Reduced coupled major-body shooting; finite-difference Newton correction of visitor initial position, fixed initial velocity",
+    "verified": false,
+    "requiresFullModelValidation": true,
+    "targetId": "mars",
+    "visitorId": "visitor",
+    "endpointDistanceKm": 10389.499999991333,
+    "predictedContact": {
+      "branch": "actual",
+      "pair": [
+        4,
+        10
+      ],
+      "contactDistanceKm": 10389.5,
+      "timeSeconds": 315579694.52219045,
+      "ids": [
+        "mars",
+        "visitor"
+      ]
+    },
+    "targetApproach": {
+      "timeSeconds": 315579694.52219045,
+      "distanceKm": 10389.5,
+      "surfaceGapKm": 0,
+      "relativeSpeedKmS": 3915.5185845552833,
+      "radialSpeedKmS": -3134.2555559954335
+    },
+    "reason": "Reduced model reached the selected target surface; full model verification is still required.",
+    "failure": null
+  },
+  "ratio": 0.9,
+  "goal": 9350.550000000001,
+  "calls": 13,
+  "history": [
+    {
+      "position": [
+        -9992016443.028294,
+        -360121258.2046363,
+        -10992937727.908972
+      ],
+      "q": 3732.771954763299,
+      "status": "contact",
+      "contact": {
+        "branch": "actual",
+        "pair": [
+          4,
+          10
+        ],
+        "contactDistanceKm": 10389.5,
+        "timeSeconds": 315579694.52219045,
+        "ids": [
+          "mars",
+          "visitor"
+        ]
+      },
+      "timeSeconds": 315579694.52219045
+    },
+    {
+      "position": [
+        -9991943571.91714,
+        -359859529.3726089,
+        -10993219045.121523
+      ],
+      "q": 11469.117149124873,
+      "status": "completed",
+      "contact": null,
+      "timeSeconds": 315581184
+    },
+    {
+      "position": [
+        -9991959655.213734,
+        -359914354.3363214,
+        -10993157383.72465
+      ],
+      "q": 9448.501201831132,
+      "status": "contact",
+      "contact": {
+        "branch": "actual",
+        "pair": [
+          4,
+          10
+        ],
+        "contactDistanceKm": 10389.5,
+        "timeSeconds": 315580827.22738093,
+        "ids": [
+          "mars",
+          "visitor"
+        ]
+      },
+      "timeSeconds": 315580827.22738093
+    },
+    {
+      "position": [
+        -9991960470.47851,
+        -359917165.07707435,
+        -10993154256.959171
+      ],
+      "q": 9350.807993207432,
+      "status": "contact",
+      "contact": {
+        "branch": "actual",
+        "pair": [
+          4,
+          10
+        ],
+        "contactDistanceKm": 10389.5,
+        "timeSeconds": 315580810.78181285,
+        "ids": [
+          "mars",
+          "visitor"
+        ]
+      },
+      "timeSeconds": 315580810.78181285
+    }
+  ],
+  "result": {
+    "position": [
+      -9991960470.47851,
+      -359917165.07707435,
+      -10993154256.959171
+    ],
+    "q": 9350.807993207432,
+    "status": "contact",
+    "contact": {
+      "branch": "actual",
+      "pair": [
+        4,
+        10
+      ],
+      "contactDistanceKm": 10389.5,
+      "timeSeconds": 315580810.78181285,
+      "ids": [
+        "mars",
+        "visitor"
+      ]
+    },
+    "timeSeconds": 315580810.78181285
+  }
+}

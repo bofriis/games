@@ -1,0 +1,251 @@
+{
+  "schema": "sol-atlas-encounter-v3",
+  "epochDayFromJ2000": 9763.412692430555,
+  "model": "Continuous isolated two-body mutual gravity in the initial target-comoving frame; finite-exit selected-target aftermath, independent scattering elsewhere",
+  "parameters": {
+    "visitorId": "oumuamua",
+    "targetId": "sun",
+    "passageId": "custom",
+    "speedInfinityKmS": 26.4,
+    "periapsisTargetRadii": 55,
+    "inclinationDeg": 123,
+    "periapsisAzimuthDeg": 240,
+    "horizonDays": 365.256
+  },
+  "conic": {
+    "muKm3S2": 132712440041.27942,
+    "periapsisKm": 38263500,
+    "semiAxisKm": 190416150.19696888,
+    "eccentricity": 1.2009467157088292,
+    "impactParameterKm": 126633613.85656431,
+    "contactDistanceKm": 695700.2,
+    "collision": false,
+    "peakSpeedKmS": 87.37118679193743,
+    "deflectionRadians": 1.9678468539322673,
+    "timeScaleSeconds": 7212732.962006398,
+    "startTime": -6519766.507118014,
+    "endTime": 6519766.507118014,
+    "incomingDirection": [
+      -0.6775308107465975,
+      0.464422106482101,
+      -0.5703193031099211
+    ],
+    "speedInfinityKmS": 26.4,
+    "exitFocusingRatio": 1.2441109033215
+  },
+  "livePair": {
+    "targetOffsetKm": [
+      0,
+      0,
+      0
+    ],
+    "targetDeltaVelocityKmS": [
+      0,
+      0,
+      0
+    ],
+    "visitorOffsetKm": [
+      207497244.38166338,
+      -204684184.07148302,
+      93548843.01266049
+    ],
+    "relativePositionKm": [
+      207497244.38166338,
+      -204684184.07148302,
+      93548843.01266049
+    ],
+    "relativeVelocityKmS": [
+      -27.00997515166462,
+      19.887606015844025,
+      -20.952324559436775
+    ],
+    "targetAccelerationKmS2": [
+      4.828297455112696e-28,
+      -4.762839757217973e-28,
+      2.176807899270016e-28
+    ],
+    "visitorAccelerationKmS2": [
+      -9.600634321398585e-7,
+      9.470477588751063e-7,
+      -4.328386314868307e-7
+    ],
+    "visitorDeltaVelocityKmS": [
+      0,
+      0,
+      0
+    ],
+    "elapsedSeconds": 0,
+    "seconds": -6519766.507118014,
+    "massFraction": 5.029144214305756e-22
+  },
+  "exitPair": {
+    "targetOffsetKm": [
+      -6.133909936495239e-14,
+      -7.545892579275147e-14,
+      -2.0424963535929374e-13
+    ],
+    "targetDeltaVelocityKmS": [
+      -1.5917358573403902e-20,
+      0,
+      -2.756967377142759e-20
+    ],
+    "visitorOffsetKm": [
+      -22732947.647225082,
+      204684184.07148302,
+      226472306.35611862
+    ],
+    "relativePositionKm": [
+      -22732947.647225082,
+      204684184.07148302,
+      226472306.35611862
+    ],
+    "relativeVelocityKmS": [
+      4.640257760976569,
+      19.887606015844025,
+      33.867486916646385
+    ],
+    "targetAccelerationKmS2": [
+      -5.289777876298709e-29,
+      4.762839757217971e-28,
+      5.269832202790355e-28
+    ],
+    "visitorAccelerationKmS2": [
+      1.0518246546304164e-7,
+      -9.470477588751057e-7,
+      -0.0000010478586372210097
+    ],
+    "visitorDeltaVelocityKmS": [
+      31.650232912641187,
+      0,
+      54.81981147608316
+    ],
+    "elapsedSeconds": 13039533.014236027,
+    "seconds": 6519766.507118014,
+    "massFraction": 5.029144214305756e-22
+  },
+  "prediction": {
+    "assessment": "Gravity-focused flyby in the target-relative frame",
+    "rows": [
+      [
+        "Periapsis distance",
+        "38.3m km"
+      ],
+      [
+        "Surface clearance",
+        "37.6m km"
+      ],
+      [
+        "Periapsis speed",
+        "87.37 km/s"
+      ],
+      [
+        "Arrival v∞",
+        "26.4 km/s"
+      ],
+      [
+        "Asymptotic turn",
+        "112.75°"
+      ],
+      [
+        "Impact parameter b",
+        "126.6m km"
+      ],
+      [
+        "Tidal span / surface g",
+        "1.21e-26×"
+      ],
+      [
+        "Hyperbola eccentricity",
+        "1.20095"
+      ],
+      [
+        "Asymptotic target Δv",
+        "2.21e-17 m/s"
+      ],
+      [
+        "Periapsis passage scale",
+        "10.14 d"
+      ]
+    ],
+    "tideRatio": 1.2099103634189985e-26,
+    "contactEnergyJ": null
+  },
+  "validity": {
+    "severity": "invalid",
+    "message": "visitor gravity is still significant at exit; long-term aftermath is withheld. Recoil is measured since entry. Solar aftermath remains an independent-scattering approximation."
+  },
+  "responses": [
+    {
+      "bodyId": "mercury",
+      "status": "invalid",
+      "deltaVMS": null,
+      "shiftKm": null,
+      "limited": false,
+      "energyResidual": null,
+      "angularMomentumResidual": null
+    },
+    {
+      "bodyId": "venus",
+      "status": "invalid",
+      "deltaVMS": null,
+      "shiftKm": null,
+      "limited": false,
+      "energyResidual": null,
+      "angularMomentumResidual": null
+    },
+    {
+      "bodyId": "earth",
+      "status": "invalid",
+      "deltaVMS": null,
+      "shiftKm": null,
+      "limited": false,
+      "energyResidual": null,
+      "angularMomentumResidual": null
+    },
+    {
+      "bodyId": "mars",
+      "status": "invalid",
+      "deltaVMS": null,
+      "shiftKm": null,
+      "limited": false,
+      "energyResidual": null,
+      "angularMomentumResidual": null
+    },
+    {
+      "bodyId": "jupiter",
+      "status": "invalid",
+      "deltaVMS": null,
+      "shiftKm": null,
+      "limited": false,
+      "energyResidual": null,
+      "angularMomentumResidual": null
+    },
+    {
+      "bodyId": "saturn",
+      "status": "invalid",
+      "deltaVMS": null,
+      "shiftKm": null,
+      "limited": false,
+      "energyResidual": null,
+      "angularMomentumResidual": null
+    },
+    {
+      "bodyId": "uranus",
+      "status": "invalid",
+      "deltaVMS": null,
+      "shiftKm": null,
+      "limited": false,
+      "energyResidual": null,
+      "angularMomentumResidual": null
+    },
+    {
+      "bodyId": "neptune",
+      "status": "invalid",
+      "deltaVMS": null,
+      "shiftKm": null,
+      "limited": false,
+      "energyResidual": null,
+      "angularMomentumResidual": null
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "field": "gdp",
+    "bytes": 560647,
+    "rows": 2650,
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 2650,
+      "sourceid": "2",
+      "lastupdated": "2026-07-13"
+    }
+  },
+  {
+    "field": "population",
+    "bytes": 532791,
+    "rows": 2650,
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 2650,
+      "sourceid": "2",
+      "lastupdated": "2026-07-13"
+    }
+  },
+  {
+    "field": "military-pct",
+    "bytes": 600227,
+    "rows": 2650,
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 2650,
+      "sourceid": "2",
+      "lastupdated": "2026-07-13"
+    }
+  },
+  {
+    "field": "military-usd",
+    "bytes": 599099,
+    "rows": 2650,
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 2650,
+      "sourceid": "2",
+      "lastupdated": "2026-07-13"
+    }
+  },
+  {
+    "field": "rd",
+    "bytes": 624357,
+    "rows": 2650,
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 2650,
+      "sourceid": "2",
+      "lastupdated": "2026-07-13"
+    }
+  },
+  {
+    "field": "renewable",
+    "bytes": 666116,
+    "rows": 2650,
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 2650,
+      "sourceid": "2",
+      "lastupdated": "2026-07-13"
+    }
+  }
+]

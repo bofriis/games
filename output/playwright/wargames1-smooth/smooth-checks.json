@@ -1,0 +1,179 @@
+{
+  "sha256": "89d1096293cd780486a8b914832dd1de6c7746c6b663a4ab6df7a9c2f4f4ccd8",
+  "browserBackend": "ANGLE Metal / actual GPU",
+  "checkedAt": "2026-10-07",
+  "scope": "Actual WebGL application: marker size, fractional orbital movement, pause/modal/replay, hit targets and mobile sizing.",
+  "checks": [
+    {
+      "name": "actual WebGL renderer retained",
+      "passed": true,
+      "detail": {
+        "renderer": "webgl"
+      }
+    },
+    {
+      "name": "satellite markers reduced to at most 60 percent original width",
+      "passed": true,
+      "detail": {
+        "satelliteMarkerScale": 0.5,
+        "originalWidthCssPx": 18,
+        "newWidthCssPx": 9
+      }
+    },
+    {
+      "name": "satellites move on intermediate animation frames between fixed model steps",
+      "passed": true,
+      "detail": {
+        "samples": 271,
+        "uniqueMotionTimes": 271,
+        "heavyFrames": 6,
+        "betweenTicks": 265,
+        "maxFrameGapMs": 116.60000000000036
+      }
+    },
+    {
+      "name": "live interpolation stays monotonic and never predicts future model time",
+      "passed": true,
+      "detail": {
+        "backwards": 0,
+        "maxLeadHours": -0.00139166666666668
+      }
+    },
+    {
+      "name": "animated positions stay on the existing analytic orbit at presentation time",
+      "passed": true,
+      "detail": {
+        "maximumCoordinateError": 0
+      }
+    },
+    {
+      "name": "pause stops both model and satellite animation immediately",
+      "passed": true,
+      "detail": {
+        "pauseMs": 131,
+        "frames": [
+          15,
+          15
+        ],
+        "satelliteFrames": [
+          300,
+          300
+        ]
+      }
+    },
+    {
+      "name": "paused satellite epoch equals exact committed model epoch",
+      "passed": true,
+      "detail": {
+        "satelliteTime": 12.5,
+        "modelTime": 12.5
+      }
+    },
+    {
+      "name": "resume does not jump backwards from the paused position",
+      "passed": true,
+      "detail": {
+        "pausedEpoch": 12.5,
+        "firstEpoch": 12.5,
+        "finalEpoch": 12.536116666666665
+      }
+    },
+    {
+      "name": "configuration modal freezes orbital motion and engine state",
+      "passed": true,
+      "detail": {
+        "satelliteFrames": [
+          326,
+          326
+        ]
+      }
+    },
+    {
+      "name": "backward timeline seek resets satellite presentation epoch",
+      "passed": true,
+      "detail": {
+        "time": 0,
+        "scene": {
+          "renderer": "webgl",
+          "error": "",
+          "textureReady": true,
+          "atmosphereReady": true,
+          "frames": 20,
+          "satelliteFrames": 329,
+          "satelliteTime": 0,
+          "satelliteMarkerScale": 0.5,
+          "yaw": -0.5777046805418239,
+          "pitch": 1.2037534105675638,
+          "zoom": 1,
+          "view": "earth",
+          "rotating": false,
+          "countryRings": 333,
+          "satellites": 12,
+          "fronts": 0,
+          "defenseFlashes": 0,
+          "selectedAssetId": null
+        }
+      }
+    },
+    {
+      "name": "visual smoothing preserves exact seeded replay state",
+      "passed": true,
+      "detail": {
+        "replayTime": 12.5
+      }
+    },
+    {
+      "name": "smaller satellites retain selectable hit targets and inspector",
+      "passed": true,
+      "detail": {
+        "hit": {
+          "id": "SAT-0006",
+          "radius": 11,
+          "x": 917.4374445705141,
+          "y": 813.4424051458061
+        },
+        "result": {
+          "selected": "SAT-0006",
+          "dialog": true,
+          "text": "SAT-0006communications100% HEALTHThis model asset is operational. Its role contributes to the faction’s generic orbital capabilities.ILLUSTRATIVE ORBIT / HUMAN TECHNOLOGY THEMESOrbital motion is a visual abstraction driven by campaign time. Asset counts, performance and orbit geometry are invented game parameters."
+        }
+      }
+    },
+    {
+      "name": "satellite overlay resizes with mobile canvas and leaves controls interactive",
+      "passed": true,
+      "detail": {
+        "overflow": false,
+        "width": 364,
+        "height": 473,
+        "baseWidth": 364,
+        "baseHeight": 473,
+        "pointerEvents": "none",
+        "pixels": [
+          364,
+          473
+        ],
+        "dpr": 1
+      }
+    },
+    {
+      "name": "high-speed playback retains responsive pause",
+      "passed": true,
+      "detail": {
+        "highPauseMs": 1356
+      }
+    },
+    {
+      "name": "no browser exceptions or runtime network requests",
+      "passed": true,
+      "detail": {
+        "errors": [],
+        "requests": []
+      }
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "errors": [],
+  "requests": []
+}

@@ -1,0 +1,78 @@
+{
+  "htmlSHA256": "c2861e6183d65c687b89d0be1abeed1da5886b0e18cfd70d2390be723b9d3391",
+  "passed": 14,
+  "total": 14,
+  "checks": [
+    {
+      "name": "Offline world starts with197 independent economies and space programs",
+      "pass": true,
+      "evidence": {
+        "loadMs": 16170,
+        "regions": 266
+      }
+    },
+    {
+      "name": "Atlas contains Africa, Asia, both Americas, Europe, Oceania and polar choices",
+      "pass": true
+    },
+    {
+      "name": "Greenland selection focuses its own region and uses Denmark ledger",
+      "pass": true
+    },
+    {
+      "name": "Polar geography has service state without invented national controls",
+      "pass": true
+    },
+    {
+      "name": "Atlas focuses countries across newly covered continents",
+      "pass": true,
+      "evidence": {
+        "countries": 9
+      }
+    },
+    {
+      "name": "Search handles accents, empty results and reset without losing controls",
+      "pass": true
+    },
+    {
+      "name": "Brazil space policy is recorded and reconstructs exactly",
+      "pass": true
+    },
+    {
+      "name": "Country evidence preserves unknown values and dated emerging-economy data",
+      "pass": true
+    },
+    {
+      "name": "All new regional scenario choices are available and persist through restart",
+      "pass": true,
+      "evidence": {
+        "scenarios": 16
+      }
+    },
+    {
+      "name": "Space and service layers remain usable after polar selection",
+      "pass": true
+    },
+    {
+      "name": "Export contains world roster, financial ledgers and regional provenance",
+      "pass": true,
+      "evidence": {
+        "exportBytes": 6554036
+      }
+    },
+    {
+      "name": "Atlas and selected territory remain usable at1440/390/320px",
+      "pass": true
+    },
+    {
+      "name": "Paused world leaves time and renderer geometry stable",
+      "pass": true
+    },
+    {
+      "name": "Offline browser completes with no JavaScript errors or external requests",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

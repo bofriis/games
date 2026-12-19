@@ -1,0 +1,12 @@
+Node: v24.14.0
+Input: lunarlander.html
+Input SHA-256: 00bc52ca4c36027c9fb4900a386527b4d8d63dff554e03c8ecebf568aab1db0e
+PASS: full inline game script parses
+OBSERVED: ArrowUp normal release clears, synthetic blur and focus without same-target keyup retain
+OBSERVED: ArrowLeft normal release clears, synthetic blur and focus without same-target keyup retain
+OBSERVED: ArrowRight normal release clears, synthetic blur and focus without same-target keyup retain
+OBSERVED: w normal release clears, synthetic blur and focus without same-target keyup retain
+OBSERVED: a normal release clears, synthetic blur and focus without same-target keyup retain
+OBSERVED: d normal release clears, synthetic blur and focus without same-target keyup retain
+Scope: original input listeners with synthetic events. Native focus and flight behavior were not exercised.
+Component probe exit: 0
