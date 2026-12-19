@@ -1,0 +1,3631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#02060b">
+<meta name="description" content="Observe a living blackwater ecosystem through dawn, feeding, migration and the bioluminescent night.">
+<title>Viva Primoria · Reptilian 6.3 Astra</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #02060b; color: #e2eef7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow: hidden; overscroll-behavior: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  :focus-visible { outline: 2px solid #83d4ff; outline-offset: 3px; }
+  #navigation {
+    position: fixed; z-index: 1; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 2px; padding: 5px; max-width: calc(100vw - 12px);
+    border: 1px solid #99dff940; border-radius: 19px; background: #05131ed9; backdrop-filter: blur(18px);
+    box-shadow: inset 0 1px #e1fbff0d, 0 6px 24px #0006; white-space: nowrap;
+  }
+  #navigation button { display: flex; align-items: center; justify-content: center; gap: 7px; color: #d3e6ee; background: transparent; border-color: transparent; min-width: 39px; min-height: 40px; padding: 5px 11px; border-radius: 13px; font-size: .85rem; font-weight: 500; }
+  #navigation button:hover { background: #193547bb; }
+  #navigation button[aria-pressed=true] { background: #1b424e; color: #acf7fd; border-color: #9af9ff33; }
+  #navigation svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  #navigation .zoom { font-size: 1.28rem; padding: 4px; }
+  .divider { height: 20px; width: 1px; background: #a8edff38; margin: 0 3px; }
+  #tracking { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); pointer-events: none;
+    border-radius: 18px; font-size: .83rem; color: #e4faff; background: #05131ee6; padding: 7px 13px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 575px) {
+    #navigation button { padding: 4px; flex: 1; min-width: 0; }
+    #navigation button span { display: none; }
+    #navigation { width: min(358px, calc(100vw - 12px)); }
+    .divider { margin: 0; }
+  }
+  @media (pointer: coarse) {
+    #navigation button { min-height: 44px; }
+  }
+  #panel {
+    position: fixed; z-index: 2; inset: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) auto auto;
+    width: min(390px, calc(100vw - 32px)); max-height: calc(100dvh - 32px - env(safe-area-inset-bottom));
+    overflow: auto; overscroll-behavior: contain; padding: 21px; border: 1px solid #35526a; border-radius: 20px;
+    background: rgba(8, 19, 30, .96); box-shadow: 0 16px 70px #000b; scrollbar-width: thin;
+    font-variant-numeric: tabular-nums;
+  }
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  h1 { margin: 0; font-size: 1.4rem; line-height: 1.1; letter-spacing: -.025em; font-weight: 600; }
+  h2 { font-size: .96rem; font-weight: 600; margin: 0 0 9px; }
+  #cycle { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  #solar-time { color: #bcf2fa; font-weight: 500; }
+  #daylight { height: 5px; margin: 6px 0 13px; border-radius: 5px; background: linear-gradient(90deg, #253259 9%, #877caf 24%, #80d5f1 36%, #c1fbff 50%, #80d5f1 64%, #877caf 76%, #253259 91%); }
+  #sun { position: relative; top: -4px; width: 13px; height: 13px; background: #fff; box-shadow: 0 0 9px #abedff9e; border: 2px solid #23405a; border-radius: 50%; transform: translateX(-50%); }
+  #conditions { margin: 0 0 12px; }
+  #pause { color: #aff5f8; }
+  p { margin: 8px 0 0; line-height: 1.46; }
+  .muted, dt, summary { color: #a5bace; font-size: .86rem; }
+  section, details { border-top: 1px solid #243b4d; padding-top: 13px; margin-top: 14px; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 16px; margin: 11px 0; }
+  dd { margin: 2px 0 0; font-size: .96rem; }
+  button, select, input { font: inherit; }
+  button, select, input[type=number] {
+    color: #e2eef7; background: #112737; border: 1px solid #35546a; border-radius: 9px; padding: 8px 10px; min-height: 38px;
+  }
+  button, summary, select { cursor: pointer; }
+  button:hover, select:hover { background: #193b51; }
+  button:disabled { opacity: .46; cursor: default; }
+  input[type=number] { width: 100%; min-width: 0; }
+  input[type=range], input[type=checkbox] { accent-color: #85d2f3; }
+  input[type=range] { width: 100%; }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+  .row > label, .speed-control { display: flex; align-items: center; gap: 8px; }
+  form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  form label { grid-column: span 2; }
+  details label { display: block; margin-top: 10px; }
+  .combat-control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; }
+  .combat-control + .combat-control { margin-top: 6px; }
+  .combat-control input { grid-column: span 2; min-height: 28px; margin: 0; }
+  .combat-control output { color: #b7ddef; }
+  #species-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .species-card { display: grid; gap: 4px; text-align: left; min-width: 0; padding: 9px; }
+  .species-name { font-size: .86rem; font-weight: 600; }
+  .species-stat { font-size: .79rem; color: #b7c8d7; }
+  #traits dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ledger-readout { overflow-wrap: anywhere; }
+  #message { position: fixed; z-index: 3; inset: 0; display: grid; place-content: center; padding: 32px; text-align: center; background: #02060b; }
+  [hidden] { display: none !important; }
+  kbd { font-family: inherit; color: #d3e6f4; }
+</style>
+</head>
+<body>
+<canvas id="ocean" tabindex="0" aria-label="Viva Primoria, a living 3D ocean. Drag to orbit. Right-drag or use the arrow keys to move. Pinch, scroll, or use plus and minus to zoom. Tap a swimmer to follow. Press T to follow the nearest swimmer or D for observation controls."></canvas>
+<nav id="navigation" aria-label="Camera controls">
+  <div id="tracking" hidden></div>
+  <button id="orbit-mode" aria-label="Orbit" aria-pressed="true" title="Drag to rotate horizontally or vertically through a full turn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M5 11Q-1 16 2 18C7 21 24 10 22 6Q21 4 17 5"/></svg><span>Orbit</span>
+  </button>
+  <button id="move-mode" aria-label="Move" aria-pressed="false" title="Drag to move through the water">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M9 5l3-3 3 3M9 19l3 3 3-3M2 12h20M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span>Move</span>
+  </button>
+  <div class="divider"></div>
+  <button class="zoom" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+  <button class="zoom" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+  <div class="divider"></div>
+  <button id="top-view" aria-label="Top" aria-pressed="false" title="Toggle the overhead view">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg><span>Top</span>
+  </button>
+  <button id="follow" aria-label="Follow" aria-pressed="false" aria-keyshortcuts="T" title="Follow the selected or nearest swimmer (T)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V5q0-2 2-2h4M15 3h4q2 0 2 2v4M21 15v4q0 2-2 2h-4M9 21H5q-2 0-2-2v-4"/><circle cx="12" cy="12" r="4.3"/></svg><span>Follow</span>
+  </button>
+  <button id="open-panel" aria-label="Open observation controls" aria-controls="panel" aria-expanded="false" title="Inspect organisms and adjust the world">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg><span>Inspect</span>
+  </button>
+</nav>
+<aside id="panel" aria-labelledby="panel-title" hidden>
+  <header><div><h1 id="panel-title">Viva Primoria</h1><p class="muted">Reptilian · 6.3 Astra</p></div><button id="close-panel" aria-label="Close observation controls">Close</button></header>
+  <section aria-label="Light and water">
+    <div id="cycle"><h2 id="solar-phase"></h2><span id="solar-time"></span></div>
+    <div id="daylight" aria-hidden="true"><div id="sun"></div></div>
+    <p id="conditions" class="muted"></p>
+    <div class="row">
+      <button id="pause" aria-pressed="false">Pause</button>
+      <div class="speed-control"><label for="speed">Speed</label><select id="speed"><option value=".25">¼×</option><option value="1" selected>1×</option><option value="4">4×</option><option value="12">12×</option></select></div>
+      <button id="pulse">Impulse in water</button>
+    </div>
+    <p class="muted">One day lasts three minutes at 1×. Light fuels plankton growth. Foragers rise toward the surface after dusk.</p>
+  </section>
+  <section aria-labelledby="combat-title">
+    <h2 id="combat-title">Combat</h2>
+    <div class="combat-control">
+      <label for="aggression">Aggression</label><output id="aggression-value" for="aggression">78%</output>
+      <input id="aggression" type="range" min="0" max="100" step="1" value="78" aria-describedby="aggression-help">
+    </div>
+    <div class="combat-control">
+      <label for="defence">Defence</label><output id="defence-value" for="defence">55%</output>
+      <input id="defence" type="range" min="0" max="100" step="1" value="55" aria-describedby="defence-help">
+    </div>
+    <p class="muted"><span id="aggression-help">Aggression controls pursuit, pack recruitment and strike intensity. Hunters may attack their own species when they detect no other species nearby.</span>
+      <span id="defence-help">Defence controls evasion, bracing and resistance to latches.</span></p>
+  </section>
+  <section aria-label="World census">
+    <dl id="census"></dl>
+    <button id="reset-world" type="button">Reset world</button>
+  </section>
+  <section aria-labelledby="species-title">
+    <h2 id="species-title">Species</h2>
+    <div id="species-list"></div>
+  </section>
+  <section aria-labelledby="organism-title">
+    <h2 id="organism-title">Organism</h2>
+    <p id="organism" class="muted">Tap an organism in the water to inspect it.</p>
+    <details id="traits" hidden><summary>Inherited traits</summary><dl id="trait-list"></dl></details>
+    <div class="row"><button id="sample">Inspect nearest</button><button id="track-selected" disabled>Follow</button><button id="clear" disabled>Clear</button></div>
+  </section>
+  <details><summary>Ecology settings</summary>
+    <label>Nutrient renewal <input id="food" type="range" min=".25" max="2.2" step=".05" value="1"></label>
+    <label>Energy costs <input id="effort" type="range" min=".60" max="1.65" step=".05" value="1"></label>
+    <label>Population ceiling <input id="cap" type="number" min="100" max="2200" step="1" value="1900"></label>
+    <label><input id="coordination" type="checkbox" checked> Pack signals and bracing</label>
+    <label><input id="plasticity" type="checkbox" checked> Temporary donor traits</label>
+    <label><input id="inherit" type="checkbox"> Pass some donor expression to daughters</label>
+  </details>
+  <details><summary>Food ledger</summary>
+    <dl id="ledger-readout"></dl>
+  </details>
+  <details><summary>Water and optics</summary>
+    <label>Exposure <input id="exposure" type="range" min=".45" max="2.4" step=".05" value="1.15"></label>
+    <label>Local glow <input id="bloom" type="range" min="0" max="1.8" step=".05" value="1"></label>
+    <label>Broad glow <input id="diffusion" type="range" min="0" max="1.8" step=".05" value="1"></label>
+    <label>Depth of field <input id="focus" type="range" min="0" max="1.5" step=".05" value="1"></label>
+    <label>Light shafts <input id="rays" type="range" min="0" max="2" step=".05" value="1"></label>
+    <label>Membrane visibility <input id="membranes" type="range" min="0" max="1.5" step=".05" value="1"></label>
+    <label>Visual plankton density <input id="plankton" type="range" min="0" max="1" step=".05" value="1"></label>
+    <label>Wake visibility <input id="trail" type="range" min="0" max="1.5" step=".05" value="1"></label>
+    <label><input id="bonds" type="checkbox" checked> Active bond strands</label>
+    <label><input id="circle" type="checkbox"> Circular window</label>
+    <div class="row"><button id="recenter">Recenter view</button></div>
+  </details>
+  <details><summary>Rendering timings</summary>
+    <p id="timings" class="muted">Run the simulation to measure rendering.</p>
+  </details>
+  <details><summary>World seed and storage</summary>
+    <form id="seed-form"><label class="muted" for="seed">World seed</label><input id="seed" type="number" min="1" max="4294967295" required><button>Open world</button></form>
+    <div class="row"><button id="new-ocean" type="button">New ocean</button></div>
+    <div class="row"><button id="save">Save snapshot</button><button id="restore">Restore snapshot</button><input id="snapshot-file" type="file" accept=".json,application/json" hidden></div>
+    <p class="muted" id="storage"></p>
+    <p class="muted" id="snapshot-status" role="status" hidden></p>
+  </details>
+  <p class="muted">Tap a swimmer with this panel closed to follow it, or press <kbd>T</kbd> to follow the nearest one. Pan or press <kbd>Esc</kbd> to release. Drag to orbit or move. Right-drag, two-finger drag or arrow keys move the view. Pinch, scroll or use +/− to zoom. <kbd>Q/E</kbd> rotate, <kbd>R/F</kbd> tilt, and <kbd>Home</kbd> recenters. <kbd>Space</kbd> pauses. <kbd>D</kbd> or a three-finger tap opens these controls.</p>
+</aside>
+<div id="message" hidden><div><h1>Viva Primoria</h1><p id="message-text"></p></div></div>
+<script id="ecology">
+'use strict';
+
+const SIZE = 10000;
+const FIELD = 100;
+const CELL = SIZE / FIELD;
+const STEP = 1 / 20;
+const LIMIT = 2200;
+const WATER_DEPTH = 360;
+const TAU = Math.PI * 2;
+const wrap = (value, period = SIZE) => ((value % period) + period) % period;
+const delta = (value) => value - SIZE * Math.floor((value + SIZE / 2) / SIZE);
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const mix = (a, b, weight) => a + (b - a) * weight;
+
+class Random {
+  constructor(seed) { this.state = seed >>> 0; }
+  next() {
+    this.state = (this.state + 0x6d2b79f5) >>> 0;
+    let bits = Math.imul(this.state ^ (this.state >>> 15), this.state | 1);
+    bits ^= bits + Math.imul(bits ^ (bits >>> 7), bits | 61);
+    return ((bits ^ (bits >>> 14)) >>> 0) / 4294967296;
+  }
+  signed() { return this.next() * 2 - 1; }
+}
+
+// The same beds seed nutrient capacity and the visible suspended plankton.
+function makeBeds(seed) {
+  const random = new Random(seed ^ 0x7dacf8c1);
+  const beds = [
+    { x: 4820, y: 5155, length: 377, width: 82, angle: -.73, phase: .62, strength: 1 },
+    { x: 5200, y: 4775, length: 217, width: 74, angle: -.57, phase: 3, strength: .84 },
+    { x: 5160, y: 5170, length: 145, width: 54, angle: 1.06, phase: 2.4, strength: .50 },
+    { x: 4540, y: 4920, length: 226, width: 47, angle: .36, phase: 5.2, strength: .43 },
+    { x: 4755, y: 4610, length: 195, width: 83, angle: -.32, phase: 3.8, strength: .46 }
+  ];
+  for (let i = 0; i < 91; i++) {
+    beds.push({
+      x: (i % 10 + .5 + random.signed() * .42) * 1000,
+      y: (Math.floor(i / 10) + .5 + random.signed() * .42) * 1000,
+      length: 90 + random.next() * 290,
+      width: 45 + random.next() * 115,
+      angle: random.next() * TAU,
+      phase: random.next() * TAU,
+      strength: .32 + random.next() * .59
+    });
+  }
+  return beds;
+}
+
+function fieldIndex(x, y) {
+  const column = x < 0 ? x + FIELD : x >= FIELD ? x - FIELD : x;
+  const row = y < 0 ? y + FIELD : y >= FIELD ? y - FIELD : y;
+  return row * FIELD + column;
+}
+
+function sampleField(field, x, y) {
+  const gx = x / CELL - .5;
+  const gy = y / CELL - .5;
+  const ix = Math.floor(gx);
+  const iy = Math.floor(gy);
+  return mix(
+    mix(field[fieldIndex(ix, iy)], field[fieldIndex(ix + 1, iy)], gx - ix),
+    mix(field[fieldIndex(ix, iy + 1)], field[fieldIndex(ix + 1, iy + 1)], gx - ix),
+    gy - iy
+  );
+}
+
+// A short solar day shared by water, plankton and swimmers. Only simulation
+// time drives it so a save needs neither a second clock nor extra random state.
+const DAY_SECONDS = 180;
+function dayPhase(time) { return wrap(time / DAY_SECONDS + .42, 1); }
+function daylight(time) {
+  const sun = clamp(.5 - .72 * Math.cos(dayPhase(time) * TAU), 0, 1);
+  return sun * sun * (3 - 2 * sun);
+}
+
+// Two moving fronts concentrate plankton. Integer spatial frequencies meet
+// at both seams of the ocean. This is productivity, not edible stock.
+function bloomAt(x, y, time, sun = daylight(time)) {
+  const a = x * TAU / SIZE, b = y * TAU / SIZE;
+  const fronts = .5 + .27 * Math.sin(4 * a + 7 * b - time * .047)
+    + .23 * Math.cos(9 * a - 3 * b + time * .062);
+  return .54 * sun + .46 * fronts;
+}
+
+function currentAt(x, y, depth, time, result) {
+  const a = x * TAU / SIZE;
+  const b = y * TAU / SIZE;
+  result[0] = 5 * Math.sin(4 * b + 3 * a + depth * 2 + time * .043)
+    + 3 * Math.cos(9 * b - 2 * a - time * .09);
+  result[1] = -4 * Math.cos(4 * b + 3 * a + depth * 2 + time * .043)
+    + 2.5 * Math.sin(8 * a + 3 * b + time * .083);
+}
+
+function spotInBed(bed, longitudinal, lateral) {
+  const along = longitudinal * bed.length;
+  const cross = (Math.sin(longitudinal * 3.25 + bed.phase) * .63
+    + Math.sin(longitudinal * 7.3 + bed.phase) * .15 + lateral) * bed.width;
+  const cos = Math.cos(bed.angle);
+  const sin = Math.sin(bed.angle);
+  return [bed.x + along * cos - cross * sin, bed.y + along * sin + cross * cos];
+}
+
+const CELL_STOCK = 24;
+const TISSUE_UNIT = .035;
+const MIN_MASS = .9;
+const MAX_CARRION = 240;
+const MAX_EVENTS = 550;
+const NECK_TIME = 1.65;
+const GRIP_TIME = 3.4;
+const ABSORPTION_TIME = 2.45;
+const MAX_ABSORPTIONS = 96;
+const FIELD_RENEWAL = .0105;
+const HABITAT_FOOD_RESERVE = .60;
+const GRID = 64;
+const GRID_CELL = SIZE / GRID;
+const [SIZE_GENE, PROPULSION, THRIFT, PERCEPTION, DIET, ASSIMILATION, BITE, ARMOUR, AGGRESSION,
+  SURVIVAL, COHESION, SIGNALLING, GROWTH, FISSION, PLASTICITY] = Array.from({length: 15}, (_, i) => i);
+const geneKeys = ['size', 'propulsion', 'thrift', 'perception', 'diet', 'assimilation', 'bite', 'armour',
+  'aggression', 'survival', 'cohesion', 'signalling', 'growth', 'fission threshold', 'plasticity'];
+const investments = [PROPULSION, PERCEPTION, ASSIMILATION, BITE, ARMOUR, SIGNALLING];
+
+function boundGenes(genes) {
+  let total = 0;
+  for (let i = 0; i < genes.length; i++) genes[i] = clamp(genes[i], 0, 1);
+  for (const i of investments) total += genes[i];
+  if (total > 3.8) for (const i of investments) genes[i] *= 3.8 / total;
+  return genes;
+}
+
+const species = [
+  { name: 'Glass runners', color: '#b3e8fa', short: 'Outswim threats and counter-bite when cornered',
+    grazing: .93, upkeep: 1.04, fissionThreshold: 1.11, genes: {
+    [SIZE_GENE]: .20, [PROPULSION]: .72, [DIET]: .12, [BITE]: .18, [ARMOUR]: .15,
+    [SURVIVAL]: .72, [GROWTH]: .70, [FISSION]: .25 } },
+  { name: 'Indigo stalkers', color: '#9299f6', short: 'Pursue with kin, latch, and feed',
+    grazing: 1.32, upkeep: .80, fissionThreshold: .86, genes: {
+    [SIZE_GENE]: .45, [PROPULSION]: .72, [THRIFT]: .87, [PERCEPTION]: .57, [DIET]: .78,
+    [ASSIMILATION]: .75, [BITE]: .69, [ARMOUR]: .20, [AGGRESSION]: .72, [COHESION]: .79, [SIGNALLING]: .70 } },
+  { name: 'Iron mantles', color: '#a3c8bd', short: 'Brace, intercept, and seize weakened prey',
+    grazing: 1.21, upkeep: .79, fissionThreshold: .86, genes: {
+    [SIZE_GENE]: .86, [PROPULSION]: .29, [THRIFT]: .83, [DIET]: .62, [ASSIMILATION]: .62,
+    [BITE]: .74, [ARMOUR]: .88, [AGGRESSION]: .40, [GROWTH]: .65, [FISSION]: .83 } },
+  { name: 'Jade shelterers', color: '#85d8b8', short: 'Shield nearby kin and counter exposed attackers',
+    grazing: 1.04, upkeep: .96, fissionThreshold: .99, genes: {
+    [SIZE_GENE]: .39, [PROPULSION]: .41, [THRIFT]: .70, [DIET]: .28, [BITE]: .30, [ARMOUR]: .63,
+    [SURVIVAL]: .83, [COHESION]: .75, [SIGNALLING]: .56, [FISSION]: .58 } }
+].map((profile) => ({ ...profile, genes: boundGenes(Object.assign(Array(15).fill(.45), profile.genes)) }));
+
+const activities = ['Drifting', 'Grazing', 'Pursuing', 'Flanking', 'Intercepting', 'Fleeing', 'Bracing',
+  'Dividing', 'Dormant', 'Scavenging', 'Recovering', 'Latched on', 'Absorbing'];
+const [DRIFT, GRAZE, HUNT, FLANK, INTERCEPT, FLEE, GUARD, DIVIDE, DORMANT, SCAVENGE, RECOVER, LATCHED, ABSORBING] = activities.keys();
+const eventNames = ['Grazed', 'Hunt signal', 'Brace signal', 'Strike', 'Wounded', 'Fission began', 'Daughter emerged',
+  'Fission interrupted', 'Scavenged', 'Donor assimilated', 'Woke', 'Collision', 'Predation death', 'Latched', 'Absorption began', 'Absorption complete', 'Broke free'];
+const [GRAZED, SIGNAL_HUNT, SIGNAL_GUARD, STRIKE, WOUND, NECK, BIRTH, ABORT, CARRION_MEAL, DONOR, WAKE, CONTACT, KILL, GRIP, MERGE, MERGED, RELEASE] = eventNames.keys();
+const metricKeys = ['fissions', 'births', 'deaths', 'strikes', 'catches', 'aborts', 'huntSignals', 'braceSignals',
+  'packStrikes', 'packs', 'packKills', 'latches', 'merges', 'absorbed', 'escapes', 'blocks', 'scavenged', 'assimilatedPlant', 'assimilatedAnimal', 'grazed', 'movement', 'pursuit',
+  'upkeep', 'digestion', 'signalCost', 'braceCost', 'strikeCost', 'fissionCost', 'repair', 'rests', 'wakes', 'capTicks'];
+const emptyMetrics = () => Object.fromEntries(metricKeys.map((key) => [key, 0]));
+const DEFAULT_AGGRESSION = .78;
+const DEFAULT_DEFENCE = .55;
+const combatControls = ['aggression', 'defence'];
+const defaultSettings = () => ({ aggression: DEFAULT_AGGRESSION, defence: DEFAULT_DEFENCE,
+  food: 1, effort: 1, cap: 1900, coordination: true, plasticity: true, inherit: false });
+
+function gridIndex(x, y) {
+  return ((y + GRID) & (GRID - 1)) * GRID + ((x + GRID) & (GRID - 1));
+}
+
+function bodyRadius(mass) { return Math.sqrt(Math.max(0, mass) / TISSUE_UNIT); }
+function adultMass(genes) { return mix(12, 35, genes[SIZE_GENE]) ** 2 * TISSUE_UNIT; }
+function reserveLimit(mass) { return 7 + mass * .57; }
+function gutLimit(mass) { return 3.4 + mass * .42; }
+function angleDelta(target, current) {
+  const turn = target - current;
+  return turn - TAU * Math.floor((turn + Math.PI) / TAU);
+}
+
+class Ocean {
+  constructor(seed, populate = true, settings = defaultSettings()) {
+    this.seed = seed;
+    this.random = new Random(seed);
+    this.beds = makeBeds(seed);
+    this.tick = 0;
+    this.serial = 0;
+    this.bodies = [];
+    this.carcasses = [];
+    this.absorptions = [];
+    this.grips = new Map();
+    this.absorberIds = new Set();
+    this.events = [];
+    this.bonds = [];
+    this.wakes = [];
+    this.stats = emptyMetrics();
+    this.speciesStats = species.map(emptyMetrics);
+    this.settings = { ...settings };
+    this.account = { initial: 0, regrowth: 0, dissipated: 0, overflow: 0 };
+    this.flow = new Float64Array(2);
+    this.pulse = null;
+    this.nutrient = new Float64Array(FIELD * FIELD);
+    this.capacity = new Float64Array(FIELD * FIELD);
+    this.waste = new Float64Array(FIELD * FIELD);
+    this.light = new Float64Array(FIELD * FIELD);
+    this.diffused = new Float64Array(FIELD * FIELD);
+    this.habitat = new Uint8Array(FIELD * FIELD);
+    this.heads = new Int32Array(GRID * GRID);
+    this.next = new Int32Array(LIMIT);
+    this.intentSnapshot = new Float64Array(LIMIT);
+    this.drawnBonds = new Set();
+    this.carrionHeads = new Int32Array(GRID * GRID);
+    this.carrionNext = new Int32Array(MAX_CARRION);
+    this.byId = new Map();
+    this.byCarcass = new Map();
+    this.capacity.fill(.165);
+    for (const bed of this.beds) {
+      const c = Math.cos(bed.angle), s = Math.sin(bed.angle);
+      const ox = Math.floor(bed.x / CELL), oy = Math.floor(bed.y / CELL);
+      for (let y = oy - 5; y <= oy + 5; y++) for (let x = ox - 5; x <= ox + 5; x++) {
+        const dx = (x + .5) * CELL - bed.x;
+        const dy = (y + .5) * CELL - bed.y;
+        const along = (dx * c + dy * s) / bed.length;
+        const cross = (-dx * s + dy * c) / bed.width;
+        this.capacity[fieldIndex(x, y)] += Math.exp(-1.6 * along ** 2 - .46 * cross ** 2) * bed.strength * .75;
+      }
+    }
+    const environment = new Random(seed ^ 0x7d47b6a1);
+    for (let y = 0; y < FIELD; y++) for (let x = 0; x < FIELD; x++) {
+      const index = y * FIELD + x;
+      this.habitat[index] = (Math.floor(x / 5) + Math.floor(y / 5) * 3) & 3;
+      this.capacity[index] = Math.min(1, this.capacity[index]);
+      this.nutrient[index] = this.capacity[index] * (.76 + environment.next() * .24);
+    }
+    if (!populate) return;
+    this.foundPopulation();
+    this.account.initial = this.ledger().total;
+    for (let i = 0; i < 80; i++) this.advance();
+  }
+
+  get time() { return this.tick * STEP; }
+  get heat() {
+    return Math.sin(this.time * .018) * .55 + Math.sin(this.time * .0049 + this.seed % 7) * .45;
+  }
+
+  record(key, body, amount = 1) {
+    this.stats[key] += amount;
+    if (body) this.speciesStats[body.species][key] += amount;
+  }
+
+  foundPopulation() {
+    const random = this.random;
+    for (let i = 0; i < this.beds.length; i++) {
+      const bed = this.beds[i];
+      const count = i < 5 ? [54, 35, 22, 16, 16][i] : 9 + Math.floor(random.next() * 5);
+      const local = this.habitat[fieldIndex(Math.floor(bed.x / CELL), Math.floor(bed.y / CELL))];
+      for (let j = 0; j < count; j++) {
+        const kind = Math.floor(random.next() * species.length);
+        const type = i >= 5 && random.next() < .34 ? local : kind;
+        const [x, y] = spotInBed(bed, random.signed() * 1.13, random.signed() * 1.23);
+        const body = this.makeBody(type, x, y, .15 + random.next() * .70);
+        body.mass = adultMass(body.genes) * (.79 + random.next() * .20);
+        body.energy = reserveLimit(body.mass) * (.51 + random.next() * .40);
+        body.gut = random.next() * 1.9;
+        body.recent = .13 + random.next() * .25;
+        body.recovery = random.next() * 14;
+        body.age = 17 + random.next() * 55;
+        this.bodies.push(body);
+      }
+    }
+  }
+
+  makeBody(type, x, y, depth, parent = null) {
+    const random = this.random;
+    const source = parent ? parent.genes : species[type].genes;
+    const genes = boundGenes(source.map((g) => g + random.signed() * (parent ? .034 : .08)
+      + (parent && random.next() < .045 ? random.signed() * .20 : 0)));
+    const id = ++this.serial;
+    const direction = random.next() * TAU;
+    return {
+      id, species: type, lineage: parent ? parent.lineage : id, parent: parent ? parent.id : 0,
+      generation: parent ? parent.generation + 1 : 0, genes, expression: [0, 0, 0],
+      x: wrap(x), y: wrap(y), z: depth, px: wrap(x), py: wrap(y), pz: depth,
+      vx: Math.cos(direction) * 9, vy: Math.sin(direction) * 9, vz: 0, heading: direction, prevHeading: direction,
+      turn: 0, throttle: .42, pitch: 0, bank: 0, prevPitch: 0, prevBank: 0,
+      pursuitUntil: 0, packMate: 0, packMarked: 0, grip: null, evade: [0, 0, 0],
+      age: 0, energy: 0, mass: 0, gut: 0, animal: 0, foreign: 0, donor: -1, donorTraits: [0, 0],
+      recent: 0, health: 1, stress: 0, glow: 0, tint: 0, bend: 0, brace: 0, rest: 0, cooldown: 0,
+      recovery: 0, neck: 0, signalCooldown: 0, signal: null, target: 0, threat: 0, carrion: 0, kin: [],
+      activity: DRIFT, cause: -1, causeLeft: 0, injured: 0, lastStriker: 0
+    };
+  }
+
+  radius(body) { return bodyRadius(body.mass); }
+
+  emit(body, kind, strength, x = body.x, y = body.y, z = body.z, target = 0) {
+    body.glow = Math.min(2.7, Math.max(body.glow, strength));
+    body.cause = kind;
+    body.causeLeft = [NECK, BIRTH, ABORT, KILL].includes(kind) ? 1.45 : .65;
+    this.events.push({ kind, id: body.id, target, x: wrap(x), y: wrap(y), z,
+      heading: body.heading, species: body.species, time: this.time, strength });
+    const index = fieldIndex(Math.floor(x / CELL), Math.floor(y / CELL));
+    this.light[index] = Math.min(1, this.light[index] + strength * .077);
+  }
+
+  spend(body, amount, metric) {
+    const paid = Math.min(body.energy, amount);
+    body.energy -= paid;
+    this.account.dissipated += paid;
+    this.record(metric, body, paid);
+    return paid;
+  }
+
+  deposit(index, amount) {
+    const food = this.nutrient[index] + amount / CELL_STOCK;
+    this.nutrient[index] = Math.min(1, food);
+    this.waste[index] = Math.min(1, this.waste[index] + amount / CELL_STOCK * .55);
+    this.account.overflow += Math.max(0, food - 1) * CELL_STOCK;
+  }
+
+  buildIndex() {
+    this.heads.fill(-1);
+    this.carrionHeads.fill(-1);
+    this.byId.clear();
+    this.byCarcass.clear();
+    for (let i = 0; i < this.bodies.length; i++) {
+      const body = this.bodies[i];
+      body.px = body.x; body.py = body.y; body.pz = body.z;
+      body.prevHeading = body.heading;
+      body.prevPitch = body.pitch; body.prevBank = body.bank;
+      const slot = gridIndex(Math.floor(body.x / GRID_CELL), Math.floor(body.y / GRID_CELL));
+      this.next[i] = this.heads[slot];
+      this.intentSnapshot[i] = body.target;
+      this.heads[slot] = i;
+      this.byId.set(body.id, body);
+    }
+    for (let i = 0; i < this.carcasses.length; i++) {
+      const body = this.carcasses[i];
+      const slot = gridIndex(Math.floor(body.x / GRID_CELL), Math.floor(body.y / GRID_CELL));
+      this.carrionNext[i] = this.carrionHeads[slot];
+      this.carrionHeads[slot] = i;
+      this.byCarcass.set(body.id, body);
+    }
+  }
+
+  sense(body) {
+    const g = body.genes;
+    const { aggression, defence } = this.settings;
+    const reach = 63 + 126 * clamp(g[PERCEPTION] + body.expression[1], 0, 1) + aggression * 47;
+    const reach2 = reach * reach;
+    const minX = Math.floor((body.x - reach) / GRID_CELL), maxX = Math.floor((body.x + reach) / GRID_CELL);
+    const minY = Math.floor((body.y - reach) / GRID_CELL), maxY = Math.floor((body.y + reach) / GRID_CELL);
+    const radius = this.radius(body);
+    const speed = this.maxSpeed(body);
+    const canHunt = this.huntDrive(body);
+    const counterReady = aggression > 0 && body.health > .54 && body.energy > reserveLimit(body.mass) * .40;
+    const preyLimit = radius * (1.05 + g[BITE] * .42 + aggression * .25);
+    let preyScore = 0, rivalScore = 0, threatDist = reach2 * mix(.35, .89, defence), carrionDist = reach2;
+    let prey = 0, rival = 0, threat = 0, carrion = 0;
+    let otherSpeciesNearby = false;
+    const evade = body.evade;
+    evade.fill(0);
+    const kin = body.kin;
+    kin.length = 0;
+    const distances = [];
+    for (let y = minY; y <= maxY; y++) for (let x = minX; x <= maxX; x++) {
+      const slot = gridIndex(x, y);
+      for (let i = this.heads[slot]; i !== -1; i = this.next[i]) {
+        const other = this.bodies[i];
+        if (other === body) continue;
+        const dx = delta(other.px - body.px), dy = delta(other.py - body.py);
+        const dz = (other.pz - body.pz) * WATER_DEPTH;
+        const d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 >= reach2) continue;
+        const otherRadius = this.radius(other);
+        const separation = (radius + otherRadius) * .79;
+        if (d2 < separation * separation && other.id !== body.target && other.id !== body.grip?.prey) {
+          const d = Math.sqrt(d2) + .01;
+          const pressure = 11 * (1 - d / separation) / d;
+          evade[0] -= dx * pressure; evade[1] -= dy * pressure; evade[2] -= dz * pressure;
+        }
+        const sameSpecies = other.species === body.species;
+        const threatened = this.intentSnapshot[i] === body.id || other.grip?.prey === body.id;
+        if (!sameSpecies) otherSpeciesNearby = true;
+        if (sameSpecies && !threatened && other.id !== body.target && other.id !== body.grip?.prey
+          && (kin.length < 3 || d2 < distances[2])) {
+          let at = kin.length;
+          while (at > 0 && (d2 < distances[at - 1] || (d2 === distances[at - 1] && other.id < kin[at - 1]))) at--;
+          kin.splice(at, 0, other.id); distances.splice(at, 0, d2);
+          if (kin.length > 3) { kin.pop(); distances.pop(); }
+        }
+        if (d2 < threatDist && (threatened || (!sameSpecies && other.genes[DIET] > .48
+          && otherRadius * 1.13 > radius && other.genes[AGGRESSION] > .50 + aggression * .13))) {
+          threatDist = d2; threat = other.id;
+        }
+        if (sameSpecies && (otherSpeciesNearby || other.id === body.packMate || other.packMate === body.id)) continue;
+        const richness = (other.energy + other.gut + other.mass * .37) / (body.mass + 3);
+        const counter = counterReady && threatened && other.health < .56 + aggression * .28 && g[BITE] > .16;
+        if ((canHunt || counter) && (otherRadius < preyLimit || (this.grips.has(other.id) && otherRadius < preyLimit * 1.12))) {
+          const close = 1 - Math.sqrt(d2) / reach;
+          const movement = Math.hypot(other.vx, other.vy);
+          const opportunity = .29 + close * .9 + other.neck * .29 + (1 - other.health) * .57 + other.gut / gutLimit(other.mass) * .26;
+          const risk = (.28 * other.genes[ARMOUR] + Math.max(0, movement - speed) * .019) * mix(1.35, .61, aggression);
+          const committed = other.id === body.target && body.pursuitUntil > this.time ? .53 + aggression * .25 : 0;
+          const shared = this.grips.has(other.id) ? .21 + aggression * .63 : 0;
+          const score = richness * opportunity + g[AGGRESSION] * .12 + committed + shared + (counter ? .77 : 0) - risk;
+          if (sameSpecies) {
+            const restraint = mix(1.25, .21, aggression) + (other.lineage === body.lineage ? .34 * (1 - aggression) : 0);
+            const adjusted = score - restraint;
+            if (adjusted > rivalScore) { rivalScore = adjusted; rival = other.id; }
+          } else if (score > preyScore) {
+            preyScore = score; prey = other.id;
+          }
+        }
+      }
+      if (g[DIET] > .39 && body.gut < gutLimit(body.mass) * .82) {
+        for (let i = this.carrionHeads[slot]; i !== -1; i = this.carrionNext[i]) {
+          const other = this.carcasses[i];
+          const dx = delta(other.x - body.x), dy = delta(other.y - body.y);
+          const dz = (other.z - body.z) * WATER_DEPTH;
+          const d2 = dx * dx + dy * dy + dz * dz;
+          if (d2 < carrionDist) { carrionDist = d2; carrion = other.id; }
+        }
+      }
+    }
+    const nextTarget = otherSpeciesNearby
+      ? (preyScore > mix(.46, .10, aggression) ? prey : 0)
+      : (rivalScore > mix(.90, .26, aggression) ? rival : 0);
+    if (nextTarget && nextTarget !== body.target) body.pursuitUntil = this.time + 2.4 + g[AGGRESSION] * 2.1 + aggression * 2.8;
+    body.target = nextTarget;
+    body.threat = threat;
+    body.carrion = carrion;
+  }
+
+  huntDrive(body) {
+    const aggression = this.settings.aggression;
+    const g = body.genes;
+    const appetite = g[DIET] + g[AGGRESSION] * .26 + g[BITE] * .18;
+    return aggression > 0 && appetite > mix(.88, .11, aggression) && body.neck === 0 && body.rest === 0
+      && body.health > mix(.53, .32, aggression) && body.energy > mix(1.8, .70, aggression)
+      && body.gut < gutLimit(body.mass) * mix(.65, .92, aggression);
+  }
+
+  maxSpeed(body) {
+    const r = Math.max(6, this.radius(body));
+    const fill = body.gut / gutLimit(body.mass);
+    const effective = r * (1 + body.genes[ARMOUR] * .22 + fill * .19);
+    const power = mix(.36, 1, clamp(body.energy / (reserveLimit(body.mass) * .34), 0, 1)) * mix(.49, 1, body.health);
+    return Math.min(68, 34 * mix(.64, 1.48, body.genes[PROPULSION]) * (22 / effective) ** .65 * power);
+  }
+
+  steer(body, outgoing, sun = daylight(this.time)) {
+    const g = body.genes;
+    const { aggression, defence } = this.settings;
+    const courage = g[AGGRESSION] + aggression * .36;
+    const caution = (g[SURVIVAL] + body.expression[2]) * mix(.55, 1.40, defence);
+    const index = fieldIndex(Math.floor(body.px / CELL), Math.floor(body.py / CELL));
+    const localFood = this.nutrient[index];
+    const radius = this.radius(body);
+    let target = this.byId.get(body.target);
+    let threat = this.byId.get(body.threat);
+    const carrion = this.byCarcass.get(body.carrion);
+    const rested = body.rest > 0;
+    let activity = DRIFT, brace = 0, linked = 0, sy = 0, sx = 0, sz = 0;
+    const time = this.time;
+    const margin = 93 + g[PERCEPTION] * 112 + aggression * 42;
+    const absorbs = this.absorberIds.has(body.id);
+    const grip = body.grip && this.byId.get(body.grip.prey);
+    const held = this.grips.get(body.id);
+    const direction = body.heading + Math.sin(body.id * 2.4 + time * .24) * .55;
+    let goalX = Math.cos(direction) * 5;
+    let goalY = Math.sin(direction) * 5;
+    let effort = .31 + g[PROPULSION] * .26;
+    let guideX = 0, guideY = 0, guideZ = 0;
+    const fresh = this.settings.coordination && !rested && body.energy > 1.3;
+    const ownGuard = body.neck > 0 || (body.recovery > 0 && body.age < 18);
+    const canHunt = this.huntDrive(body);
+    const counter = aggression > 0 && target && target.id === body.threat && target.health < .56 + aggression * .28
+      && body.health > .54 && body.energy > reserveLimit(body.mass) * .40;
+    if ((!canHunt && !counter) || (target && this.distance(body, target) > margin * 1.12)) target = undefined;
+    if (threat && this.distance(body, threat) > margin * .92) threat = undefined;
+    let protect = null, allyTarget = null, ally = null;
+    let schoolX = 0, schoolY = 0;
+    for (const id of body.kin) {
+      const other = this.byId.get(id);
+      if (!other || other.id === target?.id || other.id === threat?.id || other.id === grip?.id) continue;
+      const dx = delta(other.px - body.px), dy = delta(other.py - body.py);
+      const dz = (other.pz - body.pz) * WATER_DEPTH;
+      const distance = Math.sqrt(dx * dx + dy * dy + dz * dz) + .001;
+      if (distance > margin) continue;
+      const separation = (radius + this.radius(other)) * .84;
+      const cohesion = fresh ? g[COHESION] * .8 : 0;
+      const force = distance < separation ? -35 * (1 - distance / separation)
+        : Math.min(7, (distance - separation * 1.35) * .07) * cohesion;
+      sx += dx / distance * force;
+      sy += dy / distance * force;
+      sz += dz / distance * force;
+      if (!fresh) continue;
+      // Align with nearby swimming kin, using their headings at tick start.
+      if (!other.rest && !other.grip && distance > separation) {
+        const weight = cohesion * (1 - distance / margin);
+        schoolX += Math.cos(other.prevHeading) * weight;
+        schoolY += Math.sin(other.prevHeading) * weight;
+      }
+      if (!protect && defence > .12 && caution > .46 && g[COHESION] > mix(.60, .34, defence) && distance < 81 + defence * 55
+        && (other.neck > 0 || (other.signal?.kind === SIGNAL_GUARD && other.signal.until > time))) protect = other;
+      const message = other.signal;
+      const signalled = message?.kind === SIGNAL_HUNT && message.until > time ? message.target : 0;
+      const sharedPrey = other.grip?.prey ?? signalled;
+      if (!allyTarget && canHunt && g[COHESION] > mix(.54, .23, aggression) && sharedPrey) {
+        const prey = this.byId.get(sharedPrey);
+        if (prey && prey.species !== body.species && this.distance(body, prey) < margin * mix(1.1, 1.36, aggression)
+          && (prey.id === body.target || !target || this.grips.has(prey.id) || body.packMate === other.id
+            || this.distance(body, prey) < this.distance(body, target) * mix(1.17, 1.76, aggression))) {
+          allyTarget = prey; ally = other;
+        }
+      }
+    }
+    if (allyTarget) {
+      target = allyTarget;
+      body.pursuitUntil = Math.max(body.pursuitUntil, time + 2.1 + aggression * 1.6);
+    }
+    if (protect && !threat && protect.signal?.kind === SIGNAL_GUARD && protect.signal.until > time) {
+      threat = this.byId.get(protect.signal.target);
+    }
+
+    const threatened = held?.length || threat?.target === body.id || threat?.grip?.prey === body.id;
+    const braceAgainst = defence > .05 && threat && !counter && body.energy > 1.8
+      && caution > mix(.73, .39, defence)
+      && g[ARMOUR] + g[COHESION] > mix(1.23, .79, defence)
+      && (threatened || (!target && defence > .64));
+    if (grip && aggression > 0) {
+      activity = LATCHED;
+      target = grip;
+      effort = .54;
+      const anchor = body.grip.angle + grip.prevHeading;
+      const reach = (radius * .85 + this.radius(grip) * .81);
+      goalX = delta(grip.px + Math.cos(anchor) * reach - body.px) * 2.1 + grip.vx;
+      goalY = delta(grip.py + Math.sin(anchor) * reach - body.py) * 2.1 + grip.vy;
+      guideX = delta(grip.px - body.px); guideY = delta(grip.py - body.py);
+      guideZ = (grip.pz - body.pz) * WATER_DEPTH;
+    } else if (absorbs) {
+      activity = ABSORBING;
+      effort = .26;
+      target = undefined;
+    } else if (rested) {
+      body.rest += STEP;
+      if (body.rest > 5 && (localFood > .21 || threat)) { body.rest = 0; this.record('wakes', body); this.emit(body, WAKE, .42); }
+      activity = DORMANT;
+      effort = .045;
+    } else if (ownGuard || braceAgainst) {
+      activity = body.neck > 0 ? DIVIDE : GUARD;
+      brace = mix(.53, .9, g[ARMOUR]);
+      effort = .10;
+      target = undefined;
+      if (threat) {
+        guideX = delta(threat.px - body.px);
+        guideY = delta(threat.py - body.py);
+        guideZ = (threat.pz - body.pz) * WATER_DEPTH;
+        goalX = guideX * .27; goalY = guideY * .27;
+        if (protect) { linked = protect.id; }
+      }
+    } else if (protect && g[ARMOUR] > mix(.46, .23, defence) && body.energy > 2.3 && (threat || !target)) {
+      activity = GUARD; brace = .68; effort = .35;
+      linked = protect.id; target = undefined;
+      const danger = threat ? Math.atan2(delta(threat.py - protect.py), delta(threat.px - protect.px)) : protect.heading;
+      const stand = (radius + this.radius(protect)) * .86;
+      goalX = delta(protect.px + Math.cos(danger) * stand - body.px);
+      goalY = delta(protect.py + Math.sin(danger) * stand - body.py);
+      guideX = Math.cos(danger); guideY = Math.sin(danger);
+    } else if (threat && !counter && this.distance(body, threat) < 44 + caution * 64
+      && ((defence > .04 && caution > courage && (!target || threatened)) || body.energy < 2)) {
+      activity = FLEE; effort = mix(.84, 1.12, defence); target = undefined;
+      goalX = delta(body.px - threat.px);
+      goalY = delta(body.py - threat.py);
+      guideZ = (body.pz - threat.pz) * WATER_DEPTH;
+    } else if (carrion && !target && this.distance(body, carrion) < margin) {
+      activity = SCAVENGE; effort = .56;
+      goalX = delta(carrion.x - body.px); goalY = delta(carrion.y - body.py);
+      guideZ = (carrion.z - body.pz) * WATER_DEPTH;
+      if (Math.hypot(goalX, goalY, guideZ) < radius + 14) effort = .07;
+    } else if (target) {
+      const dx = delta(target.px - body.px), dy = delta(target.py - body.py);
+      const distance = Math.hypot(dx, dy);
+      const lead = Math.min(1.05, distance / 90);
+      const preyAngle = Math.hypot(target.vx, target.vy) > 3 ? Math.atan2(target.vy, target.vx) : target.heading;
+      const nx = Math.cos(preyAngle), ny = Math.sin(preyAngle);
+      activity = HUNT;
+      goalX = dx + target.vx * lead; goalY = dy + target.vy * lead;
+      guideZ = (target.pz - body.pz) * WATER_DEPTH;
+      if (ally) {
+        const side = nx * dy - ny * dx >= 0 ? -1 : 1;
+        const allySide = nx * delta(target.py - ally.py) - ny * delta(target.px - ally.px);
+        const rearPressure = ally.grip?.prey !== target.id && ally.id > body.id && allySide * -side > 0;
+        if (!rearPressure) {
+          const flank = clamp((distance - radius - this.radius(target)) * .64, 0, 58) * side;
+          activity = g[SIZE_GENE] > .57 ? INTERCEPT : FLANK;
+          goalX -= ny * flank; goalY += nx * flank;
+          if (activity === INTERCEPT) { goalX += nx * Math.abs(flank) * .48; goalY += ny * Math.abs(flank) * .48; }
+        }
+        linked = ally.id;
+      }
+      if (distance < radius + this.radius(target) + 10) { guideX = dx; guideY = dy; }
+      effort = .58 + g[AGGRESSION] * .24 + aggression * .39;
+      if (body.cooldown > 0) effort *= .89;
+    } else {
+      const span = 66;
+      const here = this.forageValue(body.px, body.py, body);
+      const gx = this.forageValue(body.px + span, body.py, body) - this.forageValue(body.px - span, body.py, body);
+      const gy = this.forageValue(body.px, body.py + span, body) - this.forageValue(body.px, body.py - span, body);
+      goalX += gx * 56 + schoolX * 5; goalY += gy * 56 + schoolY * 5;
+      // Foragers rise after dusk and retreat from light. Grazers travel
+      // furthest, heavier animals tend deeper. Pursuit and escape take priority.
+      const layer = .50 + .18 * (g[SIZE_GENE] - .5) + .13 * Math.sin(body.id * 2.4)
+        + (sun - .5) * (.46 - .24 * g[DIET]);
+      guideZ = clamp((layer - body.pz) * WATER_DEPTH * .16, -9, 9);
+      if (here > .22) { activity = GRAZE; effort *= mix(.68, .87, g[PROPULSION]); }
+      if (body.recovery > 0 && body.age < 11) { activity = RECOVER; effort *= .68; }
+    }
+
+    body.target = target?.id ?? 0;
+    body.packMate = target && linked ? linked : 0;
+    body.activity = activity;
+    body.brace = clamp(brace * defence * 1.74 * (1 - .50 * body.gut / gutLimit(body.mass))
+      * (body.neck > 0 ? .27 : 1), 0, 1);
+    if (linked && body.brace > 0) this.addBond(body, linked, SIGNAL_GUARD, .42 + body.brace * .52);
+    if (linked && target) this.addBond(body, linked, SIGNAL_HUNT, .74);
+    if (grip && aggression > 0) this.addBond(body, grip.id, GRIP, .68 + aggression * .29);
+    const signalThreshold = target ? mix(.39, .20, aggression) : .31;
+    if (fresh && body.signalCooldown <= 0 && g[SIGNALLING] > signalThreshold && body.kin.length > 0 && (target || (body.brace > .15 && threat))) {
+      const cost = (.08 + g[SIGNALLING] * .12) * this.settings.effort;
+      const kind = target ? SIGNAL_HUNT : SIGNAL_GUARD;
+      this.spend(body, cost, 'signalCost');
+      this.record(target ? 'huntSignals' : 'braceSignals', body);
+      body.signalCooldown = 1.20 + (1 - g[SIGNALLING]) * .59 - (target ? aggression * .45 : 0);
+      outgoing.push([body, { kind, target: (target ?? threat).id, until: time + (target ? 1.9 + aggression * 1.1 : 2.4) }]);
+      this.emit(body, kind, .38 + g[SIGNALLING] * .29 + (target ? aggression * .13 : defence * .22),
+        body.x, body.y, body.z, (target ?? threat).id);
+    }
+
+    currentAt(body.x, body.y, body.z, time, this.flow);
+    const facingTarget = guideX !== 0 || guideY !== 0;
+    const desiredHeading = Math.atan2(facingTarget ? guideY : goalY, facingTarget ? guideX : goalX);
+    const headingError = angleDelta(desiredHeading, body.heading);
+    const turnLimit = 1.70 * (22 / Math.max(8, radius)) ** .48 * (1 - g[ARMOUR] * .32) * (rested ? .34 : 1);
+    const turnAim = clamp(headingError * 2.5, -turnLimit, turnLimit);
+    body.turn = mix(body.turn, turnAim, 1 - Math.exp(-STEP * 5.2));
+    body.heading += body.turn * STEP;
+    const fill = body.gut / gutLimit(body.mass);
+    const swimRate = activity === LATCHED ? 4.7 : 2.15;
+    body.throttle = mix(body.throttle, effort, 1 - Math.exp(-STEP * swimRate));
+    const planar = this.maxSpeed(body) * body.throttle * (1 - Math.min(.25, Math.abs(body.turn) * .13));
+    const stroke = 1 + .095 * Math.sin(time * (8.5 + g[PROPULSION] * 6.7) + body.id * 2.39996);
+    let directionX = Math.cos(body.heading), directionY = Math.sin(body.heading);
+    if ((grip && aggression > 0) || body.brace > .35) {
+      const glide = Math.hypot(goalX, goalY) || 1;
+      const sideSlip = grip ? .85 : .49;
+      directionX = mix(directionX, goalX / glide, sideSlip);
+      directionY = mix(directionY, goalY / glide, sideSlip);
+    }
+    const acceleration = 22 * (.73 + g[PROPULSION]) * (22 / Math.max(8, radius)) ** .58
+      * (1 - .27 * fill) * (body.neck > 0 ? .55 : 1);
+    const driftX = this.flow[0] * .67, driftY = this.flow[1] * .67;
+    let desiredX = directionX * planar * stroke + driftX + sx * .64 + body.evade[0];
+    let desiredY = directionY * planar * stroke + driftY + sy * .64 + body.evade[1];
+    if (grip && aggression > 0) {
+      desiredX = mix(grip.vx, goalX, .68);
+      desiredY = mix(grip.vy, goalY, .68);
+    } else if (held?.length) {
+      let pullX = 0, pullY = 0;
+      for (const hunter of held) {
+        pullX += delta(hunter.px - body.px) * .075;
+        pullY += delta(hunter.py - body.py) * .075;
+      }
+      desiredX = desiredX * .81 + clamp(pullX, -9, 9);
+      desiredY = desiredY * .81 + clamp(pullY, -9, 9);
+    }
+    const dvx = desiredX - body.vx, dvy = desiredY - body.vy;
+    const velocityDelta = Math.hypot(dvx, dvy) || 1;
+    const inertia = 1 - Math.exp(-STEP * (grip ? 4.7 : 2.3));
+    const imp = Math.min(inertia, STEP * acceleration / velocityDelta);
+    body.vx += dvx * imp;
+    body.vy += dvy * imp;
+    const targetVertical = clamp(guideZ * .52 + sz + body.evade[2], -31, 31) + 4.2 * Math.sin(time * .103 + body.id);
+    body.vz = mix(body.vz, targetVertical * (rested ? .18 : 1), 1 - Math.exp(-STEP * (grip ? 4.1 : 2.1)));
+    if (this.pulse) {
+      const dx = delta(body.x - this.pulse.x), dy = delta(body.y - this.pulse.y);
+      const d = Math.hypot(dx, dy) + .01, elapsed = time - this.pulse.time;
+      const disturbance = Math.exp(-(((d - 83 * elapsed) / 85) ** 2) - elapsed * .91) * 18;
+      body.vx += dx / d * disturbance * STEP;
+      body.vy += dy / d * disturbance * STEP;
+      if (disturbance > 10 && body.causeLeft <= 0) this.emit(body, CONTACT, .55);
+    }
+    // Only motion relative to the surrounding water costs swimming energy.
+    // Exhausted animals drift with the current instead of freezing in place.
+    const price = ((body.vx - driftX) ** 2 + (body.vy - driftY) ** 2 + body.vz ** 2) * STEP * .00018 * this.settings.effort;
+    if (price > body.energy) {
+      const fraction = Math.sqrt(body.energy / price);
+      body.vx = mix(driftX, body.vx, fraction);
+      body.vy = mix(driftY, body.vy, fraction);
+      body.vz *= fraction;
+    }
+    const paid = this.spend(body, price, 'movement');
+    if (target) this.record('pursuit', body, paid);
+    if (body.brace > 0) this.spend(body, STEP * body.brace * .39 * this.settings.effort, 'braceCost');
+    body.x = wrap(body.x + body.vx * STEP);
+    body.y = wrap(body.y + body.vy * STEP);
+    body.z = clamp(body.z + body.vz * STEP / WATER_DEPTH, .06, .94);
+    const noseDepth = -Math.atan2(body.vz, Math.max(5, Math.hypot(body.vx, body.vy)));
+    body.pitch = mix(body.pitch, clamp(noseDepth, -.72, .72), .13);
+    body.bank = mix(body.bank, clamp(-body.turn * .28, -.66, .66), .16);
+    body.bend = Math.min(1, body.bend * .90 + Math.hypot(sx, sy, sz) * .007 + Math.abs(body.turn) * .028);
+  }
+
+  forageFood(group, cell, level) {
+    return this.habitat[cell] === group ? level : Math.max(0, level - this.capacity[cell] * HABITAT_FOOD_RESERVE);
+  }
+
+  forageValue(x, y, body) {
+    const cell = fieldIndex(Math.floor(x / CELL), Math.floor(y / CELL));
+    const affinity = this.habitat[cell] === body.species
+      ? 1.39 + .54 * Math.max(body.genes[DIET], body.genes[ARMOUR]) : .85;
+    return this.forageFood(body.species, cell, sampleField(this.nutrient, x, y)) * affinity;
+  }
+
+  distance(a, b) { return Math.hypot(delta(a.x - b.x), delta(a.y - b.y), (a.z - b.z) * WATER_DEPTH); }
+
+  addBond(body, other, kind, strength) {
+    if (body.id === other || this.bonds.length >= 260) return;
+    const low = Math.min(body.id, other), high = Math.max(body.id, other);
+    const key = `${low}:${high}`;
+    if (this.drawnBonds.has(key)) return;
+    this.drawnBonds.add(key);
+    this.bonds.push({ a: body.id, b: other, kind, strength });
+  }
+
+  biteContact(hunter, prey, held = false) {
+    const dx = delta(prey.x - hunter.x), dy = delta(prey.y - hunter.y);
+    const dz = (prey.z - hunter.z) * WATER_DEPTH;
+    const length = Math.hypot(dx, dy, dz) || .001;
+    const r = this.radius(hunter), p = this.radius(prey);
+    const nx = Math.cos(hunter.heading), ny = Math.sin(hunter.heading);
+    const facing = (nx * dx + ny * dy) / length;
+    const nose = Math.hypot(dx - nx * r * 1.09, dy - ny * r * 1.09, dz);
+    if (held ? length > (r + p) * 1.25 + 13
+      : length > r * 1.52 + p || nose > p * 1.13 + 4 || facing < .56) return null;
+    const front = Math.max(0, -(Math.cos(prey.heading) * dx + Math.sin(prey.heading) * dy) / length);
+    return { dx, dy, dz, length, front, facing };
+  }
+
+  release(hunter, prey, escaped = false) {
+    if (!hunter.grip) return;
+    const holders = this.grips.get(hunter.grip.prey);
+    const index = holders?.indexOf(hunter) ?? -1;
+    if (index >= 0) holders.splice(index, 1);
+    if (holders?.length === 0) this.grips.delete(hunter.grip.prey);
+    hunter.grip = null;
+    hunter.cooldown = Math.max(.69, hunter.cooldown);
+    if (escaped && prey && prey.health > .02) {
+      this.record('escapes', prey);
+      this.emit(prey, RELEASE, .89, prey.x, prey.y, prey.z, hunter.id);
+    }
+  }
+
+  strikes() {
+    const { aggression, defence } = this.settings;
+    if (aggression === 0) {
+      for (const hunter of this.bodies) if (hunter.grip) this.release(hunter);
+      return;
+    }
+    const groups = new Map();
+    for (const hunter of this.bodies) {
+      const attached = hunter.grip !== null;
+      let prey = this.byId.get(attached ? hunter.grip.prey : hunter.target);
+      const viable = prey && prey.health > .02 && hunter.health > .22 && hunter.neck === 0 && hunter.rest === 0 && hunter.energy >= .22;
+      const contact = viable ? this.biteContact(hunter, prey, attached) : null;
+      if (attached && contact && defence > .30) {
+        const resistance = prey.brace * (.35 + contact.front * .65);
+        const evasion = prey.activity === FLEE ? .14 : 0;
+        hunter.grip.until -= STEP * (resistance * 2.2 + evasion) * defence;
+      }
+      if (attached && (!contact || hunter.grip.until < this.time)) {
+        this.release(hunter, prey, true);
+        continue;
+      }
+      if (!contact) continue;
+      let hit = contact;
+      if (!attached) {
+        if (hunter.cooldown > 0) continue;
+        for (const id of prey.kin) {
+          const guard = this.byId.get(id);
+          if (!guard || guard.brace < mix(.45, .22, defence) || this.distance(guard, prey) > 69 + defence * 20) continue;
+          const blocked = this.biteContact(hunter, guard);
+          if (blocked && blocked.length + 2 < hit.length) {
+            this.record('blocks', guard);
+            this.addBond(guard, prey.id, SIGNAL_GUARD, 1);
+            prey = guard; hit = blocked; break;
+          }
+        }
+        let holders = this.grips.get(prey.id);
+        if ((holders?.length ?? 0) >= 3 || hunter.gut >= gutLimit(hunter.mass) - .24) continue;
+        const entryCost = (.21 + hunter.genes[BITE] * .33) * this.settings.effort;
+        if (hunter.energy <= entryCost) continue;
+        this.spend(hunter, entryCost, 'strikeCost');
+        const bearing = Math.atan2(-hit.dy, -hit.dx);
+        hunter.grip = { prey: prey.id, angle: angleDelta(bearing, prey.heading),
+          until: this.time + GRIP_TIME * mix(.62, 1.25, aggression) + hunter.genes[AGGRESSION] * .54, next: this.time };
+        if (!holders) { holders = []; this.grips.set(prey.id, holders); }
+        holders.push(hunter);
+        this.record('latches', hunter);
+        this.emit(hunter, GRIP, .91 + aggression * .48, hunter.x + hit.dx * .53, hunter.y + hit.dy * .53, mix(hunter.z, prey.z, .53), prey.id);
+        if (holders.length === 2) {
+          this.record('packs', hunter);
+          prey.packMarked = this.time + GRIP_TIME;
+        }
+      }
+      const g = hunter.genes, pg = prey.genes;
+      this.spend(hunter, STEP * (.09 + g[BITE] * .10) * this.settings.effort, 'strikeCost');
+      if (hunter.grip.next > this.time) continue;
+      const cost = (.15 + g[BITE] * .28) * this.settings.effort;
+      const room = gutLimit(hunter.mass) - hunter.gut;
+      if (hunter.energy < cost || room < .15) { this.release(hunter, prey); continue; }
+      const hardness = clamp(pg[ARMOUR] + prey.expression[0], 0, 1);
+      const frontal = hit.front ** 1.6;
+      const protection = clamp(hardness * (.18 + frontal * mix(.21, .53, defence)) + prey.brace * frontal * defence * 1.12, 0, .92);
+      const exposed = 1 + .68 * prey.neck / NECK_TIME + .38 * prey.gut / gutLimit(prey.mass);
+      const force = (.54 + g[BITE] * 2.85 + hunter.mass * .068) * mix(.65, 1.37, aggression)
+        * (1 - protection) * exposed * (attached ? .89 : hit.facing);
+      const requested = Math.min(room, force);
+      this.spend(hunter, cost, 'strikeCost');
+      hunter.grip.next = this.time + mix(.67, .34, aggression) + (1 - g[BITE]) * .23;
+      if (!groups.has(prey.id)) groups.set(prey.id, []);
+      groups.get(prey.id).push({ hunter, requested, contact: hit });
+    }
+
+    const deliveries = [];
+    for (const [id, attackers] of groups) {
+      const prey = this.byId.get(id);
+      const demand = attackers.reduce((sum, hit) => sum + hit.requested, 0);
+      if (demand <= 0) continue;
+      const accessibleGut = prey.gut * .46, accessibleEnergy = prey.energy * .51;
+      const tissue = Math.min(prey.mass, prey.mass * .13 + demand * .29);
+      const recoveryScale = attackers.length > 1 ? 1 / (1 + (attackers.length - 1) * .19) : 1;
+      const taken = Math.min(demand * recoveryScale, accessibleGut + accessibleEnergy + tissue);
+      if (taken <= 0) continue;
+      const gut = Math.min(accessibleGut, taken * .31);
+      const reserve = Math.min(accessibleEnergy, taken * .47, taken - gut);
+      const mass = Math.min(tissue, taken - gut - reserve);
+      const remainder = taken - gut - reserve - mass;
+      const gutExtra = Math.min(accessibleGut - gut, remainder);
+      const finalEnergy = Math.min(accessibleEnergy - reserve, remainder - gutExtra);
+      this.drawGut(prey, gut + gutExtra);
+      prey.energy -= reserve + finalEnergy;
+      prey.mass -= mass;
+      const removed = gut + gutExtra + reserve + finalEnergy + mass;
+      prey.injured += mass + removed * .21;
+      prey.health = clamp(prey.health - removed * .029 - mass * .054, 0, 1);
+      prey.stress = Math.min(1.5, prey.stress + .34);
+      let winner = null, best = 0;
+      for (const { hunter, requested, contact } of attackers) {
+        const amount = removed * requested / demand;
+        if (amount <= 0) continue;
+        deliveries.push([hunter, prey, amount]);
+        this.record('strikes', hunter);
+        if (attackers.length > 1) this.record('packStrikes', hunter);
+        if (amount > best) { winner = hunter; best = amount; }
+        const x = hunter.x + contact.dx * .57, y = hunter.y + contact.dy * .57;
+        this.emit(hunter, STRIKE, Math.min(2.65, .69 + aggression * .49 + amount * .24), x, y,
+          mix(hunter.z, prey.z, .57), prey.id);
+      }
+      this.emit(prey, WOUND, Math.min(1.38, .47 + removed * .13));
+      prey.lastStriker = winner?.id ?? 0;
+    }
+    for (const [hunter, prey, amount] of deliveries) this.ingest(hunter, amount, prey);
+  }
+
+  drawGut(body, amount) {
+    const fraction = body.gut > 0 ? amount / body.gut : 0;
+    body.gut -= amount;
+    body.animal *= 1 - fraction;
+    body.foreign *= 1 - fraction;
+  }
+
+  ingest(body, amount, donor) {
+    const intake = Math.min(amount, Math.max(0, gutLimit(body.mass) - body.gut));
+    body.gut += intake;
+    body.animal += intake;
+    if (donor.species !== body.species && intake > 0) {
+      const previous = body.foreign;
+      body.foreign += intake;
+      const fraction = intake / body.foreign;
+      body.donor = previous < intake ? donor.species : body.donor;
+      body.donorTraits[0] = mix(body.donorTraits[0], donor.genes[ARMOUR], fraction);
+      body.donorTraits[1] = mix(body.donorTraits[1], donor.genes[PERCEPTION], fraction);
+    }
+    this.deposit(fieldIndex(Math.floor(body.x / CELL), Math.floor(body.y / CELL)), amount - intake);
+  }
+
+  metabolize(body) {
+    const g = body.genes;
+    const profile = species[body.species];
+    const index = fieldIndex(Math.floor(body.x / CELL), Math.floor(body.y / CELL));
+    const radius = this.radius(body);
+    const stored = reserveLimit(body.mass);
+    const fill = body.gut / gutLimit(body.mass);
+    const resting = body.rest > 0;
+    const food = this.nutrient[index];
+    const processed = Math.min(body.gut, STEP * (2.55 + radius * .135) * (1.16 - g[THRIFT] * .46));
+    const fraction = body.gut > 0 ? processed / body.gut : 0;
+    const animal = body.animal * fraction;
+    const foreign = body.foreign * fraction;
+    this.drawGut(body, processed);
+    const efficiency = .58 + .28 * g[ASSIMILATION];
+    const plantFood = (processed - animal) * efficiency;
+    const animalFood = animal * efficiency * (.27 + .89 * g[DIET]);
+    const assimilated = plantFood + animalFood;
+    const lost = processed - assimilated;
+    body.energy += assimilated;
+    this.deposit(index, lost * .55);
+    this.account.dissipated += lost * .45;
+    this.record('assimilatedPlant', body, plantFood);
+    this.record('assimilatedAnimal', body, animalFood);
+    this.spend(body, processed * (.036 + .050 * g[ASSIMILATION]) * this.settings.effort, 'digestion');
+    body.recent = mix(body.recent, assimilated / STEP, .0025);
+    const armour = clamp(g[ARMOUR] + body.expression[0], 0, 1);
+    const reserve = clamp(body.energy / (stored * .40), 0, 1);
+    const lowMotion = 1 - clamp(Math.hypot(body.vx, body.vy) / 18, 0, 1);
+    const economy = body.target ? 1 : 1 - g[THRIFT] ** 2 * .42 * lowMotion;
+    const upkeep = profile.upkeep * ((.105 + body.mass * .0091) * (1.28 - g[THRIFT] * .59) * mix(.53, 1, reserve)
+      + armour * body.mass * .0024 + g[PERCEPTION] * .041) * (resting ? .29 : economy);
+    const paid = this.spend(body, upkeep * STEP * this.settings.effort, 'upkeep');
+    const outstanding = upkeep * STEP * this.settings.effort - paid;
+    if (outstanding > 0) {
+      const burned = Math.min(body.mass, outstanding * 1.25);
+      body.mass -= burned;
+      this.account.dissipated += burned;
+      body.health = Math.max(0, body.health - STEP * (resting ? .004 : .020) * (1.15 - g[THRIFT] * .63));
+    }
+    if (foreign > .002) {
+      body.tint = Math.min(1, body.tint + foreign * .26);
+      if (body.causeLeft === 0 && foreign > .018) this.emit(body, DONOR, .30 + Math.min(.38, foreign * 2.8));
+      if (this.settings.plasticity) {
+        const bill = foreign * g[PLASTICITY] * .027 * this.settings.effort;
+        if (body.energy > bill) {
+          this.spend(body, bill, 'digestion');
+          for (const [i, trait] of [ARMOUR, PERCEPTION].entries()) {
+            body.expression[i] = clamp(body.expression[i] + (body.donorTraits[i] - g[trait])
+              * foreign * g[PLASTICITY] * .029, -.10, .10);
+          }
+        }
+      }
+    }
+    if (this.settings.plasticity && body.stress > .55) {
+      body.expression[2] = Math.min(.10, body.expression[2] + STEP * g[PLASTICITY] * .0017);
+    }
+    for (let i = 0; i < body.expression.length; i++) body.expression[i] *= .9991;
+    if (!resting && body.recent > upkeep * .75 && body.energy > stored * .24) {
+      const growth = Math.min(assimilated * mix(.22, .62, g[GROWTH]),
+        Math.max(0, adultMass(g) - body.mass), body.energy - stored * .24);
+      body.energy -= growth;
+      body.mass += growth;
+      if (body.health < 1 && body.stress < .72) {
+        const repair = Math.min(1 - body.health, STEP * .068, body.energy / (1 + body.mass * .29));
+        body.health += repair;
+        this.spend(body, repair * (1 + body.mass * .29), 'repair');
+      }
+    }
+    if (!resting && body.gut < gutLimit(body.mass)) {
+      const local = this.habitat[index] === body.species;
+      const affinity = (local ? 1.49 + g[ARMOUR] * .63 + g[THRIFT] * .24 : .78) * profile.grazing;
+      const plantShare = (1 - g[DIET]) ** (local ? .92 : 1.22);
+      const accessibleFood = this.forageFood(body.species, index, food);
+      const response = accessibleFood / mix(.57, 1, accessibleFood);
+      const graze = Math.min(gutLimit(body.mass) - body.gut, accessibleFood * CELL_STOCK,
+        STEP * (2.8 + radius * .090) * plantShare * response * affinity * (body.target ? .59 : 1));
+      this.nutrient[index] -= graze / CELL_STOCK;
+      body.gut += graze;
+      this.record('grazed', body, graze);
+      if (graze > .021 && (this.tick + body.id) % 29 === 0 && body.causeLeft <= 0) {
+        this.emit(body, GRAZED, Math.min(.45, .16 + graze * 3), body.x + Math.cos(body.heading) * radius * .85,
+          body.y + Math.sin(body.heading) * radius * .85, body.z);
+      }
+    }
+    if (body.carrion && g[DIET] > .38 && fill < .82 && !resting && !body.target) {
+      const carcass = this.byCarcass.get(body.carrion);
+      if (carcass && this.distance(body, carcass) < radius + 14) {
+        const taken = Math.min(carcass.stock, STEP * (1.4 + 3.9 * g[DIET]), Math.max(0, gutLimit(body.mass) - body.gut));
+        carcass.stock -= taken;
+        this.ingest(body, taken, carcass);
+        this.record('scavenged', body, taken);
+        if (taken > 0 && body.causeLeft <= 0) this.emit(body, CARRION_MEAL, .43, carcass.x, carcass.y, carcass.z, carcass.id);
+      }
+    }
+    this.account.overflow += Math.max(0, body.energy - reserveLimit(body.mass));
+    body.energy = Math.min(body.energy, reserveLimit(body.mass));
+    if (body.rest === 0 && body.neck === 0 && body.energy < .76 && food < .21 && body.health > .32 && g[THRIFT] > .40) {
+      body.rest = STEP;
+      this.record('rests', body);
+    }
+    body.age += STEP * (resting ? .10 : 1);
+    if (body.age > 146 + g[THRIFT] * 165 + g[SIZE_GENE] * 92) body.health = 0;
+  }
+
+  fissionReady(body, starting) {
+    const adult = adultMass(body.genes);
+    const bill = (.70 + adult * .123) * this.settings.effort;
+    const threshold = species[body.species].fissionThreshold;
+    return (!starting || (!body.grip && !this.grips.has(body.id))) && body.mass >= adult * .89 && body.health >= .64 && body.recovery === 0 && body.rest === 0
+      && body.energy >= Math.max(2.2 + bill, reserveLimit(body.mass) * mix(.54, .82, body.genes[FISSION]) * threshold - (starting ? 0 : bill * .35))
+      && body.recent > (.21 + body.mass * .0065) * threshold;
+  }
+
+  fissions() {
+    let slots = this.settings.cap - this.bodies.length;
+    for (const body of this.bodies) slots -= Number(body.neck > 0);
+    const daughters = [];
+    for (const body of this.bodies) {
+      if (body.mass < MIN_MASS || body.health <= .02) continue;
+      if (body.neck === 0) {
+        if (slots > 0 && this.fissionReady(body, true)) {
+          slots--;
+          body.neck = STEP;
+          this.spend(body, (.70 + adultMass(body.genes) * .123) * .36 * this.settings.effort, 'fissionCost');
+          this.emit(body, NECK, 1.03);
+        }
+      } else {
+        body.neck += STEP;
+        if (body.health < .48 || body.injured > body.mass * .12 || (body.neck >= NECK_TIME && !this.fissionReady(body, false))) {
+          body.neck = 0;
+          body.recovery = 5;
+          slots++;
+          this.record('aborts', body);
+          this.emit(body, ABORT, .72);
+        } else if (body.neck >= NECK_TIME) {
+          this.spend(body, (.70 + adultMass(body.genes) * .123) * .64 * this.settings.effort, 'fissionCost');
+          const spread = this.radius(body) * .68;
+          const angle = body.heading + Math.PI / 2;
+          const share = .46 + this.random.next() * .08;
+          for (const [offset, fraction] of [[-1, share], [1, 1 - share]]) {
+            const child = this.makeBody(body.species, body.x + offset * Math.cos(angle) * spread,
+              body.y + offset * Math.sin(angle) * spread, clamp(body.z + offset * .022, .07, .93), body);
+            for (const key of ['energy', 'mass', 'gut', 'animal', 'foreign']) child[key] = body[key] * fraction;
+            child.donor = body.donor; child.donorTraits = body.donorTraits.slice();
+            if (this.settings.inherit) child.expression = body.expression.map((value) => value * .14);
+            child.recovery = 11 + body.genes[FISSION] * 7;
+            child.health = Math.min(.91, body.health);
+            child.heading = body.heading + offset * .31;
+            child.prevHeading = child.heading;
+            child.recent = body.recent * .45;
+            daughters.push(child);
+            this.record('births', child);
+            this.emit(child, BIRTH, .87);
+          }
+          this.record('fissions', body);
+          body.retired = true;
+        }
+      }
+    }
+    if (slots <= 0) this.record('capTicks', null);
+    return daughters;
+  }
+
+  beginAbsorption(winner, prey, stock) {
+    if (stock <= .01 || winner.health <= .02 || winner.mass <= MIN_MASS || winner.retired || this.absorberIds.has(winner.id)
+      || this.absorptions.length >= MAX_ABSORPTIONS) return false;
+    const reach = this.radius(winner) + this.radius(prey);
+    if (this.distance(winner, prey) > reach * 1.65 + 18) return false;
+    const radius = clamp(bodyRadius(prey.mass + prey.injured * .9), 6, 35);
+    const entry = {
+      id: prey.id, winner: winner.id, species: prey.species, genes: prey.genes, stock, radius, time: this.time,
+      x: prey.x, y: prey.y, z: prey.z, px: prey.x, py: prey.y, pz: prey.z,
+      heading: prey.heading, last: 0
+    };
+    this.absorptions.push(entry);
+    this.absorberIds.add(winner.id);
+    this.record('merges', winner);
+    if (prey.packMarked > this.time) this.record('packKills', winner);
+    this.emit(winner, MERGE, 1.6, prey.x, prey.y, prey.z, prey.id);
+    winner.donor = prey.species;
+    winner.tint = Math.max(.52, winner.tint);
+    this.release(winner, prey);
+    return true;
+  }
+
+  advanceAbsorptions() {
+    let count = 0;
+    for (const entry of this.absorptions) {
+      const winner = this.byId.get(entry.winner);
+      const index = fieldIndex(Math.floor(entry.x / CELL), Math.floor(entry.y / CELL));
+      if (!winner || winner.health <= .02 || winner.mass <= MIN_MASS || winner.retired) {
+        this.deposit(index, entry.stock);
+        continue;
+      }
+      const time = this.time;
+      const progress = clamp((time - entry.time) / ABSORPTION_TIME, 0, 1);
+      entry.px = entry.x; entry.py = entry.y; entry.pz = entry.z;
+      const forward = this.radius(winner) * mix(1.05, .28, progress);
+      const mouthX = winner.x + Math.cos(winner.heading) * forward;
+      const mouthY = winner.y + Math.sin(winner.heading) * forward;
+      const dx = delta(mouthX - entry.x), dy = delta(mouthY - entry.y);
+      const pull = 1 - Math.exp(-STEP * mix(1.15, 5.3, progress));
+      entry.x = wrap(entry.x + dx * pull);
+      entry.y = wrap(entry.y + dy * pull);
+      entry.z = mix(entry.z, winner.z, pull);
+      if (Math.hypot(dx, dy) > 1) entry.heading += angleDelta(Math.atan2(dy, dx), entry.heading) * .15;
+      const eased = progress * progress * (3 - 2 * progress);
+      const remaining = Math.max(.0000001, 1 - entry.last);
+      const meal = entry.stock * Math.min(1, (eased - entry.last) / remaining);
+      entry.stock -= meal;
+      entry.last = eased;
+      const tissue = Math.min(meal * .26, Math.max(0, adultMass(winner.genes) - winner.mass));
+      winner.mass += tissue;
+      this.ingest(winner, meal - tissue, entry);
+      this.record('absorbed', winner, meal);
+      winner.tint = Math.max(winner.tint, .76 * Math.sin(progress * Math.PI));
+      if (progress === 1) {
+        this.deposit(index, entry.stock);
+        this.emit(winner, MERGED, 1.65, mouthX, mouthY, winner.z, entry.id);
+      } else {
+        this.absorptions[count++] = entry;
+      }
+    }
+    this.absorptions.length = count;
+  }
+
+  recycle(daughters) {
+    let alive = 0;
+    for (const body of this.bodies) {
+      if (body.retired) continue;
+      if (body.mass > MIN_MASS && body.health > .02) { this.bodies[alive++] = body; continue; }
+      this.record('deaths', body);
+      const killer = this.byId.get(body.lastStriker);
+      if (killer && body.injured > 0) {
+        this.record('catches', killer);
+        this.emit(killer, KILL, 2.2, body.x, body.y, body.z, body.id);
+      }
+      const stock = body.energy + body.gut + body.mass;
+      if (killer && body.injured > 0 && this.beginAbsorption(killer, body, stock)) continue;
+      if (killer && body.injured > 0 && body.packMarked > this.time) this.record('packKills', killer);
+      if (this.carcasses.length < MAX_CARRION) {
+        this.carcasses.push({ id: body.id, species: body.species, x: body.x, y: body.y, z: body.z,
+          stock, time: this.time, genes: body.genes });
+      } else {
+        this.deposit(fieldIndex(Math.floor(body.x / CELL), Math.floor(body.y / CELL)), stock);
+      }
+    }
+    this.bodies.length = alive;
+    this.bodies.push(...daughters);
+    let waiting = 0;
+    for (const carcass of this.carcasses) {
+      currentAt(carcass.x, carcass.y, carcass.z, this.time, this.flow);
+      carcass.x = wrap(carcass.x + this.flow[0] * STEP);
+      carcass.y = wrap(carcass.y + this.flow[1] * STEP);
+      carcass.z = Math.min(.98, carcass.z + STEP * (2 + Math.sqrt(carcass.stock)) / WATER_DEPTH);
+      const age = this.time - carcass.time;
+      const decomposed = age < 22 && carcass.stock > .045 ? carcass.stock * STEP * .105 : carcass.stock;
+      carcass.stock -= decomposed;
+      this.deposit(fieldIndex(Math.floor(carcass.x / CELL), Math.floor(carcass.y / CELL)), decomposed);
+      if (carcass.stock > 0) this.carcasses[waiting++] = carcass;
+    }
+    this.carcasses.length = waiting;
+  }
+
+  advanceField() {
+    const renewal = (.82 + .18 * (1 - Math.abs(this.heat))) * this.settings.food;
+    const sun = daylight(this.time);
+    for (let y = 0; y < FIELD; y++) {
+      const row = y * FIELD, north = (y === 0 ? FIELD - 1 : y - 1) * FIELD;
+      const south = (y === FIELD - 1 ? 0 : y + 1) * FIELD;
+      for (let x = 0; x < FIELD; x++) {
+        const i = row + x, current = this.nutrient[i];
+        const neighbors = this.nutrient[row + (x ? x - 1 : FIELD - 1)]
+          + this.nutrient[row + (x + 1 === FIELD ? 0 : x + 1)] + this.nutrient[north + x] + this.nutrient[south + x];
+        const bloom = bloomAt((x + .5) * CELL, (y + .5) * CELL, this.time, sun);
+        const growth = Math.max(0, this.capacity[i] - current) * FIELD_RENEWAL * renewal * (.45 + 1.1 * bloom);
+        this.account.regrowth += growth * CELL_STOCK;
+        const food = current + (neighbors * .25 - current) * .032 + growth;
+        this.account.overflow += Math.max(0, food - 1) * CELL_STOCK;
+        this.diffused[i] = Math.min(1, food);
+        this.waste[i] *= .947;
+        this.light[i] *= .83;
+      }
+    }
+    [this.nutrient, this.diffused] = [this.diffused, this.nutrient];
+  }
+
+  shed(body) {
+    const speed = Math.hypot(body.vx, body.vy);
+    if (body.rest || speed < 4) return;
+    const cause = body.activity === HUNT || body.activity === FLANK || body.activity === INTERCEPT
+      || body.activity === FLEE || body.activity === LATCHED;
+    const food = this.nutrient[fieldIndex(Math.floor(body.x / CELL), Math.floor(body.y / CELL))];
+    const power = (speed * (cause ? .018 : .0095) + body.glow * .31) * (.33 + food * .83) * (.35 + body.health * .65);
+    if (power < .089) return;
+    const radius = this.radius(body);
+    this.wakes.push({ x: body.x, y: body.y, z: body.z, time: this.time, light: power, radius,
+      heading: body.heading, turn: angleDelta(body.heading, body.prevHeading), id: body.id, fast: cause ? 1 : 0 });
+    const i = fieldIndex(Math.floor(body.x / CELL), Math.floor(body.y / CELL));
+    this.light[i] = Math.min(1, this.light[i] + power * .014);
+  }
+
+  advance() {
+    this.tick++;
+    this.buildIndex();
+    this.grips.clear();
+    this.absorberIds.clear();
+    for (const body of this.bodies) if (body.grip) {
+      const held = this.grips.get(body.grip.prey);
+      if (held) held.push(body);
+      else this.grips.set(body.grip.prey, [body]);
+    }
+    for (const entry of this.absorptions) this.absorberIds.add(entry.winner);
+    this.bonds.length = 0;
+    this.drawnBonds.clear();
+    const outgoing = [];
+    const shedding = this.tick % 5 === 0;
+    const sun = daylight(this.time);
+    for (const body of this.bodies) {
+      if ((this.tick + body.id) % 3 === 0 || this.tick === 1) this.sense(body);
+    }
+    for (const body of this.bodies) {
+      body.cooldown = Math.max(0, body.cooldown - STEP);
+      body.recovery = Math.max(0, body.recovery - STEP);
+      body.signalCooldown = Math.max(0, body.signalCooldown - STEP);
+      body.causeLeft = Math.max(0, body.causeLeft - STEP);
+      body.glow *= .945; body.tint *= .967; body.stress *= .994;
+      body.injured = 0;
+      this.steer(body, outgoing, sun);
+    }
+    for (const [body, message] of outgoing) body.signal = message;
+    this.strikes();
+    for (const body of this.bodies) {
+      if (body.health <= .02 || body.mass <= MIN_MASS) continue;
+      this.metabolize(body);
+      if (shedding) this.shed(body);
+    }
+    this.recycle(this.fissions());
+    this.advanceAbsorptions();
+    if (shedding) {
+      const firstLiveWake = this.wakes.findIndex((wake) => this.time - wake.time < 4.65);
+      if (firstLiveWake > 0) this.wakes.splice(0, firstLiveWake);
+      else if (firstLiveWake === -1) this.wakes.length = 0;
+    }
+    while (this.events.length && (this.events.length > MAX_EVENTS || this.time - this.events[0].time > 3.15)) {
+      this.events.shift();
+    }
+    if (this.pulse && this.time - this.pulse.time > 8) this.pulse = null;
+    if (this.tick % 10 === 0) this.advanceField();
+  }
+
+  ledger() {
+    let food = 0, energy = 0, gut = 0, tissue = 0, carrion = 0, absorbing = 0;
+    for (const level of this.nutrient) food += level * CELL_STOCK;
+    for (const body of this.bodies) { energy += body.energy; gut += body.gut; tissue += body.mass; }
+    for (const carcass of this.carcasses) carrion += carcass.stock;
+    for (const entry of this.absorptions) absorbing += entry.stock;
+    const total = food + energy + gut + tissue + carrion + absorbing;
+    const { initial, regrowth, dissipated, overflow } = this.account;
+    return { food, energy, gut, tissue, carrion, absorbing, total, initial, regrowth, dissipated, overflow,
+      error: total - initial - regrowth + dissipated + overflow };
+  }
+}
+</script>
+<script id="camera">
+const CAMERA_FOCAL = 1.52;
+const DEFAULT_YAW = -.25;
+const DEFAULT_PITCH = .49;
+const NEAR_SCALE = .09;
+const FAR_SCALE = 1.79;
+
+// Point on a camera ray. At scale 1, all screen positions share the focus plane.
+function rayPosition(view, x, y, scale = 1) {
+  const horizontal = x * view.w * scale;
+  const vertical = y * view.h * scale;
+  const forward = view.distance * (scale - 1);
+  const along = vertical * view.cosPitch + forward * view.sinPitch;
+  return { x: view.cosYaw * horizontal - view.sinYaw * along,
+    y: view.sinYaw * horizontal + view.cosYaw * along,
+    z: (view.depth ?? 0) - vertical * view.sinPitch + forward * view.cosPitch };
+}
+
+function projectPosition(view, x, y, depth) {
+  const across = x * view.cosYaw + y * view.sinYaw;
+  const along = -x * view.sinYaw + y * view.cosYaw;
+  const localDepth = depth - (view.depth ?? 0);
+  const vertical = along * view.cosPitch - localDepth * view.sinPitch;
+  const forward = along * view.sinPitch + localDepth * view.cosPitch;
+  const scale = 1 + forward / view.distance;
+  return { x: across / (view.w * scale), y: vertical / (view.h * scale), scale, forward };
+}
+
+function frameExtent(view) {
+  let x = 0, y = 0;
+  // Bound the entire finite frustum, including a horizontal or inverted view.
+  for (const scale of [NEAR_SCALE, FAR_SCALE]) {
+    for (const rx of [-.5, .5]) for (const ry of [-.5, .5]) {
+      const corner = rayPosition(view, rx, ry, scale);
+      x = Math.max(x, Math.abs(corner.x));
+      y = Math.max(y, Math.abs(corner.y));
+    }
+  }
+  return { x, y };
+}
+
+function fitView(view, aspect, height) {
+  if (view.aspect === aspect && view.h === height && view.lastYaw === view.yaw && view.lastPitch === view.pitch) return;
+  view.aspect = aspect;
+  view.lastYaw = view.yaw;
+  view.lastPitch = view.pitch;
+  view.sinYaw = Math.sin(view.yaw); view.cosYaw = Math.cos(view.yaw);
+  view.sinPitch = Math.sin(view.pitch); view.cosPitch = Math.cos(view.pitch);
+  const smallest = Math.max(328, Math.min(780, 130 / aspect));
+  const setHeight = (value) => {
+    view.h = value;
+    view.w = value * aspect;
+    view.distance = value * CAMERA_FOCAL;
+  };
+  setHeight(clamp(height, smallest, Math.min(2700, Math.max(smallest, 7900 / aspect))));
+  let extent = frameExtent(view);
+  if (Math.max(extent.x, extent.y) > 4100) {
+    let lower = smallest, upper = view.h;
+    for (let i = 0; i < 11; i++) {
+      setHeight((lower + upper) * .5);
+      const bounds = frameExtent(view);
+      if (Math.max(bounds.x, bounds.y) <= 4100) lower = view.h;
+      else upper = view.h;
+    }
+    setHeight(lower);
+    extent = frameExtent(view);
+  }
+  view.coverX = extent.x;
+  view.coverY = extent.y;
+  view.floor = Math.min(.012 * view.w, .012 * view.h);
+}
+</script>
+<script id="renderer">
+const quadVertex = `
+out vec2 uv;
+void main() {
+  vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+  uv = p;
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`;
+
+const cameraUniforms = `
+uniform vec2 viewSize;
+uniform vec4 orientation;
+uniform float cameraDistance, focusDepth;
+const float nearScale = ${NEAR_SCALE.toFixed(2)}, farScale = ${FAR_SCALE.toFixed(2)};
+const float waterDepth = ${WATER_DEPTH.toFixed(1)};
+
+vec2 rightAxis() { return orientation.xy; }
+vec2 alongAxis() { return vec2(-orientation.y, orientation.x); }
+vec3 cameraEye() {
+  return vec3(0., 0., focusDepth) - cameraDistance * vec3(alongAxis() * orientation.w, orientation.z);
+}
+vec4 projectWater(vec3 p) {
+  float across = dot(p.xy, rightAxis());
+  float along = dot(p.xy, alongAxis());
+  float depth = p.z - focusDepth;
+  float vertical = along * orientation.z - depth * orientation.w;
+  float forward = along * orientation.w + depth * orientation.z;
+  float clipW = 1. + forward / cameraDistance;
+  float clipZ = ((farScale + nearScale) * clipW - 2. * farScale * nearScale) / (farScale - nearScale);
+  return vec4(vec2(across, -vertical) * 2. / viewSize, clipZ, clipW);
+}`;
+
+const waterFragment = `
+in vec2 uv;
+out vec4 outColor;
+uniform vec2 camera;
+${cameraUniforms}
+uniform float time, sceneScale, rays, sunlight;
+uniform sampler2D ecology;
+
+float hash(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * .1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float noise(vec2 world, vec2 repeat) {
+  vec2 p = world * repeat / 10000.;
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(mod(i, repeat)), hash(mod(i + vec2(1, 0), repeat)), f.x),
+    mix(hash(mod(i + vec2(0, 1), repeat)), hash(mod(i + 1.0, repeat)), f.x), f.y);
+}
+// Surface refraction projected through the water. The axes make whole
+// turns across the torus, even when the camera straddles a seam.
+float shafts(vec2 p) {
+  vec2 st = vec2(p.x - p.y, p.x + p.y);
+  float swell = noise(st + vec2(time * 4., 0.), vec2(27., 8.));
+  float light = noise(st + vec2(swell * 81. - time * 3., 0.), vec2(75., 5.));
+  float lines = noise(st + vec2(swell * 43. + time * 2., 0.), vec2(274., 13.));
+  return light * light * (.32 + lines * lines) * (.17 + swell);
+}
+void main() {
+  vec2 q = (vec2(uv.x, 1.0 - uv.y) - .5) * viewSize;
+  vec3 eye = cameraEye();
+  vec3 ray = vec3(rightAxis() * q.x + alongAxis() * (q.y * orientation.z + cameraDistance * orientation.w),
+    cameraDistance * orientation.z - q.y * orientation.w);
+  // Sample the finite water volume. Horizontal rays travel through the depth band without division by zero.
+  float entry = nearScale, exit = farScale, halfDepth = waterDepth * .66;
+  if (abs(ray.z) > .001) {
+    vec2 hits = (vec2(-halfDepth, halfDepth) - eye.z) / ray.z;
+    entry = max(entry, min(hits.x, hits.y));
+    exit = min(exit, max(hits.x, hits.y));
+  } else if (abs(eye.z) > halfDepth) {
+    exit = entry;
+  }
+  float path = max(0., exit - entry);
+  float nearSample = clamp(entry + path * .19, nearScale, farScale);
+  float middleSample = clamp(entry + path * .53, nearScale, farScale);
+  float farSample = clamp(entry + path * .85, nearScale, farScale);
+  vec2 flow = vec2(sin(time * .074) * 55.0, cos(time * .053) * 46.0);
+  vec2 front = camera + eye.xy + ray.xy * nearSample - flow;
+  vec2 real = camera + eye.xy + ray.xy * middleSample;
+  vec2 back = camera + eye.xy + ray.xy * farSample + flow * .75;
+  vec4 field = texture(ecology, real / 10000.);
+  float plume = noise(back, vec2(26., 34.));
+  float warp = noise(front + vec2(13., -83.), vec2(46., 64.));
+  vec2 folded = front + vec2(warp * 174., plume * 33.);
+  float fibers = noise(folded, vec2(143., 53.));
+  float silt = noise(real + vec2(warp * 49., 0.), vec2(87., 143.));
+  float sheet = pow(max(0., plume * .7 + .30 * noise(back + flow, vec2(72., 90.)) - .19), 3.);
+  float veins = pow(fibers, 3.2) * (warp * .7 + .3);
+  float veil = field.r * (.004 + .012 * silt) * (plume * .65 + .35);
+  float up = smoothstep(-.15, .81, -normalize(ray).z);
+  float depth = clamp(.5 + (eye.z + ray.z * middleSample) / waterDepth, 0., 1.);
+  vec2 sunSlope = vec2(.64, .48);
+  vec2 a = camera + eye.xy + ray.xy * nearSample - sunSlope * (eye.z + ray.z * nearSample);
+  vec2 b = real - sunSlope * (eye.z + ray.z * middleSample);
+  float shaft = .62 * shafts(a) + .38 * shafts(b);
+  float canopy = noise(b + flow, vec2(17., 21.));
+  float scatter = sunlight * (.27 + .73 * canopy) * (.35 + up + .8 * (1. - depth));
+  vec3 cold = vec3(.018, .22, .62);
+  vec3 color = vec3(.00022, .00085, .0031);
+  color += vec3(.016, .30, .49) * (.041 * sheet + .006 * silt) * (.24 + field.a);
+  color += cold * (veil + veins * (.003 + field.r * .031 + field.g * .025));
+  color += vec3(.017, .20, .58) * (field.g * (.012 + .040 * sheet));
+  color += vec3(.032, .19, .23) * field.b * .023;
+  color += vec3(.026, .40, .52) * scatter * (.023 + .025 * sheet + .005 * veins);
+  color += vec3(.072, .53, .68) * scatter * rays * shaft * (.042 + .18 * canopy * canopy);
+  // Ripples on the illuminated underside of the surface. Sample only
+  // upward-looking rays, with the reflection fading at grazing incidence.
+  if (ray.z < -.05 * cameraDistance && eye.z > -halfDepth) {
+    float surfaceHit = (-halfDepth - eye.z) / ray.z;
+    vec2 hit = camera + eye.xy + ray.xy * surfaceHit;
+    vec2 drift = vec2(noise(hit + flow, vec2(49., 61.)), noise(hit - flow, vec2(84., 41.)));
+    vec2 st = (hit + drift * 61.) * .00062831853;
+    vec2 ripple = sin(st * vec2(37., 81.) + vec2(.37, -.71) * time)
+      + .53 * cos(st.yx * vec2(68., 118.) + time * .53);
+    vec2 folds = sin(st * vec2(76., 151.) + 2. * ripple + 1.4 * sin(157. * st.yx) - time * .34);
+    float glint = pow(max(0., .5 + .25 * (folds.x + folds.y)), 6.);
+    float clarity = exp(-surfaceHit * .7) * up * (.28 + canopy * .72);
+    color += vec3(.088, .51, .77) * clarity * (.13 + .87 * sunlight) * (.05 + drift.y * .14 + .55 * glint);
+  }
+  float density = 1. - exp(-path * length(ray) * .0057);
+  vec3 distant = vec3(.00021, .00065, .00165) + vec3(.014, .26, .48) * sunlight * (.013 + up * .17);
+  color = mix(distant, color, density);
+  outColor = vec4(color * sceneScale, 1.);
+}`;
+
+const eddyVertex = `
+out vec2 local, world;
+uniform vec2 camera;
+${cameraUniforms}
+uniform vec4 bed;
+uniform vec2 layoutAngle;
+uniform float time;
+
+void main() {
+  vec2 signs[6] = vec2[6](vec2(-1, -1), vec2(1, -1), vec2(-1, 1),
+    vec2(-1, 1), vec2(1, -1), vec2(1, 1));
+  local = signs[gl_VertexID] * vec2(1.38, 2.62);
+  float c = cos(layoutAngle.x), s = sin(layoutAngle.x);
+  vec2 p = local * bed.zw;
+  vec2 rotated = vec2(p.x * c - p.y * s, p.x * s + p.y * c);
+  vec2 offset = mod(bed.xy - camera + 5000., 10000.) - 5000.;
+  float layer = layoutAngle.y;
+  vec2 drift = vec2(sin(time * .056 + bed.x), cos(time * .072 + bed.y)) * mix(18., 36., layer);
+  world = bed.xy + rotated + drift;
+  float depth = (layer - .5) * waterDepth + sin(local.x * 3. + bed.x) * (12. + 9. * layer);
+  gl_Position = projectWater(vec3(offset + rotated + drift, depth));
+}`;
+
+const eddyFragment = `
+in vec2 local, world;
+out vec4 outColor;
+uniform vec4 matter;
+uniform float time, sceneScale;
+uniform sampler2D ecology;
+
+float hash(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * .1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float turbulence(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x),
+    mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+}
+void main() {
+  float phase = matter.x, vitality = matter.y, layer = matter.z, defocus = matter.w;
+  vec2 p = local;
+  p.y -= sin(p.x * 3.25 + phase) * .63 + sin(p.x * 7.3 + phase) * .15;
+  float noise = turbulence(p * vec2(5.3, 5.) + vec2(phase, time * .056));
+  p.y += (noise - .5) * mix(.71, 1.11, layer);
+  float cloud = turbulence(p * vec2(9., 7.) + vec2(noise * 3.1, -time * .043));
+  float folds = turbulence(vec2(p.x * 7.1 + noise, p.y * 29. + phase * .9));
+  float web = pow(folds, mix(6.7, 3.3, defocus)) * (.29 + .71 * cloud);
+  float arcs = pow(.5 + .5 * sin(p.y * 12. + cos(p.x * 8. - phase + cloud) * 1.8), 4.) * web;
+  float mantle = exp(-p.y * p.y * 1.55 - p.x * p.x * 1.22);
+  mantle *= (1. - smoothstep(1.05, 1.38, abs(local.x))) * (1. - smoothstep(1.5, 2.62, abs(local.y)));
+  vec4 field = texture(ecology, world / 10000.);
+  float life = (smoothstep(.06, .48, field.r) * (.36 + .42 * field.a) + field.g * 1.38) * vitality;
+  float filaments = pow(.5 + .5 * cos(96. * p.y + 13. * cloud + 9. * noise), 9.);
+  float clouds = (.023 * cloud * cloud + .059 * web + .092 * arcs + filaments * web * .14) * life * mantle;
+  vec3 color = mix(vec3(.012, .15, .72), vec3(.035, .51, .68), cloud * field.a) * clouds;
+  outColor = vec4(color * sceneScale, 0.);
+}`;
+
+// Each water tile holds the strongest nearby disturbances. The vertex
+// shader tests distance in 3D so a deep swimmer leaves surface cells alone.
+const FLOW_SLOTS = 4;
+const pointVertex = `
+layout(location=0) in vec4 particle;
+layout(location=1) in vec4 data;
+uniform vec2 camera;
+${cameraUniforms}
+uniform float time, pixels, focus;
+uniform int wakeMode;
+uniform float trail, sunlight;
+uniform sampler2D ecology, swimmers;
+uniform vec3 impulse;
+out vec4 tint;
+out vec3 optics;
+out float cellShape;
+
+vec2 wrapped(vec2 p) { return mod(p + 5000., 10000.) - 5000.; }
+
+float disturbance(inout vec2 p, float z) {
+  const int slots = ${FLOW_SLOTS};
+  ivec2 tile = ivec2(floor(mod(p, 10000.) / ${GRID_CELL.toFixed(5)}));
+  vec2 push = vec2(0.);
+  float light = 0.;
+  for (int i = 0; i < slots; i++) {
+    ivec2 address = ivec2((tile.x * slots + i) * 2, tile.y);
+    vec4 body = texelFetch(swimmers, address, 0);
+    if (body.w <= 0.) break;
+    vec3 d = vec3(wrapped(p - body.xy), (z - body.z) * waterDepth) / body.w;
+    float r2 = dot(d, d);
+    if (r2 > 6.25) continue;
+    vec4 motion = texelFetch(swimmers, address + ivec2(1, 0), 0);
+    float r = sqrt(max(.001, r2));
+    float ahead = dot(d.xy, motion.xy) / r;
+    float bow = smoothstep(-.25, .92, ahead);
+    float wake = 1. - smoothstep(.5, 2.5, r);
+    float drive = motion.z * wake;
+    push += (d.xy * (.24 + .44 * bow) + motion.xy * .18) * body.w * drive;
+    float shell = (r - .93) * 3.8;
+    light += exp(-shell * shell) * (.08 + bow) * (motion.z + motion.w) + .11 * drive;
+  }
+  if (impulse.z >= 0.) {
+    vec2 d = wrapped(p - impulse.xy);
+    float r = length(d);
+    float phase = (r - 83. * impulse.z) / 85.;
+    float wave = exp(-phase * phase - .91 * impulse.z);
+    push += d * (wave * 24. / (1. + r));
+    light += wave * 2.;
+  }
+  p += push;
+  return min(2., light);
+}
+
+void main() {
+  vec2 p = particle.xy;
+  float z = particle.z;
+  float age = max(0., time - data.x);
+  float grain = data.z;
+  float kind = data.y;
+  vec2 a = p * .00062831853;
+  vec2 current = vec2(sin(4. * a.y + 3. * a.x + z * 2. + time * .043),
+    -cos(4. * a.y + 3. * a.x + z * 2. + time * .043));
+  float level, stretch, angle, flash = 0.;
+  cellShape = 0.;
+  if (wakeMode == 0) {
+    float turn = time * (.21 + z * .15) + particle.w;
+    // Bounded excursions in the two harmonics of currentAt. Free marine
+    // snow travels farther than plankton retained by the feeding beds.
+    vec2 drift = vec2(current.y * 116.28, -current.x * 93.02)
+      - vec2(33.33 * sin(9. * a.y - 2. * a.x - time * .09), 30.12 * cos(8. * a.x + 3. * a.y + time * .083));
+    p += drift * (kind > 2.5 ? .68 : .16 + z * .12);
+    p += vec2(sin(turn), cos(turn * .83 + z)) * (kind > 3.5 ? 2. : 5.);
+    z += .023 * sin(turn * .6 + a.x * 4.);
+    flash = disturbance(p, z);
+    vec4 field = texture(ecology, p / 10000.);
+    float agitation = field.g * .62 + .10 * pow(abs(current.x), 5.) * field.r;
+    float turnover = smoothstep(.08, .51, field.r);
+    float spark = pow(grain, 13.);
+    level = (.018 + (.25 + 2.75 * spark) * turnover + (1.38 + 4.6 * spark) * agitation)
+      * data.x * (.66 + .53 * field.a + .37 * (1. - sunlight)) * (1.12 - .42 * z);
+    if (kind > 2.5) {
+      level = (.079 + .12 * sunlight + .31 * field.g + .10 * field.a * turnover) * data.x * (.24 + grain * grain);
+      if (kind > 3.5) {
+        level *= 1.42 + .83 * turnover + .71 * sin(turn * 2. + a.x);
+        cellShape = 1.;
+      }
+    }
+    else if (kind < .5) level *= .53;
+    level += flash * (.31 + 1.9 * grain * grain) * (1.4 - .8 * sunlight + .4 * turnover);
+    stretch = kind < .5 ? .18 : kind < 1.5 ? .52 : kind > 3.5 ? .34 : .98;
+    angle = data.w + sin(turn) * .38 + flash * .7;
+  } else {
+    p += current * age * 2.6;
+    level = trail * kind * exp(-age * mix(.83, 1.04, sunlight)) * (.078 + grain * .61) * (1.9 - .9 * sunlight);
+    stretch = mix(.23, .95, grain);
+    angle = data.w;
+  }
+  vec2 q = wrapped(p - camera);
+  gl_Position = projectWater(vec3(q, (z - .5) * waterDepth));
+  if (gl_Position.w <= nearScale || gl_Position.w >= farScale || any(greaterThan(abs(gl_Position.xy), vec2(gl_Position.w + .09)))) {
+    gl_Position = vec4(3., 3., 0., 1.);
+    gl_PointSize = 1.;
+    return;
+  }
+  float defocus = smoothstep(32., 220., abs((gl_Position.w - 1.) * cameraDistance)) * focus;
+  float width = wakeMode == 0 ? mix(.62, 3.1, grain * grain) : mix(.7, 2.1, grain);
+  if (kind < .5 && wakeMode == 0) width *= 1.6;
+  if (cellShape > .5) width = 3.1 + 2.8 * grain;
+  float spread = defocus * (1.25 + 3.25 * grain);
+  gl_PointSize = clamp((width * 2.18 + spread * 2.1) * pixels / gl_Position.w, 1.35, 32.);
+  level *= .88 / ((1. + spread * .50) * max(1., gl_Position.w));
+  vec3 blue = mix(vec3(.006, .125, .75), vec3(.078, .69, 1.), pow(grain, 2.1));
+  if (cellShape > .5) blue = mix(vec3(.10, .63, .82), vec3(.30, .81, .47), .5 + .5 * sin(particle.w));
+  blue = mix(blue, vec3(.41, .92, 1.), min(.85, flash * .74));
+  if (wakeMode != 0 && particle.w < 0.) {
+    vec3 impact = particle.w < -2.5 ? vec3(.16, .89, .73) : particle.w < -1.5 ? vec3(.64, .83, 1.) : vec3(.28, .69, 1.);
+    if (particle.w < -3.5) impact = vec3(.69, .47, .24);
+    blue = mix(blue, impact, .84);
+  }
+  tint = vec4(blue * level, level);
+  optics = vec3(mix(stretch, 1., defocus * .62), angle + atan(orientation.y, orientation.x), defocus);
+}`;
+
+const pointFragment = `
+in vec4 tint;
+in vec3 optics;
+in float cellShape;
+uniform float sceneScale;
+out vec4 outColor;
+void main() {
+  vec2 p = gl_PointCoord * 2. - 1.;
+  float c = cos(optics.y), s = sin(optics.y);
+  p = vec2(p.x * c - p.y * s, p.x * s + p.y * c);
+  p.y /= optics.x;
+  float r = dot(p, p);
+  if (r > 1.) discard;
+  float edge = 1. - smoothstep(.55, 1., r);
+  float blur = min(1., optics.z);
+  float pin = exp(-r * mix(12., 2.65, blur)) * edge;
+  float glass = exp(-r * 3.6) * edge + blur * .39 * smoothstep(.3, .65, r) * edge;
+  if (cellShape > .5) {
+    float ribs = .52 + .48 * cos(p.x * 37.);
+    float capsule = .76 * smoothstep(.32, .75, r) + ribs * .33 + .6 * exp(-p.y * p.y * 23.);
+    pin = mix(capsule * edge, pin, blur);
+  }
+  outColor = vec4(tint.rgb * (pin + glass * .27) * sceneScale, tint.a * glass);
+}`;
+
+const speciesShader = `
+vec3 speciesLight(float type) {
+  if (type < .5) return vec3(.19, .74, .94);
+  if (type < 1.5) return vec3(.29, .30, .98);
+  if (type < 2.5) return vec3(.28, .58, .54);
+  return vec3(.105, .69, .43);
+}`;
+
+// Both meshes use the same swimming surface, so cilia stay rooted even during fission.
+const swimShader = `
+layout(location=1) in vec4 body;
+layout(location=2) in vec4 state;  // heading, excitation, signed turn, stroke phase
+layout(location=3) in vec4 genes;
+layout(location=4) in vec4 action;
+layout(location=5) in vec4 motion;
+${cameraUniforms}
+uniform float time, focus, sunlight;
+
+vec3 tiltBody(vec3 p) {
+  vec2 c = cos(motion.xy), s = sin(motion.xy);
+  vec2 sides = vec2(c.y * p.y - s.y * p.z, s.y * p.y + c.y * p.z);
+  return vec3(c.x * p.x - s.x * sides.y, sides.x, s.x * p.x + c.x * sides.y);
+}
+vec3 worldPosition(vec3 p) {
+  p = tiltBody(p);
+  float c = cos(state.x), s = sin(state.x);
+  return vec3(body.xy, (body.z - .5) * waterDepth) + body.w * vec3(p.x * c - p.y * s, p.x * s + p.y * c, -p.z);
+}
+vec3 toLocal(vec3 v) {
+  vec2 axis = vec2(cos(state.x), sin(state.x));
+  vec3 p = vec3(dot(v.xy,axis), dot(v.xy,vec2(-axis.y,axis.x)), -v.z);
+  vec2 c = cos(motion.xy), s = sin(motion.xy);
+  vec2 forward = vec2(c.x * p.x + s.x * p.z, -s.x * p.x + c.x * p.z);
+  return vec3(forward.x, c.y * p.y + s.y * forward.y, -s.y * p.y + c.y * forward.y);
+}
+float stroke() { return time * (8.5 + genes.z * 6.7) + state.w; }
+float effort() { return smoothstep(.02, 1.1, state.y) * (1. - motion.z); }
+float defocus() {
+  float plane = projectWater(vec3(body.xy, (body.z - .5) * waterDepth)).w;
+  return smoothstep(32., 220., abs(plane - 1.) * cameraDistance) * focus;
+}
+
+vec3 membrane(float along, float around) {
+  float x = cos(along), r = sin(along);
+  float kind = genes.x, armour = genes.y;
+  float rear = 1. - smoothstep(-1., -.04, x);
+  float head = exp(-9. * (x - .38) * (x - .38));
+  float beat = .5 * stroke() + 4.7 * x;
+  // Broad mantles have a flared, scalloped shield. Runners flex along a narrow keel.
+  float width = kind < .5 ? .47 : kind < 1.5 ? .59 : kind < 2.5 ? .87 : .79;
+  float lengthAxis = kind < .5 ? 1.32 : kind < 1.5 ? 1.27 : kind < 2.5 ? .94 : .97;
+  float heel = .49 + .19 * genes.z;
+  r *= 1. - rear * heel + .32 * head * armour;
+  if (kind > .5 && kind < 1.5) width *= .92 + .28 * head - .30 * smoothstep(.44, .91, x);
+  if (kind > 2.5) width += .17 * exp(-15. * (x + .27) * (x + .27));
+  r *= 1. + (.023 + .068 * armour) * cos(around * 4. + x * 1.7)
+    + (.012 + .038 * armour) * cos(x * 23. + cos(around * 2.) + state.w);
+  r *= 1. + .018 * sin(beat) * effort() - action.x * .66 * exp(-x * x * 22.);
+  float gut = exp(-7.3 * (x + .12) * (x + .12)) * genes.w;
+  float y = r * cos(around) * (width + gut * .14 + action.y * head * .11);
+  y += (sin(beat) * (.009 + .15 * effort()) - state.z * .16) * rear;
+  float z = r * sin(around) * (.39 + armour * .19 + gut * .12);
+  z += .09 * x - .09 * rear + .06 * head * armour;
+  float grip = (1. - motion.z) * max(0., motion.w);
+  float stream = motion.z * sin(max(0., motion.w) * 3.14159265);
+  float intake = max(0., -motion.w);
+  float swell = 1. + .17 * sin(intake * 3.14159265) * exp(-6.25 * (x - .15) * (x - .15));
+  return vec3(x * (lengthAxis + action.x * .33 + stream * .72 + grip * .18),
+    y * (swell - stream * .38), z * (swell - stream * .24));
+}`;
+
+const bodyVertex = `
+layout(location=0) in vec2 lattice;
+${swimShader}
+out vec3 anatomy, normal, eyeDirection, shell;
+flat out vec3 sunDirection;
+flat out vec4 cell, traits, physiology, encounter;
+void main() {
+  float along = clamp(lattice.x, .002, 3.13959);
+  float around = lattice.y;
+  vec3 p = membrane(along, around);
+  vec3 a = membrane(along + .002, around) - p;
+  vec3 b = membrane(along, around + .002) - p;
+  normal = normalize(cross(a, b));
+  anatomy = p;
+  shell = vec3(cos(along), sin(along) * vec2(cos(around), sin(around)));
+  vec3 position = worldPosition(p);
+  gl_Position = projectWater(position);
+  eyeDirection = toLocal(cameraEye() - position);
+  sunDirection = toLocal(normalize(vec3(-.57, -.73, -.89)));
+  cell = vec4(body.z, defocus(), state.y, state.w);
+  traits = genes;
+  physiology = action;
+  encounter = motion;
+}`;
+
+const bodyFragment = `
+in vec3 anatomy, normal, eyeDirection, shell;
+flat in vec3 sunDirection;
+flat in vec4 cell, traits, physiology, encounter;
+uniform float time, sunlight, sceneScale, membranes;
+out vec4 outColor;
+${speciesShader}
+// Distance to an internal sac along the camera ray, in radii. Its position
+// behind the glassy surface changes with the animal's bank and viewing angle.
+float sac(vec3 center, float radius, vec3 eye) {
+  vec3 q = (anatomy - center) / radius;
+  return length(q - eye * max(0., dot(q, eye)));
+}
+void main() {
+  vec3 n = normalize(normal), eye = normalize(eyeDirection);
+  float face = dot(n, eye);
+  float dof = cell.y, armour = traits.y, kind = traits.x;
+  float seed = cell.w, divide = physiology.x, gut = traits.w;
+  vec3 pigment = speciesLight(kind);
+  float beam = max(0., dot(n, sunDirection));
+  float glint = max(0., dot(reflect(-sunDirection, n), eye));
+  float rim = pow(max(0., 1. - face), 2.);
+  float depth = exp(-.88 * cell.x) * (1. - .24 * dof);
+  float activeLight = pow(cell.z, 1.08);
+  float light = (.16 + sunlight * (.14 + .41 * beam) + .80 * activeLight) * depth;
+
+  // Curving segment edges, interrupted by overlapping lateral plates. Fade
+  // structures smaller than a pixel instead of letting fine ribs shimmer.
+  vec3 p = normalize(shell);
+  float flank = abs(p.y), x = p.x;
+  float ridge = x * (kind < .5 ? 33. : 24.) + flank * 9. + .65 * sin(8. * flank + seed + x * 3.) + seed;
+  float comb = .5 + .5 * cos(flank * 25. + 2.1 * sin(ridge) + p.z * 2.);
+  float detail = (1. - smoothstep(.95, 4., fwidth(ridge))) * (1. - .52 * dof);
+  float plate = smoothstep(.74, 1., cos(ridge)) * (.07 + .93 * comb) * detail;
+  float spine = exp(-flank * 16.) * (.36 + .64 * abs(p.z));
+  float gills = exp(-26. * (x - .38) * (x - .38)) * flank;
+  float nose = smoothstep(.38, .95, x) * (.35 + .65 * physiology.y);
+  float line = flank - (.57 - .16 * x * x + .036 * sin(x * 7. + seed));
+  float spots = exp(-line * line * 285.) * smoothstep(.12, 1., sin(ridge + 1.2)) * detail;
+  float pulse = .5 + .5 * sin(x * 7. - time * 3. + seed);
+  // Fine pigment granules move with the skin, never with the viewport.
+  vec3 lattice = p * vec3(14., 9., 9.) + .42 * sin(p.zxy * 11. + seed);
+  vec3 grain = fract(lattice) - .5;
+  float mottling = fract(dot(floor(lattice), vec3(.1031, .7129, .4473)) + seed);
+  float flecks = exp(-dot(grain, grain) * 26.) * (.23 + mottling * mottling);
+  flecks *= 1. - smoothstep(.36, 1.15, length(fwidth(lattice)));
+  float breath = sin(time * 2.9 + seed);
+  float coreRadius = .21 + gut * .055 + .009 * breath;
+  vec3 center = vec3(.08 * (1. - divide), .036 * sin(seed), .032 * breath);
+  float nucleus = min(sac(center + vec3(.48 * divide,0,0), coreRadius, eye),
+                      sac(center - vec3(.48 * divide,0,0), coreRadius, eye));
+  float core = exp(-2. * nucleus * nucleus);
+  float capsule = exp(-43. * (nucleus - .91) * (nucleus - .91));
+  float stomach = sac(vec3(-.30 - .16 * divide, .046 * breath, .035), .08 + .16 * gut, eye);
+  float meal = exp(-1.6 * stomach * stomach) * gut;
+  if (face <= 0.) discard;
+
+  vec3 ice = vec3(.57, .90, 1.);
+  vec3 enamel = mix(pigment, ice, .28);
+  vec3 organ = vec3(0.);
+  if (kind < .5) {
+    // Narrow, pearly longitudinal canals of the glass runner.
+    float canal = flank - .32 * (1. - x * x) - .04 * sin(x * 9. + seed);
+    organ = ice * exp(-canal * canal * 780.) * (.055 + .19 * pulse);
+    plate *= .42;
+  } else if (kind < 1.5) {
+    // Paired sensory bulbs sit under the stalker's pointed hood.
+    float front = .78 + .19 * divide + .14 * max(0., encounter.w);
+    float bulbs = min(sac(vec3(front, .17, .12), .082, eye), sac(vec3(front, -.17, .12), .082, eye));
+    organ = vec3(.81, .43, .85) * (.8 * exp(-3. * bulbs * bulbs)
+      + .32 * exp(-19. * (bulbs - .96) * (bulbs - .96)));
+    plate *= 1.3;
+  } else if (kind < 2.5) {
+    // Staggered rows of overlapping scutes on the iron mantle.
+    float row = flank * 3.6 + .2 * sin(3. * x + seed);
+    float arc = fract(row) - .5;
+    float scale = fract(3.86 * x + 1.14 * arc * arc + .52 * floor(row) + .21 * sin(6. * flank + seed));
+    plate = (smoothstep(.76, 1., scale) + .28 * smoothstep(.38, .49, abs(arc)))
+      * (.23 + .77 * comb) * detail;
+    enamel = vec3(.83, .66, .39);
+    spine *= .5;
+  } else {
+    // Clear peripheral sacs and a fine branching network in the jade mantle.
+    float vesicle = min(sac(vec3(.32, .39, .03), .17, eye), sac(vec3(.32, -.39, .03), .17, eye));
+    vesicle = min(vesicle, min(sac(vec3(-.2, .34, -.06), .12, eye), sac(vec3(-.2, -.34, -.06), .12, eye)));
+    organ = vec3(.45, .90, .28) * (.26 * exp(-3. * vesicle * vesicle)
+      + .18 * exp(-29. * (vesicle - .92) * (vesicle - .92))) * (1. - .85 * divide);
+    float strand = cos(15. * flank + x * 4. + sin(x * 8. + seed)) + .5 * cos(13. * x + p.z * 5.);
+    plate = exp(-24. * strand * strand) * detail * (.32 + .52 * comb);
+  }
+  vec3 color = pigment * light * (.025 + .04 * beam + .044 * rim + .085 * gills * pulse);
+  color += mix(pigment, enamel, .42) * light * (.026 * dof);
+  color += mix(pigment, ice, .46) * rim * light * (.22 + nose * .56);
+  color += enamel * light * (plate * (.15 + .24 * armour) + spine * (.08 + .14 * pulse)
+    + .15 * max(0., cos(ridge)) * detail * gills);
+  color += mix(pigment, ice, .62) * light * (spots * (.24 + .63 * pulse) + .38 * flecks);
+  color += ice * depth * sunlight * pow(glint, 25.) * (.14 + .48 * plate);
+  // A soft translucent core separates into two lobes as the neck tightens.
+  float inside = smoothstep(.02, .68, face) * (1. - .56 * armour);
+  color += mix(pigment, ice, .25) * light * inside * (.41 * core + .29 * capsule + .08 * divide);
+  color += organ * light * smoothstep(.04, .53, face);
+  color += speciesLight(physiology.z) * physiology.w * inside * (.16 * core + .51 * meal);
+  color += vec3(.84,.49,.18) * meal * inside * (.14 + .16 * light);
+  color += ice * exp(-abs(x) * 42.) * divide * rim * .43;
+  // In darkness the photophores along each flank dominate reflected
+  // light. Activity drives their amplitude, the stroke carries the pulse.
+  float night = (1. - sunlight) * depth * (.29 + .68 * min(1.7, activeLight));
+  float chase = pow(pulse, 3.);
+  vec3 luciferin = mix(vec3(.026, .46, 1.), pigment, .39);
+  color += luciferin * night * (spots * (.38 + 2.2 * chase) + .43 * flecks
+    + plate * .20 + rim * (.11 + .16 * pulse) + .085 * spine);
+  color += mix(ice, pigment, .58) * night * inside * (.39 * capsule + .13 * core);
+
+  float fusion = encounter.z * sin(max(0., encounter.w) * 3.14159265);
+  float streams = pow(.5 + .5 * cos(anatomy.y * 17. + seed + anatomy.x * 4.), 6.) * exp(-abs(anatomy.z) * 1.8);
+  color += mix(pigment, ice, .62) * fusion * (streams * .24 + core * .16 + rim * .25);
+  color += ice * (1. - encounter.z) * max(0., encounter.w) * nose * rim * .51;
+  float intake = max(0., -encounter.w);
+  float offset = anatomy.x - mix(.92, -.73, intake);
+  float travelling = exp(-45. * offset * offset);
+  vec3 transferred = mix(speciesLight(physiology.z), ice, .40);
+  color += transferred * sin(intake * 3.14159265) * travelling * (.29 * spine + .24 * rim + .22 * plate);
+  color *= smoothstep(0., .14 + dof * .26, face);
+  float shadow = (.35 + armour * .30 + gut * .09 + rim * .13) * min(1., membranes);
+  float opacity = mix(1., pow(1. - clamp(encounter.w, 0., 1.), .42), encounter.z);
+  outColor = vec4(color * sceneScale * membranes * opacity, shadow * opacity);
+}`;
+
+const threadVertex = `
+layout(location=0) in vec3 filament;
+${swimShader}
+${speciesShader}
+uniform float pixels;
+out vec3 emission;
+out float edge;
+void main() {
+  float t = filament.x, side = filament.y, k = filament.z;
+  float flank = mod(k, 2.) * 2. - 1.;
+  float pair = floor(mod(k, 8.) * .5);
+  bool lateral = k >= 8.;
+  bool feeler = lateral && pair == 0. && genes.x < 1.5;
+  float wave = .5 * stroke() - pair * .45;
+  float beat = .07 + .93 * effort();
+  float root = feeler ? .54 : lateral ? 1.04 + .28 * pair : 2.84 - .18 * pair;
+  float around = (flank < 0. ? 3.14159 : 0.) + (lateral ? .09 : .35 * sin(k * 3.42));
+  vec3 p = membrane(root, around);
+  vec3 extension;
+  if (feeler) {
+    float reach = genes.x < .5 ? .32 : .48;
+    float grasp = (1. - motion.z) * max(0., motion.w);
+    float open = .42 - .78 * grasp + .22 * sin(wave * .41 - 2. * t + k);
+    extension = reach * vec3(1., flank * (open - .34 * t), .19 * sin(wave * .4 + 2. * t));
+  } else if (lateral) {
+    // Metachronal waves run down the two rows of short swimming hairs.
+    float lengthAxis = (.14 + genes.y * .21) * (1. - .11 * pair);
+    float sweep = .54 * beat * sin(wave - t * 1.7);
+    extension = lengthAxis * vec3(-.60 + sweep, flank * (.86 + .18 * sweep), .17 * cos(wave - t));
+  } else {
+    float tail = (.47 + (3. - pair) * .38) * (1. - .38 * genes.y);
+    float sweep = .15 * beat * sin(wave - t * 8.4) - state.z * .26;
+    extension = vec3(-tail, flank * (.11 + pair * .095) + t * sweep,
+      .17 * beat * sin(wave - t * 7.1 + k) + .09 * sin(k * 4.));
+  }
+  p += t * extension;
+  float dof = defocus();
+  vec3 across = cross(extension, toLocal(cameraEye() - worldPosition(p)));
+  float width = max(.013 + dof * .008, .93 / max(4., body.w * pixels));
+  p += side * width * (1. - t * .58) * across / max(.001, length(across));
+  gl_Position = projectWater(worldPosition(p));
+  float glow = (state.y * (.23 + genes.z * .29) + .083 * sunlight + .035 + action.x * .065)
+    * exp(-body.z * 1.1) * (1. - t * .90) * (1. - dof * .35);
+  glow *= .47 + .53 * pow(.5 + .5 * sin(t * 12. - wave - k), 2.);
+  glow *= 1. + (1. - sunlight) * (1.1 + .68 * sin(7. * t - wave));
+  emission = speciesLight(genes.x) * glow * mix(1., 1. - motion.w, motion.z);
+  edge = side;
+}`;
+
+const threadFragment = `
+in vec3 emission;
+in float edge;
+uniform float sceneScale;
+out vec4 outColor;
+void main() {
+  outColor = vec4(emission * (1. - smoothstep(.09, 1., abs(edge))) * sceneScale, 0.);
+}`;
+
+const bondVertex = `
+layout(location=0) in vec3 start;
+layout(location=1) in vec3 finish;
+layout(location=2) in vec3 attributes;
+${cameraUniforms}
+out vec4 signal;
+void main() {
+  float t = float(gl_VertexID / 2) / 16.;
+  float side = (gl_VertexID & 1) == 0 ? -1. : 1.;
+  vec3 chord = finish - start;
+  vec2 across = normalize(vec2(-chord.y, chord.x) + vec2(.0001));
+  float bend = sin(t * 3.14159265) * min(7., length(chord.xy) * .078) * sin(attributes.z);
+  float width = attributes.x > 2.5 ? 2.5 + 2.1 * sin(t * 3.14159265) : 1.12 + .64 * sin(t * 3.14159265);
+  vec3 p = mix(start, finish, t) + vec3(across * (bend + side * width), 0.);
+  gl_Position = projectWater(p);
+  signal = vec4(t, side, attributes.x, attributes.y);
+}`;
+
+const bondFragment = `
+in vec4 signal;
+uniform float sceneScale, time;
+out vec4 outColor;
+void main() {
+  float t = signal.x;
+  float pulse = exp(-pow(fract(t - time * .84 + signal.z * .21) * 8., 2.));
+  float pulseBack = exp(-pow(fract(-t - time * .67) * 10., 2.));
+  float line = 1. - smoothstep(.08, 1., abs(signal.y));
+  float window = smoothstep(0., .16, t) * (1. - smoothstep(.84, 1., t));
+  bool merge = signal.z > 2.5;
+  float guarded = signal.z == 1. ? 1. : 0.;
+  vec3 color = mix(vec3(.11, .43, .94), vec3(.14, .81, .59), guarded);
+  float light = .030 + pulse * .32 + pulseBack * guarded * .20;
+  if (signal.z == 2.) { color = vec3(.22, .69, 1.); light = .13 + pulse * .36; }
+  if (merge) {
+    float wave = pow(.5 + .5 * cos(t * 34. - time * 29. + abs(signal.y) * 1.7), 12.);
+    color = mix(vec3(.13, .52, .98), vec3(.48, .79, 1.), line * line);
+    light = .21 + wave * .83 + pulse * .69;
+  }
+  outColor = vec4(color * line * window * signal.w * light * sceneScale, 0.);
+}`;
+
+const blurFragment = `
+in vec2 uv;
+out vec4 outColor;
+uniform sampler2D source;
+uniform vec2 stride;
+uniform int extract;
+uniform float sceneScale;
+vec3 sampleLight(vec2 coord) {
+  vec3 c = texture(source, coord).rgb;
+  return extract == 0 ? c : max(c - vec3(.008, .016, .029) * sceneScale, 0.);
+}
+void main() {
+  vec3 c = sampleLight(uv) * .227027;
+  c += (sampleLight(uv + stride * 1.384615) + sampleLight(uv - stride * 1.384615)) * .316216;
+  c += (sampleLight(uv + stride * 3.230769) + sampleLight(uv - stride * 3.230769)) * .070270;
+  outColor = vec4(c, 1.);
+}`;
+
+const finishFragment = `
+in vec2 uv;
+out vec4 outColor;
+uniform sampler2D scene, nearGlow, farGlow;
+uniform vec2 aspect;
+uniform float exposure, bloom, diffusion, sceneScale;
+uniform int circle;
+void main() {
+  vec2 p = (uv - .5) * aspect;
+  float r = length(p);
+  float vignette = mix(.43, 1.04, exp(-dot(p * .61, p * .61)));
+  vec3 light = texture(scene, uv).rgb;
+  light += bloom * texture(nearGlow, uv).rgb * .58 + diffusion * texture(farGlow, uv).rgb * .80;
+  light *= exposure * vignette / sceneScale;
+  vec3 color = pow(1. - exp(-light * 1.28), vec3(.69));
+  float dither = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5;
+  color = max(vec3(0.), color + dither / 255.);
+  if (circle == 1) {
+    float opening = 1. - smoothstep(.487, .491, r);
+    color *= opening;
+    color += vec3(.075, .115, .142) * exp(-abs(r - .493) * 1150.) * .62;
+  }
+  outColor = vec4(color, 1.);
+}`;
+
+function makePlankton(beds, seed) {
+  const random = new Random(seed ^ 0x441b4401);
+  const points = [];
+  const groups = [];
+  for (const bed of beds) {
+    const count = Math.floor(5700 * bed.strength);
+    groups.push({ ...bed, first: points.length / 8, count, reach: bed.length * 1.24 + bed.width * 1.95 + 58 });
+    const strands = Array.from({ length: 19 }, () => ({
+      offset: random.signed() * .96,
+      phase: random.next() * TAU,
+      extent: .45 + random.next() * .75,
+      depth: .12 + random.next() * .76
+    }));
+    for (let i = 0; i < count; i++) {
+      const strand = strands[i % strands.length];
+      const u = random.signed() * strand.extent;
+      const strung = random.next() < .75;
+      const wispy = strung && random.next() < .38;
+      const fray = random.signed() * (strung ? (wispy ? .046 : .14) : .90);
+      const envelope = Math.sqrt(Math.max(.02, 1.1 - u * u));
+      const lateral = (strand.offset * envelope + Math.sin(u * 5. + strand.phase) * .29) + fray;
+      const [x, y] = spotInBed(bed, u, lateral);
+      const pockets = .46 + .54 * (.5 + .5 * Math.sin(u * 15 + strand.phase)) ** 2;
+      const brightness = pockets * (.38 + .62 * (1 - Math.abs(u) * .55)) * bed.strength;
+      points.push(wrap(x), wrap(y), clamp(strand.depth + random.signed() * .11, 0, 1), random.next() * TAU,
+        brightness * (.24 + random.next() * .76), wispy ? 0 : strung ? 1 : 2, random.next(), -bed.angle + random.signed() * .6);
+    }
+  }
+  // Marine snow and chains of diatoms also inhabit the gaps between beds.
+  // Group by location so a close view only sends nearby cells to the GPU.
+  const dust = [];
+  for (let row = 0; row < 10; row++) for (let col = 0; col < 10; col++) {
+    const tile = { first: points.length / 8, x: (col + .5) * 1000, y: (row + .5) * 1000 };
+    for (let i = 0; i < 720; i++) {
+      const x = tile.x + random.signed() * 500, y = tile.y + random.signed() * 500;
+      const z = .03 + .94 * random.next(), phase = random.next() * TAU;
+      const angle = random.next() * TAU, grain = random.next();
+      if (random.next() < .025) {
+        const n = Math.floor(3 + 9 * random.next()), bend = random.signed() * .17;
+        const spacing = 5 + 4 * grain;
+        let px = x, py = y;
+        for (let j = 0; j < n; j++) {
+          const a = angle + bend * j;
+          points.push(wrap(px), wrap(py), z, phase, .4 + .59 * random.next(), 4, grain, -a);
+          px += spacing * Math.cos(a); py += spacing * Math.sin(a);
+        }
+      } else {
+        points.push(x, y, z, phase, .14 + .66 * random.next(), 3, grain, angle);
+      }
+    }
+    tile.count = points.length / 8 - tile.first;
+    dust.push(tile);
+  }
+  return { data: new Float32Array(points), groups, dust };
+}
+
+// Join triangle strips with two degenerate vertices. This keeps finer silhouettes
+// and the extra pairs of cilia in the same two instanced draws.
+function surfaceGeometry(rows, columns) {
+  const data = [];
+  for (let row = 0; row < rows; row++) {
+    const a = row / rows * Math.PI;
+    const b = (row + 1) / rows * Math.PI;
+    if (row > 0) data.push(a, 0);
+    for (let column = 0; column <= columns; column++) {
+      const u = column / columns * TAU;
+      data.push(a, u, b, u);
+    }
+    if (row < rows - 1) data.push(b, TAU);
+  }
+  return new Float32Array(data);
+}
+
+function threadGeometry() {
+  const data = [];
+  for (let thread = 0; thread < 16; thread++) {
+    const steps = thread < 8 ? 18 : 6;
+    if (thread > 0) data.push(0, -1, thread);
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      data.push(t, -1, thread, t, 1, thread);
+    }
+    if (thread < 15) data.push(1, 1, thread);
+  }
+  return new Float32Array(data);
+}
+
+class Renderer {
+  constructor(canvas, ocean) {
+    this.canvas = canvas;
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+    if (!gl) throw new Error('WebGL 2 is unavailable.');
+    this.gl = gl;
+    this.hdr = !!gl.getExtension('EXT_color_buffer_float');
+    this.fieldPixels = new Uint8Array(FIELD * FIELD * 4);
+    this.passTimes = {};
+    this.bodyData = new Float32Array((LIMIT + MAX_ABSORPTIONS) * 20);
+    this.absorptionViews = [];
+    this.visibleIntake = new Map();
+    this.bondData = new Float32Array((260 + MAX_ABSORPTIONS) * 9);
+    this.visibleById = new Map();
+    this.visibleBodies = [];
+    this.wakeData = new Float32Array((LIMIT * 20 * 7 + MAX_EVENTS * 8 + MAX_CARRION * 28) * 8);
+    this.programs = {
+      water: this.program(quadVertex, waterFragment), eddies: this.program(eddyVertex, eddyFragment), points: this.program(pointVertex, pointFragment),
+      bodies: this.program(bodyVertex, bodyFragment), threads: this.program(threadVertex, threadFragment),
+      bonds: this.program(bondVertex, bondFragment),
+      blur: this.program(quadVertex, blurFragment), finish: this.program(quadVertex, finishFragment)
+    };
+    this.field = this.texture(gl.RGBA8, FIELD, FIELD, true);
+    this.flowData = new Float32Array(GRID * GRID * FLOW_SLOTS * 8);
+    this.swimmers = this.texture(gl.RGBA32F, GRID * FLOW_SLOTS * 2, GRID);
+    this.empty = gl.createVertexArray();
+    this.instances = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.instances);
+    gl.bufferData(gl.ARRAY_BUFFER, this.bodyData.byteLength, gl.DYNAMIC_DRAW);
+    this.bodies = this.mesh(surfaceGeometry(24, 32), 2);
+    this.threads = this.mesh(threadGeometry(), 3);
+    this.bondMesh = this.makeBondMesh();
+    this.plankton = this.particleMesh(gl.STATIC_DRAW);
+    this.wakes = this.particleMesh(gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.wakes.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, this.wakeData.byteLength, gl.DYNAMIC_DRAW);
+    this.uploadPlankton(ocean);
+  }
+
+  program(vertex, fragment) {
+    const gl = this.gl;
+    const prefix = '#version 300 es\nprecision highp float;\nprecision highp int;\n';
+    const compile = (type, source) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, prefix + source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+      return shader;
+    };
+    const vert = compile(gl.VERTEX_SHADER, vertex);
+    const frag = compile(gl.FRAGMENT_SHADER, fragment);
+    const program = gl.createProgram();
+    gl.attachShader(program, vert);
+    gl.attachShader(program, frag);
+    gl.linkProgram(program);
+    gl.deleteShader(vert);
+    gl.deleteShader(frag);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    const uniforms = {};
+    for (let i = 0; i < gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS); i++) {
+      const { name } = gl.getActiveUniform(program, i);
+      uniforms[name] = gl.getUniformLocation(program, name);
+    }
+    return { program, uniforms };
+  }
+
+  mesh(data, width) {
+    const gl = this.gl;
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, width, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.instances);
+    for (let i = 0; i < 5; i++) {
+      gl.enableVertexAttribArray(i + 1);
+      gl.vertexAttribPointer(i + 1, 4, gl.FLOAT, false, 80, i * 16);
+      gl.vertexAttribDivisor(i + 1, 1);
+    }
+    return { vao, count: data.length / width };
+  }
+
+  makeBondMesh() {
+    const gl = this.gl;
+    const vao = gl.createVertexArray();
+    const buffer = gl.createBuffer();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, this.bondData.byteLength, gl.DYNAMIC_DRAW);
+    for (let i = 0; i < 3; i++) {
+      gl.enableVertexAttribArray(i);
+      gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12);
+      gl.vertexAttribDivisor(i, 1);
+    }
+    return { vao, buffer };
+  }
+
+  particleMesh(usage) {
+    const gl = this.gl;
+    const vao = gl.createVertexArray();
+    const buffer = gl.createBuffer();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    for (let i = 0; i < 2; i++) {
+      gl.enableVertexAttribArray(i);
+      gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, i * 16);
+    }
+    return { vao, buffer, usage, count: 0 };
+  }
+
+  uploadPlankton(ocean) {
+    const gl = this.gl;
+    const { data, groups, dust } = makePlankton(ocean.beds, ocean.seed);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.plankton.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, data, this.plankton.usage);
+    this.plankton.groups = groups;
+    this.plankton.dust = dust;
+    this.lastField = -1;
+  }
+
+  texture(format, w, h, repeat = false) {
+    const gl = this.gl;
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, format, w, h);
+    const filter = format === gl.RGBA32F ? gl.NEAREST : gl.LINEAR;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    return texture;
+  }
+
+  target(w, h) {
+    const gl = this.gl;
+    const texture = this.texture(this.hdr ? gl.RGBA16F : gl.RGBA8, w, h);
+    const fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('Render buffer is unavailable.');
+    return { w, h, texture, fbo };
+  }
+
+  resize() {
+    const gl = this.gl;
+    const width = Math.max(1, this.canvas.clientWidth);
+    const height = Math.max(1, this.canvas.clientHeight);
+    const ratio = Math.min(devicePixelRatio || 1, 1.65, Math.sqrt(1560000 / (width * height)));
+    const w = Math.max(1, Math.round(width * ratio)), h = Math.max(1, Math.round(height * ratio));
+    if (this.main && this.main.w === w && this.main.h === h) return;
+    this.canvas.width = w;
+    this.canvas.height = h;
+    if (this.main) for (const target of [this.main, this.nearA, this.nearB, this.farA, this.farB]) {
+      gl.deleteTexture(target.texture);
+      gl.deleteFramebuffer(target.fbo);
+    }
+    const scaled = (scale) => this.target(Math.max(1, Math.ceil(w / scale)), Math.max(1, Math.ceil(h / scale)));
+    this.main = scaled(1);
+    this.nearA = scaled(3); this.nearB = scaled(3);
+    this.farA = scaled(8); this.farB = scaled(8);
+  }
+
+  updateField(ocean) {
+    const step = Math.floor(ocean.tick / 5);
+    if (this.lastField === step) return;
+    const gl = this.gl;
+    this.lastField = step;
+    const sun = daylight(ocean.time);
+    for (let i = 0; i < ocean.nutrient.length; i++) {
+      this.fieldPixels[4 * i] = ocean.nutrient[i] * 255;
+      this.fieldPixels[4 * i + 1] = ocean.light[i] * 255;
+      this.fieldPixels[4 * i + 2] = ocean.waste[i] * 255;
+      this.fieldPixels[4 * i + 3] = 255 * bloomAt((i % FIELD + .5) * CELL, (Math.floor(i / FIELD) + .5) * CELL, ocean.time, sun);
+    }
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.field);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, FIELD, FIELD, gl.RGBA, gl.UNSIGNED_BYTE, this.fieldPixels);
+  }
+
+  uploadFlow(ocean, view, fraction) {
+    const data = this.flowData;
+    data.fill(0);
+    for (const body of ocean.bodies) {
+      // Include a full tile of neighbors beyond the disturbance radius.
+      if (Math.abs(delta(body.x - view.x)) > view.coverX + GRID_CELL + 120
+        || Math.abs(delta(body.y - view.y)) > view.coverY + GRID_CELL + 120) continue;
+      const speed = Math.min(1, Math.hypot(body.vx, body.vy) / 42);
+      if (body.rest || speed + body.glow < .08) continue;
+      const x = body.px + delta(body.x - body.px) * fraction;
+      const y = body.py + delta(body.y - body.py) * fraction;
+      const z = mix(body.pz, body.z, fraction);
+      const radius = ocean.radius(body), reach = radius * 2.5;
+      const angle = mix(body.prevHeading, body.heading, fraction);
+      const c = Math.cos(angle), s = Math.sin(angle), glow = .39 * body.glow;
+      for (let row = Math.floor((y - reach) / GRID_CELL); row <= Math.floor((y + reach) / GRID_CELL); row++) {
+        for (let col = Math.floor((x - reach) / GRID_CELL); col <= Math.floor((x + reach) / GRID_CELL); col++) {
+          const first = gridIndex(col, row) * FLOW_SLOTS * 8;
+          let k = first;
+          for (let i = first + 8; i < first + FLOW_SLOTS * 8; i += 8) {
+            if (data[i + 6] + data[i + 7] < data[k + 6] + data[k + 7]) k = i;
+          }
+          if (speed + glow <= data[k + 6] + data[k + 7]) continue;
+          data[k] = x; data[k + 1] = y; data[k + 2] = z; data[k + 3] = radius;
+          data[k + 4] = c; data[k + 5] = s; data[k + 6] = speed; data[k + 7] = glow;
+        }
+      }
+    }
+    const gl = this.gl;
+    this.bind(1, this.swimmers);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GRID * FLOW_SLOTS * 2, GRID, gl.RGBA, gl.FLOAT, data);
+  }
+
+  bind(unit, texture) {
+    const gl = this.gl;
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+  }
+
+  use(program, target) {
+    const gl = this.gl;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target?.fbo ?? null);
+    gl.viewport(0, 0, target?.w ?? this.canvas.width, target?.h ?? this.canvas.height);
+    gl.useProgram(program.program);
+    gl.uniform1f(program.uniforms.sceneScale, this.hdr ? 1 : 4);
+    return program.uniforms;
+  }
+
+  quad() {
+    const gl = this.gl;
+    gl.bindVertexArray(this.empty);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  blur(source, target, sx, sy, extract = false) {
+    const gl = this.gl;
+    const u = this.use(this.programs.blur, target);
+    this.bind(0, source.texture);
+    gl.uniform1i(u.source, 0);
+    gl.uniform1i(u.extract, extract ? 1 : 0);
+    gl.uniform2f(u.stride, sx / source.w, sy / source.h);
+    this.quad();
+  }
+
+  useProjection(u, view) {
+    const gl = this.gl;
+    if (u.sunlight) gl.uniform1f(u.sunlight, this.sunlight);
+    gl.uniform2f(u.viewSize, view.w, view.h);
+    gl.uniform4f(u.orientation, view.cosYaw, view.sinYaw, view.cosPitch, view.sinPitch);
+    gl.uniform1f(u.cameraDistance, view.distance);
+    gl.uniform1f(u.focusDepth, view.depth);
+    if (u.camera) gl.uniform2f(u.camera, view.x, view.y);
+  }
+
+  collectBodies(ocean, view, fraction) {
+    const visible = this.visibleBodies;
+    const visibleById = this.visibleById;
+    visible.length = 0;
+    visibleById.clear();
+    const time = Math.max(0, ocean.time + (fraction - 1) * STEP);
+    this.visibleIntake.clear();
+    for (const entry of ocean.absorptions) {
+      this.visibleIntake.set(entry.winner, clamp((time - entry.time) / ABSORPTION_TIME, 0, 1));
+    }
+    for (const body of ocean.bodies) {
+      const x = delta(body.px + delta(body.x - body.px) * fraction - view.x);
+      const y = delta(body.py + delta(body.y - body.py) * fraction - view.y);
+      if (Math.abs(x) > view.coverX + 155 || Math.abs(y) > view.coverY + 155) continue;
+      const z = mix(body.pz, body.z, fraction);
+      const screen = projectPosition(view, x, y, (z - .5) * WATER_DEPTH);
+      if (screen.scale <= NEAR_SCALE || screen.scale >= FAR_SCALE) continue;
+      const radius = Math.max(view.floor, ocean.radius(body));
+      const margin = 3.35 * radius / screen.scale;
+      if (Math.abs(screen.x) > .5 + margin / view.w || Math.abs(screen.y) > .5 + margin / view.h) continue;
+      const entry = { body, x, y, z, radius, forward: screen.forward };
+      visible.push(entry);
+      visibleById.set(body.id, entry);
+    }
+    visible.sort((a, b) => b.forward - a.forward);
+    let count = 0;
+    for (const { body, x, y, z, radius } of visible) {
+      const speed = Math.hypot(body.vx, body.vy);
+      const urgent = body.target || body.activity === FLEE || body.brace > .20;
+      const light = body.rest ? .021 : Math.min(2.4, .18 + body.glow * .88 + speed * (urgent ? .026 : .018)) * mix(.50, 1, body.health);
+      const k = count++ * 20;
+      const data = this.bodyData;
+      data[k] = x; data[k + 1] = y; data[k + 2] = z; data[k + 3] = radius;
+      data[k + 4] = mix(body.prevHeading, body.heading, fraction);
+      data[k + 5] = light; data[k + 6] = clamp(body.turn * .61, -1, 1); data[k + 7] = body.id * 2.39996 % TAU;
+      data[k + 8] = body.species;
+      data[k + 9] = clamp(body.genes[ARMOUR] + body.expression[0], 0, 1);
+      data[k + 10] = body.genes[PROPULSION]; data[k + 11] = clamp(body.gut / gutLimit(body.mass), 0, 1);
+      data[k + 12] = clamp(body.neck / NECK_TIME, 0, 1);
+      data[k + 13] = body.brace; data[k + 14] = Math.max(0, body.donor); data[k + 15] = body.tint;
+      data[k + 16] = mix(body.prevPitch, body.pitch, fraction);
+      data[k + 17] = mix(body.prevBank, body.bank, fraction);
+      data[k + 18] = 0;
+      data[k + 19] = body.grip ? 1 : -(this.visibleIntake.get(body.id) ?? 0);
+    }
+    this.visibleCount = count;
+    this.absorptionViews.length = 0;
+    for (const entry of ocean.absorptions) {
+      const x = delta(entry.px + delta(entry.x - entry.px) * fraction - view.x);
+      const y = delta(entry.py + delta(entry.y - entry.py) * fraction - view.y);
+      if (Math.abs(x) > view.coverX + 80 || Math.abs(y) > view.coverY + 80) continue;
+      const z = mix(entry.pz, entry.z, fraction);
+      const screen = projectPosition(view, x, y, (z - .5) * WATER_DEPTH);
+      if (screen.scale <= NEAR_SCALE || screen.scale >= FAR_SCALE || Math.abs(screen.x) > .67 || Math.abs(screen.y) > .67) continue;
+      const progress = clamp((time - entry.time) / ABSORPTION_TIME, 0, 1);
+      const k = count++ * 20, data = this.bodyData;
+      this.absorptionViews.push({ x, y, z, progress, entry });
+      data[k] = x; data[k + 1] = y; data[k + 2] = z;
+      data[k + 3] = entry.radius * mix(1, .14, progress ** 1.45);
+      data[k + 4] = entry.heading; data[k + 5] = .83 + 1.1 * Math.sin(progress * Math.PI);
+      data[k + 6] = 0; data[k + 7] = entry.id * 2.39996 % TAU;
+      data[k + 8] = entry.species; data[k + 9] = entry.genes[ARMOUR];
+      data[k + 10] = .35; data[k + 11] = .38;
+      data[k + 12] = progress * .45; data[k + 13] = 0;
+      data[k + 14] = entry.species; data[k + 15] = progress * .35;
+      data[k + 16] = 0; data[k + 17] = Math.sin(progress * 7) * .25;
+      data[k + 18] = 1; data[k + 19] = progress;
+    }
+    return count;
+  }
+
+  drawBonds(ocean, view, time, showBonds) {
+    const gl = this.gl;
+    let count = 0;
+    const write = (a, b, mode, strength, phase) => {
+      const k = count++ * 9, data = this.bondData;
+      data[k] = a.x; data[k + 1] = a.y; data[k + 2] = (a.z - .5) * WATER_DEPTH;
+      data[k + 3] = a.x + delta(b.x - a.x); data[k + 4] = a.y + delta(b.y - a.y);
+      data[k + 5] = (b.z - .5) * WATER_DEPTH;
+      data[k + 6] = mode; data[k + 7] = strength; data[k + 8] = phase;
+    };
+    if (showBonds) for (const bond of ocean.bonds) {
+      const a = this.visibleById.get(bond.a), b = this.visibleById.get(bond.b);
+      if (!a || !b) continue;
+      const mode = bond.kind === GRIP ? 2 : bond.kind === SIGNAL_GUARD ? 1 : 0;
+      write(a, b, mode, bond.strength, (bond.a * 2.4 + bond.b * 1.7) % TAU);
+    }
+    for (const donor of this.absorptionViews) {
+      const recipient = this.visibleById.get(donor.entry.winner);
+      if (!recipient) continue;
+      const { progress } = donor;
+      const offset = recipient.radius * mix(1, .27, progress);
+      const mouth = { x: recipient.x + Math.cos(recipient.body.heading) * offset,
+        y: recipient.y + Math.sin(recipient.body.heading) * offset, z: recipient.z };
+      write(donor, mouth, 3, Math.sin(Math.PI * progress) * 1.5 + .32, progress * TAU);
+    }
+    if (!count) return;
+    gl.blendFunc(gl.ONE, gl.ONE);
+    const u = this.use(this.programs.bonds, this.main);
+    this.useProjection(u, view);
+    gl.uniform1f(u.time, time);
+    gl.bindVertexArray(this.bondMesh.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bondMesh.buffer);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.bondData, 0, count * 9);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 34, count);
+  }
+
+  collectWakes(ocean, view, time) {
+    let count = 0;
+    const data = this.wakeData;
+    const add = (x, y, z, salt, at, light, grain, angle) => {
+      const k = count++ * 8;
+      data[k] = wrap(x); data[k + 1] = wrap(y); data[k + 2] = z; data[k + 3] = salt;
+      data[k + 4] = at; data[k + 5] = light; data[k + 6] = grain; data[k + 7] = angle;
+    };
+    for (const wake of ocean.wakes) {
+      if (Math.abs(delta(wake.x - view.x)) > view.coverX + 130 || Math.abs(delta(wake.y - view.y)) > view.coverY + 130) continue;
+      const age = Math.max(0, time - wake.time);
+      const c = Math.cos(wake.heading), s = Math.sin(wake.heading);
+      for (let i = 0; i < 7; i++) {
+        const salt = wake.id * 1.723 + wake.time * 17.73 + i * 3.71;
+        const grain = .5 + .5 * Math.sin(salt * .87);
+        const side = i % 2 === 0 ? 1 : -1;
+        const front = i < 2;
+        if (front && age > .64) continue;
+        const spread = side * wake.radius * (front ? .58 : .24 + age * (.076 + .08 * wake.fast) + i * .085);
+        const across = spread + Math.sin(salt) * (front ? 2 : 2 + age * 2.8);
+        const along = (front ? wake.radius * (1.12 - Math.abs(spread / wake.radius) * .27)
+          : -wake.radius * (.62 + i * .09) - age * (3 + wake.fast * 5)) + Math.cos(salt * 1.51) * (3 + age * 2);
+        add(wake.x + along * c - across * s, wake.y + along * s + across * c, wake.z, salt, wake.time,
+          wake.light * (front ? 2.2 * (1 - age / .65) : .93 - .19 * side), grain,
+          -wake.heading - wake.turn * age * 3 + side * (front ? .69 : .13));
+      }
+    }
+    // Torn tissue sinks with the actual food stock. Keep individual flakes
+    // attached to the same remains as the scavengers consume them.
+    for (const remains of ocean.carcasses) {
+      if (Math.abs(delta(remains.x - view.x)) > view.coverX + 80 || Math.abs(delta(remains.y - view.y)) > view.coverY + 80) continue;
+      const age = Math.max(0, time - remains.time);
+      const adult = adultMass(remains.genes);
+      const size = Math.min(1, Math.sqrt(remains.stock / adult));
+      const radius = Math.max(3, bodyRadius(adult) * size);
+      for (let i = 0; i < 28; i++) {
+        const angle = i * 2.4 + remains.id + .17 * age;
+        const range = (i / 28) ** .76 * (radius + age * .43);
+        const flake = Math.sin(i * 35 + time * .64);
+        add(remains.x + Math.cos(angle) * range, remains.y + Math.sin(angle) * range,
+          remains.z - range * (.26 + .43 * flake) / WATER_DEPTH, -4, time,
+          size * (1.3 - i / 28), .66 + .24 * flake, -angle);
+      }
+    }
+    for (const event of ocean.events) {
+      const age = time - event.time;
+      if (age < 0 || age > 1.55 || event.kind === GRAZED || event.kind === SIGNAL_HUNT
+        || Math.abs(delta(event.x - view.x)) > view.coverX + 90 || Math.abs(delta(event.y - view.y)) > view.coverY + 90) continue;
+      const strike = event.kind === STRIKE || event.kind === KILL;
+      const sharp = strike || event.kind === MERGE || event.kind === MERGED;
+      const brace = event.kind === SIGNAL_GUARD || event.kind === RELEASE;
+      const brightness = event.strength * (strike ? 5.2 : sharp ? 3.8 : brace ? 2.5 : 1.26)
+        * Math.exp(-age * (strike ? 3.5 : brace ? 2.75 : sharp ? 4.1 : 2.35));
+      const particles = strike ? 8 : brace ? 6 : 4;
+      for (let i = 0; i < particles; i++) {
+        const angle = brace ? event.heading + (i / (particles - 1) - .5) * 2.24
+          : event.heading + i * 2.39996 + event.id * .23;
+        const scatter = brace ? 8 + age * 29 : i * (2.9 + age * (strike ? 14 : 10)) + (i ? age * i : 0);
+        const intensity = i === 0 ? 1.42 : (strike ? .73 - i * .046 : .55);
+        add(event.x + Math.cos(angle) * scatter, event.y + Math.sin(angle) * scatter, event.z,
+          brace ? -3 : strike ? -2 : -1, event.time, brightness * intensity, i === 0 ? .98 : .53 + .11 * Math.sin(i * 3.7), -angle);
+      }
+    }
+    return count;
+  }
+
+  draw(ocean, view, fraction, optics, profile) {
+    const gl = this.gl;
+    let passStart = profile ? performance.now() : 0;
+    const mark = (label) => {
+      if (!profile) return;
+      const now = performance.now();
+      this.passTimes[label] = mix(this.passTimes[label] ?? now - passStart, now - passStart, .12);
+      passStart = now;
+    };
+    this.resize();
+    this.updateField(ocean);
+    const time = Math.max(0, ocean.time + (fraction - 1) * STEP);
+    this.sunlight = daylight(time);
+    const pixels = this.main.h / view.h;
+    gl.disable(gl.BLEND);
+    let u = this.use(this.programs.water, this.main);
+    gl.uniform1f(u.rays, optics.rays);
+    this.bind(0, this.field);
+    gl.uniform1i(u.ecology, 0);
+    gl.uniform1f(u.time, time);
+    this.useProjection(u, view);
+    this.quad();
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    const beds = this.plankton.groups.filter((group) => Math.abs(delta(group.x - view.x)) <= view.coverX + group.reach
+      && Math.abs(delta(group.y - view.y)) <= view.coverY + group.reach);
+    u = this.use(this.programs.eddies, this.main);
+    gl.uniform1i(u.ecology, 0);
+    gl.uniform1f(u.time, time);
+    this.useProjection(u, view);
+    gl.bindVertexArray(this.empty);
+    for (const bed of beds) {
+      gl.uniform4f(u.bed, bed.x, bed.y, bed.length, bed.width);
+      for (const layer of [.20, .79]) {
+        gl.uniform2f(u.layoutAngle, bed.angle, layer);
+        gl.uniform4f(u.matter, bed.phase + layer * .72, bed.strength * (layer < .5 ? .67 : .47),
+          layer, Math.min(1, optics.focus * Math.abs(layer - .48)));
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+    }
+    mark('Water');
+    u = this.use(this.programs.points, this.main);
+    gl.uniform1i(u.ecology, 0);
+    this.uploadFlow(ocean, view, fraction);
+    gl.uniform1i(u.swimmers, 1);
+    const pulse = ocean.pulse;
+    gl.uniform3f(u.impulse, pulse?.x ?? 0, pulse?.y ?? 0, pulse ? Math.max(0, time - pulse.time) : -1);
+    gl.uniform1f(u.trail, optics.trail);
+    gl.uniform1f(u.time, time);
+    gl.uniform1f(u.pixels, pixels);
+    gl.uniform1f(u.focus, optics.focus);
+    this.useProjection(u, view);
+    gl.uniform1i(u.wakeMode, 0);
+    gl.bindVertexArray(this.plankton.vao);
+    for (const group of beds) gl.drawArrays(gl.POINTS, group.first, Math.round(group.count * optics.plankton));
+    for (const tile of this.plankton.dust) {
+      if (Math.abs(delta(tile.x - view.x)) > view.coverX + 790 || Math.abs(delta(tile.y - view.y)) > view.coverY + 790) continue;
+      gl.drawArrays(gl.POINTS, tile.first, Math.round(tile.count * optics.plankton));
+    }
+    const wakes = optics.trail > 0 ? this.collectWakes(ocean, view, time) : 0;
+    if (wakes) {
+      gl.uniform1i(u.wakeMode, 1);
+      gl.bindVertexArray(this.wakes.vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.wakes.buffer);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.wakeData, 0, wakes * 8);
+      gl.drawArrays(gl.POINTS, 0, wakes);
+    }
+
+    mark('Plankton and wakes');
+    const bodies = this.collectBodies(ocean, view, fraction);
+    this.drawBonds(ocean, view, time, optics.bonds);
+    if (bodies) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.instances);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.bodyData, 0, bodies * 20);
+      for (const [mesh, program] of [[this.threads, this.programs.threads], [this.bodies, this.programs.bodies]]) {
+        gl.blendFunc(gl.ONE, mesh === this.bodies ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
+        u = this.use(program, this.main);
+        gl.uniform1f(u.time, time);
+        if (mesh === this.bodies) gl.uniform1f(u.membranes, optics.membranes);
+        gl.uniform1f(u.focus, optics.focus);
+        if (u.pixels) gl.uniform1f(u.pixels, pixels);
+        this.useProjection(u, view);
+        gl.bindVertexArray(mesh.vao);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, mesh.count, bodies);
+      }
+    }
+
+    mark('Organisms');
+    gl.disable(gl.BLEND);
+    this.blur(this.main, this.nearA, 3, 0, true);
+    this.blur(this.nearA, this.nearB, 0, 1.16);
+    this.blur(this.nearB, this.farA, 4, 0);
+    this.blur(this.farA, this.farB, 0, 1.8);
+    u = this.use(this.programs.finish, null);
+    this.bind(0, this.main.texture); gl.uniform1i(u.scene, 0);
+    this.bind(1, this.nearB.texture); gl.uniform1i(u.nearGlow, 1);
+    this.bind(2, this.farB.texture); gl.uniform1i(u.farGlow, 2);
+    const short = Math.min(this.main.w, this.main.h);
+    gl.uniform2f(u.aspect, this.main.w / short, this.main.h / short);
+    gl.uniform1f(u.exposure, optics.exposure);
+    gl.uniform1f(u.bloom, optics.bloom);
+    gl.uniform1f(u.diffusion, optics.diffusion);
+    gl.uniform1i(u.circle, optics.circle ? 1 : 0);
+    this.quad();
+    mark('Glow and composition');
+  }
+}
+</script>
+<script id="viewer">
+const VERSION = 3;
+const STORAGE_PREFIX = 'viva-primoria-reptilian-astra:';
+const DEFAULT_SEED = 7;
+
+const AUTOSAVE_WAKE_LIMIT = 900;
+
+function makeSnapshot(ocean, wakeLimit = ocean.wakes.length) {
+  const wakes = ocean.wakes.slice(Math.max(0, ocean.wakes.length - wakeLimit)).map(({ id, x, y, z, time, light, radius, heading, turn, fast }) =>
+    [id, x, y, z, time, light, radius, heading, turn, fast]);
+  return {
+    version: VERSION, seed: ocean.seed, tick: ocean.tick, serial: ocean.serial, rng: ocean.random.state,
+    settings: ocean.settings, stats: ocean.stats, speciesStats: ocean.speciesStats, account: ocean.account,
+    pulse: ocean.pulse, bodies: ocean.bodies, carcasses: ocean.carcasses, absorptions: ocean.absorptions, wakes,
+    events: ocean.events, bonds: ocean.bonds,
+    nutrient: Array.from(ocean.nutrient), waste: Array.from(ocean.waste), light: Array.from(ocean.light)
+  };
+}
+
+function readSnapshot(snapshot) {
+  const valid = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
+  const integer = (value, min, max) => Number.isSafeInteger(value) && valid(value, min, max);
+  const position = (x, y, z) => valid(x, 0, SIZE) && valid(y, 0, SIZE) && valid(z, 0, 1);
+  const vector = (items, length, min, max) => Array.isArray(items) && items.length === length && items.every((value) => valid(value, min, max));
+  const uint = 0xffffffff;
+  const maxTick = Number.MAX_SAFE_INTEGER - 1e6;
+  const fields = ['nutrient', 'waste', 'light'];
+  const legacy = snapshot?.version === 1;
+  const hasCombatLevels = snapshot?.version === VERSION;
+  if (!snapshot || (!legacy && snapshot.version !== 2 && !hasCombatLevels) || !integer(snapshot.seed, 1, uint) || !integer(snapshot.rng, 0, uint)
+    || !integer(snapshot.tick, 0, maxTick) || !integer(snapshot.serial, 0, maxTick)
+    || fields.some((key) => !vector(snapshot[key], FIELD * FIELD, 0, 1))) {
+    throw new Error('Unsupported or damaged Reptilian snapshot.');
+  }
+  const ocean = new Ocean(snapshot.seed, false);
+  ocean.tick = snapshot.tick;
+  ocean.serial = snapshot.serial;
+  ocean.random.state = snapshot.rng;
+  for (const key of fields) ocean[key].set(snapshot[key]);
+
+  const { food, effort, cap, coordination, plasticity, inherit } = snapshot.settings ?? {};
+  const { aggression, defence } = hasCombatLevels ? snapshot.settings ?? {} : defaultSettings();
+  if (!valid(aggression, 0, 1) || !valid(defence, 0, 1) || !valid(food, .25, 2.2) || !valid(effort, .60, 1.65) || !integer(cap, 100, LIMIT)
+    || [coordination, plasticity, inherit].some((value) => typeof value !== 'boolean')) {
+    throw new Error('Invalid settings.');
+  }
+  ocean.settings = { aggression, defence, food, effort, cap, coordination, plasticity, inherit };
+  const id = (value, min = 1) => integer(value, min, ocean.serial);
+  const type = (value, min = 0) => integer(value, min, species.length - 1);
+  const newMetrics = ['packs', 'packKills', 'latches', 'merges', 'absorbed', 'escapes'];
+  const numbers = (source, keys) => Object.fromEntries(keys.map((key) => {
+    const value = legacy && newMetrics.includes(key) && source?.[key] === undefined ? 0 : source?.[key];
+    if (!valid(value, 0, Number.MAX_SAFE_INTEGER)) throw new Error('Invalid ecology counters.');
+    return [key, value];
+  }));
+  ocean.stats = numbers(snapshot.stats, metricKeys);
+  if (!Array.isArray(snapshot.speciesStats) || snapshot.speciesStats.length !== species.length) throw new Error('Invalid species census.');
+  ocean.speciesStats = snapshot.speciesStats.map((stats) => numbers(stats, metricKeys));
+  ocean.account = numbers(snapshot.account, ['initial', 'regrowth', 'dissipated', 'overflow']);
+  if (snapshot.pulse) {
+    const { x, y, time } = snapshot.pulse;
+    if (!position(x, y, 0) || !valid(time, 0, ocean.time) || ocean.time - time > 8.001) throw new Error('Invalid water impulse.');
+    ocean.pulse = { x, y, time };
+  }
+
+  const records = (items, limit, parse) => {
+    if (!Array.isArray(items) || items.length > limit) throw new Error('Snapshot exceeds world limits.');
+    return items.map((item) => {
+      if (!item || typeof item !== 'object') throw new Error('Invalid record.');
+      return parse(item);
+    });
+  };
+  const ids = new Set();
+  ocean.bodies = records(snapshot.bodies, LIMIT, (body) => {
+    const { id: bodyId, species: kind, lineage, parent, generation, genes, expression, x, y, z, px, py, pz,
+      vx, vy, heading, prevHeading, age, mass, energy, gut, animal, foreign, donor, donorTraits, recent, health, stress,
+      glow, tint, bend, brace, rest, cooldown, recovery, neck, signalCooldown, signal, target, threat, carrion, kin, activity,
+      cause, causeLeft, injured, lastStriker } = body;
+    if (!id(bodyId) || ids.has(bodyId) || !type(kind) || !integer(lineage, 1, bodyId)
+      || !integer(parent, 0, bodyId - 1) || !integer(generation, 0, bodyId - 1)
+      || !vector(genes, 15, 0, 1) || investments.reduce((sum, i) => sum + genes[i], 0) > 3.800001
+      || !vector(expression, 3, -.10, .10) || !position(x, y, z) || !position(px, py, pz)
+      || ![vx, vy].every((v) => valid(v, -210, 210)) || ![heading, prevHeading].every((v) => valid(v, -1e9, 1e9))
+      || !valid(age, 0, 430) || !valid(mass, MIN_MASS, 60) || !valid(energy, 0, 45) || !valid(gut, 0, 40)
+      || !valid(animal, 0, gut + .000001) || !valid(foreign, 0, animal + .000001) || !type(donor, -1)
+      || !vector(donorTraits, 2, 0, 1) || !valid(recent, 0, 20) || !valid(health, 0, 1) || !valid(stress, 0, 1.5)
+      || !valid(glow, 0, 2.7) || ![tint, bend, brace].every((v) => valid(v, 0, 1))
+      || !valid(rest, 0, ocean.time + 1) || ![cooldown, recovery, neck, signalCooldown, causeLeft, injured].every((v) => valid(v, 0, 60))
+      || ![target, threat, carrion, lastStriker].every((value) => id(value, 0))
+      || !Array.isArray(kin) || kin.length > 3 || !kin.every((value) => id(value))
+      || !integer(activity, 0, activities.length - 1) || !integer(cause, -1, eventNames.length - 1)) {
+      throw new Error('Invalid organism.');
+    }
+    const motion = legacy ? { vz: 0, turn: 0, throttle: .42, pitch: 0, bank: 0, prevPitch: 0, prevBank: 0,
+      pursuitUntil: 0, packMate: 0, packMarked: 0, grip: null, evade: [0, 0, 0] } : body;
+    const { vz, turn, throttle, pitch, bank, prevPitch, prevBank, pursuitUntil, packMate, packMarked, grip, evade } = motion;
+    if (!valid(vz, -80, 80) || !valid(turn, -7, 7) || !valid(throttle, 0, 1.22)
+      || ![pitch, bank, prevPitch, prevBank].every((v) => valid(v, -1.5, 1.5))
+      || !valid(pursuitUntil, 0, ocean.time + 8) || !id(packMate, 0)
+      || !valid(packMarked, 0, ocean.time + 5) || !vector(evade, 3, -3000, 3000)) throw new Error('Invalid swimming state.');
+    let latch = null;
+    if (grip) {
+      if (!id(grip.prey) || grip.prey === bodyId || !valid(grip.angle, -Math.PI, Math.PI)
+        || !valid(grip.until, 0, ocean.time + GRIP_TIME * 1.25 + .55) || !valid(grip.next, 0, ocean.time + 2)) {
+        throw new Error('Invalid attachment.');
+      }
+      latch = { prey: grip.prey, angle: grip.angle, until: grip.until, next: grip.next };
+    }
+    let message = null;
+    if (signal) {
+      if (![SIGNAL_HUNT, SIGNAL_GUARD].includes(signal.kind) || !id(signal.target) || !valid(signal.until, 0, ocean.time + 3.01)) {
+        throw new Error('Invalid signal.');
+      }
+      message = { kind: signal.kind, target: signal.target, until: signal.until };
+    }
+    ids.add(bodyId);
+    return { id: bodyId, species: kind, lineage, parent, generation, genes, expression, x, y, z, px, py, pz,
+      vx, vy, vz, heading, prevHeading, turn, throttle, pitch, bank, prevPitch, prevBank, pursuitUntil,
+      packMate, packMarked, grip: latch, evade, age, mass, energy, gut, animal, foreign, donor, donorTraits, recent, health, stress,
+      glow, tint, bend, brace, rest, cooldown, recovery, neck, signalCooldown, signal: message, target, threat, carrion,
+      kin, activity, cause, causeLeft, injured, lastStriker };
+  });
+
+  ocean.carcasses = records(snapshot.carcasses, MAX_CARRION, (entry) => {
+    const { id: bodyId, species: kind, genes, x, y, z, time, stock } = entry;
+    if (!id(bodyId) || ids.has(bodyId) || !type(kind) || !vector(genes, 15, 0, 1) || !position(x, y, z)
+      || !valid(time, 0, ocean.time) || !valid(stock, 0, 150)) throw new Error('Invalid carcass.');
+    ids.add(bodyId);
+    return { id: bodyId, species: kind, genes, x, y, z, time, stock };
+  });
+  ocean.absorptions = records(legacy ? [] : snapshot.absorptions, MAX_ABSORPTIONS, (entry) => {
+    const { id: bodyId, winner, species: kind, genes, x, y, z, px, py, pz, time, stock, radius, heading, last } = entry;
+    if (!id(bodyId) || ids.has(bodyId) || !id(winner) || bodyId === winner || !type(kind) || !vector(genes, 15, 0, 1)
+      || !position(x, y, z) || !position(px, py, pz) || !valid(time, 0, ocean.time)
+      || !valid(stock, 0, 150) || !valid(radius, 6, 35) || !valid(heading, -1e9, 1e9) || !valid(last, 0, 1)) {
+      throw new Error('Invalid absorption.');
+    }
+    ids.add(bodyId);
+    return { id: bodyId, winner, species: kind, genes, x, y, z, px, py, pz, time, stock, radius, heading, last };
+  });
+  ocean.wakes = records(snapshot.wakes, LIMIT * 20, (entry) => {
+    if (Array.isArray(entry) && entry.length !== 10) throw new Error('Invalid wake.');
+    const [bodyId, x, y, z, time, light, radius, heading, turn, fast] = Array.isArray(entry)
+      ? entry : [entry.id, entry.x, entry.y, entry.z, entry.time, entry.light, entry.radius, entry.heading, entry.turn, entry.fast];
+    if (!id(bodyId) || !position(x, y, z) || !valid(time, 0, ocean.time)
+      || !valid(light, 0, 8) || !valid(radius, 0, 45) || !valid(heading, -1e9, 1e9)
+      || !valid(turn, -Math.PI, Math.PI) || !integer(fast, 0, 1)) throw new Error('Invalid wake.');
+    return { id: bodyId, x, y, z, time, light, radius, heading, turn, fast };
+  });
+  ocean.events = records(snapshot.events, MAX_EVENTS, (entry) => {
+    const { kind, id: bodyId, target, species: group, x, y, z, time, heading, strength } = entry;
+    if (!id(bodyId) || !id(target, 0) || !integer(kind, 0, eventNames.length - 1) || !type(group)
+      || !position(x, y, z) || !valid(time, 0, ocean.time) || !valid(heading, -1e9, 1e9) || !valid(strength, 0, 3)) {
+      throw new Error('Invalid biological event.');
+    }
+    return { id: bodyId, kind, target, species: group, x, y, z, time, heading, strength };
+  });
+  ocean.bonds = records(snapshot.bonds, 260, (entry) => {
+    const { a, b, kind, strength } = entry;
+    if (!id(a) || !id(b) || a === b || ![SIGNAL_HUNT, SIGNAL_GUARD, GRIP].includes(kind)
+      || !valid(strength, 0, 1)) throw new Error('Invalid bond.');
+    return { a, b, kind, strength };
+  });
+  if (Math.abs(ocean.ledger().error) > .005) throw new Error('Snapshot food stocks do not balance.');
+  return ocean;
+}
+
+(() => {
+  const byId = (id) => document.getElementById(id);
+  const canvas = byId('ocean');
+  const panel = byId('panel');
+  const storage = byId('storage');
+  const view = { x: 5000, y: 5000, h: 690, yaw: DEFAULT_YAW, pitch: DEFAULT_PITCH, depth: 0, vx: 0, vy: 0, vd: 0 };
+  const tracking = byId('tracking');
+  let following = false;
+  let dragMode = 'orbit';
+  const optics = {
+    exposure: 1.15, focus: 1, bloom: 1, diffusion: 1, rays: 1, membranes: 1, plankton: 1, trail: 1, bonds: true, circle: false
+  };
+  const pointers = new Map();
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let ocean, renderer, paused = false, speed = 1, selected = 0, touchTap = null, lost = false;
+  let previous = 0, accumulator = 0, lastCensus = -Infinity, savedTick = -1, storageAvailable = true;
+  let frameMs = 0, simulationMs = 0, renderMs = 0, gestureStart = 0, lastPointerMove = 0, wasMulti = false;
+  let lastDraw = [], hiddenAt = 0;
+
+  function storeWorld() {
+    if (ocean.tick === savedTick) return true;
+    try {
+      localStorage.setItem(STORAGE_PREFIX + ocean.seed, JSON.stringify(makeSnapshot(ocean, AUTOSAVE_WAKE_LIMIT)));
+      localStorage.setItem(STORAGE_PREFIX + 'current', String(ocean.seed));
+      savedTick = ocean.tick;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function snapshotStatus(message) {
+    const status = byId('snapshot-status');
+    status.textContent = message;
+    status.hidden = !message;
+  }
+
+  function loadWorld(seed) {
+    try {
+      const raw = localStorage.getItem(STORAGE_PREFIX + seed);
+      if (raw) return readSnapshot(JSON.parse(raw));
+    } catch {
+      snapshotStatus('The saved world could not be opened. A fresh world was started.');
+    }
+    return new Ocean(seed);
+  }
+
+  function showCombatLevel(key) {
+    const percent = Math.round(ocean.settings[key] * 100);
+    const input = byId(key);
+    input.value = String(percent);
+    input.setAttribute('aria-valuetext', `${percent}%`);
+    byId(`${key}-value`).value = `${percent}%`;
+  }
+
+  function syncSettings() {
+    for (const [key, value] of Object.entries(ocean.settings)) {
+      if (combatControls.includes(key)) showCombatLevel(key);
+      else if (typeof value === 'boolean') byId(key).checked = value;
+      else byId(key).value = value;
+    }
+  }
+
+  function activate(replacement) {
+    ocean = replacement;
+    renderer.uploadPlankton(ocean);
+    byId('seed').value = ocean.seed;
+    syncSettings();
+    accumulator = 0;
+    savedTick = -1;
+    selected = 0;
+    recenter();
+    lastCensus = -Infinity;
+    storageAvailable = storeWorld();
+  }
+
+  function measureView(targetHeight = view.h) {
+    fitView(view, Math.max(1, canvas.clientWidth) / Math.max(1, canvas.clientHeight), targetHeight);
+  }
+
+  function orbitTo(yaw, pitch) {
+    view.yaw = wrap(yaw, TAU);
+    view.pitch = angleDelta(pitch, 0);
+    view.vx = 0; view.vy = 0; view.vd = 0;
+    measureView();
+    byId('top-view').setAttribute('aria-pressed', String(view.pitch === 0 && view.yaw === 0));
+  }
+
+  function rotate(dx, dy) {
+    orbitTo(view.yaw - dx * .006, view.pitch + dy * .005);
+  }
+
+  function recenter() {
+    stopFollowing();
+    view.x = 5000; view.y = 5000; view.depth = 0;
+    orbitTo(DEFAULT_YAW, DEFAULT_PITCH);
+    measureView(690);
+  }
+
+  function offsetAt(x, y) {
+    return rayPosition(view, x / Math.max(1, canvas.clientWidth) - .5, y / Math.max(1, canvas.clientHeight) - .5);
+  }
+
+  function zoom(x, y, factor) {
+    if (following) { measureView(view.h * factor); return; }
+    const before = offsetAt(x, y);
+    measureView(view.h * factor);
+    const after = offsetAt(x, y);
+    shift(before.x - after.x, before.y - after.y, before.z - after.z);
+    view.vx = 0; view.vy = 0; view.vd = 0;
+  }
+
+  function zoomAtCenter(factor) {
+    zoom(canvas.clientWidth / 2, canvas.clientHeight / 2, factor);
+  }
+
+  function setDragMode(mode) {
+    dragMode = mode;
+    byId('orbit-mode').setAttribute('aria-pressed', String(mode === 'orbit'));
+    byId('move-mode').setAttribute('aria-pressed', String(mode === 'move'));
+    canvas.setAttribute('aria-label', `Viva Primoria, a living 3D ocean. Drag to ${mode}. Right-drag or use the arrow keys to move. Pinch or scroll to zoom. Tap a swimmer to follow. Press T to follow the nearest swimmer or D for observation controls.`);
+  }
+
+  function shift(dx, dy, depth = 0) {
+    view.x = wrap(view.x + dx);
+    view.y = wrap(view.y + dy);
+    view.depth = clamp(view.depth + depth, -WATER_DEPTH * .62, WATER_DEPTH * .62);
+  }
+
+  function showPanel(open, moveFocus = true) {
+    panel.hidden = !open;
+    byId('open-panel').setAttribute('aria-expanded', String(open));
+    lastCensus = -Infinity;
+    if (moveFocus) (open ? byId('close-panel') : canvas).focus({ preventScroll: true });
+  }
+
+  function togglePause() {
+    paused = !paused;
+    accumulator = 0;
+    byId('pause').textContent = paused ? 'Resume' : 'Pause';
+    byId('pause').setAttribute('aria-pressed', String(paused));
+    lastCensus = -Infinity;
+  }
+
+  function inspectAt(x, y, nearest = false, speciesFilter = -1) {
+    stopFollowing();
+    const rx = x / canvas.clientWidth - .5, ry = y / canvas.clientHeight - .5;
+    let pick = null, distance = Infinity;
+    for (const body of ocean.bodies) {
+      if (speciesFilter >= 0 && body.species !== speciesFilter) continue;
+      const centre = projectPosition(view, delta(body.x - view.x), delta(body.y - view.y), (body.z - .5) * WATER_DEPTH);
+      if (centre.scale <= NEAR_SCALE || centre.scale >= FAR_SCALE || Math.abs(centre.x) > .52 || Math.abs(centre.y) > .52) continue;
+      if (optics.circle && Math.hypot(centre.x * view.w, centre.y * view.h) > .49 * Math.min(view.w, view.h)) continue;
+      const d = Math.hypot((centre.x - rx) * view.w, (centre.y - ry) * view.h);
+      const radius = Math.max(view.floor, ocean.radius(body)) / centre.scale;
+      if ((nearest || d < radius * 1.8) && d < distance) { distance = d; pick = body; }
+    }
+    selected = pick?.id ?? 0;
+    lastCensus = -Infinity;
+  }
+
+  function stopFollowing() {
+    following = false;
+    tracking.hidden = true;
+    byId('follow').setAttribute('aria-pressed', 'false');
+    lastCensus = -Infinity;
+  }
+
+  function toggleFollow() {
+    if (following) { stopFollowing(); selected = 0; return; }
+    let subject = ocean.bodies.find(body => body.id === selected);
+    if (!subject) {
+      inspectAt(canvas.clientWidth / 2, canvas.clientHeight / 2, true);
+      subject = ocean.bodies.find(body => body.id === selected);
+    }
+    // Let observers find life even after panning into empty water.
+    if (!subject) {
+      let nearest = Infinity;
+      for (const body of ocean.bodies) {
+        const distance = Math.hypot(delta(body.x - view.x), delta(body.y - view.y), (body.z - .5) * WATER_DEPTH - view.depth);
+        if (distance < nearest) { subject = body; nearest = distance; }
+      }
+    }
+    if (!subject) return;
+    selected = subject.id;
+    following = true;
+    view.vx = 0; view.vy = 0; view.vd = 0;
+    measureView(Math.min(view.h, 432));
+    byId('follow').setAttribute('aria-pressed', 'true');
+    if (!panel.hidden) showPanel(false);
+  }
+
+  function followSubject(fraction, elapsed) {
+    let subject = ocean.bodies.find(body => body.id === selected);
+    // During fission the parent is replaced. Stay with the first daughter.
+    if (!subject) {
+      subject = ocean.bodies.find(body => body.parent === selected)
+        ?? ocean.absorptions.find(entry => entry.id === selected);
+      if (!subject) { stopFollowing(); return; }
+      selected = subject.id;
+    }
+    const dx = delta(subject.px - view.x + delta(subject.x - subject.px) * fraction);
+    const dy = delta(subject.py - view.y + delta(subject.y - subject.py) * fraction);
+    const depth = (mix(subject.pz, subject.z, fraction) - .5) * WATER_DEPTH;
+    const fast = reducedMotion.matches || paused || Math.hypot(dx, dy) > .52 * Math.min(view.w, view.h);
+    const ease = fast ? 1 : 1 - Math.exp(-elapsed * 10);
+    shift(dx * ease, dy * ease, (depth - view.depth) * ease);
+    const action = activities[subject.activity] ?? 'Being absorbed';
+    const label = `${species[subject.species].name.slice(0, -1)} #${selected} · ${action}`;
+    if (tracking.textContent !== label) tracking.textContent = label;
+    tracking.hidden = !panel.hidden;
+  }
+
+  function showDefinitions(node, rows) {
+    if (node.children.length !== rows.length) {
+      node.replaceChildren(...rows.map(([label]) => {
+        const pair = document.createElement('div');
+        const term = document.createElement('dt');
+        term.textContent = label;
+        pair.append(term, document.createElement('dd'));
+        return pair;
+      }));
+    }
+    for (const [i, [, value]] of rows.entries()) node.children[i].lastChild.textContent = value;
+  }
+
+  const speciesCards = species.map((profile, index) => {
+    const card = document.createElement('button');
+    card.className = 'species-card';
+    card.title = profile.short + ' · Inspect nearest in view';
+    const name = document.createElement('span');
+    const count = document.createElement('span');
+    name.className = 'species-name';
+    count.className = 'species-stat';
+    name.style.color = profile.color;
+    name.textContent = profile.name;
+    card.append(name, count);
+    card.onclick = () => inspectAt(canvas.clientWidth / 2, canvas.clientHeight / 2, true, index);
+    byId('species-list').append(card);
+    return count;
+  });
+
+  function updateCensus() {
+    const phase = dayPhase(ocean.time), light = daylight(ocean.time);
+    const minute = Math.round(phase * 1440) % 1440;
+    const clockPart = value => String(value).padStart(2, '0');
+    byId('solar-phase').textContent = light < .05 ? 'Night' : light > .88 ? 'Daylight' : phase < .5 ? 'Dawn' : 'Dusk';
+    byId('solar-time').textContent = `${clockPart(Math.floor(minute / 60))}:${clockPart(minute % 60)}`;
+    byId('sun').style.left = `${phase * 100}%`;
+    const nutrient = sampleField(ocean.nutrient, view.x, view.y);
+    const flow = [0, 0];
+    currentAt(view.x, view.y, clamp(.5 + view.depth / WATER_DEPTH, 0, 1), ocean.time, flow);
+    byId('conditions').textContent = `Local food ${Math.round(nutrient * 100)}% · Current ${Math.hypot(...flow).toFixed(1)} units/s`;
+    byId('follow').disabled = !ocean.bodies.length && !following;
+    const population = species.map(() => 0), inView = species.map(() => 0);
+    let dormant = 0;
+    for (const body of ocean.bodies) {
+      population[body.species]++;
+      dormant += Number(body.rest > 0);
+    }
+    for (const { body } of renderer.visibleBodies) inView[body.species]++;
+    for (const [i, node] of speciesCards.entries()) {
+      node.textContent = `${population[i]} alive · ${inView[i]} in view`;
+      node.parentElement.disabled = inView[i] === 0;
+    }
+    const clock = Math.floor(ocean.time);
+    const elapsed = `${Math.floor(clock / 60)}:${String(clock % 60).padStart(2, '0')}`;
+    const stats = ocean.stats;
+    showDefinitions(byId('census'), [
+      ['Seed', ocean.seed], ['Elapsed', elapsed], ['Organisms', ocean.bodies.length], ['Dormant', dormant],
+      ['Fissions / losses', `${stats.fissions} / ${stats.deaths}`], ['Strikes / predation deaths', `${stats.strikes} / ${stats.catches}`],
+      ['Pack latches / kills', `${stats.packs} / ${stats.packKills}`], ['Attached / absorbing', `${ocean.bodies.filter((body) => body.grip).length} / ${ocean.absorptions.length}`],
+      ['At population ceiling', `${(stats.capTicks * STEP).toFixed(1)} s`], ['Frame rate', frameMs ? `${Math.round(1000 / frameMs)} fps` : '—']
+    ]);
+    const target = ocean.bodies.find((body) => body.id === selected);
+    const absorbed = !target && selected ? ocean.absorptions.find((entry) => entry.id === selected) : null;
+    let status = selected ? `Organism ${selected} is no longer active.` : 'Tap an organism in the water to inspect it.';
+    if (absorbed) status = `${species[absorbed.species].name} #${selected} is being absorbed by #${absorbed.winner}.`;
+    byId('traits').hidden = !target;
+    if (target) {
+      const activity = activities[target.activity];
+      const event = target.cause >= 0 && target.causeLeft > 0 ? ` · ${eventNames[target.cause]}` : '';
+      const depth = Math.round(target.z * 100);
+      status = `${species[target.species].name} #${target.id} · Lineage ${target.lineage} · Generation ${target.generation}. `
+        + `${activity}${event}. Reserve ${target.energy.toFixed(1)} · Gut ${target.gut.toFixed(1)} · Tissue ${target.mass.toFixed(1)}. `
+        + `Integrity ${Math.round(target.health * 100)}% · Depth ${depth}%. `
+        + `Local nutrient ${sampleField(ocean.nutrient, target.x, target.y).toFixed(2)}.`;
+      const offensive = target.target || target.grip || target.activity === ABSORBING;
+      status += offensive ? ' Objective: attack to kill.' : ' Objective: defend to survive.';
+      if (target.grip) status += ` Attached to #${target.grip.prey}.`;
+      if (target.donor >= 0 && target.tint > .035) status += ` Taking in ${species[target.donor].name.toLowerCase()} tissue.`;
+      const aliases = { [ARMOUR]: 0, [PERCEPTION]: 1, [SURVIVAL]: 2 };
+      showDefinitions(byId('trait-list'), target.genes.map((value, i) => {
+        const expression = target.expression[aliases[i]] ?? 0;
+        return [geneKeys[i], value.toFixed(2) + (Math.abs(expression) < .005 ? '' : ` (${expression > 0 ? '+' : ''}${expression.toFixed(2)})`)];
+      }));
+    }
+    byId('organism').textContent = status;
+    byId('track-selected').disabled = !target && !following;
+    byId('track-selected').textContent = following ? 'Stop following' : 'Follow';
+    byId('clear').disabled = !selected;
+    const ledgerNode = byId('ledger-readout');
+    if (ledgerNode.parentElement.open) {
+      const ledger = ocean.ledger();
+      showDefinitions(ledgerNode, [
+        ['Nutrient', ledger.food.toFixed(1)], ['Reserves', ledger.energy.toFixed(1)], ['Gut contents', ledger.gut.toFixed(1)],
+        ['Tissue', ledger.tissue.toFixed(1)], ['Carrion', ledger.carrion.toFixed(1)], ['Being absorbed', ledger.absorbing.toFixed(1)],
+        ['Environmental renewal', ledger.regrowth.toFixed(1)],
+        ['Dissipated', ledger.dissipated.toFixed(1)], ['Overflow', ledger.overflow.toFixed(1)],
+        ['Balance residual', ledger.error.toExponential(2)], ['Scavenged', stats.scavenged.toFixed(1)]
+      ]);
+    }
+    const timings = Object.entries(renderer.passTimes);
+    if (timings.length) {
+      byId('timings').textContent = timings.map(([pass, ms]) => `${pass} ${ms.toFixed(2)} ms`).join(' · ')
+        + ` · Simulation ${simulationMs.toFixed(1)} ms · CPU time per frame`;
+    }
+    storage.textContent = storageAvailable
+      ? 'This browser stores a local copy. Save a snapshot to move it to another browser.'
+      : 'Browser storage is unavailable or full. Save a snapshot to keep this world.';
+  }
+
+  function reportError(message) {
+    byId('message-text').textContent = message;
+    byId('message').hidden = false;
+    byId('navigation').hidden = true;
+    showPanel(false, false);
+  }
+
+  function frame(now) {
+    const frameSeconds = previous ? (now - previous) / 1000 : 0;
+    const elapsed = Math.min(frameSeconds, .125);
+    previous = now;
+    if (frameSeconds > 0) frameMs = mix(frameMs || frameSeconds * 1000, frameSeconds * 1000, .075);
+    if (!pointers.size && !reducedMotion.matches) {
+      const drag = Math.exp(-5.4 * elapsed);
+      const integral = (1 - drag) / 5.4;
+      shift(view.vx * integral, view.vy * integral, view.vd * integral);
+      view.vx *= drag; view.vy *= drag; view.vd *= drag;
+    }
+    measureView();
+    if (!document.hidden && !lost) {
+      const before = performance.now();
+      if (!paused) {
+        accumulator = Math.min(.60, accumulator + elapsed * speed);
+        while (accumulator >= STEP) {
+          ocean.advance();
+          accumulator -= STEP;
+        }
+      }
+      const elapsedSim = performance.now() - before;
+      simulationMs = mix(simulationMs, elapsedSim, .09);
+      const fraction = paused ? 1 : accumulator / STEP;
+      if (following) followSubject(fraction, elapsed);
+      const drawState = [renderer, ocean, ocean.tick, fraction, view.x, view.y, view.h, view.pitch, view.yaw, view.depth,
+        canvas.clientWidth, canvas.clientHeight, devicePixelRatio, ocean.pulse, ...Object.values(optics)];
+      if (drawState.some((value, i) => value !== lastDraw[i])) {
+        try {
+          renderer.draw(ocean, view, fraction, optics, !panel.hidden);
+        } catch (error) {
+          console.error(error);
+          reportError('The browser could not draw the ocean. Reload with hardware acceleration enabled.');
+          return;
+        }
+        renderMs = mix(renderMs, performance.now() - before - elapsedSim, .09);
+        lastDraw = drawState;
+      }
+      if (!panel.hidden && now - lastCensus > 280) { updateCensus(); lastCensus = now; }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function pinchPair() {
+    const [a, b] = pointers.values();
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.hypot(a.x - b.x, a.y - b.y) };
+  }
+
+  canvas.addEventListener('pointerdown', (event) => {
+    if (![0, 1, 2].includes(event.button) || !renderer || lost) return;
+    if (!pointers.size) {
+      gestureStart = performance.now();
+      lastPointerMove = gestureStart;
+      wasMulti = false;
+      touchTap = null;
+    }
+    const mode = event.button !== 0 || event.shiftKey ? 'move' : dragMode;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, moved: 0, mode, primary: event.button === 0 });
+    canvas.setPointerCapture(event.pointerId);
+    view.vx = 0; view.vy = 0; view.vd = 0;
+    if (pointers.size > 1) wasMulti = true;
+    if (pointers.size === 3 && event.pointerType === 'touch' && performance.now() - gestureStart < 220
+      && [...pointers.values()].every((point) => point.moved < 8)) touchTap = performance.now();
+  });
+
+  canvas.addEventListener('pointermove', (event) => {
+    const point = pointers.get(event.pointerId);
+    if (!point) return;
+    const pinch = pointers.size === 2 ? pinchPair() : null;
+    const old = { x: point.x, y: point.y };
+    const dx = event.clientX - old.x, dy = event.clientY - old.y;
+    point.x = event.clientX; point.y = event.clientY; point.moved += Math.hypot(dx, dy);
+    if (point.moved > 10) touchTap = null;
+    if (pinch) {
+      const next = pinchPair();
+      const before = offsetAt(pinch.x, pinch.y), after = offsetAt(next.x, next.y);
+      if (!following) shift(before.x - after.x, before.y - after.y, before.z - after.z);
+      if (next.distance > 12 && pinch.distance > 12) zoom(next.x, next.y, pinch.distance / next.distance);
+    } else if (pointers.size === 1 && !wasMulti) {
+      if (point.mode === 'orbit') {
+        rotate(dx, dy);
+      } else {
+        if (following && point.moved >= 5) { stopFollowing(); selected = 0; }
+        const before = offsetAt(old.x, old.y), after = offsetAt(point.x, point.y);
+        const horizontal = before.x - after.x, vertical = before.y - after.y;
+        const depth = before.z - after.z;
+        shift(horizontal, vertical, depth);
+        const now = performance.now();
+        const elapsed = Math.max(.008, (now - lastPointerMove) / 1000);
+        view.vx = mix(view.vx, clamp(horizontal / elapsed, -4300, 4300), .49);
+        view.vy = mix(view.vy, clamp(vertical / elapsed, -4300, 4300), .49);
+        view.vd = mix(view.vd, clamp(depth / elapsed, -1200, 1200), .49);
+        lastPointerMove = now;
+      }
+    }
+  });
+
+  function pointerEnd(event) {
+    const point = pointers.get(event.pointerId);
+    if (!point) return;
+    pointers.delete(event.pointerId);
+    if (event.type !== 'pointerup') touchTap = null;
+    if (pointers.size) return;
+    const now = performance.now();
+    if (touchTap !== null && now - touchTap < 390) showPanel(panel.hidden);
+    else if (!wasMulti && point.primary && event.type === 'pointerup' && point.moved < 5) {
+      inspectAt(point.x, point.y);
+      if (panel.hidden && selected) toggleFollow();
+    }
+    if (wasMulti || event.type !== 'pointerup' || now - lastPointerMove > 95 || point.moved < 5) {
+      view.vx = 0; view.vy = 0; view.vd = 0;
+    }
+  }
+
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(name, pointerEnd);
+  canvas.addEventListener('contextmenu', (event) => event.preventDefault());
+  canvas.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1;
+    zoom(event.clientX, event.clientY, Math.exp(clamp(event.deltaY * scale * .0014, -.5, .5)));
+  }, { passive: false });
+
+  document.addEventListener('keydown', (event) => {
+    if (!renderer || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.key === 'Escape' && !panel.hidden) { showPanel(false); return; }
+    if (event.key === 'Escape' && following) { toggleFollow(); return; }
+    const key = event.key.toLowerCase();
+    if (event.target.closest('input, select, textarea')) return;
+    if (key === 'd' && !event.repeat) {
+      showPanel(panel.hidden);
+      event.preventDefault();
+      return;
+    }
+    if (key === ' ' && !event.repeat && !event.target.closest('button, summary, form')) togglePause();
+    else if (key === 't' && !event.repeat) toggleFollow();
+    else if (key === '+' || key === '=') zoomAtCenter(.83);
+    else if (key === '-' || key === '_') zoomAtCenter(1.20);
+    else if (key === 'q' || key === 'e') orbitTo(view.yaw + (key === 'q' ? -.14 : .14), view.pitch);
+    else if (key === 'r' || key === 'f') orbitTo(view.yaw, view.pitch + (key === 'r' ? .085 : -.085));
+    else if (key === 'home') recenter();
+    else {
+      const direction = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[key];
+      if (!direction) return;
+      if (following) { stopFollowing(); selected = 0; }
+      const [x, y] = direction;
+      const step = rayPosition(view, x * view.h / view.w * .105, y * .105);
+      shift(step.x, step.y, step.z - view.depth);
+      view.vx = 0; view.vy = 0; view.vd = 0;
+    }
+    event.preventDefault();
+  });
+
+  byId('orbit-mode').onclick = () => setDragMode('orbit');
+  byId('move-mode').onclick = () => setDragMode('move');
+  byId('zoom-in').onclick = () => zoomAtCenter(.83);
+  byId('zoom-out').onclick = () => zoomAtCenter(1.20);
+  byId('top-view').onclick = () => {
+    if (view.pitch === 0 && view.yaw === 0) orbitTo(DEFAULT_YAW, DEFAULT_PITCH);
+    else { view.depth = 0; orbitTo(0, 0); }
+  };
+  byId('open-panel').onclick = () => showPanel(true);
+  byId('close-panel').onclick = () => showPanel(false);
+  byId('pause').onclick = togglePause;
+  byId('reset-world').onclick = () => {
+    if (window.confirm(`Restart seed ${ocean.seed} from the beginning with the current settings?`)) {
+      activate(new Ocean(ocean.seed, true, ocean.settings));
+      snapshotStatus('World reset.');
+    }
+  };
+  byId('speed').onchange = (event) => { speed = Number(event.target.value); };
+  byId('sample').onclick = () => inspectAt(canvas.clientWidth / 2, canvas.clientHeight / 2, true);
+  byId('clear').onclick = () => { stopFollowing(); selected = 0; };
+  byId('follow').onclick = toggleFollow;
+  byId('track-selected').onclick = toggleFollow;
+  byId('recenter').onclick = recenter;
+  byId('pulse').onclick = () => { ocean.pulse = { x: view.x, y: view.y, time: ocean.time }; savedTick = -1; };
+  for (const id of ['exposure', 'focus', 'bloom', 'diffusion', 'rays', 'membranes', 'plankton', 'trail']) {
+    byId(id).oninput = (event) => { optics[id] = Number(event.target.value); };
+  }
+  byId('circle').onchange = (event) => { optics.circle = event.target.checked; };
+  byId('bonds').onchange = (event) => { optics.bonds = event.target.checked; };
+  for (const key of combatControls) {
+    byId(key).oninput = (event) => {
+      ocean.settings[key] = Number(event.target.value) / 100;
+      showCombatLevel(key);
+      savedTick = -1;
+    };
+  }
+  for (const key of ['food', 'effort', 'cap', 'coordination', 'plasticity', 'inherit']) {
+    byId(key).onchange = (event) => {
+      const control = event.target;
+      if (!control.checkValidity()) { syncSettings(); return; }
+      ocean.settings[key] = control.type === 'checkbox' ? control.checked : Number(control.value);
+      savedTick = -1;
+      lastCensus = -Infinity;
+    };
+  }
+  byId('seed-form').onsubmit = (event) => {
+    event.preventDefault();
+    const seed = Number(byId('seed').value);
+    if (seed === ocean.seed) { recenter(); return; }
+    storeWorld();
+    activate(loadWorld(seed));
+  };
+  byId('new-ocean').onclick = () => {
+    const [randomSeed] = crypto.getRandomValues(new Uint32Array(1));
+    const seed = randomSeed || 1;
+    storeWorld();
+    activate(loadWorld(seed));
+    snapshotStatus('New ocean opened. You can reopen earlier worlds by seed.');
+  };
+  byId('save').onclick = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(makeSnapshot(ocean))], { type: 'application/json' }));
+    const anchor = document.createElement('a');
+    anchor.href = url; anchor.download = `primoria-astra-${ocean.seed}-${ocean.tick}.json`;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+  byId('restore').onclick = () => byId('snapshot-file').click();
+  byId('snapshot-file').onchange = async (event) => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      if (file.size > 12000000) throw new Error('Snapshot is too large.');
+      const snapshot = readSnapshot(JSON.parse(await file.text()));
+      storeWorld();
+      activate(snapshot);
+      snapshotStatus('Snapshot restored.');
+    } catch (error) {
+      snapshotStatus(`Snapshot could not be restored. ${error.message}`);
+    }
+  };
+  canvas.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
+    lost = true;
+    storageAvailable = storeWorld();
+    reportError('The graphics context was interrupted. The ocean will return when the browser restores it.');
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    try {
+      renderer = new Renderer(canvas, ocean);
+      lost = false;
+      byId('message').hidden = true;
+      byId('navigation').hidden = false;
+    } catch (error) {
+      console.error(error);
+      reportError('The browser could not restore graphics. Reload to continue observing.');
+    }
+  });
+
+  let seed = DEFAULT_SEED;
+  try {
+    const remembered = Number(localStorage.getItem(STORAGE_PREFIX + 'current'));
+    if (Number.isInteger(remembered) && remembered >= 1 && remembered <= 0xffffffff) seed = remembered;
+  } catch { storageAvailable = false; }
+  ocean = loadWorld(seed);
+  try {
+    renderer = new Renderer(canvas, ocean);
+  } catch (error) {
+    console.error(error);
+    reportError('This 3D ocean requires WebGL 2. Open it in a browser with hardware acceleration enabled.');
+    return;
+  }
+  byId('seed').value = ocean.seed;
+  syncSettings();
+  recenter();
+  window.addEventListener('pagehide', storeWorld);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      hiddenAt = performance.now();
+      storageAvailable = storeWorld();
+    } else if (hiddenAt && !paused) {
+      accumulator = Math.min(.60, accumulator + (performance.now() - hiddenAt) / 1000 * speed);
+      hiddenAt = 0;
+    }
+    previous = 0;
+  });
+  setInterval(() => { if (!document.hidden) storageAvailable = storeWorld(); }, 14000);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

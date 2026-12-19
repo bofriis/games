@@ -1,0 +1,6 @@
+# Akvarium 6.3 Astra · bund og planter
+
+- **Confirmed**. Leverede `makeGardenRenderer(gl)` og de fælles forhindringer i `/private/tmp/astra63garden.js` til indlejring i hovedfilen. Formerne omfatter bølgende sand, skifer, småsten, snoede rødder, båndblade, rosetter, rød og grøn stængelbevoksning samt forgrundsgræs. Alle former genereres lokalt uden eksterne data.
+- **Confirmed**. Den første prøve viste en lige kant ved sandets bagkant. Sænkning af bunden i baggrunden, plantedække og stensilhuetter dækkede kanten i startvinklen. Reduceret kornstørrelse i shaderens koordinater mindsker flimmer på afstand. Statiske skygger bruger ét 1.024 × 1.024 dybdekort. Op til ti fisk nær bunden kaster bløde, bevægelige skygger på sandet.
+- **Confirmed**. En første skyggeprøve brugte det reserverede GLSL-ord `cast`. Efter omdøbning til `shadowData` bestod `node --check /private/tmp/astra63garden.js` og `node /private/tmp/astra63tankcheck.cjs`. Den lokale prøve kombinerede de daværende sim-, have-, fiske- og kameramoduler i offline Chromium. Der var 159.663 hjørner og 196.794 trekanter i bund- og plantemodellen, én tegnekommando per billede for den model og ingen WebGL-fejl i prøven.
+- **Open question**. Slutfilens kontroller og browserkompatibilitet testes af hovedagenten.
